@@ -1,0 +1,79 @@
+{
+  "schema_version": "4.0.0",
+  "hardware_target": "ADAU1777_FastPath + STM32H7_Supervisor",
+  "priorities": {
+    "P0": [
+      "ANC_Out2In",
+      "Privacy_In2Out",
+      "MultiBar_Coop"
+    ],
+    "P1": [
+      "Surround_Decorrelation",
+      "Transparency_PassThrough"
+    ],
+    "P2": [
+      "Adaptive_Zone_Tracking"
+    ],
+    "P3": [
+      "App_BLE_WiFi_Control"
+    ]
+  },
+  "modes": {
+    "Quiet_ANC": {
+      "priority": "P0",
+      "fxlms_enabled": true,
+      "loop_delay_us": 12.0,
+      "hpf_protection_hz": 80.0,
+      "lpf_spatial_hz": 700.0,
+      "v_sat_rms": 0.85,
+      "comfort_masking_spl_db": 38.0,
+      "active_bars": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "Privacy_Casual": {
+      "priority": "P0",
+      "boundary_cancel_enabled": true,
+      "ssn_masking_spl_db": 54.0,
+      "target_sti_max": 0.2,
+      "active_bars": [
+        1
+      ]
+    },
+    "Privacy_Confidential": {
+      "priority": "P0",
+      "boundary_cancel_enabled": true,
+      "ssn_masking_spl_db": 61.0,
+      "target_sti_max": 0.05,
+      "active_bars": [
+        1,
+        3,
+        4
+      ]
+    },
+    "Surround_Ambient": {
+      "priority": "P1",
+      "velvet_decorrelation_enabled": true,
+      "target_iacc_e3_max": 0.35,
+      "recommended_bars": 6,
+      "active_bars": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "Transparency_PassThrough": {
+      "priority": "P1",
+      "hear_through_gain": 0.82,
+      "max_latency_us": 12.0,
+      "max_comb_ripple_db": 4.0,
+      "active_bars": [
+        1
+      ]
+    }
+  }
+}

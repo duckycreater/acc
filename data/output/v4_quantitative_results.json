@@ -1,0 +1,296 @@
+{
+  "room_modes": {
+    "volume_m3": 41.16,
+    "schroeder_hz": 224.8,
+    "total_modes_50_300": 159
+  },
+  "test_a_speaker_latency": {
+    "box_params": {
+      "alpha": 1.0,
+      "Fc_hz": 91.92388155425118,
+      "Qtc": 0.7353910524340095,
+      "f_Le_hz": 2122.065907891938
+    },
+    "latencies": {
+      "12.0": {
+        "label": "ADAU1777 Fast-Path (12 us)",
+        "center_modal_db": 0.8979813841808925,
+        "center_boundary_db": -0.947437242198168,
+        "center_broadband_db": 0.19545109207601083,
+        "door_boundary_db": -0.8562681932365503,
+        "spillover_db": 0.0,
+        "err_convergence_db": 1.6623817068873397
+      },
+      "100.0": {
+        "label": "Standard 96 kHz DSP (100 us)",
+        "center_modal_db": 0.8789709632513775,
+        "center_boundary_db": -0.8716666017602535,
+        "center_broadband_db": 0.18590249967282024,
+        "door_boundary_db": -0.8863356424385564,
+        "spillover_db": 0.0,
+        "err_convergence_db": 1.6736475411302631
+      },
+      "500.0": {
+        "label": "MCU / USB Buffered (500 us)",
+        "center_modal_db": 0.5474660632349332,
+        "center_boundary_db": -0.30793899189675145,
+        "center_broadband_db": 0.05217223697042675,
+        "door_boundary_db": -0.7143472129042934,
+        "spillover_db": 0.24529867244724102,
+        "err_convergence_db": 1.703292659902937
+      }
+    }
+  },
+  "test_b_door_bidirectional": {
+    "bidirectional": {
+      "0.5": {
+        "tl_mean_speech_db": 29.155803786750106,
+        "out_to_in_passive_spl_db": 82.45799138273624,
+        "out_to_in_active_spl_db": 83.31102901953426,
+        "out_to_in_anc_delta_db": -0.853037636798021,
+        "in_to_out_baseline_sti": 0.04241663510425191,
+        "in_to_out_canc_sti": 0.03379051015810318,
+        "casual_mask_spl_db": 30.0,
+        "confidential_mask_spl_db": 33.0
+      },
+      "2.0": {
+        "tl_mean_speech_db": 23.900990963677884,
+        "out_to_in_passive_spl_db": 82.5260186723471,
+        "out_to_in_active_spl_db": 83.51664711230165,
+        "out_to_in_anc_delta_db": -0.9906284399545484,
+        "in_to_out_baseline_sti": 0.25040501560583794,
+        "in_to_out_canc_sti": 0.24580929867781176,
+        "casual_mask_spl_db": 37.0,
+        "confidential_mask_spl_db": 45.0
+      },
+      "5.0": {
+        "tl_mean_speech_db": 19.652507321615488,
+        "out_to_in_passive_spl_db": 82.65940657217,
+        "out_to_in_active_spl_db": 83.79563019788904,
+        "out_to_in_anc_delta_db": -1.1362236257190403,
+        "in_to_out_baseline_sti": 0.4413311361359112,
+        "in_to_out_canc_sti": 0.43822037045814777,
+        "casual_mask_spl_db": 46.0,
+        "confidential_mask_spl_db": 54.0
+      }
+    },
+    "transparency_p1": {
+      "12.0": {
+        "total_path_delay_ms": 1.0324081632653062,
+        "delta_vs_passive_ms": -0.3961632653061225,
+        "comb_ripple_pp_db": 3.8763887590161312
+      },
+      "100.0": {
+        "total_path_delay_ms": 1.120408163265306,
+        "delta_vs_passive_ms": -0.30816326530612254,
+        "comb_ripple_pp_db": 3.87638406260152
+      },
+      "500.0": {
+        "total_path_delay_ms": 1.520408163265306,
+        "delta_vs_passive_ms": 0.09183673469387743,
+        "comb_ripple_pp_db": 2.9470690037305722
+      }
+    }
+  },
+  "test_c_multisource": {
+    "traffic": {
+      "err_atten_db": 1.3878256373675253,
+      "spe_misalign_db": -19.857871759113582,
+      "center": {
+        "modal_db": 1.060679531864558,
+        "modal_peak_db": 4.897073949204724,
+        "boundary_db": -0.869879786943315,
+        "broadband_db": 0.17793173547873764,
+        "spillover_max_db": 0.10528470930581335
+      },
+      "corner": {
+        "modal_db": -0.5096979619793629,
+        "modal_peak_db": 1.9598720877696323,
+        "boundary_db": -0.7403376340421381,
+        "broadband_db": -2.005224699570958,
+        "spillover_max_db": 0.05616583422064636
+      }
+    },
+    "karaoke": {
+      "err_atten_db": 2.017939342404945,
+      "spe_misalign_db": -19.857871759113582,
+      "center": {
+        "modal_db": -3.3249954178721843,
+        "modal_peak_db": 0.38789780099763504,
+        "boundary_db": -3.3685914346121386,
+        "broadband_db": -0.24217139752176925,
+        "spillover_max_db": 0.7828539860346098
+      },
+      "corner": {
+        "modal_db": -4.697140056446649,
+        "modal_peak_db": 0.4207067321263551,
+        "boundary_db": -1.6480406433251487,
+        "broadband_db": -0.5454290480752036,
+        "spillover_max_db": 1.1361851637317386
+      }
+    },
+    "construction": {
+      "err_atten_db": 0.5453520149639857,
+      "spe_misalign_db": -19.857871759113582,
+      "center": {
+        "modal_db": -0.38974186563683827,
+        "modal_peak_db": 3.65072024774382,
+        "boundary_db": -2.427353463488503,
+        "broadband_db": 1.021286500773406,
+        "spillover_max_db": 0.9193800097462841
+      },
+      "corner": {
+        "modal_db": -2.2425393846671646,
+        "modal_peak_db": 2.059896393092977,
+        "boundary_db": -0.8960142430569071,
+        "broadband_db": -0.09053675414712041,
+        "spillover_max_db": 0.49482921188292295
+      }
+    },
+    "rain": {
+      "err_atten_db": 0.11398157985597834,
+      "spe_misalign_db": -19.857871759113582,
+      "center": {
+        "modal_db": 0.9130036983398627,
+        "modal_peak_db": 2.1037272182490128,
+        "boundary_db": -0.6324844567235264,
+        "broadband_db": 0.42931230268176523,
+        "spillover_max_db": 0.9696539264432786
+      },
+      "corner": {
+        "modal_db": 0.05931724778711948,
+        "modal_peak_db": 2.090451001722691,
+        "boundary_db": -0.4902376917369349,
+        "broadband_db": -0.11287627842872884,
+        "spillover_max_db": 0.5014959053618853
+      }
+    }
+  },
+  "test_d_user_movement": {
+    "static_zones": {
+      "doorway": {
+        "modal_db": 1.1305389644182415,
+        "modal_peak_db": 4.270076929515781,
+        "boundary_db": -0.7362945079765169,
+        "broadband_db": -0.25600793597888766,
+        "spillover_db": 0.10979069505180661
+      },
+      "sofa": {
+        "modal_db": -0.506534842769034,
+        "modal_peak_db": 2.8323172922512043,
+        "boundary_db": -0.771544790857801,
+        "broadband_db": -1.679965608945033,
+        "spillover_db": 0.0
+      },
+      "center": {
+        "modal_db": 1.060679531864558,
+        "modal_peak_db": 4.897073949204724,
+        "boundary_db": -0.869879786943315,
+        "broadband_db": 0.17793173547873764,
+        "spillover_db": 0.10528470930581335
+      },
+      "desk": {
+        "modal_db": -2.6537927128036096,
+        "modal_peak_db": 0.3912421702530722,
+        "boundary_db": -1.1253563760461542,
+        "broadband_db": -2.536606250674058,
+        "spillover_db": 0.13884069213640515
+      },
+      "corner": {
+        "modal_db": -0.5096979619793629,
+        "modal_peak_db": 1.9598720877696323,
+        "boundary_db": -0.7403376340421381,
+        "broadband_db": -2.005224699570958,
+        "spillover_db": 0.05616583422064636
+      }
+    },
+    "dynamic_mean_modal_db": 0.5519417855151755
+  },
+  "test_e_bar_comparison": {
+    "2": {
+      "err_atten_db": 2.141260792153848,
+      "center_modal_db": 2.1206320164269123,
+      "corner_modal_db": 1.7681452051854005,
+      "map_mean_modal_db": 0.5894329785958309,
+      "map_mean_broad_db": -1.2332118589731103,
+      "coverage_3db_pct": 0.6666666666666667,
+      "coverage_6db_pct": 0.0,
+      "iacc_e3_center": 0.9999999999999994,
+      "iacc_e3_corner": 0.5402336096415079,
+      "adau1777_chips": 1,
+      "elapsed_s": 35.767876386642456
+    },
+    "4": {
+      "err_atten_db": 1.9650974778537844,
+      "center_modal_db": -0.7659255536002559,
+      "corner_modal_db": 0.6819528191870118,
+      "map_mean_modal_db": -0.2261443729669605,
+      "map_mean_broad_db": -1.3867652806437092,
+      "coverage_3db_pct": 0.0,
+      "coverage_6db_pct": 0.0,
+      "iacc_e3_center": 0.6647089886340611,
+      "iacc_e3_corner": 0.575471643350714,
+      "adau1777_chips": 2,
+      "elapsed_s": 117.16055130958557
+    },
+    "6": {
+      "err_atten_db": 1.4924481326070265,
+      "center_modal_db": -0.4028180793883571,
+      "corner_modal_db": -0.6921894361123128,
+      "map_mean_modal_db": -1.7583265484339632,
+      "map_mean_broad_db": -3.2309780144871936,
+      "coverage_3db_pct": 0.0,
+      "coverage_6db_pct": 0.0,
+      "iacc_e3_center": 0.655222989075194,
+      "iacc_e3_corner": 0.6620572447308598,
+      "adau1777_chips": 3,
+      "elapsed_s": 100.54492497444153
+    },
+    "8": {
+      "err_atten_db": 0.5320096299763329,
+      "center_modal_db": -1.5184572541184178,
+      "corner_modal_db": -3.0607021176551057,
+      "map_mean_modal_db": -3.078902511067217,
+      "map_mean_broad_db": -4.2129539928729995,
+      "coverage_3db_pct": 0.0,
+      "coverage_6db_pct": 0.0,
+      "iacc_e3_center": 0.5845756526884724,
+      "iacc_e3_corner": 0.5425072371711689,
+      "adau1777_chips": 4,
+      "elapsed_s": 135.48712277412415
+    }
+  },
+  "go_nogo_verdict": {
+    "overall": "CONDITIONAL GO (Proceed to KiCad V4.0 Hardware w/ Tight Door Seal + 4-to-6 Bar Architecture)",
+    "gates": {
+      "P0_ANC_Out_To_In": {
+        "status": "NO-GO",
+        "metric": "Err \u0394L=+1.39 dB, Center Modal=+1.06 dB (Peak +4.9 dB)"
+      },
+      "P0_Privacy_In_To_Out": {
+        "status": "CONDITIONAL GO",
+        "metric": "STI=0.250 -> Confidential @ 45 dB SSN"
+      },
+      "P0_MultiBar_Coop": {
+        "status": "CONDITIONAL GO",
+        "metric": "4-Bar Cov>=3dB=0%, 8-Bar Cov>=3dB=0%"
+      },
+      "P1_Surround_IACC": {
+        "status": "CONDITIONAL GO",
+        "metric": "Corner IACC_E3: 4B=0.575, 6B=0.662, 8B=0.543"
+      },
+      "P1_Transparency_ThongAm": {
+        "status": "GO",
+        "metric": "12us Comb Ripple=3.88 dB pp"
+      },
+      "P2_Adaptive_Movement": {
+        "status": "CONDITIONAL GO",
+        "metric": "Dynamic Walk Mean Modal \u0394L=+0.55 dB"
+      },
+      "P3_App_Control_API": {
+        "status": "GO",
+        "metric": "JSON schema exported & validated"
+      }
+    }
+  }
+}

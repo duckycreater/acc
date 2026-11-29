@@ -1,29 +1,31 @@
-# Active Acoustic 4-Bar System Simulation Pipeline (V3.1)
+# Active Acoustic Bar System Simulation Pipeline (V3.1 -> V4.0)
 
-Pipeline Mô phỏng Vật lý Phòng Ảo & Kiểm chứng Thuật toán Bộ 4 Thanh Âm học Chủ động (V3.1).
+Pipeline Mô phỏng Vật lý Phòng Ảo & Kiểm chứng Thuật toán Hệ thống Thanh Âm học Chủ động (**V3.1 Baseline** & **V4.0 R&D Upgrade**).
 
 ## 1. Cấu trúc Thư mục
 
-- `src/`: Toàn bộ mã nguồn Python mô phỏng và kiểm chứng thuật toán.
-  - `dataset_generator.py`: Thu thập và chuẩn hóa 3 nhóm dữ liệu âm thanh mẫu (48 kHz).
-  - `room_physics.py`: Mô phỏng phòng ảo $4,2 \times 3,5 \times 2,8$ m, $RT_{60} = 0,52$ s, 94 mode phòng trong dải 80–250 Hz, và tính đáp ứng xung RIR bằng ISM.
-  - `anc_mimo_engine.py`: Thuật toán MIMO FxLMS 4 thanh dập mode phòng & triệt tiêu biên, so sánh độ trễ vòng lặp ADAU1777 (12 us) vs 96 kHz (100 us).
-  - `privacy_sti_engine.py`: Chế độ riêng tư hội thoại, triệt pha biên + nhiễu che phủ SSN, tính chỉ số STI theo chuẩn IEC 60268-16.
-  - `decorrelation_surround_engine.py`: Bộ lọc Velvet-Noise / All-Pass Decorrelator 4 kênh, tính hệ số IACC hai tai, xóa bỏ hiệu ứng Haas.
-  - `binaural_renderer.py`: Kết xuất 8 file âm thanh hai tai stereo (A/B listening render).
-  - `run_simulation_pipeline.py`: File điều phối chạy trọn vẹn toàn bộ pipeline.
-- `data/`:
-  - `input/`: 4 file âm thanh mẫu chuẩn hóa 48 kHz (Traffic noise, Speech, Ambient music, Nature rain).
-  - `output/`: 8 file âm thanh kết xuất hai tai (.wav stereo) cho thẩm định A/B bằng tai nghe.
-  - `plots/`: Các biểu đồ kết quả phân tích độ phân giải cao (.png):
-    - `test1_anc_spectrum_comparison.png`
-    - `test2_privacy_sti_curve.png`
-    - `test3_decorrelation_iacc_comparison.png`
-- `acoustic_simulation_v31_report.md`: Báo cáo kỹ thuật chi tiết toàn diện với bảng số liệu định lượng và khuyến nghị chốt phần cứng KiCad.
+### Phiên bản V4.0 (Mới)
+- `src/room_physics_v4.py`: Mô hình phòng ảo `4.2 × 3.5 × 2.8 m`, $RT_{60} = 0.52\text{ s}$, bổ sung kính STC-28, khe cửa (`0.5 / 2.0 / 5.0 mm`), truyền âm hai chiều (`Ngoài↔Trong`) và cấu hình 2/4/6/8 thanh.
+- `src/speaker_model_v4.py`: Mô hình củ loa vật lý Thiele-Small hộp kín 1.0 L ($F_c = 91.9\text{ Hz}$), lọc bảo vệ $X_{\max}$ 80 Hz, cuộn cảm $L_e$, bão hòa mềm `tanh` và tham số độ trễ vòng lặp (`12 / 100 / 500 us`).
+- `src/fxlms_adaptive_v4.py`: Bộ điều khiển **Adaptive Leaky Normalized MIMO FxLMS** thời gian thực (Numba JIT) + **Online Secondary-Path Estimation (NLMS)**.
+- `src/noise_map_v4.py`: Sinh bản đồ nhiệt $\Delta L(x,y)$ trên lưới 20×15 toàn phòng (`PNG` + `CSV`).
+- `src/dataset_generator_v4.py`: Bổ sung tập dữ liệu kiểm thử Karaoke hàng xóm và Công trường (cộng thêm 4 file V3.1).
+- `src/scenario_tests_v4.py`: Bộ kiểm thử V4.0 toàn diện (Latency, Cửa kính/Khe cửa, Thông âm P1, 4 nguồn ồn, Di chuyển 5 vị trí, So sánh 2/4/6/8 thanh, Binaural A/B + App JSON P3).
+- `src/run_pipeline_v4.py`: Trình điều phối toàn bộ Pipeline V4.0 và đánh giá **GO / NO-GO**.
+- `acoustic_simulation_v40_report.md`: Báo cáo kiểm toán V3.1 & đánh giá GO/NO-GO V4.0.
 
-## 2. Hướng dẫn cài đặt & Chạy lại
+### Phiên bản V3.1 (Gốc — được giữ nguyên)
+- `src/dataset_generator.py`, `src/room_physics.py`, `src/anc_mimo_engine.py`, `src/privacy_sti_engine.py`, `src/decorrelation_surround_engine.py`, `src/binaural_renderer.py`, `src/run_simulation_pipeline.py`
+- `acoustic_simulation_v31_report.md`
+
+### Dữ liệu & Kết quả
+- `data/input/`: 6 file `.wav` 48 kHz (Traffic, Speech, Music, Rain, Karaoke, Construction).
+- `data/output/`: 14 file `.wav` binaural A/B stereo + 5 file `.csv` bản đồ nhiệt + `v4_quantitative_results.json` + `app_control_profile_v4.json`.
+- `data/plots/`: 12 biểu đồ phân tích V3.1 & V4.0 (`.png`).
+
+## 2. Chạy mô phỏng
 
 ```bash
 pip install -r requirements.txt
-python src/run_simulation_pipeline.py
+python src/run_pipeline_v4.py
 ```
