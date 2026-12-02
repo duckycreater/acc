@@ -1,0 +1,73 @@
+# AAS-Bar Acoustic Research V4.1 — Loudspeaker Driver Digital Twin Registry
+# Every parameter includes explicit SI units, provenance, confidence, and assumed-parameter flags.
+# Rev 1.3 baseline enclosure volume = 1.10 L (0.0011 m^3).
+
+metadata:
+  schema_version: "4.1.0"
+  rev13_enclosure_volume_l: 1.10
+  enclosure_sweep_l: [0.5, 0.8, 1.0, 1.1, 1.5, 2.0]
+  radiation_load_default: "half_space_2pi"  # Wall-mounted bar approximates 2*pi baffle at low frequencies
+
+drivers:
+  v40_reference:
+    display_name: "V4.0 Historical Reference Driver (Assumed)"
+    provenance: "src/speaker_model_v4.py (commit 6ec8503)"
+    confidence: "assumed_synthetic"
+    selected_for_production: false
+    assumed_params: ["Fs_hz", "Qms", "Qes", "Qts", "Vas_l", "Re_ohm", "Le_mh", "Bl_tm", "Mms_g", "Cms_mm_n", "Rms_kg_s", "Sd_cm2", "Xmax_mm", "Pmax_w", "Vmax_v"]
+    params:
+      Fs_hz: 65.0
+      Qts: 0.52
+      Qes: 0.61            # Derived to match Bl/Re/Mms consistency
+      Qms: 3.50            # Assumed mechanical Q (missing in V4.0)
+      Vas_l: 1.00
+      Vb_default_l: 1.00
+      Re_ohm: 4.0
+      Le_mh: 0.30
+      Bl_tm: 4.20
+      Sd_cm2: 28.3
+      Xmax_mm: 3.50
+      Pmax_w: 15.0         # Assumed thermal RMS rating (missing in V4.0)
+      Vmax_v: 12.0         # Peak rail voltage (V4.0)
+
+  dayton_nd91_4:
+    display_name: "Dayton Audio ND91-4 (3-1/2 in Aluminum Cone Full-Range)"
+    provenance: "Published Dayton Audio ND91-4 nominal T/S spec (unverified local PDF; verify against Rev 1.3 datasheet)"
+    confidence: "published_unverified_local_pdf"
+    selected_for_production: false
+    assumed_params: ["Vmax_v", "Rms_derived", "Mms_derived_check"]
+    params:
+      Fs_hz: 65.4
+      Qts: 0.53
+      Qes: 0.62
+      Qms: 3.65
+      Vas_l: 1.25
+      Vb_default_l: 1.10
+      Re_ohm: 3.60
+      Le_mh: 0.43
+      Bl_tm: 4.30
+      Sd_cm2: 30.2
+      Xmax_mm: 5.10        # One-way linear Xmax
+      Pmax_w: 30.0         # RMS power handling
+      Vmax_v: 15.5         # ~15.5 V peak corresponds to ~30 W RMS into 4 Ohm
+
+  tang_band_w3_1876s:
+    display_name: "Tang Band W3-1876S (3 in Mini Subwoofer)"
+    provenance: "Published Tang Band W3-1876S nominal T/S spec (unverified local PDF; verify against Rev 1.3 datasheet)"
+    confidence: "published_unverified_local_pdf"
+    selected_for_production: false
+    assumed_params: ["Vmax_v", "Le_mh_typical", "Rms_derived"]
+    params:
+      Fs_hz: 55.0
+      Qts: 0.51
+      Qes: 0.61
+      Qms: 3.10
+      Vas_l: 1.07
+      Vb_default_l: 1.10
+      Re_ohm: 3.20
+      Le_mh: 0.85          # Typical voice-coil inductance for long-throw 4-layer coil (sweep sensitivity)
+      Bl_tm: 4.70
+      Sd_cm2: 28.0
+      Xmax_mm: 6.00        # One-way linear Xmax
+      Pmax_w: 15.0         # RMS power handling
+      Vmax_v: 12.0         # ~12 V peak corresponds to ~22 W peak / ~15 W RMS into 3.2-4 Ohm

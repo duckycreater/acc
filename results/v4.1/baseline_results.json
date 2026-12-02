@@ -1,0 +1,493 @@
+{
+  "schema_version": "4.1.0",
+  "milestone": "M0_baseline_reproduction",
+  "provenance": {
+    "timestamp_utc": "2026-12-02T13:23:15.743011+00:00",
+    "git_sha": "6ec8503778455c38c42ebe63f4817aac9f206493",
+    "git_branch": "research/acoustic-v41",
+    "git_dirty": true,
+    "random_seed": 20261129,
+    "python_version": "3.10.0",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "package_versions": {
+      "numpy": "1.26.4",
+      "scipy": "1.15.3",
+      "matplotlib": "3.10.5",
+      "pyroomacoustics": "0.10.1",
+      "soundfile": "0.13.1",
+      "numba": "0.60.0",
+      "PyYAML": "6.0.3",
+      "pytest": "8.4.2"
+    },
+    "config_sha256": {
+      "configs/benchmarks/phase_a_gates.yaml": "a3fb8e5188235caef2a3a420670c50f8462f5c49c97c497b6b259c83a32fb35f"
+    },
+    "dataset_sha256": {
+      "data/input/traffic_urban_noise_48k.wav": "c8097b7a6fc496fe60c5769179b2ad7979a6227d9d7800b28ea801c69b91a969",
+      "data/input/karaoke_neighbor_48k.wav": "b1daba88305f1da11fd88a80e03688f85180c6d2717d38da06f1d4108261d4d7",
+      "data/input/construction_site_48k.wav": "3d0a34263837a9484d94b0657fda39b0a8ed5f786bcc511788e27ae83c905ad7",
+      "data/input/nature_rain_stream_48k.wav": "04d4e850e9666c3bb55bb2b37abfb77b4f8cdb819cc471cb27cc133bbea5cfab"
+    },
+    "eval_window": {
+      "duration_s": 14.0,
+      "eval_start_s": 5.0,
+      "fs": 48000
+    }
+  },
+  "historical_v40_snapshot": {
+    "source_file": "data/output/v4_quantitative_results.json",
+    "sha256": "08d97a200136094ca00d0ea1acd5adc29c5503c3296a2754ae682185be524fd1",
+    "baseline_commit": "6ec8503778455c38c42ebe63f4817aac9f206493",
+    "reported_overall_verdict": "CONDITIONAL GO (Proceed to KiCad V4.0 Hardware w/ Tight Door Seal + 4-to-6 Bar Architecture)",
+    "reported_p0_anc_status": "NO-GO",
+    "reported_test_c_multisource": {
+      "traffic": {
+        "err_atten_db": 1.3878256373675253,
+        "spe_misalign_db": -19.857871759113582,
+        "center": {
+          "modal_db": 1.060679531864558,
+          "modal_peak_db": 4.897073949204724,
+          "boundary_db": -0.869879786943315,
+          "broadband_db": 0.17793173547873764,
+          "spillover_max_db": 0.10528470930581335
+        },
+        "corner": {
+          "modal_db": -0.5096979619793629,
+          "modal_peak_db": 1.9598720877696323,
+          "boundary_db": -0.7403376340421381,
+          "broadband_db": -2.005224699570958,
+          "spillover_max_db": 0.05616583422064636
+        }
+      },
+      "karaoke": {
+        "err_atten_db": 2.017939342404945,
+        "spe_misalign_db": -19.857871759113582,
+        "center": {
+          "modal_db": -3.3249954178721843,
+          "modal_peak_db": 0.38789780099763504,
+          "boundary_db": -3.3685914346121386,
+          "broadband_db": -0.24217139752176925,
+          "spillover_max_db": 0.7828539860346098
+        },
+        "corner": {
+          "modal_db": -4.697140056446649,
+          "modal_peak_db": 0.4207067321263551,
+          "boundary_db": -1.6480406433251487,
+          "broadband_db": -0.5454290480752036,
+          "spillover_max_db": 1.1361851637317386
+        }
+      },
+      "construction": {
+        "err_atten_db": 0.5453520149639857,
+        "spe_misalign_db": -19.857871759113582,
+        "center": {
+          "modal_db": -0.38974186563683827,
+          "modal_peak_db": 3.65072024774382,
+          "boundary_db": -2.427353463488503,
+          "broadband_db": 1.021286500773406,
+          "spillover_max_db": 0.9193800097462841
+        },
+        "corner": {
+          "modal_db": -2.2425393846671646,
+          "modal_peak_db": 2.059896393092977,
+          "boundary_db": -0.8960142430569071,
+          "broadband_db": -0.09053675414712041,
+          "spillover_max_db": 0.49482921188292295
+        }
+      },
+      "rain": {
+        "err_atten_db": 0.11398157985597834,
+        "spe_misalign_db": -19.857871759113582,
+        "center": {
+          "modal_db": 0.9130036983398627,
+          "modal_peak_db": 2.1037272182490128,
+          "boundary_db": -0.6324844567235264,
+          "broadband_db": 0.42931230268176523,
+          "spillover_max_db": 0.9696539264432786
+        },
+        "corner": {
+          "modal_db": 0.05931724778711948,
+          "modal_peak_db": 2.090451001722691,
+          "boundary_db": -0.4902376917369349,
+          "broadband_db": -0.11287627842872884,
+          "spillover_max_db": 0.5014959053618853
+        }
+      }
+    },
+    "reported_test_e_bar_comparison": {
+      "2": {
+        "err_atten_db": 2.141260792153848,
+        "center_modal_db": 2.1206320164269123,
+        "corner_modal_db": 1.7681452051854005,
+        "map_mean_modal_db": 0.5894329785958309,
+        "map_mean_broad_db": -1.2332118589731103,
+        "coverage_3db_pct": 0.6666666666666667,
+        "coverage_6db_pct": 0.0,
+        "iacc_e3_center": 0.9999999999999994,
+        "iacc_e3_corner": 0.5402336096415079,
+        "adau1777_chips": 1,
+        "elapsed_s": 35.767876386642456
+      },
+      "4": {
+        "err_atten_db": 1.9650974778537844,
+        "center_modal_db": -0.7659255536002559,
+        "corner_modal_db": 0.6819528191870118,
+        "map_mean_modal_db": -0.2261443729669605,
+        "map_mean_broad_db": -1.3867652806437092,
+        "coverage_3db_pct": 0.0,
+        "coverage_6db_pct": 0.0,
+        "iacc_e3_center": 0.6647089886340611,
+        "iacc_e3_corner": 0.575471643350714,
+        "adau1777_chips": 2,
+        "elapsed_s": 117.16055130958557
+      },
+      "6": {
+        "err_atten_db": 1.4924481326070265,
+        "center_modal_db": -0.4028180793883571,
+        "corner_modal_db": -0.6921894361123128,
+        "map_mean_modal_db": -1.7583265484339632,
+        "map_mean_broad_db": -3.2309780144871936,
+        "coverage_3db_pct": 0.0,
+        "coverage_6db_pct": 0.0,
+        "iacc_e3_center": 0.655222989075194,
+        "iacc_e3_corner": 0.6620572447308598,
+        "adau1777_chips": 3,
+        "elapsed_s": 100.54492497444153
+      },
+      "8": {
+        "err_atten_db": 0.5320096299763329,
+        "center_modal_db": -1.5184572541184178,
+        "corner_modal_db": -3.0607021176551057,
+        "map_mean_modal_db": -3.078902511067217,
+        "map_mean_broad_db": -4.2129539928729995,
+        "coverage_3db_pct": 0.0,
+        "coverage_6db_pct": 0.0,
+        "iacc_e3_center": 0.5845756526884724,
+        "iacc_e3_corner": 0.5425072371711689,
+        "adau1777_chips": 4,
+        "elapsed_s": 135.48712277412415
+      }
+    }
+  },
+  "v40_recomputed_v41_metrics": {
+    "traffic": {
+      "eval_window_s": [
+        5.0,
+        14.0
+      ],
+      "grid_spec": {
+        "nx": 20,
+        "ny": 15,
+        "z_m": 1.2,
+        "n_points": 300
+      },
+      "error_mic_steady_atten_db": 1.9651,
+      "spe_final_misalignment_db": -19.8736,
+      "modal_80_250_hz": {
+        "status": "VALID",
+        "n_points": 300,
+        "global_energy_atten_db": 1.233131442677569,
+        "legacy_mean_point_db": 0.9356581550767206,
+        "median_db": 1.0903528170458063,
+        "p05_db": -2.3578281211706345,
+        "p10_db": -1.2166962677685613,
+        "p90_db": 3.148017206165338,
+        "p95_db": 3.630588370995324,
+        "min_point_db": -4.98638477191654,
+        "max_point_db": 5.128806803105532,
+        "worst_tail_5pct_amp_db": 2.3578281211706345,
+        "worst_point_amp_db": 4.98638477191654,
+        "coverage_ge_3db_pct": 11.666666666666666,
+        "coverage_ge_6db_pct": 0.0,
+        "peak_mode_atten_db": 2.7087795189156765,
+        "peak_mode_freq_hz": 87.890625,
+        "band_hz": [
+          80.0,
+          250.0
+        ]
+      },
+      "broadband_50_1500_hz": {
+        "status": "VALID",
+        "n_points": 300,
+        "global_energy_atten_db": -0.8009184470882733,
+        "legacy_mean_point_db": -1.0563404954452058,
+        "median_db": -0.8728965227778817,
+        "p05_db": -3.2937476700876975,
+        "p10_db": -2.5728042116035685,
+        "p90_db": 0.1653013550942176,
+        "p95_db": 0.4355285368869183,
+        "min_point_db": -4.377317518026858,
+        "max_point_db": 1.0707087605088823,
+        "worst_tail_5pct_amp_db": 3.2937476700876975,
+        "worst_point_amp_db": 4.377317518026858,
+        "coverage_ge_3db_pct": 0.0,
+        "coverage_ge_6db_pct": 0.0,
+        "peak_mode_atten_db": 2.7087795189156765,
+        "peak_mode_freq_hz": 87.890625,
+        "band_hz": [
+          50.0,
+          1500.0
+        ]
+      }
+    },
+    "karaoke": {
+      "eval_window_s": [
+        5.0,
+        14.0
+      ],
+      "grid_spec": {
+        "nx": 20,
+        "ny": 15,
+        "z_m": 1.2,
+        "n_points": 300
+      },
+      "error_mic_steady_atten_db": 0.8074,
+      "spe_final_misalignment_db": -19.8736,
+      "modal_80_250_hz": {
+        "status": "VALID",
+        "n_points": 300,
+        "global_energy_atten_db": -3.4579411499469637,
+        "legacy_mean_point_db": -3.974257155310953,
+        "median_db": -3.966801948664421,
+        "p05_db": -7.626238037926742,
+        "p10_db": -6.534154061685634,
+        "p90_db": -1.4292428987240313,
+        "p95_db": -0.7601096222318717,
+        "min_point_db": -11.280642544563266,
+        "max_point_db": 0.770178383328221,
+        "worst_tail_5pct_amp_db": 7.626238037926742,
+        "worst_point_amp_db": 11.280642544563266,
+        "coverage_ge_3db_pct": 0.0,
+        "coverage_ge_6db_pct": 0.0,
+        "peak_mode_atten_db": -0.8200568994036993,
+        "peak_mode_freq_hz": 82.03125,
+        "band_hz": [
+          80.0,
+          250.0
+        ]
+      },
+      "broadband_50_1500_hz": {
+        "status": "VALID",
+        "n_points": 300,
+        "global_energy_atten_db": -1.412362789651783,
+        "legacy_mean_point_db": -1.8004562013556578,
+        "median_db": -1.6020881694398297,
+        "p05_db": -3.9685483954701426,
+        "p10_db": -3.433834447876254,
+        "p90_db": -0.42008672374196154,
+        "p95_db": -0.2556856015801973,
+        "min_point_db": -6.216790393965645,
+        "max_point_db": 0.5493112303299117,
+        "worst_tail_5pct_amp_db": 3.9685483954701426,
+        "worst_point_amp_db": 6.216790393965645,
+        "coverage_ge_3db_pct": 0.0,
+        "coverage_ge_6db_pct": 0.0,
+        "peak_mode_atten_db": 0.7500703159169824,
+        "peak_mode_freq_hz": 550.78125,
+        "band_hz": [
+          50.0,
+          1500.0
+        ]
+      }
+    },
+    "construction": {
+      "eval_window_s": [
+        5.0,
+        14.0
+      ],
+      "grid_spec": {
+        "nx": 20,
+        "ny": 15,
+        "z_m": 1.2,
+        "n_points": 300
+      },
+      "error_mic_steady_atten_db": 0.4274,
+      "spe_final_misalignment_db": -19.8736,
+      "modal_80_250_hz": {
+        "status": "VALID",
+        "n_points": 300,
+        "global_energy_atten_db": -0.19907119946137036,
+        "legacy_mean_point_db": -0.7457350181761001,
+        "median_db": -0.508100790225718,
+        "p05_db": -3.8268506196696164,
+        "p10_db": -3.4289893513804723,
+        "p90_db": 1.6185657684702832,
+        "p95_db": 2.108287059700122,
+        "min_point_db": -7.6061900335122505,
+        "max_point_db": 3.418406536320596,
+        "worst_tail_5pct_amp_db": 3.8268506196696164,
+        "worst_point_amp_db": 7.6061900335122505,
+        "coverage_ge_3db_pct": 0.33333333333333337,
+        "coverage_ge_6db_pct": 0.0,
+        "peak_mode_atten_db": 1.0517384030734436,
+        "peak_mode_freq_hz": 87.890625,
+        "band_hz": [
+          80.0,
+          250.0
+        ]
+      },
+      "broadband_50_1500_hz": {
+        "status": "VALID",
+        "n_points": 300,
+        "global_energy_atten_db": -0.22111497463315394,
+        "legacy_mean_point_db": -0.5914483200971182,
+        "median_db": -0.4103383453299114,
+        "p05_db": -2.6327285862834766,
+        "p10_db": -2.015493434469023,
+        "p90_db": 0.6569530888096405,
+        "p95_db": 0.8088440772025076,
+        "min_point_db": -4.544937220304282,
+        "max_point_db": 2.3030534169132326,
+        "worst_tail_5pct_amp_db": 2.6327285862834766,
+        "worst_point_amp_db": 4.544937220304282,
+        "coverage_ge_3db_pct": 0.0,
+        "coverage_ge_6db_pct": 0.0,
+        "peak_mode_atten_db": 1.0517384030734436,
+        "peak_mode_freq_hz": 87.890625,
+        "band_hz": [
+          50.0,
+          1500.0
+        ]
+      }
+    },
+    "rain": {
+      "eval_window_s": [
+        5.0,
+        14.0
+      ],
+      "grid_spec": {
+        "nx": 20,
+        "ny": 15,
+        "z_m": 1.2,
+        "n_points": 300
+      },
+      "error_mic_steady_atten_db": 0.0842,
+      "spe_final_misalignment_db": -19.8736,
+      "modal_80_250_hz": {
+        "status": "VALID",
+        "n_points": 300,
+        "global_energy_atten_db": -0.20909006980813954,
+        "legacy_mean_point_db": -0.2975258546882381,
+        "median_db": -0.2468652190629359,
+        "p05_db": -1.5654965577193696,
+        "p10_db": -1.2948240126312576,
+        "p90_db": 0.5907104521920628,
+        "p95_db": 0.7844519699415834,
+        "min_point_db": -2.478470285091849,
+        "max_point_db": 1.9051980270703728,
+        "worst_tail_5pct_amp_db": 1.5654965577193696,
+        "worst_point_amp_db": 2.478470285091849,
+        "coverage_ge_3db_pct": 0.0,
+        "coverage_ge_6db_pct": 0.0,
+        "peak_mode_atten_db": 1.7863535057688331,
+        "peak_mode_freq_hz": 158.203125,
+        "band_hz": [
+          80.0,
+          250.0
+        ]
+      },
+      "broadband_50_1500_hz": {
+        "status": "VALID",
+        "n_points": 300,
+        "global_energy_atten_db": -0.2779817061489399,
+        "legacy_mean_point_db": -0.30469307767873127,
+        "median_db": -0.253900752543652,
+        "p05_db": -0.9287874256643536,
+        "p10_db": -0.7737896630308198,
+        "p90_db": 0.0855236227023914,
+        "p95_db": 0.33879276323378676,
+        "min_point_db": -1.2452776137925838,
+        "max_point_db": 1.308650828960043,
+        "worst_tail_5pct_amp_db": 0.9287874256643536,
+        "worst_point_amp_db": 1.2452776137925838,
+        "coverage_ge_3db_pct": 0.0,
+        "coverage_ge_6db_pct": 0.0,
+        "peak_mode_atten_db": 2.004359817137995,
+        "peak_mode_freq_hz": 339.84375,
+        "band_hz": [
+          50.0,
+          1500.0
+        ]
+      }
+    }
+  },
+  "v40_corrected_verdict": {
+    "overall": "NO-GO",
+    "mandatory_summary": {
+      "total": 5,
+      "pass": 0,
+      "fail": 5,
+      "not_verified": 0,
+      "invalid": 0
+    },
+    "advisory_summary": {
+      "total": 1,
+      "pass": 0,
+      "fail": 0,
+      "not_verified": 1,
+      "invalid": 0
+    },
+    "gates": [
+      {
+        "gate_id": "V40_GLOBAL_MODAL_80_250",
+        "description": "V4.0 4-Bar Traffic Global Energy-Weighted Modal Attenuation (80-250 Hz)",
+        "mandatory": true,
+        "status": "FAIL",
+        "measured_value": 1.2331,
+        "threshold": ">= 3.0 dB",
+        "evidence_ref": "baseline_results.json::v40_recomputed_v41_metrics.traffic.modal_80_250_hz",
+        "notes": ""
+      },
+      {
+        "gate_id": "V40_COVERAGE_3DB",
+        "description": "V4.0 4-Bar Traffic Spatial Coverage >= 3 dB",
+        "mandatory": true,
+        "status": "FAIL",
+        "measured_value": 11.6667,
+        "threshold": ">= 60.0 %",
+        "evidence_ref": "baseline_results.json::v40_recomputed_v41_metrics.traffic.modal_80_250_hz",
+        "notes": ""
+      },
+      {
+        "gate_id": "V40_COVERAGE_6DB",
+        "description": "V4.0 4-Bar Traffic Spatial Coverage >= 6 dB",
+        "mandatory": true,
+        "status": "FAIL",
+        "measured_value": 0.0,
+        "threshold": ">= 20.0 %",
+        "evidence_ref": "baseline_results.json::v40_recomputed_v41_metrics.traffic.modal_80_250_hz",
+        "notes": ""
+      },
+      {
+        "gate_id": "V40_WORST_TAIL_5PCT",
+        "description": "V4.0 4-Bar Traffic Worst 5% Tail Amplification",
+        "mandatory": true,
+        "status": "FAIL",
+        "measured_value": 2.3578,
+        "threshold": "<= 1.0 dB",
+        "evidence_ref": "baseline_results.json::v40_recomputed_v41_metrics.traffic.modal_80_250_hz",
+        "notes": ""
+      },
+      {
+        "gate_id": "V40_ROOM_GENERALIZATION",
+        "description": "V4.0 Number of Benchmark Rooms Evaluated",
+        "mandatory": true,
+        "status": "FAIL",
+        "measured_value": 1.0,
+        "threshold": ">= 10 rooms",
+        "evidence_ref": "src/room_physics_v4.py::ROOM_DIM",
+        "notes": ""
+      },
+      {
+        "gate_id": "V40_P3_SCHEMA_VALIDATION",
+        "description": "V4.0 P3 App JSON Schema Formal Validation",
+        "mandatory": false,
+        "status": "NOT VERIFIED",
+        "measured_value": null,
+        "threshold": "PASS",
+        "evidence_ref": "src/run_pipeline_v4.py:88",
+        "notes": "V4.0 hardcoded P3 status='GO' without schema validation."
+      }
+    ]
+  }
+}

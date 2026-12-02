@@ -1,0 +1,92 @@
+# AAS-Bar Acoustic Research V4.1 — Benchmark Room Suite (R01–R10)
+# Note: These 10 rooms are benchmark assumptions per Roadmap Section 03, not field survey data.
+# R03 matches the V4.0 historical baseline geometry (4.2 x 3.5 x 2.8 m, RT60 = 0.52 s).
+
+metadata:
+  schema_version: "4.1.0"
+  status: "benchmark_assumption"
+  speed_of_sound_m_s: 343.0
+  air_density_kg_m3: 1.204
+  p_ref_pa: 2.0e-5
+
+rooms:
+  R01:
+    name: "Small Bedroom"
+    label_vi: "Phòng ngủ nhỏ"
+    dimensions_m: [3.0, 3.0, 2.6]
+    rt60_s: 0.35
+    is_v40_baseline: false
+    held_out: false
+    primary_aperture_rel: [0.02, 0.50, 0.50]
+  R02:
+    name: "Study Room"
+    label_vi: "Phòng học"
+    dimensions_m: [3.5, 3.0, 2.7]
+    rt60_s: 0.40
+    is_v40_baseline: false
+    held_out: false
+    primary_aperture_rel: [0.02, 0.50, 0.50]
+  R03:
+    name: "V4.0 Baseline Room"
+    label_vi: "Phòng chuẩn V4.0"
+    dimensions_m: [4.2, 3.5, 2.8]
+    rt60_s: 0.52
+    is_v40_baseline: true
+    held_out: false
+    primary_aperture_m: [0.08, 1.75, 1.40]
+  R04:
+    name: "Master Bedroom"
+    label_vi: "Phòng ngủ lớn"
+    dimensions_m: [4.5, 4.0, 2.8]
+    rt60_s: 0.40
+    is_v40_baseline: false
+    held_out: false
+    primary_aperture_rel: [0.02, 0.50, 0.50]
+  R05:
+    name: "Home Office"
+    label_vi: "Phòng làm việc"
+    dimensions_m: [5.0, 3.5, 2.8]
+    rt60_s: 0.50
+    is_v40_baseline: false
+    held_out: false
+    primary_aperture_rel: [0.02, 0.50, 0.50]
+  R06:
+    name: "Apartment Living Room"
+    label_vi: "Phòng khách chung cư"
+    dimensions_m: [5.0, 4.0, 2.8]
+    rt60_s: 0.55
+    is_v40_baseline: false
+    held_out: false
+    primary_aperture_rel: [0.02, 0.50, 0.50]
+  R07:
+    name: "Townhouse Living Room"
+    label_vi: "Phòng khách nhà phố"
+    dimensions_m: [6.0, 4.0, 3.0]
+    rt60_s: 0.60
+    is_v40_baseline: false
+    held_out: true
+    primary_aperture_rel: [0.02, 0.50, 0.50]
+  R08:
+    name: "Long Narrow Room"
+    label_vi: "Phòng dài hẹp"
+    dimensions_m: [7.0, 3.0, 2.8]
+    rt60_s: 0.65
+    is_v40_baseline: false
+    held_out: true
+    primary_aperture_rel: [0.02, 0.50, 0.50]
+  R09:
+    name: "Conference Room"
+    label_vi: "Phòng họp"
+    dimensions_m: [6.0, 5.0, 3.0]
+    rt60_s: 0.55
+    is_v40_baseline: false
+    held_out: true
+    primary_aperture_rel: [0.02, 0.50, 0.50]
+  R10:
+    name: "Large Living Room"
+    label_vi: "Phòng khách lớn"
+    dimensions_m: [8.0, 5.0, 3.2]
+    rt60_s: 0.70
+    is_v40_baseline: false
+    held_out: true
+    primary_aperture_rel: [0.02, 0.50, 0.50]

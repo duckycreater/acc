@@ -1,0 +1,52 @@
+# AAS-Bar Acoustic Research V4.1 — Phase A Benchmark & Acceptance Gate Config
+# All thresholds below are internal R&D research proposals (Roadmap Section 11),
+# NOT commercial commitments or WHO/IEC certifications.
+
+metadata:
+  schema_version: "4.1.0"
+  status: "rd_proposal_not_certification"
+  baseline_commit: "6ec8503778455c38c42ebe63f4817aac9f206493"
+  random_seed: 20261129
+
+frequency_bands_hz:
+  modal: [80.0, 250.0]
+  boundary: [250.0, 630.0]
+  broadband: [50.0, 1500.0]
+
+oracle_frequency_grid:
+  f_min_hz: 40.0
+  f_max_hz: 400.0
+  df_hz: 2.0
+  modal_solver_max_freq_hz: 500.0
+
+spatial_grids:
+  wall_margin_m: 0.35
+  control_grid_xy: [8, 6]
+  control_heights_m: [1.05, 1.45]
+  validation_grid_xy: [11, 10]
+  validation_heights_m: [0.90, 1.20, 1.55]   # 11*10*3 = 330 >= 300 pts
+  stress_grid_xy: [17, 15]
+  stress_heights_m: [0.85, 1.15, 1.45, 1.75] # 17*15*4 = 1020 >= 1000 pts
+
+primary_disturbance:
+  nominal_reference_spl_db: 75.0   # Calibrated indoor modal disturbance reference (Pa rms in band)
+  p_ref_pa: 2.0e-5
+  equal_total_power_budget_w: 30.0 # Equal-total-power comparison across B = 2, 4, 6, 8
+  primary_driver: "dayton_nd91_4"
+  sensitivity_drivers: ["tang_band_w3_1876s", "v40_reference"]
+  enclosure_volume_l: 1.10         # Rev 1.3 baseline enclosure
+
+phase_a_gates:
+  quiet_mode_oracle_baseline_rd:
+    global_modal_80_250_min_db: 3.0
+    coverage_ge_3db_min_pct: 60.0
+    coverage_ge_6db_min_pct: 20.0
+    peak_mode_min_db: 8.0
+    worst_tail_5pct_amp_max_db: 1.0
+    min_benchmark_rooms: 10
+  quiet_mode_oracle_stretch_rd:
+    global_modal_80_250_min_db: 6.0
+    coverage_ge_3db_min_pct: 85.0
+    coverage_ge_6db_min_pct: 60.0
+    peak_mode_min_db: 12.0
+    worst_tail_5pct_amp_max_db: 0.0

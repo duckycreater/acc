@@ -1,0 +1,31 @@
+# AAS-Bar Acoustic Research V4.1 — Phase A Preliminary Topologies
+# Four candidate spatial layouts tested across B = 2, 4, 6, 8 independent acoustic sources.
+# Coordinates are generated relative to room dimensions (Lx, Ly, Lz) with physical wall standoff.
+
+metadata:
+  schema_version: "4.1.0"
+  bar_counts: [2, 4, 6, 8]
+  wall_standoff_m: 0.20
+  corner_standoff_m: 0.25
+  default_height_rel: 0.50
+
+topologies:
+  distributed_wall:
+    display_name: "Distributed Wall (V4.0-style perimeter)"
+    description: "Sources distributed along the four perimeter walls at mid-height (reproduces V4.0 bar positions on R03)."
+    role_hypothesis: "Baseline comparison; mid-wall placement sits near pressure nodes of odd axial modes."
+
+  boundary_array:
+    display_name: "Boundary Array (Primary Aperture Cluster)"
+    description: "Sources concentrated around the primary outdoor noise entry wall (x = standoff) across height and width."
+    role_hypothesis: "Maximizes acoustic coupling near the primary door/window entry for boundary wavefront cancellation."
+
+  hybrid:
+    display_name: "Hybrid (Boundary Aperture + Room Corner Modal)"
+    description: "Half of sources placed on the primary entry boundary wall, half placed in far room corners at varied heights."
+    role_hypothesis: "Combines direct boundary control near entry with strong modal coupling across all (nx, ny, nz) room modes."
+
+  corner_oriented:
+    display_name: "Corner-Oriented (Trihedral Modal Coupling)"
+    description: "Sources placed near room corners (alternating lower/upper heights) where all axial/tangential/oblique modes have pressure antinodes."
+    role_hypothesis: "Maximizes modal controllability and rank of G(f) at 80–250 Hz; checks whether near-corner hotspots worsen."
