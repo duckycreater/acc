@@ -1,0 +1,1662 @@
+{
+  "schema_version": "4.1.0",
+  "milestone": "M2_controllability_analysis",
+  "room_id": "R03",
+  "band_hz": [
+    80.0,
+    250.0
+  ],
+  "records": {
+    "distributed_wall_2bars": {
+      "topology": "distributed_wall",
+      "n_bars": 2,
+      "controllability": {
+        "singular_values_mean": [
+          0.155172,
+          0.095037
+        ],
+        "effective_rank_1e2_mean": 2.0,
+        "effective_rank_1e2_min": 2,
+        "entropy_effective_rank_mean": 1.917,
+        "condition_number_median": 1.54,
+        "condition_number_p90": 2.7,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.6086,
+        "orthogonal_residual_upper_bound_db": 2.16
+      },
+      "modal_coupling": {
+        "band_hz": [
+          80.0,
+          250.0
+        ],
+        "total_modes_in_band": 94,
+        "strongly_excited_modes": 73,
+        "uncontrollable_excited_modes": 45,
+        "mean_bar_max_coupling_on_excited": 0.3473,
+        "mean_bar_rms_coupling_on_excited": 0.3473,
+        "uncontrollable_mode_list": [
+          {
+            "freq_hz": 88.43,
+            "indices": [
+              1,
+              1,
+              1
+            ],
+            "primary_coupling": 0.401,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 95.24,
+            "indices": [
+              2,
+              1,
+              0
+            ],
+            "primary_coupling": 0.47,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 102.08,
+            "indices": [
+              2,
+              0,
+              1
+            ],
+            "primary_coupling": 0.841,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 113.23,
+            "indices": [
+              2,
+              1,
+              1
+            ],
+            "primary_coupling": 0.398,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 115.57,
+            "indices": [
+              0,
+              2,
+              1
+            ],
+            "primary_coupling": 0.466,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 122.57,
+            "indices": [
+              1,
+              2,
+              1
+            ],
+            "primary_coupling": 0.466,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 131.94,
+            "indices": [
+              0,
+              1,
+              2
+            ],
+            "primary_coupling": 0.206,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 131.94,
+            "indices": [
+              3,
+              1,
+              0
+            ],
+            "primary_coupling": 0.466,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 136.96,
+            "indices": [
+              3,
+              0,
+              1
+            ],
+            "primary_coupling": 0.833,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 138.11,
+            "indices": [
+              1,
+              1,
+              2
+            ],
+            "primary_coupling": 0.205,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 141.51,
+            "indices": [
+              2,
+              2,
+              1
+            ],
+            "primary_coupling": 0.463,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 145.46,
+            "indices": [
+              3,
+              1,
+              1
+            ],
+            "primary_coupling": 0.395,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 147.0,
+            "indices": [
+              0,
+              3,
+              0
+            ],
+            "primary_coupling": 0.996,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 152.57,
+            "indices": [
+              1,
+              3,
+              0
+            ],
+            "primary_coupling": 0.994,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 155.17,
+            "indices": [
+              2,
+              1,
+              2
+            ],
+            "primary_coupling": 0.204,
+            "max_bar_coupling": 0.0
+          }
+        ]
+      },
+      "mismatch_sensitivity": {
+        "perturbation_spec": "uniform_gain_pm2dB_phase_pm15deg",
+        "perturbed_global_atten_db": 4.105,
+        "degradation_db": 0.275,
+        "perturbed_worst_tail_5pct_amp_db": 0.0
+      },
+      "unconstrained_effort": {
+        "total_power_w": 0.0423,
+        "max_bar_power_w": 0.0351,
+        "max_bar_v_peak_v": 2.5252,
+        "max_bar_x_peak_mm": 0.8387,
+        "xmax_utilization_pct": 16.45,
+        "vmax_utilization_pct": 16.29,
+        "pmax_bar_utilization_pct": 0.12
+      },
+      "constrained_effort": {
+        "total_power_w": 0.0423,
+        "max_bar_power_w": 0.0351,
+        "max_bar_v_peak_v": 2.5252,
+        "max_bar_x_peak_mm": 0.8387,
+        "xmax_utilization_pct": 16.45,
+        "vmax_utilization_pct": 16.29,
+        "pmax_bar_utilization_pct": 0.12
+      }
+    },
+    "distributed_wall_4bars": {
+      "topology": "distributed_wall",
+      "n_bars": 4,
+      "controllability": {
+        "singular_values_mean": [
+          0.201385,
+          0.126601,
+          0.08665,
+          0.057747
+        ],
+        "effective_rank_1e2_mean": 4.0,
+        "effective_rank_1e2_min": 4,
+        "entropy_effective_rank_mean": 3.531,
+        "condition_number_median": 3.53,
+        "condition_number_p90": 6.41,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.4978,
+        "orthogonal_residual_upper_bound_db": 3.03
+      },
+      "modal_coupling": {
+        "band_hz": [
+          80.0,
+          250.0
+        ],
+        "total_modes_in_band": 94,
+        "strongly_excited_modes": 73,
+        "uncontrollable_excited_modes": 33,
+        "mean_bar_max_coupling_on_excited": 0.5097,
+        "mean_bar_rms_coupling_on_excited": 0.4089,
+        "uncontrollable_mode_list": [
+          {
+            "freq_hz": 88.43,
+            "indices": [
+              1,
+              1,
+              1
+            ],
+            "primary_coupling": 0.401,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 102.08,
+            "indices": [
+              2,
+              0,
+              1
+            ],
+            "primary_coupling": 0.841,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 113.23,
+            "indices": [
+              2,
+              1,
+              1
+            ],
+            "primary_coupling": 0.398,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 115.57,
+            "indices": [
+              0,
+              2,
+              1
+            ],
+            "primary_coupling": 0.466,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 122.57,
+            "indices": [
+              1,
+              2,
+              1
+            ],
+            "primary_coupling": 0.466,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 131.94,
+            "indices": [
+              3,
+              1,
+              0
+            ],
+            "primary_coupling": 0.466,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 136.96,
+            "indices": [
+              3,
+              0,
+              1
+            ],
+            "primary_coupling": 0.833,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 138.11,
+            "indices": [
+              1,
+              1,
+              2
+            ],
+            "primary_coupling": 0.205,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 141.51,
+            "indices": [
+              2,
+              2,
+              1
+            ],
+            "primary_coupling": 0.463,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 145.46,
+            "indices": [
+              3,
+              1,
+              1
+            ],
+            "primary_coupling": 0.395,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 152.57,
+            "indices": [
+              1,
+              3,
+              0
+            ],
+            "primary_coupling": 0.994,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 159.25,
+            "indices": [
+              0,
+              3,
+              1
+            ],
+            "primary_coupling": 0.843,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 164.4,
+            "indices": [
+              1,
+              3,
+              1
+            ],
+            "primary_coupling": 0.842,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 168.41,
+            "indices": [
+              3,
+              2,
+              1
+            ],
+            "primary_coupling": 0.459,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 174.44,
+            "indices": [
+              4,
+              0,
+              1
+            ],
+            "primary_coupling": 0.823,
+            "max_bar_coupling": 0.0
+          }
+        ]
+      },
+      "mismatch_sensitivity": {
+        "perturbation_spec": "uniform_gain_pm2dB_phase_pm15deg",
+        "perturbed_global_atten_db": 5.106,
+        "degradation_db": 0.236,
+        "perturbed_worst_tail_5pct_amp_db": 0.0
+      },
+      "unconstrained_effort": {
+        "total_power_w": 0.0459,
+        "max_bar_power_w": 0.0302,
+        "max_bar_v_peak_v": 2.2404,
+        "max_bar_x_peak_mm": 0.7132,
+        "xmax_utilization_pct": 13.98,
+        "vmax_utilization_pct": 14.45,
+        "pmax_bar_utilization_pct": 0.1
+      },
+      "constrained_effort": {
+        "total_power_w": 0.0459,
+        "max_bar_power_w": 0.0302,
+        "max_bar_v_peak_v": 2.2404,
+        "max_bar_x_peak_mm": 0.7132,
+        "xmax_utilization_pct": 13.98,
+        "vmax_utilization_pct": 14.45,
+        "pmax_bar_utilization_pct": 0.1
+      }
+    },
+    "distributed_wall_6bars": {
+      "topology": "distributed_wall",
+      "n_bars": 6,
+      "controllability": {
+        "singular_values_mean": [
+          0.233177,
+          0.150825,
+          0.101293,
+          0.077228,
+          0.062243,
+          0.047682
+        ],
+        "effective_rank_1e2_mean": 6.0,
+        "effective_rank_1e2_min": 6,
+        "entropy_effective_rank_mean": 5.067,
+        "condition_number_median": 4.99,
+        "condition_number_p90": 9.51,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.4043,
+        "orthogonal_residual_upper_bound_db": 3.93
+      },
+      "modal_coupling": {
+        "band_hz": [
+          80.0,
+          250.0
+        ],
+        "total_modes_in_band": 94,
+        "strongly_excited_modes": 73,
+        "uncontrollable_excited_modes": 24,
+        "mean_bar_max_coupling_on_excited": 0.5878,
+        "mean_bar_rms_coupling_on_excited": 0.4381,
+        "uncontrollable_mode_list": [
+          {
+            "freq_hz": 88.43,
+            "indices": [
+              1,
+              1,
+              1
+            ],
+            "primary_coupling": 0.401,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 102.08,
+            "indices": [
+              2,
+              0,
+              1
+            ],
+            "primary_coupling": 0.841,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 113.23,
+            "indices": [
+              2,
+              1,
+              1
+            ],
+            "primary_coupling": 0.398,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 115.57,
+            "indices": [
+              0,
+              2,
+              1
+            ],
+            "primary_coupling": 0.466,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 122.57,
+            "indices": [
+              1,
+              2,
+              1
+            ],
+            "primary_coupling": 0.466,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 136.96,
+            "indices": [
+              3,
+              0,
+              1
+            ],
+            "primary_coupling": 0.833,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 141.51,
+            "indices": [
+              2,
+              2,
+              1
+            ],
+            "primary_coupling": 0.463,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 145.46,
+            "indices": [
+              3,
+              1,
+              1
+            ],
+            "primary_coupling": 0.395,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 159.25,
+            "indices": [
+              0,
+              3,
+              1
+            ],
+            "primary_coupling": 0.843,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 164.4,
+            "indices": [
+              1,
+              3,
+              1
+            ],
+            "primary_coupling": 0.842,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 168.41,
+            "indices": [
+              3,
+              2,
+              1
+            ],
+            "primary_coupling": 0.459,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 174.44,
+            "indices": [
+              4,
+              0,
+              1
+            ],
+            "primary_coupling": 0.823,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 178.97,
+            "indices": [
+              2,
+              3,
+              1
+            ],
+            "primary_coupling": 0.837,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 181.19,
+            "indices": [
+              4,
+              1,
+              1
+            ],
+            "primary_coupling": 0.39,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 200.08,
+            "indices": [
+              4,
+              2,
+              1
+            ],
+            "primary_coupling": 0.453,
+            "max_bar_coupling": 0.0
+          }
+        ]
+      },
+      "mismatch_sensitivity": {
+        "perturbation_spec": "uniform_gain_pm2dB_phase_pm15deg",
+        "perturbed_global_atten_db": 6.163,
+        "degradation_db": 0.442,
+        "perturbed_worst_tail_5pct_amp_db": 0.0
+      },
+      "unconstrained_effort": {
+        "total_power_w": 0.0691,
+        "max_bar_power_w": 0.0371,
+        "max_bar_v_peak_v": 2.3905,
+        "max_bar_x_peak_mm": 0.7286,
+        "xmax_utilization_pct": 14.29,
+        "vmax_utilization_pct": 15.42,
+        "pmax_bar_utilization_pct": 0.12
+      },
+      "constrained_effort": {
+        "total_power_w": 0.0691,
+        "max_bar_power_w": 0.0371,
+        "max_bar_v_peak_v": 2.3905,
+        "max_bar_x_peak_mm": 0.7286,
+        "xmax_utilization_pct": 14.29,
+        "vmax_utilization_pct": 15.42,
+        "pmax_bar_utilization_pct": 0.12
+      }
+    },
+    "distributed_wall_8bars": {
+      "topology": "distributed_wall",
+      "n_bars": 8,
+      "controllability": {
+        "singular_values_mean": [
+          0.255497,
+          0.168098,
+          0.113963,
+          0.089656,
+          0.073848,
+          0.058914,
+          0.048665,
+          0.039511
+        ],
+        "effective_rank_1e2_mean": 8.0,
+        "effective_rank_1e2_min": 8,
+        "entropy_effective_rank_mean": 6.487,
+        "condition_number_median": 6.29,
+        "condition_number_p90": 11.91,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.3707,
+        "orthogonal_residual_upper_bound_db": 4.31
+      },
+      "modal_coupling": {
+        "band_hz": [
+          80.0,
+          250.0
+        ],
+        "total_modes_in_band": 94,
+        "strongly_excited_modes": 73,
+        "uncontrollable_excited_modes": 24,
+        "mean_bar_max_coupling_on_excited": 0.5878,
+        "mean_bar_rms_coupling_on_excited": 0.433,
+        "uncontrollable_mode_list": [
+          {
+            "freq_hz": 88.43,
+            "indices": [
+              1,
+              1,
+              1
+            ],
+            "primary_coupling": 0.401,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 102.08,
+            "indices": [
+              2,
+              0,
+              1
+            ],
+            "primary_coupling": 0.841,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 113.23,
+            "indices": [
+              2,
+              1,
+              1
+            ],
+            "primary_coupling": 0.398,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 115.57,
+            "indices": [
+              0,
+              2,
+              1
+            ],
+            "primary_coupling": 0.466,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 122.57,
+            "indices": [
+              1,
+              2,
+              1
+            ],
+            "primary_coupling": 0.466,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 136.96,
+            "indices": [
+              3,
+              0,
+              1
+            ],
+            "primary_coupling": 0.833,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 141.51,
+            "indices": [
+              2,
+              2,
+              1
+            ],
+            "primary_coupling": 0.463,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 145.46,
+            "indices": [
+              3,
+              1,
+              1
+            ],
+            "primary_coupling": 0.395,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 159.25,
+            "indices": [
+              0,
+              3,
+              1
+            ],
+            "primary_coupling": 0.843,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 164.4,
+            "indices": [
+              1,
+              3,
+              1
+            ],
+            "primary_coupling": 0.842,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 168.41,
+            "indices": [
+              3,
+              2,
+              1
+            ],
+            "primary_coupling": 0.459,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 174.44,
+            "indices": [
+              4,
+              0,
+              1
+            ],
+            "primary_coupling": 0.823,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 178.97,
+            "indices": [
+              2,
+              3,
+              1
+            ],
+            "primary_coupling": 0.837,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 181.19,
+            "indices": [
+              4,
+              1,
+              1
+            ],
+            "primary_coupling": 0.39,
+            "max_bar_coupling": 0.0
+          },
+          {
+            "freq_hz": 200.08,
+            "indices": [
+              4,
+              2,
+              1
+            ],
+            "primary_coupling": 0.453,
+            "max_bar_coupling": 0.0
+          }
+        ]
+      },
+      "mismatch_sensitivity": {
+        "perturbation_spec": "uniform_gain_pm2dB_phase_pm15deg",
+        "perturbed_global_atten_db": 6.511,
+        "degradation_db": 0.474,
+        "perturbed_worst_tail_5pct_amp_db": 0.0
+      },
+      "unconstrained_effort": {
+        "total_power_w": 0.0663,
+        "max_bar_power_w": 0.0334,
+        "max_bar_v_peak_v": 2.2771,
+        "max_bar_x_peak_mm": 0.7015,
+        "xmax_utilization_pct": 13.75,
+        "vmax_utilization_pct": 14.69,
+        "pmax_bar_utilization_pct": 0.11
+      },
+      "constrained_effort": {
+        "total_power_w": 0.0663,
+        "max_bar_power_w": 0.0334,
+        "max_bar_v_peak_v": 2.2771,
+        "max_bar_x_peak_mm": 0.7015,
+        "xmax_utilization_pct": 13.75,
+        "vmax_utilization_pct": 14.69,
+        "pmax_bar_utilization_pct": 0.11
+      }
+    },
+    "boundary_array_2bars": {
+      "topology": "boundary_array",
+      "n_bars": 2,
+      "controllability": {
+        "singular_values_mean": [
+          0.107252,
+          0.064467
+        ],
+        "effective_rank_1e2_mean": 2.0,
+        "effective_rank_1e2_min": 2,
+        "entropy_effective_rank_mean": 1.918,
+        "condition_number_median": 1.59,
+        "condition_number_p90": 2.65,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.4492,
+        "orthogonal_residual_upper_bound_db": 3.48
+      },
+      "modal_coupling": {
+        "band_hz": [
+          80.0,
+          250.0
+        ],
+        "total_modes_in_band": 94,
+        "strongly_excited_modes": 73,
+        "uncontrollable_excited_modes": 9,
+        "mean_bar_max_coupling_on_excited": 0.4673,
+        "mean_bar_rms_coupling_on_excited": 0.4673,
+        "uncontrollable_mode_list": [
+          {
+            "freq_hz": 131.94,
+            "indices": [
+              0,
+              1,
+              2
+            ],
+            "primary_coupling": 0.206,
+            "max_bar_coupling": 0.14
+          },
+          {
+            "freq_hz": 138.11,
+            "indices": [
+              1,
+              1,
+              2
+            ],
+            "primary_coupling": 0.205,
+            "max_bar_coupling": 0.139
+          },
+          {
+            "freq_hz": 155.17,
+            "indices": [
+              2,
+              1,
+              2
+            ],
+            "primary_coupling": 0.204,
+            "max_bar_coupling": 0.134
+          },
+          {
+            "freq_hz": 156.88,
+            "indices": [
+              0,
+              2,
+              2
+            ],
+            "primary_coupling": 0.239,
+            "max_bar_coupling": 0.182
+          },
+          {
+            "freq_hz": 162.1,
+            "indices": [
+              1,
+              2,
+              2
+            ],
+            "primary_coupling": 0.239,
+            "max_bar_coupling": 0.18
+          },
+          {
+            "freq_hz": 176.86,
+            "indices": [
+              2,
+              2,
+              2
+            ],
+            "primary_coupling": 0.237,
+            "max_bar_coupling": 0.174
+          },
+          {
+            "freq_hz": 180.04,
+            "indices": [
+              3,
+              1,
+              2
+            ],
+            "primary_coupling": 0.202,
+            "max_bar_coupling": 0.126
+          },
+          {
+            "freq_hz": 199.04,
+            "indices": [
+              3,
+              2,
+              2
+            ],
+            "primary_coupling": 0.235,
+            "max_bar_coupling": 0.164
+          },
+          {
+            "freq_hz": 226.47,
+            "indices": [
+              4,
+              2,
+              2
+            ],
+            "primary_coupling": 0.232,
+            "max_bar_coupling": 0.15
+          }
+        ]
+      },
+      "mismatch_sensitivity": {
+        "perturbation_spec": "uniform_gain_pm2dB_phase_pm15deg",
+        "perturbed_global_atten_db": 5.507,
+        "degradation_db": 0.288,
+        "perturbed_worst_tail_5pct_amp_db": 0.0
+      },
+      "unconstrained_effort": {
+        "total_power_w": 0.0747,
+        "max_bar_power_w": 0.0382,
+        "max_bar_v_peak_v": 2.2595,
+        "max_bar_x_peak_mm": 0.6728,
+        "xmax_utilization_pct": 13.19,
+        "vmax_utilization_pct": 14.58,
+        "pmax_bar_utilization_pct": 0.13
+      },
+      "constrained_effort": {
+        "total_power_w": 0.0747,
+        "max_bar_power_w": 0.0382,
+        "max_bar_v_peak_v": 2.2595,
+        "max_bar_x_peak_mm": 0.6728,
+        "xmax_utilization_pct": 13.19,
+        "vmax_utilization_pct": 14.58,
+        "pmax_bar_utilization_pct": 0.13
+      }
+    },
+    "boundary_array_4bars": {
+      "topology": "boundary_array",
+      "n_bars": 4,
+      "controllability": {
+        "singular_values_mean": [
+          0.165722,
+          0.104179,
+          0.074514,
+          0.051767
+        ],
+        "effective_rank_1e2_mean": 4.0,
+        "effective_rank_1e2_min": 4,
+        "entropy_effective_rank_mean": 3.589,
+        "condition_number_median": 3.01,
+        "condition_number_p90": 5.19,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.3474,
+        "orthogonal_residual_upper_bound_db": 4.59
+      },
+      "modal_coupling": {
+        "band_hz": [
+          80.0,
+          250.0
+        ],
+        "total_modes_in_band": 94,
+        "strongly_excited_modes": 73,
+        "uncontrollable_excited_modes": 0,
+        "mean_bar_max_coupling_on_excited": 0.6272,
+        "mean_bar_rms_coupling_on_excited": 0.493,
+        "uncontrollable_mode_list": []
+      },
+      "mismatch_sensitivity": {
+        "perturbation_spec": "uniform_gain_pm2dB_phase_pm15deg",
+        "perturbed_global_atten_db": 6.925,
+        "degradation_db": 0.276,
+        "perturbed_worst_tail_5pct_amp_db": 0.0
+      },
+      "unconstrained_effort": {
+        "total_power_w": 0.0901,
+        "max_bar_power_w": 0.0411,
+        "max_bar_v_peak_v": 2.2874,
+        "max_bar_x_peak_mm": 0.6435,
+        "xmax_utilization_pct": 12.62,
+        "vmax_utilization_pct": 14.76,
+        "pmax_bar_utilization_pct": 0.14
+      },
+      "constrained_effort": {
+        "total_power_w": 0.0901,
+        "max_bar_power_w": 0.0411,
+        "max_bar_v_peak_v": 2.2874,
+        "max_bar_x_peak_mm": 0.6435,
+        "xmax_utilization_pct": 12.62,
+        "vmax_utilization_pct": 14.76,
+        "pmax_bar_utilization_pct": 0.14
+      }
+    },
+    "boundary_array_6bars": {
+      "topology": "boundary_array",
+      "n_bars": 6,
+      "controllability": {
+        "singular_values_mean": [
+          0.185359,
+          0.122657,
+          0.086931,
+          0.065524,
+          0.041265,
+          0.027415
+        ],
+        "effective_rank_1e2_mean": 6.0,
+        "effective_rank_1e2_min": 6,
+        "entropy_effective_rank_mean": 4.882,
+        "condition_number_median": 6.96,
+        "condition_number_p90": 16.41,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.19,
+        "orthogonal_residual_upper_bound_db": 7.21
+      },
+      "modal_coupling": {
+        "band_hz": [
+          80.0,
+          250.0
+        ],
+        "total_modes_in_band": 94,
+        "strongly_excited_modes": 73,
+        "uncontrollable_excited_modes": 0,
+        "mean_bar_max_coupling_on_excited": 0.722,
+        "mean_bar_rms_coupling_on_excited": 0.5064,
+        "uncontrollable_mode_list": []
+      },
+      "mismatch_sensitivity": {
+        "perturbation_spec": "uniform_gain_pm2dB_phase_pm15deg",
+        "perturbed_global_atten_db": 9.178,
+        "degradation_db": 1.523,
+        "perturbed_worst_tail_5pct_amp_db": 0.0
+      },
+      "unconstrained_effort": {
+        "total_power_w": 0.1001,
+        "max_bar_power_w": 0.0323,
+        "max_bar_v_peak_v": 2.0414,
+        "max_bar_x_peak_mm": 0.6089,
+        "xmax_utilization_pct": 11.94,
+        "vmax_utilization_pct": 13.17,
+        "pmax_bar_utilization_pct": 0.11
+      },
+      "constrained_effort": {
+        "total_power_w": 0.1001,
+        "max_bar_power_w": 0.0323,
+        "max_bar_v_peak_v": 2.0414,
+        "max_bar_x_peak_mm": 0.6089,
+        "xmax_utilization_pct": 11.94,
+        "vmax_utilization_pct": 13.17,
+        "pmax_bar_utilization_pct": 0.11
+      }
+    },
+    "boundary_array_8bars": {
+      "topology": "boundary_array",
+      "n_bars": 8,
+      "controllability": {
+        "singular_values_mean": [
+          0.198387,
+          0.134002,
+          0.102101,
+          0.079241,
+          0.059261,
+          0.044624,
+          0.032271,
+          0.023068
+        ],
+        "effective_rank_1e2_mean": 8.0,
+        "effective_rank_1e2_min": 8,
+        "entropy_effective_rank_mean": 6.349,
+        "condition_number_median": 8.64,
+        "condition_number_p90": 30.78,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.1643,
+        "orthogonal_residual_upper_bound_db": 7.84
+      },
+      "modal_coupling": {
+        "band_hz": [
+          80.0,
+          250.0
+        ],
+        "total_modes_in_band": 94,
+        "strongly_excited_modes": 73,
+        "uncontrollable_excited_modes": 0,
+        "mean_bar_max_coupling_on_excited": 0.7519,
+        "mean_bar_rms_coupling_on_excited": 0.5059,
+        "uncontrollable_mode_list": []
+      },
+      "mismatch_sensitivity": {
+        "perturbation_spec": "uniform_gain_pm2dB_phase_pm15deg",
+        "perturbed_global_atten_db": 10.593,
+        "degradation_db": 1.232,
+        "perturbed_worst_tail_5pct_amp_db": 0.0
+      },
+      "unconstrained_effort": {
+        "total_power_w": 0.1213,
+        "max_bar_power_w": 0.0437,
+        "max_bar_v_peak_v": 2.3794,
+        "max_bar_x_peak_mm": 0.7271,
+        "xmax_utilization_pct": 14.26,
+        "vmax_utilization_pct": 15.35,
+        "pmax_bar_utilization_pct": 0.15
+      },
+      "constrained_effort": {
+        "total_power_w": 0.1213,
+        "max_bar_power_w": 0.0437,
+        "max_bar_v_peak_v": 2.3794,
+        "max_bar_x_peak_mm": 0.7271,
+        "xmax_utilization_pct": 14.26,
+        "vmax_utilization_pct": 15.35,
+        "pmax_bar_utilization_pct": 0.15
+      }
+    },
+    "hybrid_2bars": {
+      "topology": "hybrid",
+      "n_bars": 2,
+      "controllability": {
+        "singular_values_mean": [
+          0.147542,
+          0.086351
+        ],
+        "effective_rank_1e2_mean": 2.0,
+        "effective_rank_1e2_min": 2,
+        "entropy_effective_rank_mean": 1.921,
+        "condition_number_median": 1.65,
+        "condition_number_p90": 2.45,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.591,
+        "orthogonal_residual_upper_bound_db": 2.28
+      },
+      "modal_coupling": {
+        "band_hz": [
+          80.0,
+          250.0
+        ],
+        "total_modes_in_band": 94,
+        "strongly_excited_modes": 73,
+        "uncontrollable_excited_modes": 0,
+        "mean_bar_max_coupling_on_excited": 0.6875,
+        "mean_bar_rms_coupling_on_excited": 0.5311,
+        "uncontrollable_mode_list": []
+      },
+      "mismatch_sensitivity": {
+        "perturbation_spec": "uniform_gain_pm2dB_phase_pm15deg",
+        "perturbed_global_atten_db": 4.093,
+        "degradation_db": 0.276,
+        "perturbed_worst_tail_5pct_amp_db": 0.0
+      },
+      "unconstrained_effort": {
+        "total_power_w": 0.0488,
+        "max_bar_power_w": 0.0365,
+        "max_bar_v_peak_v": 2.6752,
+        "max_bar_x_peak_mm": 0.9218,
+        "xmax_utilization_pct": 18.07,
+        "vmax_utilization_pct": 17.26,
+        "pmax_bar_utilization_pct": 0.12
+      },
+      "constrained_effort": {
+        "total_power_w": 0.0488,
+        "max_bar_power_w": 0.0365,
+        "max_bar_v_peak_v": 2.6752,
+        "max_bar_x_peak_mm": 0.9218,
+        "xmax_utilization_pct": 18.07,
+        "vmax_utilization_pct": 17.26,
+        "pmax_bar_utilization_pct": 0.12
+      }
+    },
+    "hybrid_4bars": {
+      "topology": "hybrid",
+      "n_bars": 4,
+      "controllability": {
+        "singular_values_mean": [
+          0.164549,
+          0.108338,
+          0.078517,
+          0.055675
+        ],
+        "effective_rank_1e2_mean": 4.0,
+        "effective_rank_1e2_min": 4,
+        "entropy_effective_rank_mean": 3.66,
+        "condition_number_median": 2.87,
+        "condition_number_p90": 4.71,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.3794,
+        "orthogonal_residual_upper_bound_db": 4.21
+      },
+      "modal_coupling": {
+        "band_hz": [
+          80.0,
+          250.0
+        ],
+        "total_modes_in_band": 94,
+        "strongly_excited_modes": 73,
+        "uncontrollable_excited_modes": 0,
+        "mean_bar_max_coupling_on_excited": 0.7155,
+        "mean_bar_rms_coupling_on_excited": 0.5448,
+        "uncontrollable_mode_list": []
+      },
+      "mismatch_sensitivity": {
+        "perturbation_spec": "uniform_gain_pm2dB_phase_pm15deg",
+        "perturbed_global_atten_db": 6.648,
+        "degradation_db": 0.195,
+        "perturbed_worst_tail_5pct_amp_db": 0.0
+      },
+      "unconstrained_effort": {
+        "total_power_w": 0.0729,
+        "max_bar_power_w": 0.0391,
+        "max_bar_v_peak_v": 2.266,
+        "max_bar_x_peak_mm": 0.6903,
+        "xmax_utilization_pct": 13.54,
+        "vmax_utilization_pct": 14.62,
+        "pmax_bar_utilization_pct": 0.13
+      },
+      "constrained_effort": {
+        "total_power_w": 0.0729,
+        "max_bar_power_w": 0.0391,
+        "max_bar_v_peak_v": 2.266,
+        "max_bar_x_peak_mm": 0.6903,
+        "xmax_utilization_pct": 13.54,
+        "vmax_utilization_pct": 14.62,
+        "pmax_bar_utilization_pct": 0.13
+      }
+    },
+    "hybrid_6bars": {
+      "topology": "hybrid",
+      "n_bars": 6,
+      "controllability": {
+        "singular_values_mean": [
+          0.190733,
+          0.125052,
+          0.096542,
+          0.075897,
+          0.059343,
+          0.045381
+        ],
+        "effective_rank_1e2_mean": 6.0,
+        "effective_rank_1e2_min": 6,
+        "entropy_effective_rank_mean": 5.287,
+        "condition_number_median": 4.08,
+        "condition_number_p90": 7.84,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.3594,
+        "orthogonal_residual_upper_bound_db": 4.44
+      },
+      "modal_coupling": {
+        "band_hz": [
+          80.0,
+          250.0
+        ],
+        "total_modes_in_band": 94,
+        "strongly_excited_modes": 73,
+        "uncontrollable_excited_modes": 0,
+        "mean_bar_max_coupling_on_excited": 0.7209,
+        "mean_bar_rms_coupling_on_excited": 0.5564,
+        "uncontrollable_mode_list": []
+      },
+      "mismatch_sensitivity": {
+        "perturbation_spec": "uniform_gain_pm2dB_phase_pm15deg",
+        "perturbed_global_atten_db": 6.827,
+        "degradation_db": 0.438,
+        "perturbed_worst_tail_5pct_amp_db": 0.0
+      },
+      "unconstrained_effort": {
+        "total_power_w": 0.0648,
+        "max_bar_power_w": 0.0274,
+        "max_bar_v_peak_v": 2.3083,
+        "max_bar_x_peak_mm": 0.7692,
+        "xmax_utilization_pct": 15.08,
+        "vmax_utilization_pct": 14.89,
+        "pmax_bar_utilization_pct": 0.09
+      },
+      "constrained_effort": {
+        "total_power_w": 0.0648,
+        "max_bar_power_w": 0.0274,
+        "max_bar_v_peak_v": 2.3083,
+        "max_bar_x_peak_mm": 0.7692,
+        "xmax_utilization_pct": 15.08,
+        "vmax_utilization_pct": 14.89,
+        "pmax_bar_utilization_pct": 0.09
+      }
+    },
+    "hybrid_8bars": {
+      "topology": "hybrid",
+      "n_bars": 8,
+      "controllability": {
+        "singular_values_mean": [
+          0.19908,
+          0.131664,
+          0.105541,
+          0.081621,
+          0.065049,
+          0.052307,
+          0.040486,
+          0.030484
+        ],
+        "effective_rank_1e2_mean": 8.0,
+        "effective_rank_1e2_min": 8,
+        "entropy_effective_rank_mean": 6.714,
+        "condition_number_median": 6.58,
+        "condition_number_p90": 13.66,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.2673,
+        "orthogonal_residual_upper_bound_db": 5.73
+      },
+      "modal_coupling": {
+        "band_hz": [
+          80.0,
+          250.0
+        ],
+        "total_modes_in_band": 94,
+        "strongly_excited_modes": 73,
+        "uncontrollable_excited_modes": 0,
+        "mean_bar_max_coupling_on_excited": 0.6139,
+        "mean_bar_rms_coupling_on_excited": 0.5417,
+        "uncontrollable_mode_list": []
+      },
+      "mismatch_sensitivity": {
+        "perturbation_spec": "uniform_gain_pm2dB_phase_pm15deg",
+        "perturbed_global_atten_db": 7.965,
+        "degradation_db": 0.748,
+        "perturbed_worst_tail_5pct_amp_db": 0.0
+      },
+      "unconstrained_effort": {
+        "total_power_w": 0.0894,
+        "max_bar_power_w": 0.0344,
+        "max_bar_v_peak_v": 2.1466,
+        "max_bar_x_peak_mm": 0.6492,
+        "xmax_utilization_pct": 12.73,
+        "vmax_utilization_pct": 13.85,
+        "pmax_bar_utilization_pct": 0.11
+      },
+      "constrained_effort": {
+        "total_power_w": 0.0894,
+        "max_bar_power_w": 0.0344,
+        "max_bar_v_peak_v": 2.1466,
+        "max_bar_x_peak_mm": 0.6492,
+        "xmax_utilization_pct": 12.73,
+        "vmax_utilization_pct": 13.85,
+        "pmax_bar_utilization_pct": 0.11
+      }
+    },
+    "corner_oriented_2bars": {
+      "topology": "corner_oriented",
+      "n_bars": 2,
+      "controllability": {
+        "singular_values_mean": [
+          0.125105,
+          0.082437
+        ],
+        "effective_rank_1e2_mean": 2.0,
+        "effective_rank_1e2_min": 2,
+        "entropy_effective_rank_mean": 1.945,
+        "condition_number_median": 1.42,
+        "condition_number_p90": 2.02,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.7073,
+        "orthogonal_residual_upper_bound_db": 1.5
+      },
+      "modal_coupling": {
+        "band_hz": [
+          80.0,
+          250.0
+        ],
+        "total_modes_in_band": 94,
+        "strongly_excited_modes": 73,
+        "uncontrollable_excited_modes": 1,
+        "mean_bar_max_coupling_on_excited": 0.5442,
+        "mean_bar_rms_coupling_on_excited": 0.5442,
+        "uncontrollable_mode_list": [
+          {
+            "freq_hz": 238.1,
+            "indices": [
+              5,
+              0,
+              2
+            ],
+            "primary_coupling": 0.415,
+            "max_bar_coupling": 0.184
+          }
+        ]
+      },
+      "mismatch_sensitivity": {
+        "perturbation_spec": "uniform_gain_pm2dB_phase_pm15deg",
+        "perturbed_global_atten_db": 2.774,
+        "degradation_db": 0.091,
+        "perturbed_worst_tail_5pct_amp_db": 0.0
+      },
+      "unconstrained_effort": {
+        "total_power_w": 0.0332,
+        "max_bar_power_w": 0.0189,
+        "max_bar_v_peak_v": 1.5091,
+        "max_bar_x_peak_mm": 0.4489,
+        "xmax_utilization_pct": 8.8,
+        "vmax_utilization_pct": 9.74,
+        "pmax_bar_utilization_pct": 0.06
+      },
+      "constrained_effort": {
+        "total_power_w": 0.0332,
+        "max_bar_power_w": 0.0189,
+        "max_bar_v_peak_v": 1.5091,
+        "max_bar_x_peak_mm": 0.4489,
+        "xmax_utilization_pct": 8.8,
+        "vmax_utilization_pct": 9.74,
+        "pmax_bar_utilization_pct": 0.06
+      }
+    },
+    "corner_oriented_4bars": {
+      "topology": "corner_oriented",
+      "n_bars": 4,
+      "controllability": {
+        "singular_values_mean": [
+          0.151437,
+          0.104823,
+          0.082546,
+          0.059848
+        ],
+        "effective_rank_1e2_mean": 4.0,
+        "effective_rank_1e2_min": 4,
+        "entropy_effective_rank_mean": 3.733,
+        "condition_number_median": 2.36,
+        "condition_number_p90": 4.61,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.5694,
+        "orthogonal_residual_upper_bound_db": 2.45
+      },
+      "modal_coupling": {
+        "band_hz": [
+          80.0,
+          250.0
+        ],
+        "total_modes_in_band": 94,
+        "strongly_excited_modes": 73,
+        "uncontrollable_excited_modes": 1,
+        "mean_bar_max_coupling_on_excited": 0.5442,
+        "mean_bar_rms_coupling_on_excited": 0.5442,
+        "uncontrollable_mode_list": [
+          {
+            "freq_hz": 238.1,
+            "indices": [
+              5,
+              0,
+              2
+            ],
+            "primary_coupling": 0.415,
+            "max_bar_coupling": 0.184
+          }
+        ]
+      },
+      "mismatch_sensitivity": {
+        "perturbation_spec": "uniform_gain_pm2dB_phase_pm15deg",
+        "perturbed_global_atten_db": 4.232,
+        "degradation_db": 0.052,
+        "perturbed_worst_tail_5pct_amp_db": 0.0
+      },
+      "unconstrained_effort": {
+        "total_power_w": 0.0396,
+        "max_bar_power_w": 0.0125,
+        "max_bar_v_peak_v": 1.301,
+        "max_bar_x_peak_mm": 0.3937,
+        "xmax_utilization_pct": 7.72,
+        "vmax_utilization_pct": 8.39,
+        "pmax_bar_utilization_pct": 0.04
+      },
+      "constrained_effort": {
+        "total_power_w": 0.0396,
+        "max_bar_power_w": 0.0125,
+        "max_bar_v_peak_v": 1.301,
+        "max_bar_x_peak_mm": 0.3937,
+        "xmax_utilization_pct": 7.72,
+        "vmax_utilization_pct": 8.39,
+        "pmax_bar_utilization_pct": 0.04
+      }
+    },
+    "corner_oriented_6bars": {
+      "topology": "corner_oriented",
+      "n_bars": 6,
+      "controllability": {
+        "singular_values_mean": [
+          0.181946,
+          0.12098,
+          0.09467,
+          0.073227,
+          0.05295,
+          0.037421
+        ],
+        "effective_rank_1e2_mean": 6.0,
+        "effective_rank_1e2_min": 6,
+        "entropy_effective_rank_mean": 5.237,
+        "condition_number_median": 4.45,
+        "condition_number_p90": 9.62,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.5173,
+        "orthogonal_residual_upper_bound_db": 2.86
+      },
+      "modal_coupling": {
+        "band_hz": [
+          80.0,
+          250.0
+        ],
+        "total_modes_in_band": 94,
+        "strongly_excited_modes": 73,
+        "uncontrollable_excited_modes": 1,
+        "mean_bar_max_coupling_on_excited": 0.5442,
+        "mean_bar_rms_coupling_on_excited": 0.5442,
+        "uncontrollable_mode_list": [
+          {
+            "freq_hz": 238.1,
+            "indices": [
+              5,
+              0,
+              2
+            ],
+            "primary_coupling": 0.415,
+            "max_bar_coupling": 0.184
+          }
+        ]
+      },
+      "mismatch_sensitivity": {
+        "perturbation_spec": "uniform_gain_pm2dB_phase_pm15deg",
+        "perturbed_global_atten_db": 4.65,
+        "degradation_db": 0.273,
+        "perturbed_worst_tail_5pct_amp_db": 0.0
+      },
+      "unconstrained_effort": {
+        "total_power_w": 0.0441,
+        "max_bar_power_w": 0.0119,
+        "max_bar_v_peak_v": 1.3025,
+        "max_bar_x_peak_mm": 0.4014,
+        "xmax_utilization_pct": 7.87,
+        "vmax_utilization_pct": 8.4,
+        "pmax_bar_utilization_pct": 0.04
+      },
+      "constrained_effort": {
+        "total_power_w": 0.0441,
+        "max_bar_power_w": 0.0119,
+        "max_bar_v_peak_v": 1.3025,
+        "max_bar_x_peak_mm": 0.4014,
+        "xmax_utilization_pct": 7.87,
+        "vmax_utilization_pct": 8.4,
+        "pmax_bar_utilization_pct": 0.04
+      }
+    },
+    "corner_oriented_8bars": {
+      "topology": "corner_oriented",
+      "n_bars": 8,
+      "controllability": {
+        "singular_values_mean": [
+          0.201852,
+          0.134569,
+          0.109194,
+          0.086478,
+          0.066033,
+          0.051332,
+          0.037576,
+          0.026951
+        ],
+        "effective_rank_1e2_mean": 8.0,
+        "effective_rank_1e2_min": 8,
+        "entropy_effective_rank_mean": 6.607,
+        "condition_number_median": 8.09,
+        "condition_number_p90": 15.67,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.4702,
+        "orthogonal_residual_upper_bound_db": 3.28
+      },
+      "modal_coupling": {
+        "band_hz": [
+          80.0,
+          250.0
+        ],
+        "total_modes_in_band": 94,
+        "strongly_excited_modes": 73,
+        "uncontrollable_excited_modes": 1,
+        "mean_bar_max_coupling_on_excited": 0.5442,
+        "mean_bar_rms_coupling_on_excited": 0.5442,
+        "uncontrollable_mode_list": [
+          {
+            "freq_hz": 238.1,
+            "indices": [
+              5,
+              0,
+              2
+            ],
+            "primary_coupling": 0.415,
+            "max_bar_coupling": 0.184
+          }
+        ]
+      },
+      "mismatch_sensitivity": {
+        "perturbation_spec": "uniform_gain_pm2dB_phase_pm15deg",
+        "perturbed_global_atten_db": 5.01,
+        "degradation_db": 0.354,
+        "perturbed_worst_tail_5pct_amp_db": 0.0
+      },
+      "unconstrained_effort": {
+        "total_power_w": 0.0577,
+        "max_bar_power_w": 0.012,
+        "max_bar_v_peak_v": 1.2492,
+        "max_bar_x_peak_mm": 0.3819,
+        "xmax_utilization_pct": 7.49,
+        "vmax_utilization_pct": 8.06,
+        "pmax_bar_utilization_pct": 0.04
+      },
+      "constrained_effort": {
+        "total_power_w": 0.0577,
+        "max_bar_power_w": 0.012,
+        "max_bar_v_peak_v": 1.2492,
+        "max_bar_x_peak_mm": 0.3819,
+        "xmax_utilization_pct": 7.49,
+        "vmax_utilization_pct": 8.06,
+        "pmax_bar_utilization_pct": 0.04
+      }
+    }
+  }
+}
