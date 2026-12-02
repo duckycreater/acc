@@ -1,0 +1,1463 @@
+{
+  "schema_version": "4.1.0",
+  "milestone": "M1_physics_validation",
+  "direct_path_delay_check": {
+    "distance_m": 1.9105,
+    "expected_delay_ms": 5.57,
+    "measured_delay_ms": 5.5625,
+    "delay_error_samples": -0.3582,
+    "frac_delay_padding_samples": 8
+  },
+  "rir_truncation_audit_r03_center": {
+    "full_rir_samples": 9101,
+    "full_rir_ms": 189.6,
+    "ism_max_order": 15,
+    "truncations": {
+      "640": {
+        "duration_ms": 13.33,
+        "energy_lost_pct": 81.084,
+        "modal_nmse_db": -0.41,
+        "modal_mag_rmse_db": 11.542,
+        "modal_phase_mean_abs_deg": 67.28,
+        "modal_phase_p95_deg": 156.37
+      },
+      "1024": {
+        "duration_ms": 21.33,
+        "energy_lost_pct": 64.109,
+        "modal_nmse_db": -0.942,
+        "modal_mag_rmse_db": 10.749,
+        "modal_phase_mean_abs_deg": 54.64,
+        "modal_phase_p95_deg": 113.4
+      },
+      "2048": {
+        "duration_ms": 42.67,
+        "energy_lost_pct": 33.491,
+        "modal_nmse_db": -5.77,
+        "modal_mag_rmse_db": 4.819,
+        "modal_phase_mean_abs_deg": 22.77,
+        "modal_phase_p95_deg": 77.74
+      },
+      "4096": {
+        "duration_ms": 85.33,
+        "energy_lost_pct": 5.162,
+        "modal_nmse_db": -12.155,
+        "modal_mag_rmse_db": 3.728,
+        "modal_phase_mean_abs_deg": 14.59,
+        "modal_phase_p95_deg": 41.08
+      },
+      "8192": {
+        "duration_ms": 170.67,
+        "energy_lost_pct": 0.01,
+        "modal_nmse_db": -34.065,
+        "modal_mag_rmse_db": 0.27,
+        "modal_phase_mean_abs_deg": 1.22,
+        "modal_phase_p95_deg": 4.64
+      },
+      "16384": {
+        "duration_ms": 341.33,
+        "energy_lost_pct": 0.0,
+        "modal_nmse_db": -267.953,
+        "modal_mag_rmse_db": 0.0,
+        "modal_phase_mean_abs_deg": 0.0,
+        "modal_phase_p95_deg": 0.0
+      }
+    }
+  },
+  "rir_truncation_audit_r03_err_mic": {
+    "full_rir_samples": 9327,
+    "full_rir_ms": 194.31,
+    "ism_max_order": 15,
+    "truncations": {
+      "640": {
+        "duration_ms": 13.33,
+        "energy_lost_pct": 29.403,
+        "modal_nmse_db": -4.583,
+        "modal_mag_rmse_db": 4.988,
+        "modal_phase_mean_abs_deg": 27.36,
+        "modal_phase_p95_deg": 54.55
+      },
+      "1024": {
+        "duration_ms": 21.33,
+        "energy_lost_pct": 25.067,
+        "modal_nmse_db": -4.708,
+        "modal_mag_rmse_db": 4.96,
+        "modal_phase_mean_abs_deg": 27.08,
+        "modal_phase_p95_deg": 61.59
+      },
+      "2048": {
+        "duration_ms": 42.67,
+        "energy_lost_pct": 12.714,
+        "modal_nmse_db": -7.797,
+        "modal_mag_rmse_db": 3.543,
+        "modal_phase_mean_abs_deg": 19.25,
+        "modal_phase_p95_deg": 49.39
+      },
+      "4096": {
+        "duration_ms": 85.33,
+        "energy_lost_pct": 2.304,
+        "modal_nmse_db": -14.867,
+        "modal_mag_rmse_db": 2.033,
+        "modal_phase_mean_abs_deg": 8.11,
+        "modal_phase_p95_deg": 21.24
+      },
+      "8192": {
+        "duration_ms": 170.67,
+        "energy_lost_pct": 0.013,
+        "modal_nmse_db": -29.229,
+        "modal_mag_rmse_db": 0.391,
+        "modal_phase_mean_abs_deg": 1.67,
+        "modal_phase_p95_deg": 6.4
+      },
+      "16384": {
+        "duration_ms": 341.33,
+        "energy_lost_pct": 0.0,
+        "modal_nmse_db": -272.041,
+        "modal_mag_rmse_db": 0.0,
+        "modal_phase_mean_abs_deg": 0.0,
+        "modal_phase_p95_deg": 0.0
+      }
+    }
+  },
+  "level1_vs_level2_cross_validation": {
+    "room_id": "R03",
+    "band_hz": [
+      50.0,
+      250.0
+    ],
+    "ism_max_order": 15,
+    "n_modal_peaks_detected": 8,
+    "n_ism_peaks_detected": 10,
+    "log_mag_pearson_r": 0.9288,
+    "median_peak_freq_error_hz": 1.465,
+    "max_peak_freq_error_hz": 17.578
+  },
+  "multipath_envelope_tl_summary": {
+    "0.5mm": {
+      "tl_composite_modal_mean_db": 26.24,
+      "airborne_share_modal_pct": 96.62,
+      "flanking_share_modal_pct": 3.38
+    },
+    "2.0mm": {
+      "tl_composite_modal_mean_db": 25.53,
+      "airborne_share_modal_pct": 97.3,
+      "flanking_share_modal_pct": 2.7
+    },
+    "5.0mm": {
+      "tl_composite_modal_mean_db": 24.41,
+      "airborne_share_modal_pct": 98.06,
+      "flanking_share_modal_pct": 1.94
+    }
+  },
+  "room_suite_modes": {
+    "R01": {
+      "name": "Small Bedroom",
+      "dimensions_m": [
+        3.0,
+        3.0,
+        2.6
+      ],
+      "volume_m3": 23.4,
+      "rt60_s": 0.35,
+      "schroeder_hz": 244.6,
+      "held_out": false,
+      "modes_80_250_count": 58,
+      "lowest_3_modes_hz": [
+        57.167,
+        57.167,
+        65.962
+      ]
+    },
+    "R02": {
+      "name": "Study Room",
+      "dimensions_m": [
+        3.5,
+        3.0,
+        2.7
+      ],
+      "volume_m3": 28.35,
+      "rt60_s": 0.4,
+      "schroeder_hz": 237.57,
+      "held_out": false,
+      "modes_80_250_count": 67,
+      "lowest_3_modes_hz": [
+        49.0,
+        57.167,
+        63.519
+      ]
+    },
+    "R03": {
+      "name": "V4.0 Baseline Room",
+      "dimensions_m": [
+        4.2,
+        3.5,
+        2.8
+      ],
+      "volume_m3": 41.16,
+      "rt60_s": 0.52,
+      "schroeder_hz": 224.8,
+      "held_out": false,
+      "modes_80_250_count": 94,
+      "lowest_3_modes_hz": [
+        40.833,
+        49.0,
+        61.25
+      ]
+    },
+    "R04": {
+      "name": "Master Bedroom",
+      "dimensions_m": [
+        4.5,
+        4.0,
+        2.8
+      ],
+      "volume_m3": 50.4,
+      "rt60_s": 0.4,
+      "schroeder_hz": 178.17,
+      "held_out": false,
+      "modes_80_250_count": 111,
+      "lowest_3_modes_hz": [
+        38.111,
+        42.875,
+        57.365
+      ]
+    },
+    "R05": {
+      "name": "Home Office",
+      "dimensions_m": [
+        5.0,
+        3.5,
+        2.8
+      ],
+      "volume_m3": 49.0,
+      "rt60_s": 0.5,
+      "schroeder_hz": 202.03,
+      "held_out": false,
+      "modes_80_250_count": 110,
+      "lowest_3_modes_hz": [
+        34.3,
+        49.0,
+        59.812
+      ]
+    },
+    "R06": {
+      "name": "Apartment Living Room",
+      "dimensions_m": [
+        5.0,
+        4.0,
+        2.8
+      ],
+      "volume_m3": 56.0,
+      "rt60_s": 0.55,
+      "schroeder_hz": 198.21,
+      "held_out": false,
+      "modes_80_250_count": 123,
+      "lowest_3_modes_hz": [
+        34.3,
+        42.875,
+        54.907
+      ]
+    },
+    "R07": {
+      "name": "Townhouse Living Room",
+      "dimensions_m": [
+        6.0,
+        4.0,
+        3.0
+      ],
+      "volume_m3": 72.0,
+      "rt60_s": 0.6,
+      "schroeder_hz": 182.57,
+      "held_out": true,
+      "modes_80_250_count": 160,
+      "lowest_3_modes_hz": [
+        28.583,
+        42.875,
+        51.529
+      ]
+    },
+    "R08": {
+      "name": "Long Narrow Room",
+      "dimensions_m": [
+        7.0,
+        3.0,
+        2.8
+      ],
+      "volume_m3": 58.8,
+      "rt60_s": 0.65,
+      "schroeder_hz": 210.28,
+      "held_out": true,
+      "modes_80_250_count": 129,
+      "lowest_3_modes_hz": [
+        24.5,
+        49.0,
+        57.167
+      ]
+    },
+    "R09": {
+      "name": "Conference Room",
+      "dimensions_m": [
+        6.0,
+        5.0,
+        3.0
+      ],
+      "volume_m3": 90.0,
+      "rt60_s": 0.55,
+      "schroeder_hz": 156.35,
+      "held_out": true,
+      "modes_80_250_count": 194,
+      "lowest_3_modes_hz": [
+        28.583,
+        34.3,
+        44.649
+      ]
+    },
+    "R10": {
+      "name": "Large Living Room",
+      "dimensions_m": [
+        8.0,
+        5.0,
+        3.2
+      ],
+      "volume_m3": 128.0,
+      "rt60_s": 0.7,
+      "schroeder_hz": 147.9,
+      "held_out": true,
+      "modes_80_250_count": 268,
+      "lowest_3_modes_hz": [
+        21.438,
+        34.3,
+        40.448
+      ]
+    }
+  },
+  "speaker_enclosure_sweep": {
+    "enclosure_sweep_l": [
+      0.5,
+      0.8,
+      1.0,
+      1.1,
+      1.5,
+      2.0
+    ],
+    "rev13_enclosure_volume_l": 1.1,
+    "radiation_load": "half_space_2pi",
+    "drivers": {
+      "v40_reference": {
+        "display_name": "V4.0 Historical Reference Driver (Assumed)",
+        "provenance": "src/speaker_model_v4.py (commit 6ec8503)",
+        "confidence": "assumed_synthetic",
+        "selected_for_production": false,
+        "assumed_params": [
+          "Fs_hz",
+          "Qms",
+          "Qes",
+          "Qts",
+          "Vas_l",
+          "Re_ohm",
+          "Le_mh",
+          "Bl_tm",
+          "Mms_g",
+          "Cms_mm_n",
+          "Rms_kg_s",
+          "Sd_cm2",
+          "Xmax_mm",
+          "Pmax_w",
+          "Vmax_v"
+        ],
+        "derived_mechanical_si": {
+          "Cms_mm_n": 0.8815,
+          "Mms_g": 6.801,
+          "Rms_kg_s": 0.7936,
+          "Qes_nominal": 0.61,
+          "Qes_from_bl_re_mms": 0.63
+        },
+        "volumes": {
+          "0.5L": {
+            "Vb_l": 0.5,
+            "alpha": 2.0,
+            "Fc_hz": 112.58,
+            "Qtc_nominal": 0.901,
+            "Qtc_circuit": 0.925,
+            "f_Le_hz": 2122.1,
+            "metrics_at_freqs": {
+              "60Hz": {
+                "spl_1m_1w_db": 68.04,
+                "spl_1m_max_db": 79.48,
+                "v_lim_peak_v": 10.56,
+                "group_delay_ms": 2.311,
+                "impedance_ohm": 5.14,
+                "limiting_regime": "excursion_xmax"
+              },
+              "80Hz": {
+                "spl_1m_1w_db": 73.04,
+                "spl_1m_max_db": 84.45,
+                "v_lim_peak_v": 10.51,
+                "group_delay_ms": 2.692,
+                "impedance_ohm": 7.18,
+                "limiting_regime": "excursion_xmax"
+              },
+              "100Hz": {
+                "spl_1m_1w_db": 76.36,
+                "spl_1m_max_db": 88.31,
+                "v_lim_peak_v": 11.2,
+                "group_delay_ms": 2.796,
+                "impedance_ohm": 14.75,
+                "limiting_regime": "excursion_xmax"
+              },
+              "150Hz": {
+                "spl_1m_1w_db": 79.36,
+                "spl_1m_max_db": 91.91,
+                "v_lim_peak_v": 12.0,
+                "group_delay_ms": 1.731,
+                "impedance_ohm": 8.14,
+                "limiting_regime": "rail_vmax"
+              },
+              "250Hz": {
+                "spl_1m_1w_db": 79.4,
+                "spl_1m_max_db": 91.91,
+                "v_lim_peak_v": 11.95,
+                "group_delay_ms": 0.518,
+                "impedance_ohm": 4.46,
+                "limiting_regime": "thermal_pmax"
+              },
+              "500Hz": {
+                "spl_1m_1w_db": 78.83,
+                "spl_1m_max_db": 90.63,
+                "v_lim_peak_v": 11.0,
+                "group_delay_ms": 0.164,
+                "impedance_ohm": 4.03,
+                "limiting_regime": "thermal_pmax"
+              }
+            }
+          },
+          "0.8L": {
+            "Vb_l": 0.8,
+            "alpha": 1.25,
+            "Fc_hz": 97.5,
+            "Qtc_nominal": 0.78,
+            "Qtc_circuit": 0.801,
+            "f_Le_hz": 2122.1,
+            "metrics_at_freqs": {
+              "60Hz": {
+                "spl_1m_1w_db": 69.92,
+                "spl_1m_max_db": 79.48,
+                "v_lim_peak_v": 8.5,
+                "group_delay_ms": 2.84,
+                "impedance_ohm": 6.28,
+                "limiting_regime": "excursion_xmax"
+              },
+              "80Hz": {
+                "spl_1m_1w_db": 74.2,
+                "spl_1m_max_db": 84.45,
+                "v_lim_peak_v": 9.2,
+                "group_delay_ms": 2.912,
+                "impedance_ohm": 11.65,
+                "limiting_regime": "excursion_xmax"
+              },
+              "100Hz": {
+                "spl_1m_1w_db": 76.68,
+                "spl_1m_max_db": 88.31,
+                "v_lim_peak_v": 10.8,
+                "group_delay_ms": 2.585,
+                "impedance_ohm": 25.82,
+                "limiting_regime": "excursion_xmax"
+              },
+              "150Hz": {
+                "spl_1m_1w_db": 78.71,
+                "spl_1m_max_db": 91.27,
+                "v_lim_peak_v": 12.0,
+                "group_delay_ms": 1.371,
+                "impedance_ohm": 6.67,
+                "limiting_regime": "rail_vmax"
+              },
+              "250Hz": {
+                "spl_1m_1w_db": 78.99,
+                "spl_1m_max_db": 91.42,
+                "v_lim_peak_v": 11.82,
+                "group_delay_ms": 0.462,
+                "impedance_ohm": 4.41,
+                "limiting_regime": "thermal_pmax"
+              },
+              "500Hz": {
+                "spl_1m_1w_db": 78.71,
+                "spl_1m_max_db": 90.51,
+                "v_lim_peak_v": 11.0,
+                "group_delay_ms": 0.161,
+                "impedance_ohm": 4.03,
+                "limiting_regime": "thermal_pmax"
+              }
+            }
+          },
+          "1.0L": {
+            "Vb_l": 1.0,
+            "alpha": 1.0,
+            "Fc_hz": 91.92,
+            "Qtc_nominal": 0.735,
+            "Qtc_circuit": 0.755,
+            "f_Le_hz": 2122.1,
+            "metrics_at_freqs": {
+              "60Hz": {
+                "spl_1m_1w_db": 70.53,
+                "spl_1m_max_db": 79.48,
+                "v_lim_peak_v": 7.92,
+                "group_delay_ms": 2.995,
+                "impedance_ohm": 7.06,
+                "limiting_regime": "excursion_xmax"
+              },
+              "80Hz": {
+                "spl_1m_1w_db": 74.47,
+                "spl_1m_max_db": 84.45,
+                "v_lim_peak_v": 8.92,
+                "group_delay_ms": 2.888,
+                "impedance_ohm": 15.3,
+                "limiting_regime": "excursion_xmax"
+              },
+              "100Hz": {
+                "spl_1m_1w_db": 76.65,
+                "spl_1m_max_db": 88.31,
+                "v_lim_peak_v": 10.82,
+                "group_delay_ms": 2.434,
+                "impedance_ohm": 21.05,
+                "limiting_regime": "excursion_xmax"
+              },
+              "150Hz": {
+                "spl_1m_1w_db": 78.48,
+                "spl_1m_max_db": 91.03,
+                "v_lim_peak_v": 12.0,
+                "group_delay_ms": 1.261,
+                "impedance_ohm": 6.34,
+                "limiting_regime": "rail_vmax"
+              },
+              "250Hz": {
+                "spl_1m_1w_db": 78.86,
+                "spl_1m_max_db": 91.25,
+                "v_lim_peak_v": 11.79,
+                "group_delay_ms": 0.445,
+                "impedance_ohm": 4.39,
+                "limiting_regime": "thermal_pmax"
+              },
+              "500Hz": {
+                "spl_1m_1w_db": 78.68,
+                "spl_1m_max_db": 90.48,
+                "v_lim_peak_v": 11.0,
+                "group_delay_ms": 0.16,
+                "impedance_ohm": 4.03,
+                "limiting_regime": "thermal_pmax"
+              }
+            }
+          },
+          "1.1L": {
+            "Vb_l": 1.1,
+            "alpha": 0.9091,
+            "Fc_hz": 89.81,
+            "Qtc_nominal": 0.718,
+            "Qtc_circuit": 0.738,
+            "f_Le_hz": 2122.1,
+            "metrics_at_freqs": {
+              "60Hz": {
+                "spl_1m_1w_db": 70.74,
+                "spl_1m_max_db": 79.48,
+                "v_lim_peak_v": 7.73,
+                "group_delay_ms": 3.042,
+                "impedance_ohm": 7.44,
+                "limiting_regime": "excursion_xmax"
+              },
+              "80Hz": {
+                "spl_1m_1w_db": 74.55,
+                "spl_1m_max_db": 84.45,
+                "v_lim_peak_v": 8.84,
+                "group_delay_ms": 2.862,
+                "impedance_ohm": 17.18,
+                "limiting_regime": "excursion_xmax"
+              },
+              "100Hz": {
+                "spl_1m_1w_db": 76.63,
+                "spl_1m_max_db": 88.31,
+                "v_lim_peak_v": 10.86,
+                "group_delay_ms": 2.37,
+                "impedance_ohm": 19.05,
+                "limiting_regime": "excursion_xmax"
+              },
+              "150Hz": {
+                "spl_1m_1w_db": 78.39,
+                "spl_1m_max_db": 90.94,
+                "v_lim_peak_v": 12.0,
+                "group_delay_ms": 1.222,
+                "impedance_ohm": 6.23,
+                "limiting_regime": "rail_vmax"
+              },
+              "250Hz": {
+                "spl_1m_1w_db": 78.81,
+                "spl_1m_max_db": 91.2,
+                "v_lim_peak_v": 11.77,
+                "group_delay_ms": 0.439,
+                "impedance_ohm": 4.38,
+                "limiting_regime": "thermal_pmax"
+              },
+              "500Hz": {
+                "spl_1m_1w_db": 78.66,
+                "spl_1m_max_db": 90.46,
+                "v_lim_peak_v": 11.0,
+                "group_delay_ms": 0.159,
+                "impedance_ohm": 4.03,
+                "limiting_regime": "thermal_pmax"
+              }
+            }
+          },
+          "1.5L": {
+            "Vb_l": 1.5,
+            "alpha": 0.6667,
+            "Fc_hz": 83.91,
+            "Qtc_nominal": 0.671,
+            "Qtc_circuit": 0.689,
+            "f_Le_hz": 2122.1,
+            "metrics_at_freqs": {
+              "60Hz": {
+                "spl_1m_1w_db": 71.27,
+                "spl_1m_max_db": 79.48,
+                "v_lim_peak_v": 7.28,
+                "group_delay_ms": 3.127,
+                "impedance_ohm": 8.89,
+                "limiting_regime": "excursion_xmax"
+              },
+              "80Hz": {
+                "spl_1m_1w_db": 74.69,
+                "spl_1m_max_db": 84.45,
+                "v_lim_peak_v": 8.7,
+                "group_delay_ms": 2.749,
+                "impedance_ohm": 23.56,
+                "limiting_regime": "excursion_xmax"
+              },
+              "100Hz": {
+                "spl_1m_1w_db": 76.52,
+                "spl_1m_max_db": 88.31,
+                "v_lim_peak_v": 10.99,
+                "group_delay_ms": 2.184,
+                "impedance_ohm": 14.72,
+                "limiting_regime": "excursion_xmax"
+              },
+              "150Hz": {
+                "spl_1m_1w_db": 78.16,
+                "spl_1m_max_db": 90.71,
+                "v_lim_peak_v": 12.0,
+                "group_delay_ms": 1.123,
+                "impedance_ohm": 5.98,
+                "limiting_regime": "rail_vmax"
+              },
+              "250Hz": {
+                "spl_1m_1w_db": 78.69,
+                "spl_1m_max_db": 91.05,
+                "v_lim_peak_v": 11.74,
+                "group_delay_ms": 0.423,
+                "impedance_ohm": 4.37,
+                "limiting_regime": "thermal_pmax"
+              },
+              "500Hz": {
+                "spl_1m_1w_db": 78.63,
+                "spl_1m_max_db": 90.42,
+                "v_lim_peak_v": 11.0,
+                "group_delay_ms": 0.158,
+                "impedance_ohm": 4.03,
+                "limiting_regime": "thermal_pmax"
+              }
+            }
+          },
+          "2.0L": {
+            "Vb_l": 2.0,
+            "alpha": 0.5,
+            "Fc_hz": 79.61,
+            "Qtc_nominal": 0.637,
+            "Qtc_circuit": 0.654,
+            "f_Le_hz": 2122.1,
+            "metrics_at_freqs": {
+              "60Hz": {
+                "spl_1m_1w_db": 71.59,
+                "spl_1m_max_db": 79.48,
+                "v_lim_peak_v": 7.01,
+                "group_delay_ms": 3.137,
+                "impedance_ohm": 10.47,
+                "limiting_regime": "excursion_xmax"
+              },
+              "80Hz": {
+                "spl_1m_1w_db": 74.74,
+                "spl_1m_max_db": 84.45,
+                "v_lim_peak_v": 8.65,
+                "group_delay_ms": 2.632,
+                "impedance_ohm": 26.22,
+                "limiting_regime": "excursion_xmax"
+              },
+              "100Hz": {
+                "spl_1m_1w_db": 76.41,
+                "spl_1m_max_db": 88.31,
+                "v_lim_peak_v": 11.13,
+                "group_delay_ms": 2.045,
+                "impedance_ohm": 12.61,
+                "limiting_regime": "excursion_xmax"
+              },
+              "150Hz": {
+                "spl_1m_1w_db": 77.99,
+                "spl_1m_max_db": 90.54,
+                "v_lim_peak_v": 12.0,
+                "group_delay_ms": 1.059,
+                "impedance_ohm": 5.83,
+                "limiting_regime": "rail_vmax"
+              },
+              "250Hz": {
+                "spl_1m_1w_db": 78.6,
+                "spl_1m_max_db": 90.94,
+                "v_lim_peak_v": 11.71,
+                "group_delay_ms": 0.413,
+                "impedance_ohm": 4.36,
+                "limiting_regime": "thermal_pmax"
+              },
+              "500Hz": {
+                "spl_1m_1w_db": 78.6,
+                "spl_1m_max_db": 90.4,
+                "v_lim_peak_v": 11.0,
+                "group_delay_ms": 0.158,
+                "impedance_ohm": 4.03,
+                "limiting_regime": "thermal_pmax"
+              }
+            }
+          }
+        }
+      },
+      "dayton_nd91_4": {
+        "display_name": "Dayton Audio ND91-4 (3-1/2 in Aluminum Cone Full-Range)",
+        "provenance": "Published Dayton Audio ND91-4 nominal T/S spec (unverified local PDF; verify against Rev 1.3 datasheet)",
+        "confidence": "published_unverified_local_pdf",
+        "selected_for_production": false,
+        "assumed_params": [
+          "Vmax_v",
+          "Rms_derived",
+          "Mms_derived_check"
+        ],
+        "derived_mechanical_si": {
+          "Cms_mm_n": 0.9676,
+          "Mms_g": 6.121,
+          "Rms_kg_s": 0.6891,
+          "Qes_nominal": 0.62,
+          "Qes_from_bl_re_mms": 0.49
+        },
+        "volumes": {
+          "0.5L": {
+            "Vb_l": 0.5,
+            "alpha": 2.5,
+            "Fc_hz": 122.35,
+            "Qtc_nominal": 0.992,
+            "Qtc_circuit": 0.808,
+            "f_Le_hz": 1332.5,
+            "metrics_at_freqs": {
+              "60Hz": {
+                "spl_1m_1w_db": 68.19,
+                "spl_1m_max_db": 83.31,
+                "v_lim_peak_v": 15.31,
+                "group_delay_ms": 2.104,
+                "impedance_ohm": 4.66,
+                "limiting_regime": "excursion_xmax"
+              },
+              "80Hz": {
+                "spl_1m_1w_db": 72.95,
+                "spl_1m_max_db": 88.18,
+                "v_lim_peak_v": 15.5,
+                "group_delay_ms": 2.268,
+                "impedance_ohm": 6.23,
+                "limiting_regime": "rail_vmax"
+              },
+              "100Hz": {
+                "spl_1m_1w_db": 76.26,
+                "spl_1m_max_db": 91.49,
+                "v_lim_peak_v": 15.5,
+                "group_delay_ms": 2.304,
+                "impedance_ohm": 10.71,
+                "limiting_regime": "rail_vmax"
+              },
+              "150Hz": {
+                "spl_1m_1w_db": 80.26,
+                "spl_1m_max_db": 95.5,
+                "v_lim_peak_v": 15.5,
+                "group_delay_ms": 1.726,
+                "impedance_ohm": 10.91,
+                "limiting_regime": "rail_vmax"
+              },
+              "250Hz": {
+                "spl_1m_1w_db": 81.5,
+                "spl_1m_max_db": 96.73,
+                "v_lim_peak_v": 15.5,
+                "group_delay_ms": 0.671,
+                "impedance_ohm": 4.23,
+                "limiting_regime": "rail_vmax"
+              },
+              "500Hz": {
+                "spl_1m_1w_db": 81.0,
+                "spl_1m_max_db": 95.86,
+                "v_lim_peak_v": 14.84,
+                "group_delay_ms": 0.232,
+                "impedance_ohm": 3.65,
+                "limiting_regime": "thermal_pmax"
+              }
+            }
+          },
+          "0.8L": {
+            "Vb_l": 0.8,
+            "alpha": 1.5625,
+            "Fc_hz": 104.69,
+            "Qtc_nominal": 0.848,
+            "Qtc_circuit": 0.691,
+            "f_Le_hz": 1332.5,
+            "metrics_at_freqs": {
+              "60Hz": {
+                "spl_1m_1w_db": 70.1,
+                "spl_1m_max_db": 83.31,
+                "v_lim_peak_v": 12.29,
+                "group_delay_ms": 2.521,
+                "impedance_ohm": 5.73,
+                "limiting_regime": "excursion_xmax"
+              },
+              "80Hz": {
+                "spl_1m_1w_db": 74.22,
+                "spl_1m_max_db": 88.28,
+                "v_lim_peak_v": 13.54,
+                "group_delay_ms": 2.442,
+                "impedance_ohm": 9.7,
+                "limiting_regime": "excursion_xmax"
+              },
+              "100Hz": {
+                "spl_1m_1w_db": 76.85,
+                "spl_1m_max_db": 92.08,
+                "v_lim_peak_v": 15.5,
+                "group_delay_ms": 2.204,
+                "impedance_ohm": 25.85,
+                "limiting_regime": "rail_vmax"
+              },
+              "150Hz": {
+                "spl_1m_1w_db": 79.82,
+                "spl_1m_max_db": 95.06,
+                "v_lim_peak_v": 15.5,
+                "group_delay_ms": 1.409,
+                "impedance_ohm": 7.61,
+                "limiting_regime": "rail_vmax"
+              },
+              "250Hz": {
+                "spl_1m_1w_db": 81.03,
+                "spl_1m_max_db": 96.27,
+                "v_lim_peak_v": 15.5,
+                "group_delay_ms": 0.59,
+                "impedance_ohm": 4.12,
+                "limiting_regime": "rail_vmax"
+              },
+              "500Hz": {
+                "spl_1m_1w_db": 80.85,
+                "spl_1m_max_db": 95.71,
+                "v_lim_peak_v": 14.84,
+                "group_delay_ms": 0.226,
+                "impedance_ohm": 3.65,
+                "limiting_regime": "thermal_pmax"
+              }
+            }
+          },
+          "1.0L": {
+            "Vb_l": 1.0,
+            "alpha": 1.25,
+            "Fc_hz": 98.1,
+            "Qtc_nominal": 0.795,
+            "Qtc_circuit": 0.648,
+            "f_Le_hz": 1332.5,
+            "metrics_at_freqs": {
+              "60Hz": {
+                "spl_1m_1w_db": 70.72,
+                "spl_1m_max_db": 83.31,
+                "v_lim_peak_v": 11.43,
+                "group_delay_ms": 2.631,
+                "impedance_ohm": 6.47,
+                "limiting_regime": "excursion_xmax"
+              },
+              "80Hz": {
+                "spl_1m_1w_db": 74.55,
+                "spl_1m_max_db": 88.28,
+                "v_lim_peak_v": 13.04,
+                "group_delay_ms": 2.423,
+                "impedance_ohm": 12.59,
+                "limiting_regime": "excursion_xmax"
+              },
+              "100Hz": {
+                "spl_1m_1w_db": 76.92,
+                "spl_1m_max_db": 92.14,
+                "v_lim_peak_v": 15.48,
+                "group_delay_ms": 2.098,
+                "impedance_ohm": 30.22,
+                "limiting_regime": "excursion_xmax"
+              },
+              "150Hz": {
+                "spl_1m_1w_db": 79.63,
+                "spl_1m_max_db": 94.87,
+                "v_lim_peak_v": 15.5,
+                "group_delay_ms": 1.302,
+                "impedance_ohm": 6.98,
+                "limiting_regime": "rail_vmax"
+              },
+              "250Hz": {
+                "spl_1m_1w_db": 80.88,
+                "spl_1m_max_db": 96.12,
+                "v_lim_peak_v": 15.5,
+                "group_delay_ms": 0.565,
+                "impedance_ohm": 4.09,
+                "limiting_regime": "rail_vmax"
+              },
+              "500Hz": {
+                "spl_1m_1w_db": 80.81,
+                "spl_1m_max_db": 95.66,
+                "v_lim_peak_v": 14.84,
+                "group_delay_ms": 0.224,
+                "impedance_ohm": 3.65,
+                "limiting_regime": "thermal_pmax"
+              }
+            }
+          },
+          "1.1L": {
+            "Vb_l": 1.1,
+            "alpha": 1.1364,
+            "Fc_hz": 95.59,
+            "Qtc_nominal": 0.775,
+            "Qtc_circuit": 0.631,
+            "f_Le_hz": 1332.5,
+            "metrics_at_freqs": {
+              "60Hz": {
+                "spl_1m_1w_db": 70.94,
+                "spl_1m_max_db": 83.31,
+                "v_lim_peak_v": 11.15,
+                "group_delay_ms": 2.661,
+                "impedance_ohm": 6.84,
+                "limiting_regime": "excursion_xmax"
+              },
+              "80Hz": {
+                "spl_1m_1w_db": 74.65,
+                "spl_1m_max_db": 88.28,
+                "v_lim_peak_v": 12.9,
+                "group_delay_ms": 2.402,
+                "impedance_ohm": 14.18,
+                "limiting_regime": "excursion_xmax"
+              },
+              "100Hz": {
+                "spl_1m_1w_db": 76.93,
+                "spl_1m_max_db": 92.14,
+                "v_lim_peak_v": 15.46,
+                "group_delay_ms": 2.051,
+                "impedance_ohm": 28.33,
+                "limiting_regime": "excursion_xmax"
+              },
+              "150Hz": {
+                "spl_1m_1w_db": 79.56,
+                "spl_1m_max_db": 94.79,
+                "v_lim_peak_v": 15.5,
+                "group_delay_ms": 1.263,
+                "impedance_ohm": 6.79,
+                "limiting_regime": "rail_vmax"
+              },
+              "250Hz": {
+                "spl_1m_1w_db": 80.83,
+                "spl_1m_max_db": 96.06,
+                "v_lim_peak_v": 15.5,
+                "group_delay_ms": 0.557,
+                "impedance_ohm": 4.08,
+                "limiting_regime": "rail_vmax"
+              },
+              "500Hz": {
+                "spl_1m_1w_db": 80.79,
+                "spl_1m_max_db": 95.64,
+                "v_lim_peak_v": 14.84,
+                "group_delay_ms": 0.224,
+                "impedance_ohm": 3.65,
+                "limiting_regime": "thermal_pmax"
+              }
+            }
+          },
+          "1.5L": {
+            "Vb_l": 1.5,
+            "alpha": 0.8333,
+            "Fc_hz": 88.55,
+            "Qtc_nominal": 0.718,
+            "Qtc_circuit": 0.585,
+            "f_Le_hz": 1332.5,
+            "metrics_at_freqs": {
+              "60Hz": {
+                "spl_1m_1w_db": 71.49,
+                "spl_1m_max_db": 83.31,
+                "v_lim_peak_v": 10.47,
+                "group_delay_ms": 2.699,
+                "impedance_ohm": 8.27,
+                "limiting_regime": "excursion_xmax"
+              },
+              "80Hz": {
+                "spl_1m_1w_db": 74.86,
+                "spl_1m_max_db": 88.28,
+                "v_lim_peak_v": 12.59,
+                "group_delay_ms": 2.306,
+                "impedance_ohm": 20.95,
+                "limiting_regime": "excursion_xmax"
+              },
+              "100Hz": {
+                "spl_1m_1w_db": 76.91,
+                "spl_1m_max_db": 92.14,
+                "v_lim_peak_v": 15.49,
+                "group_delay_ms": 1.907,
+                "impedance_ohm": 20.3,
+                "limiting_regime": "excursion_xmax"
+              },
+              "150Hz": {
+                "spl_1m_1w_db": 79.35,
+                "spl_1m_max_db": 94.59,
+                "v_lim_peak_v": 15.5,
+                "group_delay_ms": 1.163,
+                "impedance_ohm": 6.34,
+                "limiting_regime": "rail_vmax"
+              },
+              "250Hz": {
+                "spl_1m_1w_db": 80.68,
+                "spl_1m_max_db": 95.91,
+                "v_lim_peak_v": 15.5,
+                "group_delay_ms": 0.535,
+                "impedance_ohm": 4.05,
+                "limiting_regime": "rail_vmax"
+              },
+              "500Hz": {
+                "spl_1m_1w_db": 80.74,
+                "spl_1m_max_db": 95.6,
+                "v_lim_peak_v": 14.84,
+                "group_delay_ms": 0.222,
+                "impedance_ohm": 3.65,
+                "limiting_regime": "thermal_pmax"
+              }
+            }
+          },
+          "2.0L": {
+            "Vb_l": 2.0,
+            "alpha": 0.625,
+            "Fc_hz": 83.37,
+            "Qtc_nominal": 0.676,
+            "Qtc_circuit": 0.55,
+            "f_Le_hz": 1332.5,
+            "metrics_at_freqs": {
+              "60Hz": {
+                "spl_1m_1w_db": 71.81,
+                "spl_1m_max_db": 83.31,
+                "v_lim_peak_v": 10.08,
+                "group_delay_ms": 2.678,
+                "impedance_ohm": 9.89,
+                "limiting_regime": "excursion_xmax"
+              },
+              "80Hz": {
+                "spl_1m_1w_db": 74.95,
+                "spl_1m_max_db": 88.28,
+                "v_lim_peak_v": 12.46,
+                "group_delay_ms": 2.207,
+                "impedance_ohm": 27.8,
+                "limiting_regime": "excursion_xmax"
+              },
+              "100Hz": {
+                "spl_1m_1w_db": 76.86,
+                "spl_1m_max_db": 92.1,
+                "v_lim_peak_v": 15.5,
+                "group_delay_ms": 1.793,
+                "impedance_ohm": 16.09,
+                "limiting_regime": "rail_vmax"
+              },
+              "150Hz": {
+                "spl_1m_1w_db": 79.21,
+                "spl_1m_max_db": 94.44,
+                "v_lim_peak_v": 15.5,
+                "group_delay_ms": 1.097,
+                "impedance_ohm": 6.08,
+                "limiting_regime": "rail_vmax"
+              },
+              "250Hz": {
+                "spl_1m_1w_db": 80.58,
+                "spl_1m_max_db": 95.81,
+                "v_lim_peak_v": 15.5,
+                "group_delay_ms": 0.52,
+                "impedance_ohm": 4.04,
+                "limiting_regime": "rail_vmax"
+              },
+              "500Hz": {
+                "spl_1m_1w_db": 80.71,
+                "spl_1m_max_db": 95.57,
+                "v_lim_peak_v": 14.84,
+                "group_delay_ms": 0.221,
+                "impedance_ohm": 3.65,
+                "limiting_regime": "thermal_pmax"
+              }
+            }
+          }
+        }
+      },
+      "tang_band_w3_1876s": {
+        "display_name": "Tang Band W3-1876S (3 in Mini Subwoofer)",
+        "provenance": "Published Tang Band W3-1876S nominal T/S spec (unverified local PDF; verify against Rev 1.3 datasheet)",
+        "confidence": "published_unverified_local_pdf",
+        "selected_for_production": false,
+        "assumed_params": [
+          "Vmax_v",
+          "Le_mh_typical",
+          "Rms_derived"
+        ],
+        "derived_mechanical_si": {
+          "Cms_mm_n": 0.9635,
+          "Mms_g": 8.691,
+          "Rms_kg_s": 0.9688,
+          "Qes_nominal": 0.61,
+          "Qes_from_bl_re_mms": 0.435
+        },
+        "volumes": {
+          "0.5L": {
+            "Vb_l": 0.5,
+            "alpha": 2.14,
+            "Fc_hz": 97.46,
+            "Qtc_nominal": 0.904,
+            "Qtc_circuit": 0.676,
+            "f_Le_hz": 599.2,
+            "metrics_at_freqs": {
+              "60Hz": {
+                "spl_1m_1w_db": 68.46,
+                "spl_1m_max_db": 81.98,
+                "v_lim_peak_v": 12.0,
+                "group_delay_ms": 2.629,
+                "impedance_ohm": 5.77,
+                "limiting_regime": "rail_vmax"
+              },
+              "80Hz": {
+                "spl_1m_1w_db": 72.41,
+                "spl_1m_max_db": 85.93,
+                "v_lim_peak_v": 12.0,
+                "group_delay_ms": 2.47,
+                "impedance_ohm": 11.21,
+                "limiting_regime": "rail_vmax"
+              },
+              "100Hz": {
+                "spl_1m_1w_db": 74.95,
+                "spl_1m_max_db": 88.47,
+                "v_lim_peak_v": 12.0,
+                "group_delay_ms": 2.224,
+                "impedance_ohm": 25.49,
+                "limiting_regime": "rail_vmax"
+              },
+              "150Hz": {
+                "spl_1m_1w_db": 77.98,
+                "spl_1m_max_db": 91.5,
+                "v_lim_peak_v": 12.0,
+                "group_delay_ms": 1.545,
+                "impedance_ohm": 5.63,
+                "limiting_regime": "rail_vmax"
+              },
+              "250Hz": {
+                "spl_1m_1w_db": 79.04,
+                "spl_1m_max_db": 91.11,
+                "v_lim_peak_v": 10.15,
+                "group_delay_ms": 0.764,
+                "impedance_ohm": 3.4,
+                "limiting_regime": "thermal_pmax"
+              },
+              "500Hz": {
+                "spl_1m_1w_db": 77.23,
+                "spl_1m_max_db": 90.23,
+                "v_lim_peak_v": 11.31,
+                "group_delay_ms": 0.283,
+                "impedance_ohm": 3.71,
+                "limiting_regime": "thermal_pmax"
+              }
+            }
+          },
+          "0.8L": {
+            "Vb_l": 0.8,
+            "alpha": 1.3375,
+            "Fc_hz": 84.09,
+            "Qtc_nominal": 0.78,
+            "Qtc_circuit": 0.583,
+            "f_Le_hz": 599.2,
+            "metrics_at_freqs": {
+              "60Hz": {
+                "spl_1m_1w_db": 69.58,
+                "spl_1m_max_db": 83.1,
+                "v_lim_peak_v": 12.0,
+                "group_delay_ms": 2.725,
+                "impedance_ohm": 8.34,
+                "limiting_regime": "rail_vmax"
+              },
+              "80Hz": {
+                "spl_1m_1w_db": 72.91,
+                "spl_1m_max_db": 86.43,
+                "v_lim_peak_v": 12.0,
+                "group_delay_ms": 2.335,
+                "impedance_ohm": 23.04,
+                "limiting_regime": "rail_vmax"
+              },
+              "100Hz": {
+                "spl_1m_1w_db": 75.0,
+                "spl_1m_max_db": 88.53,
+                "v_lim_peak_v": 12.0,
+                "group_delay_ms": 1.982,
+                "impedance_ohm": 13.87,
+                "limiting_regime": "rail_vmax"
+              },
+              "150Hz": {
+                "spl_1m_1w_db": 77.59,
+                "spl_1m_max_db": 91.11,
+                "v_lim_peak_v": 12.0,
+                "group_delay_ms": 1.342,
+                "impedance_ohm": 4.97,
+                "limiting_regime": "rail_vmax"
+              },
+              "250Hz": {
+                "spl_1m_1w_db": 78.72,
+                "spl_1m_max_db": 90.75,
+                "v_lim_peak_v": 10.1,
+                "group_delay_ms": 0.714,
+                "impedance_ohm": 3.37,
+                "limiting_regime": "thermal_pmax"
+              },
+              "500Hz": {
+                "spl_1m_1w_db": 77.13,
+                "spl_1m_max_db": 90.14,
+                "v_lim_peak_v": 11.32,
+                "group_delay_ms": 0.28,
+                "impedance_ohm": 3.71,
+                "limiting_regime": "thermal_pmax"
+              }
+            }
+          },
+          "1.0L": {
+            "Vb_l": 1.0,
+            "alpha": 1.07,
+            "Fc_hz": 79.13,
+            "Qtc_nominal": 0.734,
+            "Qtc_circuit": 0.549,
+            "f_Le_hz": 599.2,
+            "metrics_at_freqs": {
+              "60Hz": {
+                "spl_1m_1w_db": 69.89,
+                "spl_1m_max_db": 83.41,
+                "v_lim_peak_v": 12.0,
+                "group_delay_ms": 2.694,
+                "impedance_ohm": 10.17,
+                "limiting_regime": "rail_vmax"
+              },
+              "80Hz": {
+                "spl_1m_1w_db": 73.0,
+                "spl_1m_max_db": 86.52,
+                "v_lim_peak_v": 12.0,
+                "group_delay_ms": 2.241,
+                "impedance_ohm": 25.98,
+                "limiting_regime": "rail_vmax"
+              },
+              "100Hz": {
+                "spl_1m_1w_db": 74.96,
+                "spl_1m_max_db": 88.48,
+                "v_lim_peak_v": 12.0,
+                "group_delay_ms": 1.879,
+                "impedance_ohm": 11.46,
+                "limiting_regime": "rail_vmax"
+              },
+              "150Hz": {
+                "spl_1m_1w_db": 77.44,
+                "spl_1m_max_db": 90.96,
+                "v_lim_peak_v": 12.0,
+                "group_delay_ms": 1.277,
+                "impedance_ohm": 4.8,
+                "limiting_regime": "rail_vmax"
+              },
+              "250Hz": {
+                "spl_1m_1w_db": 78.62,
+                "spl_1m_max_db": 90.63,
+                "v_lim_peak_v": 10.09,
+                "group_delay_ms": 0.699,
+                "impedance_ohm": 3.36,
+                "limiting_regime": "thermal_pmax"
+              },
+              "500Hz": {
+                "spl_1m_1w_db": 77.1,
+                "spl_1m_max_db": 90.12,
+                "v_lim_peak_v": 11.32,
+                "group_delay_ms": 0.279,
+                "impedance_ohm": 3.72,
+                "limiting_regime": "thermal_pmax"
+              }
+            }
+          },
+          "1.1L": {
+            "Vb_l": 1.1,
+            "alpha": 0.9727,
+            "Fc_hz": 77.25,
+            "Qtc_nominal": 0.716,
+            "Qtc_circuit": 0.536,
+            "f_Le_hz": 599.2,
+            "metrics_at_freqs": {
+              "60Hz": {
+                "spl_1m_1w_db": 69.99,
+                "spl_1m_max_db": 83.51,
+                "v_lim_peak_v": 12.0,
+                "group_delay_ms": 2.672,
+                "impedance_ohm": 11.09,
+                "limiting_regime": "rail_vmax"
+              },
+              "80Hz": {
+                "spl_1m_1w_db": 73.02,
+                "spl_1m_max_db": 86.54,
+                "v_lim_peak_v": 12.0,
+                "group_delay_ms": 2.201,
+                "impedance_ohm": 25.23,
+                "limiting_regime": "rail_vmax"
+              },
+              "100Hz": {
+                "spl_1m_1w_db": 74.94,
+                "spl_1m_max_db": 88.46,
+                "v_lim_peak_v": 12.0,
+                "group_delay_ms": 1.839,
+                "impedance_ohm": 10.77,
+                "limiting_regime": "rail_vmax"
+              },
+              "150Hz": {
+                "spl_1m_1w_db": 77.39,
+                "spl_1m_max_db": 90.91,
+                "v_lim_peak_v": 12.0,
+                "group_delay_ms": 1.254,
+                "impedance_ohm": 4.74,
+                "limiting_regime": "rail_vmax"
+              },
+              "250Hz": {
+                "spl_1m_1w_db": 78.58,
+                "spl_1m_max_db": 90.59,
+                "v_lim_peak_v": 10.08,
+                "group_delay_ms": 0.693,
+                "impedance_ohm": 3.36,
+                "limiting_regime": "thermal_pmax"
+              },
+              "500Hz": {
+                "spl_1m_1w_db": 77.09,
+                "spl_1m_max_db": 90.11,
+                "v_lim_peak_v": 11.32,
+                "group_delay_ms": 0.279,
+                "impedance_ohm": 3.72,
+                "limiting_regime": "thermal_pmax"
+              }
+            }
+          },
+          "1.5L": {
+            "Vb_l": 1.5,
+            "alpha": 0.7133,
+            "Fc_hz": 71.99,
+            "Qtc_nominal": 0.668,
+            "Qtc_circuit": 0.499,
+            "f_Le_hz": 599.2,
+            "metrics_at_freqs": {
+              "60Hz": {
+                "spl_1m_1w_db": 70.22,
+                "spl_1m_max_db": 83.74,
+                "v_lim_peak_v": 12.0,
+                "group_delay_ms": 2.582,
+                "impedance_ohm": 14.65,
+                "limiting_regime": "rail_vmax"
+              },
+              "80Hz": {
+                "spl_1m_1w_db": 73.05,
+                "spl_1m_max_db": 86.57,
+                "v_lim_peak_v": 12.0,
+                "group_delay_ms": 2.08,
+                "impedance_ohm": 20.24,
+                "limiting_regime": "rail_vmax"
+              },
+              "100Hz": {
+                "spl_1m_1w_db": 74.86,
+                "spl_1m_max_db": 88.39,
+                "v_lim_peak_v": 12.0,
+                "group_delay_ms": 1.729,
+                "impedance_ohm": 9.28,
+                "limiting_regime": "rail_vmax"
+              },
+              "150Hz": {
+                "spl_1m_1w_db": 77.24,
+                "spl_1m_max_db": 90.76,
+                "v_lim_peak_v": 12.0,
+                "group_delay_ms": 1.193,
+                "impedance_ohm": 4.61,
+                "limiting_regime": "rail_vmax"
+              },
+              "250Hz": {
+                "spl_1m_1w_db": 78.48,
+                "spl_1m_max_db": 90.48,
+                "v_lim_peak_v": 10.07,
+                "group_delay_ms": 0.679,
+                "impedance_ohm": 3.36,
+                "limiting_regime": "thermal_pmax"
+              },
+              "500Hz": {
+                "spl_1m_1w_db": 77.06,
+                "spl_1m_max_db": 90.08,
+                "v_lim_peak_v": 11.33,
+                "group_delay_ms": 0.278,
+                "impedance_ohm": 3.72,
+                "limiting_regime": "thermal_pmax"
+              }
+            }
+          },
+          "2.0L": {
+            "Vb_l": 2.0,
+            "alpha": 0.535,
+            "Fc_hz": 68.14,
+            "Qtc_nominal": 0.632,
+            "Qtc_circuit": 0.473,
+            "f_Le_hz": 599.2,
+            "metrics_at_freqs": {
+              "60Hz": {
+                "spl_1m_1w_db": 70.35,
+                "spl_1m_max_db": 83.87,
+                "v_lim_peak_v": 12.0,
+                "group_delay_ms": 2.494,
+                "impedance_ohm": 18.47,
+                "limiting_regime": "rail_vmax"
+              },
+              "80Hz": {
+                "spl_1m_1w_db": 73.05,
+                "spl_1m_max_db": 86.57,
+                "v_lim_peak_v": 12.0,
+                "group_delay_ms": 1.986,
+                "impedance_ohm": 16.74,
+                "limiting_regime": "rail_vmax"
+              },
+              "100Hz": {
+                "spl_1m_1w_db": 74.8,
+                "spl_1m_max_db": 88.32,
+                "v_lim_peak_v": 12.0,
+                "group_delay_ms": 1.65,
+                "impedance_ohm": 8.48,
+                "limiting_regime": "rail_vmax"
+              },
+              "150Hz": {
+                "spl_1m_1w_db": 77.14,
+                "spl_1m_max_db": 90.66,
+                "v_lim_peak_v": 12.0,
+                "group_delay_ms": 1.153,
+                "impedance_ohm": 4.52,
+                "limiting_regime": "rail_vmax"
+              },
+              "250Hz": {
+                "spl_1m_1w_db": 78.41,
+                "spl_1m_max_db": 90.4,
+                "v_lim_peak_v": 10.06,
+                "group_delay_ms": 0.669,
+                "impedance_ohm": 3.35,
+                "limiting_regime": "thermal_pmax"
+              },
+              "500Hz": {
+                "spl_1m_1w_db": 77.04,
+                "spl_1m_max_db": 90.06,
+                "v_lim_peak_v": 11.33,
+                "group_delay_ms": 0.277,
+                "impedance_ohm": 3.72,
+                "limiting_regime": "thermal_pmax"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
