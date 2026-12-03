@@ -1,0 +1,220 @@
+{
+  "overall": "NO-GO",
+  "mandatory_summary": {
+    "total": 8,
+    "pass": 5,
+    "fail": 3,
+    "not_verified": 0,
+    "invalid": 0
+  },
+  "advisory_summary": {
+    "total": 6,
+    "pass": 1,
+    "fail": 1,
+    "not_verified": 4,
+    "invalid": 0
+  },
+  "gates": [
+    {
+      "gate_id": "B0_PARSEVAL_SI_UNIT_AUDIT",
+      "description": "B0: SI chain & time-vs-freq Parseval audit (<1e-10 relative error)",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "results/v4.1/phase_b/unit_power_audit.json::parseval_si_verification",
+      "notes": ""
+    },
+    {
+      "gate_id": "B0_PREFIX_INVARIANCE_CAUSALITY",
+      "description": "B0: Causal FIR & Thiran Fractional Delay Prefix Invariance (zero future leakage)",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "runtime_prefix_invariance_check + tests/unit/test_phase_b_m3_m4.py",
+      "notes": ""
+    },
+    {
+      "gate_id": "B1_MULTIPATH_L1_L2_ALIGNMENT",
+      "description": "B1: Multi-Path L1 Modal vs L2 ISM Mean Log-Mag Correlation (4 paths, R03)",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 0.8486,
+      "threshold": ">= 0.7 Pearson r",
+      "evidence_ref": "results/v4.1/phase_b/unit_power_audit.json::multipath_complex_and_rir_audit",
+      "notes": ""
+    },
+    {
+      "gate_id": "B2_CAUSAL_6B_FINALTEST_GLOBAL_DL",
+      "description": "B2 [6B Boundary | dayton_nd91_4 | FINAL_TEST T01-T04 | Traffic | SNR40+FB]: Global 80-250 Hz ΔL",
+      "mandatory": true,
+      "status": "FAIL",
+      "measured_value": -10.149,
+      "threshold": ">= 3.0 dB",
+      "evidence_ref": "results/v4.1/phase_b/causal_limits.json::split_summary_traffic.boundary_array_6bars.final_test",
+      "notes": ""
+    },
+    {
+      "gate_id": "B2_CAUSAL_6B_FINALTEST_COV3",
+      "description": "B2 [6B Boundary | FINAL_TEST T01-T04]: Spatial Coverage >= 3 dB",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 73.0,
+      "threshold": ">= 60.0 %",
+      "evidence_ref": "results/v4.1/phase_b/causal_limits.json::split_summary_traffic.boundary_array_6bars.final_test",
+      "notes": ""
+    },
+    {
+      "gate_id": "B2_CAUSAL_6B_FINALTEST_COV6",
+      "description": "B2 [6B Boundary | FINAL_TEST T01-T04]: Spatial Coverage >= 6 dB",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 45.0,
+      "threshold": ">= 20.0 %",
+      "evidence_ref": "results/v4.1/phase_b/causal_limits.json::split_summary_traffic.boundary_array_6bars.final_test",
+      "notes": ""
+    },
+    {
+      "gate_id": "B2_CAUSAL_6B_FINALTEST_P05_AMP",
+      "description": "B2 [6B Boundary | FINAL_TEST T01-T04]: Worst-5% Tail Amplification (P05)",
+      "mandatory": true,
+      "status": "FAIL",
+      "measured_value": 15.999,
+      "threshold": "<= 1.0 dB",
+      "evidence_ref": "results/v4.1/phase_b/causal_limits.json::split_summary_traffic.boundary_array_6bars.final_test",
+      "notes": ""
+    },
+    {
+      "gate_id": "B3_ORACLE_RETENTION_6B_FINALTEST",
+      "description": "B3 [6B Boundary | FINAL_TEST T01-T04]: Oracle Retention Ratio eta (%)",
+      "mandatory": false,
+      "status": "FAIL",
+      "measured_value": -20069042.93,
+      "threshold": ">= 60.0 %",
+      "evidence_ref": "results/v4.1/phase_b/causal_limits.json::split_summary_traffic.boundary_array_6bars.final_test",
+      "notes": "Screening metric complementing B2; never replaces absolute attenuation gates."
+    },
+    {
+      "gate_id": "B4_ROBUSTNESS_NO_DIVERGENCE_6B",
+      "description": "B4 [6B Boundary | R03 Stress]: Worst Global ΔL across Mismatch, Bar-0 Dropout & High Feedback",
+      "mandatory": true,
+      "status": "FAIL",
+      "measured_value": -53.305,
+      "threshold": ">= -3.0 dB",
+      "evidence_ref": "results/v4.1/phase_b/causal_limits.json::stress_tests_r03.boundary_array_6bars",
+      "notes": "Preliminary Phase B stability gate; full M6 Monte Carlo robustness still NOT VERIFIED."
+    },
+    {
+      "gate_id": "B5_SEPARATE_4BAR_FINALTEST_GLOBAL_DL",
+      "description": "B5 [SEPARATE 4B GATE | boundary_array_4bars selected on DEV | FINAL_TEST T01-T04]: Global 80-250 Hz ΔL",
+      "mandatory": false,
+      "status": "PASS",
+      "measured_value": 4.568,
+      "threshold": ">= 3.0 dB",
+      "evidence_ref": "results/v4.1/phase_b/causal_limits.json::split_summary_traffic.boundary_array_4bars.final_test",
+      "notes": "Reported independently of 6B/8B per B5 rule."
+    },
+    {
+      "gate_id": "FUTURE_M5_ADAPTIVE_GLOBAL_CONTROLLER",
+      "description": "M5 Adaptive Global MIMO / Partitioned-FFT FxLMS (Tier C)",
+      "mandatory": false,
+      "status": "NOT VERIFIED",
+      "measured_value": null,
+      "threshold": "PASS",
+      "evidence_ref": "not_executed_in_phase_b",
+      "notes": ""
+    },
+    {
+      "gate_id": "FUTURE_M6_FULL_ROBUSTNESS_MONTECARLO",
+      "description": "M6 Full Robustness & 100-Room Monte Carlo",
+      "mandatory": false,
+      "status": "NOT VERIFIED",
+      "measured_value": null,
+      "threshold": "PASS",
+      "evidence_ref": "not_executed_in_phase_b",
+      "notes": ""
+    },
+    {
+      "gate_id": "FUTURE_M7_FIVE_MODES_INTEGRATION",
+      "description": "M7 Privacy / Transparency / Adaptive / Immersive Modes",
+      "mandatory": false,
+      "status": "NOT VERIFIED",
+      "measured_value": null,
+      "threshold": "PASS",
+      "evidence_ref": "not_executed_in_phase_b",
+      "notes": ""
+    },
+    {
+      "gate_id": "FUTURE_M8_HARDWARE_WORKLOAD_BENCH",
+      "description": "M8 DSP MAC/s Workload Profiling & Supervised Bench Measurements",
+      "mandatory": false,
+      "status": "NOT VERIFIED",
+      "measured_value": null,
+      "threshold": "PASS",
+      "evidence_ref": "not_executed_in_phase_b",
+      "notes": ""
+    }
+  ],
+  "schema_version": "4.1.1",
+  "phase": "Phase B (RT-01..04 + M3 + M4)",
+  "pcb_hardware_signoff": "NO-GO (Requires M5-M8 Adaptive, Robustness, Five Modes & Bench Validation)",
+  "separate_4bar_status": "PASS",
+  "provenance": {
+    "timestamp_utc": "2026-12-03T12:24:15.092861+00:00",
+    "git_sha": "3d5c0c61aac4ca7a17b0df80561e4a11ff3207eb",
+    "git_branch": "research/acoustic-v41",
+    "git_dirty": true,
+    "random_seed": 20261202,
+    "python_version": "3.10.0",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "package_versions": {
+      "numpy": "1.26.4",
+      "scipy": "1.15.3",
+      "matplotlib": "3.10.5",
+      "pyroomacoustics": "0.10.1",
+      "soundfile": "0.13.1",
+      "numba": "0.60.0",
+      "PyYAML": "6.0.3",
+      "pytest": "8.4.2"
+    },
+    "config_sha256": {
+      "configs/rooms/benchmark_10_rooms.yaml": "bb79d784e2c1d08afcaa72daea8e3cd8e9c9568527ac268d031144ab960ec580",
+      "configs/rooms/phase_b_rooms.yaml": "54d61208e4f3dd3c64db402200cdacc592cce642c104523f0faf0e4ec78c7674",
+      "configs/speakers/drivers.yaml": "8f545b42b91ce0686e7bee4e9adddd40675dcbf904be30ebecb88d3d85492f4f",
+      "configs/benchmarks/phase_b_gates.yaml": "f6b0b63618db0f2770e6baba03640686ecb3555658c0734d0cbce030876f93ce"
+    },
+    "dataset_sha256": {
+      "data/input/traffic_urban_noise_48k.wav": "c8097b7a6fc496fe60c5769179b2ad7979a6227d9d7800b28ea801c69b91a969",
+      "data/input/karaoke_neighbor_48k.wav": "b1daba88305f1da11fd88a80e03688f85180c6d2717d38da06f1d4108261d4d7",
+      "data/input/construction_site_48k.wav": "3d0a34263837a9484d94b0657fda39b0a8ed5f786bcc511788e27ae83c905ad7",
+      "data/input/nature_rain_stream_48k.wav": "04d4e850e9666c3bb55bb2b37abfb77b4f8cdb819cc471cb27cc133bbea5cfab"
+    },
+    "eval_window": {
+      "phase": "Phase B (RT-01..04 + M3 + M4)",
+      "quick_mode": false,
+      "splits": {
+        "dev": [
+          "R01",
+          "R02",
+          "R03",
+          "R04",
+          "R05",
+          "R06"
+        ],
+        "val": [
+          "R07",
+          "R08",
+          "R09",
+          "R10"
+        ],
+        "final_test": [
+          "T01",
+          "T02",
+          "T03",
+          "T04"
+        ]
+      }
+    }
+  }
+}
