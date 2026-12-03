@@ -1,0 +1,191 @@
+{
+  "schema_version": "4.1.1",
+  "milestone": "M3_observability_analysis",
+  "room_id": "R03",
+  "records": {
+    "R1_main_entry": {
+      "aperture_az25_coh": {
+        "scenario": "aperture_az25_coh",
+        "n_refs": 1,
+        "ref_snr_db": 40.0,
+        "mean_multiple_coherence": 0.9992,
+        "min_multiple_coherence": 0.9954,
+        "coherence_upper_bound_db": 31.2,
+        "min_ref_to_bar_lead_ms": 2.488,
+        "median_ref_to_bar_lead_ms": 2.921,
+        "acoustic_feedback_vs_room_db": 3.87
+      },
+      "aperture_az60_coh": {
+        "scenario": "aperture_az60_coh",
+        "n_refs": 1,
+        "ref_snr_db": 40.0,
+        "mean_multiple_coherence": 0.9994,
+        "min_multiple_coherence": 0.9963,
+        "coherence_upper_bound_db": 32.45,
+        "min_ref_to_bar_lead_ms": 2.488,
+        "median_ref_to_bar_lead_ms": 2.921,
+        "acoustic_feedback_vs_room_db": 3.87
+      },
+      "aperture_diffuse_incoh": {
+        "scenario": "aperture_diffuse_incoh",
+        "n_refs": 1,
+        "ref_snr_db": 40.0,
+        "mean_multiple_coherence": 0.6141,
+        "min_multiple_coherence": 0.3087,
+        "coherence_upper_bound_db": 4.14,
+        "min_ref_to_bar_lead_ms": 2.488,
+        "median_ref_to_bar_lead_ms": 2.921,
+        "acoustic_feedback_vs_room_db": 3.87
+      },
+      "dual_entry_door_window": {
+        "scenario": "dual_entry_door_window",
+        "n_refs": 1,
+        "ref_snr_db": 40.0,
+        "mean_multiple_coherence": 0.6479,
+        "min_multiple_coherence": 0.2757,
+        "coherence_upper_bound_db": 4.53,
+        "min_ref_to_bar_lead_ms": 2.488,
+        "median_ref_to_bar_lead_ms": 2.921,
+        "acoustic_feedback_vs_room_db": 3.87
+      },
+      "flanking_uncorrelated_15pct": {
+        "scenario": "flanking_uncorrelated_15pct",
+        "n_refs": 1,
+        "ref_snr_db": 40.0,
+        "mean_multiple_coherence": 0.7557,
+        "min_multiple_coherence": 0.4252,
+        "coherence_upper_bound_db": 6.12,
+        "min_ref_to_bar_lead_ms": 2.488,
+        "median_ref_to_bar_lead_ms": 2.921,
+        "acoustic_feedback_vs_room_db": 3.87
+      }
+    },
+    "R2_main_entry": {
+      "aperture_az25_coh": {
+        "scenario": "aperture_az25_coh",
+        "n_refs": 2,
+        "ref_snr_db": 40.0,
+        "mean_multiple_coherence": 0.9998,
+        "min_multiple_coherence": 0.9988,
+        "coherence_upper_bound_db": 37.39,
+        "min_ref_to_bar_lead_ms": 1.803,
+        "median_ref_to_bar_lead_ms": 2.497,
+        "acoustic_feedback_vs_room_db": 3.41
+      },
+      "aperture_az60_coh": {
+        "scenario": "aperture_az60_coh",
+        "n_refs": 2,
+        "ref_snr_db": 40.0,
+        "mean_multiple_coherence": 0.9998,
+        "min_multiple_coherence": 0.9986,
+        "coherence_upper_bound_db": 37.31,
+        "min_ref_to_bar_lead_ms": 1.803,
+        "median_ref_to_bar_lead_ms": 2.497,
+        "acoustic_feedback_vs_room_db": 3.41
+      },
+      "aperture_diffuse_incoh": {
+        "scenario": "aperture_diffuse_incoh",
+        "n_refs": 2,
+        "ref_snr_db": 40.0,
+        "mean_multiple_coherence": 0.7813,
+        "min_multiple_coherence": 0.5999,
+        "coherence_upper_bound_db": 6.6,
+        "min_ref_to_bar_lead_ms": 1.803,
+        "median_ref_to_bar_lead_ms": 2.497,
+        "acoustic_feedback_vs_room_db": 3.41
+      },
+      "dual_entry_door_window": {
+        "scenario": "dual_entry_door_window",
+        "n_refs": 2,
+        "ref_snr_db": 40.0,
+        "mean_multiple_coherence": 0.9981,
+        "min_multiple_coherence": 0.9667,
+        "coherence_upper_bound_db": 27.1,
+        "min_ref_to_bar_lead_ms": 1.803,
+        "median_ref_to_bar_lead_ms": 2.497,
+        "acoustic_feedback_vs_room_db": 3.41
+      },
+      "flanking_uncorrelated_15pct": {
+        "scenario": "flanking_uncorrelated_15pct",
+        "n_refs": 2,
+        "ref_snr_db": 40.0,
+        "mean_multiple_coherence": 0.756,
+        "min_multiple_coherence": 0.4257,
+        "coherence_upper_bound_db": 6.13,
+        "min_ref_to_bar_lead_ms": 1.803,
+        "median_ref_to_bar_lead_ms": 2.497,
+        "acoustic_feedback_vs_room_db": 3.41
+      }
+    },
+    "R4_main_entry": {
+      "aperture_az25_coh": {
+        "scenario": "aperture_az25_coh",
+        "n_refs": 4,
+        "ref_snr_db": 40.0,
+        "mean_multiple_coherence": 0.9999,
+        "min_multiple_coherence": 0.9994,
+        "coherence_upper_bound_db": 40.16,
+        "min_ref_to_bar_lead_ms": 1.22,
+        "median_ref_to_bar_lead_ms": 1.9,
+        "acoustic_feedback_vs_room_db": 3.52
+      },
+      "aperture_az60_coh": {
+        "scenario": "aperture_az60_coh",
+        "n_refs": 4,
+        "ref_snr_db": 40.0,
+        "mean_multiple_coherence": 0.9999,
+        "min_multiple_coherence": 0.9996,
+        "coherence_upper_bound_db": 40.66,
+        "min_ref_to_bar_lead_ms": 1.22,
+        "median_ref_to_bar_lead_ms": 1.9,
+        "acoustic_feedback_vs_room_db": 3.52
+      },
+      "aperture_diffuse_incoh": {
+        "scenario": "aperture_diffuse_incoh",
+        "n_refs": 4,
+        "ref_snr_db": 40.0,
+        "mean_multiple_coherence": 0.9981,
+        "min_multiple_coherence": 0.9637,
+        "coherence_upper_bound_db": 27.12,
+        "min_ref_to_bar_lead_ms": 1.22,
+        "median_ref_to_bar_lead_ms": 1.9,
+        "acoustic_feedback_vs_room_db": 3.52
+      },
+      "dual_entry_door_window": {
+        "scenario": "dual_entry_door_window",
+        "n_refs": 4,
+        "ref_snr_db": 40.0,
+        "mean_multiple_coherence": 0.9998,
+        "min_multiple_coherence": 0.9989,
+        "coherence_upper_bound_db": 36.62,
+        "min_ref_to_bar_lead_ms": 1.22,
+        "median_ref_to_bar_lead_ms": 1.9,
+        "acoustic_feedback_vs_room_db": 3.52
+      },
+      "flanking_uncorrelated_15pct": {
+        "scenario": "flanking_uncorrelated_15pct",
+        "n_refs": 4,
+        "ref_snr_db": 40.0,
+        "mean_multiple_coherence": 0.7561,
+        "min_multiple_coherence": 0.4256,
+        "coherence_upper_bound_db": 6.13,
+        "min_ref_to_bar_lead_ms": 1.22,
+        "median_ref_to_bar_lead_ms": 1.9,
+        "acoustic_feedback_vs_room_db": 3.52
+      }
+    },
+    "R2_door_plus_side_window": {
+      "dual_entry_door_window": {
+        "scenario": "dual_entry_door_window",
+        "n_refs": 2,
+        "ref_snr_db": 40.0,
+        "mean_multiple_coherence": 0.9964,
+        "min_multiple_coherence": 0.9201,
+        "coherence_upper_bound_db": 24.44,
+        "min_ref_to_bar_lead_ms": 1.383,
+        "median_ref_to_bar_lead_ms": 5.718,
+        "acoustic_feedback_vs_room_db": 3.08
+      }
+    }
+  }
+}

@@ -1,0 +1,50 @@
+# AAS-Bar Acoustic Research V4.1 — Phase B Room Suite with Strict DEV / VAL / FINAL_TEST Split
+# Addresses Red-Team RT-03: R01-R06 (DEV for tuning), R07-R10 (VAL for Pareto check),
+# and T01-T04 (4 brand-new unseen rooms for read-only FINAL_TEST evaluation).
+
+metadata:
+  schema_version: "4.1.1"
+  status: "benchmark_assumption_strict_split"
+  phase_a_frozen_commit: "3d5c0c6"
+  speed_of_sound_m_s: 343.0
+  air_density_kg_m3: 1.204
+  p_ref_pa: 2.0e-5
+
+splits:
+  dev: ["R01", "R02", "R03", "R04", "R05", "R06"]
+  val: ["R07", "R08", "R09", "R10"]
+  final_test: ["T01", "T02", "T03", "T04"]
+
+final_test_rooms:
+  T01:
+    name: "Studio Apartment"
+    label_vi: "Căn hộ studio (Final Test)"
+    dimensions_m: [4.8, 3.6, 2.75]
+    rt60_s: 0.48
+    split: "final_test"
+    held_out: true
+    primary_aperture_rel: [0.02, 0.42, 0.50]
+  T02:
+    name: "Corner Bedroom"
+    label_vi: "Phòng ngủ góc (Final Test)"
+    dimensions_m: [3.8, 3.4, 2.8]
+    rt60_s: 0.42
+    split: "final_test"
+    held_out: true
+    primary_aperture_rel: [0.02, 0.58, 0.50]
+  T03:
+    name: "Open Dining-Living"
+    label_vi: "Phòng khách bếp mở (Final Test)"
+    dimensions_m: [6.4, 4.3, 2.95]
+    rt60_s: 0.58
+    split: "final_test"
+    held_out: true
+    primary_aperture_rel: [0.02, 0.50, 0.50]
+  T04:
+    name: "High-Ceiling Loft"
+    label_vi: "Phòng trần cao (Final Test)"
+    dimensions_m: [5.5, 4.2, 3.4]
+    rt60_s: 0.62
+    split: "final_test"
+    held_out: true
+    primary_aperture_rel: [0.02, 0.46, 0.45]

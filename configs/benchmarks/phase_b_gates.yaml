@@ -1,0 +1,53 @@
+# AAS-Bar Acoustic Research V4.1 — Phase B (M3 + M4) Benchmark & Gate Configuration
+# All thresholds are internal R&D screening proposals (Phase B Spec Section 06),
+# NOT commercial commitments or WHO/IEC certifications.
+
+metadata:
+  schema_version: "4.1.1"
+  status: "rd_proposal_not_certification"
+  phase_a_frozen_commit: "3d5c0c6"
+  random_seed: 20261202
+
+frequency_bands_hz:
+  modal: [80.0, 250.0]
+  boundary: [250.0, 630.0]
+  broadband: [50.0, 1500.0]
+
+m3_oracle_grid:
+  f_min_hz: 80.0
+  f_max_hz: 250.0
+  df_hz: 4.0
+  modal_solver_max_freq_hz: 450.0
+
+m4_causal_controller:
+  fs_sim_hz: 4000                # Clean multirate control-band rate (Nyquist 2000 Hz >> 250 Hz modal band)
+  fs_audio_hz: 48000             # Source audio rate before anti-alias decimation
+  ism_max_order: 8               # Reverberant ISM order for fair Tier-A vs Tier-B time-domain comparison
+  rir_len_s: 0.16                # 160 ms RIR (640 taps @ 4 kHz = 7680 taps @ 48 kHz -> >99% energy kept!)
+  train_duration_s: 5.0          # Strictly disjoint development training segment
+  eval_duration_s: 4.0           # Strictly disjoint future held-out evaluation segment
+  fir_lengths_taps: [32, 64, 128]
+  default_fir_taps: 64           # 16 ms causal FIR @ 4 kHz
+  reg_lambda_grid: [1.0e-5, 1.0e-4, 1.0e-3, 1.0e-2, 1.0e-1]
+  latencies_us: [12.0, 100.0, 500.0, 1000.0, 2000.0, 5000.0, 10000.0]
+  default_latency_us: 100.0      # Realistic fast DSP loop parameter (NOT claimed measured ADAU1777 latency)
+  adc_dac_antialias_us: 250.0    # Explicit hardware + multirate anti-alias budget added to total latency ledger
+  ref_sensor_snr_db: 40.0        # Realistic reference microphone SNR
+  acoustic_feedback_residual_gain: 0.05  # Residual speaker->ref feedback after 26 dB neutralization
+  n_eval_grid_xy: [10, 10]
+  eval_heights_m: [0.90, 1.20, 1.55]     # 300 evaluation points across 3 heights
+  n_ctrl_grid_xy: [5, 4]
+  ctrl_heights_m: [1.05, 1.45]           # 40 disjoint control points (5x overdetermined for B<=8)
+
+rt01_spl_stress_levels_db: [75.0, 85.0, 95.0, 100.0, 105.0]
+
+phase_b_gates:
+  B2_causal_performance:
+    global_modal_80_250_min_db: 3.0
+    coverage_ge_3db_min_pct: 60.0
+    coverage_ge_6db_min_pct: 20.0
+    p05_amp_max_db: 1.0
+  B3_oracle_retention:
+    eta_screening_target_pct: 60.0
+  B4_robustness:
+    max_allowed_divergence_db: -3.0      # Global ΔL must not diverge worse than -3 dB under stress

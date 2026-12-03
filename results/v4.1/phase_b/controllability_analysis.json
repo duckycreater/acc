@@ -1,0 +1,435 @@
+{
+  "schema_version": "4.1.1",
+  "milestone": "M3_controllability_analysis",
+  "room_id": "R03",
+  "records": {
+    "distributed_wall_4bars": {
+      "topology": "distributed_wall",
+      "n_bars": 4,
+      "controllability": {
+        "singular_values_mean": [
+          0.199412,
+          0.127563,
+          0.085952,
+          0.05737
+        ],
+        "effective_rank_1e2_mean": 4.0,
+        "effective_rank_1e2_min": 4,
+        "entropy_effective_rank_mean": 3.53,
+        "condition_number_median": 3.77,
+        "condition_number_p90": 6.72,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.4926,
+        "orthogonal_residual_upper_bound_db": 3.07
+      },
+      "global_dl_db": 5.292,
+      "total_power_w": 0.0475
+    },
+    "distributed_wall_6bars": {
+      "topology": "distributed_wall",
+      "n_bars": 6,
+      "controllability": {
+        "singular_values_mean": [
+          0.232623,
+          0.149479,
+          0.100898,
+          0.077055,
+          0.061686,
+          0.047164
+        ],
+        "effective_rank_1e2_mean": 6.0,
+        "effective_rank_1e2_min": 6,
+        "entropy_effective_rank_mean": 5.062,
+        "condition_number_median": 5.09,
+        "condition_number_p90": 9.47,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.3973,
+        "orthogonal_residual_upper_bound_db": 4.01
+      },
+      "global_dl_db": 6.634,
+      "total_power_w": 0.0715
+    },
+    "distributed_wall_8bars": {
+      "topology": "distributed_wall",
+      "n_bars": 8,
+      "controllability": {
+        "singular_values_mean": [
+          0.255351,
+          0.165869,
+          0.115753,
+          0.088144,
+          0.072712,
+          0.058078,
+          0.047524,
+          0.039067
+        ],
+        "effective_rank_1e2_mean": 8.0,
+        "effective_rank_1e2_min": 8,
+        "entropy_effective_rank_mean": 6.47,
+        "condition_number_median": 6.35,
+        "condition_number_p90": 11.94,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.3635,
+        "orthogonal_residual_upper_bound_db": 4.4
+      },
+      "global_dl_db": 7.037,
+      "total_power_w": 0.0688
+    },
+    "boundary_array_2bars": {
+      "topology": "boundary_array",
+      "n_bars": 2,
+      "controllability": {
+        "singular_values_mean": [
+          0.107511,
+          0.064168
+        ],
+        "effective_rank_1e2_mean": 2.0,
+        "effective_rank_1e2_min": 2,
+        "entropy_effective_rank_mean": 1.915,
+        "condition_number_median": 1.58,
+        "condition_number_p90": 2.95,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.4449,
+        "orthogonal_residual_upper_bound_db": 3.52
+      },
+      "global_dl_db": 5.688,
+      "total_power_w": 0.0769
+    },
+    "boundary_array_4bars": {
+      "topology": "boundary_array",
+      "n_bars": 4,
+      "controllability": {
+        "singular_values_mean": [
+          0.166271,
+          0.102532,
+          0.07437,
+          0.0517
+        ],
+        "effective_rank_1e2_mean": 4.0,
+        "effective_rank_1e2_min": 4,
+        "entropy_effective_rank_mean": 3.585,
+        "condition_number_median": 3.29,
+        "condition_number_p90": 5.12,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.3434,
+        "orthogonal_residual_upper_bound_db": 4.64
+      },
+      "global_dl_db": 7.159,
+      "total_power_w": 0.0915
+    },
+    "boundary_array_6bars": {
+      "topology": "boundary_array",
+      "n_bars": 6,
+      "controllability": {
+        "singular_values_mean": [
+          0.185413,
+          0.122427,
+          0.085763,
+          0.065593,
+          0.041021,
+          0.027148
+        ],
+        "effective_rank_1e2_mean": 6.0,
+        "effective_rank_1e2_min": 6,
+        "entropy_effective_rank_mean": 4.872,
+        "condition_number_median": 7.04,
+        "condition_number_p90": 16.54,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.1883,
+        "orthogonal_residual_upper_bound_db": 7.25
+      },
+      "global_dl_db": 10.716,
+      "total_power_w": 0.102
+    },
+    "boundary_array_8bars": {
+      "topology": "boundary_array",
+      "n_bars": 8,
+      "controllability": {
+        "singular_values_mean": [
+          0.198473,
+          0.134447,
+          0.099983,
+          0.0793,
+          0.059198,
+          0.04419,
+          0.031894,
+          0.022831
+        ],
+        "effective_rank_1e2_mean": 8.0,
+        "effective_rank_1e2_min": 8,
+        "entropy_effective_rank_mean": 6.334,
+        "condition_number_median": 8.65,
+        "condition_number_p90": 29.74,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.1629,
+        "orthogonal_residual_upper_bound_db": 7.88
+      },
+      "global_dl_db": 11.806,
+      "total_power_w": 0.1241
+    },
+    "hybrid_4bars": {
+      "topology": "hybrid",
+      "n_bars": 4,
+      "controllability": {
+        "singular_values_mean": [
+          0.165467,
+          0.107437,
+          0.078109,
+          0.055273
+        ],
+        "effective_rank_1e2_mean": 4.0,
+        "effective_rank_1e2_min": 4,
+        "entropy_effective_rank_mean": 3.655,
+        "condition_number_median": 2.9,
+        "condition_number_p90": 4.81,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.3747,
+        "orthogonal_residual_upper_bound_db": 4.26
+      },
+      "global_dl_db": 6.785,
+      "total_power_w": 0.0753
+    },
+    "hybrid_6bars": {
+      "topology": "hybrid",
+      "n_bars": 6,
+      "controllability": {
+        "singular_values_mean": [
+          0.191395,
+          0.124401,
+          0.09537,
+          0.07578,
+          0.058906,
+          0.045234
+        ],
+        "effective_rank_1e2_mean": 6.0,
+        "effective_rank_1e2_min": 6,
+        "entropy_effective_rank_mean": 5.285,
+        "condition_number_median": 3.96,
+        "condition_number_p90": 7.86,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.3521,
+        "orthogonal_residual_upper_bound_db": 4.53
+      },
+      "global_dl_db": 7.299,
+      "total_power_w": 0.0669
+    },
+    "hybrid_8bars": {
+      "topology": "hybrid",
+      "n_bars": 8,
+      "controllability": {
+        "singular_values_mean": [
+          0.200858,
+          0.129609,
+          0.105244,
+          0.081595,
+          0.064584,
+          0.051944,
+          0.04021,
+          0.030297
+        ],
+        "effective_rank_1e2_mean": 8.0,
+        "effective_rank_1e2_min": 8,
+        "entropy_effective_rank_mean": 6.702,
+        "condition_number_median": 6.88,
+        "condition_number_p90": 13.81,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.2641,
+        "orthogonal_residual_upper_bound_db": 5.78
+      },
+      "global_dl_db": 8.666,
+      "total_power_w": 0.0912
+    },
+    "corner_oriented_4bars": {
+      "topology": "corner_oriented",
+      "n_bars": 4,
+      "controllability": {
+        "singular_values_mean": [
+          0.151774,
+          0.104581,
+          0.081916,
+          0.059534
+        ],
+        "effective_rank_1e2_mean": 4.0,
+        "effective_rank_1e2_min": 4,
+        "entropy_effective_rank_mean": 3.728,
+        "condition_number_median": 2.33,
+        "condition_number_p90": 4.65,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.5637,
+        "orthogonal_residual_upper_bound_db": 2.49
+      },
+      "global_dl_db": 4.168,
+      "total_power_w": 0.0409
+    },
+    "corner_oriented_8bars": {
+      "topology": "corner_oriented",
+      "n_bars": 8,
+      "controllability": {
+        "singular_values_mean": [
+          0.20334,
+          0.133047,
+          0.108132,
+          0.086594,
+          0.065861,
+          0.051062,
+          0.037711,
+          0.026737
+        ],
+        "effective_rank_1e2_mean": 8.0,
+        "effective_rank_1e2_min": 8,
+        "entropy_effective_rank_mean": 6.6,
+        "condition_number_median": 8.04,
+        "condition_number_p90": 14.1,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.4634,
+        "orthogonal_residual_upper_bound_db": 3.34
+      },
+      "global_dl_db": 5.345,
+      "total_power_w": 0.059
+    },
+    "boundary_frame_asym_4bars": {
+      "topology": "boundary_frame_asym",
+      "n_bars": 4,
+      "controllability": {
+        "singular_values_mean": [
+          0.167486,
+          0.10952,
+          0.074038,
+          0.046792
+        ],
+        "effective_rank_1e2_mean": 4.0,
+        "effective_rank_1e2_min": 4,
+        "entropy_effective_rank_mean": 3.511,
+        "condition_number_median": 3.72,
+        "condition_number_p90": 6.13,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.1598,
+        "orthogonal_residual_upper_bound_db": 7.96
+      },
+      "global_dl_db": 11.956,
+      "total_power_w": 0.0911
+    },
+    "boundary_frame_asym_6bars": {
+      "topology": "boundary_frame_asym",
+      "n_bars": 6,
+      "controllability": {
+        "singular_values_mean": [
+          0.186098,
+          0.126256,
+          0.087264,
+          0.063973,
+          0.037141,
+          0.023342
+        ],
+        "effective_rank_1e2_mean": 6.0,
+        "effective_rank_1e2_min": 6,
+        "entropy_effective_rank_mean": 4.73,
+        "condition_number_median": 9.19,
+        "condition_number_p90": 18.77,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.0971,
+        "orthogonal_residual_upper_bound_db": 10.13
+      },
+      "global_dl_db": 14.435,
+      "total_power_w": 0.095
+    },
+    "boundary_frame_asym_8bars": {
+      "topology": "boundary_frame_asym",
+      "n_bars": 8,
+      "controllability": {
+        "singular_values_mean": [
+          0.21812,
+          0.143747,
+          0.102971,
+          0.080566,
+          0.059686,
+          0.042058,
+          0.030081,
+          0.019762
+        ],
+        "effective_rank_1e2_mean": 8.0,
+        "effective_rank_1e2_min": 8,
+        "entropy_effective_rank_mean": 6.031,
+        "condition_number_median": 14.12,
+        "condition_number_p90": 29.12,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.0757,
+        "orthogonal_residual_upper_bound_db": 11.21
+      },
+      "global_dl_db": 15.458,
+      "total_power_w": 0.1068
+    },
+    "hybrid_asym_frame_4bars": {
+      "topology": "hybrid_asym_frame",
+      "n_bars": 4,
+      "controllability": {
+        "singular_values_mean": [
+          0.163997,
+          0.104461,
+          0.074316,
+          0.054174
+        ],
+        "effective_rank_1e2_mean": 4.0,
+        "effective_rank_1e2_min": 4,
+        "entropy_effective_rank_mean": 3.617,
+        "condition_number_median": 3.13,
+        "condition_number_p90": 4.42,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.4577,
+        "orthogonal_residual_upper_bound_db": 3.39
+      },
+      "global_dl_db": 5.562,
+      "total_power_w": 0.0727
+    },
+    "hybrid_asym_frame_6bars": {
+      "topology": "hybrid_asym_frame",
+      "n_bars": 6,
+      "controllability": {
+        "singular_values_mean": [
+          0.17898,
+          0.121014,
+          0.087923,
+          0.066065,
+          0.051049,
+          0.037736
+        ],
+        "effective_rank_1e2_mean": 6.0,
+        "effective_rank_1e2_min": 6,
+        "entropy_effective_rank_mean": 5.126,
+        "condition_number_median": 4.61,
+        "condition_number_p90": 8.99,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.263,
+        "orthogonal_residual_upper_bound_db": 5.8
+      },
+      "global_dl_db": 8.813,
+      "total_power_w": 0.0851
+    },
+    "hybrid_asym_frame_8bars": {
+      "topology": "hybrid_asym_frame",
+      "n_bars": 8,
+      "controllability": {
+        "singular_values_mean": [
+          0.195492,
+          0.135945,
+          0.096939,
+          0.075799,
+          0.060039,
+          0.049209,
+          0.038324,
+          0.027382
+        ],
+        "effective_rank_1e2_mean": 8.0,
+        "effective_rank_1e2_min": 8,
+        "entropy_effective_rank_mean": 6.497,
+        "condition_number_median": 7.39,
+        "condition_number_p90": 13.22,
+        "n_rank_deficient_freqs": 0,
+        "orthogonal_residual_ratio_mean": 0.1765,
+        "orthogonal_residual_upper_bound_db": 7.53
+      },
+      "global_dl_db": 11.558,
+      "total_power_w": 0.0757
+    }
+  }
+}
