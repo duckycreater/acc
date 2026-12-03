@@ -1,0 +1,54 @@
+# AAS-Bar Acoustic Research V4.1 — Phase C (M4.5 Feedback-Stabilized Causal + M5 Adaptive Global MIMO)
+# All thresholds are internal R&D targets, NOT commercial commitments or WHO/IEC certifications.
+
+metadata:
+  schema_version: "4.1.2"
+  status: "rd_proposal_not_certification"
+  phase_b_frozen_commit: "2479f38"
+  random_seed: 20261203
+
+frequency_bands_hz:
+  modal: [80.0, 250.0]
+
+m45_feedback_stabilizer:
+  fs_sim_hz: 4000
+  ism_max_order: 8
+  rir_len_s: 0.16
+  fir_len_taps: 64
+  train_duration_s: 5.0
+  eval_duration_s: 4.0
+  dsp_loop_delay_us: 100.0
+  adc_dac_antialias_us: 250.0
+  ref_sensor_snr_db: 40.0
+  max_mimo_loop_gain_gamma: 0.50       # Guaranteed >= 6.02 dB MIMO Small-Gain stability margin!
+  reg_lambda_grid: [1.0e-5, 3.0e-5, 1.0e-4, 3.0e-4, 1.0e-3, 3.0e-3, 1.0e-2, 3.0e-2, 1.0e-1, 3.0e-1, 1.0, 3.0]
+  interior_fb_nominal_gain: 0.05       # 5% residual un-isolated interior feedback (hard case that broke Phase B)
+  interior_fb_stress_gain: 0.15        # 15% high feedback stress
+  exterior_glass_isolation_db: 18.0    # Physical glass TL between indoor bar and exterior ref mic (80-250 Hz)
+
+m5_adaptive_global:
+  n_phys_monitor_mics: 8               # Real physical wall/frame monitor mics for Remote Microphone Technique (RMT)
+  n_virtual_control_pts: 24            # Living-zone virtual error sensors estimated via RMT (NEVER read directly!)
+  rmt_filter_len: 32                   # Causal RMT observation filter taps @ 4 kHz (8 ms)
+  spe_probe_duration_s: 3.5
+  spe_mic_output_snr_db: 15.0          # Physical probe SNR measured AT mic output (fixes V4.0 Audit ID 009)
+  fxlms_duration_s: 14.0
+  fxlms_eval_start_s: 6.0
+  fxlms_fir_len: 64
+  fxlms_mu: 0.015                      # Delayed-FxLMS stability-verified step size on 160 ms reverberant RIR
+  fxlms_leak: 1.0e-4
+  pbfdaf_block_size: 64                # 16 ms block size @ 4 kHz for Online Causal Block-RLS PBFDAF
+  pbfdaf_mu: 0.003                     # Tikhonov regularization lam_rel matched to -15 dB SPE uncertainty floor
+  pbfdaf_leak: 1.0e-4
+  failsafe_div_threshold_db: 3.0       # Trigger fail-safe if residual exceeds primary by > +3 dB
+  failsafe_div_hold_s: 0.50
+
+phase_c_gates:
+  C1_m45_stabilized_min_margin_db: 6.0
+  C1_m45_global_min_db: 3.0
+  C2_rmt_max_nmse_db: -6.0
+  C2_spe_max_misalign_db: -15.0
+  C3_adaptive_global_min_db: 3.0
+  C3_adaptive_cov3_min_pct: 60.0
+  C3_adaptive_cov6_min_pct: 20.0
+  C3_adaptive_p05_amp_max_db: 1.0
