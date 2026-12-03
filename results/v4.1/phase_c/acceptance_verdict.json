@@ -1,0 +1,205 @@
+{
+  "overall": "GO FOR M6/M7 ROBUSTNESS & FIVE-MODES RESEARCH (NOT PCB)",
+  "mandatory_summary": {
+    "total": 10,
+    "pass": 10,
+    "fail": 0,
+    "not_verified": 0,
+    "invalid": 0
+  },
+  "advisory_summary": {
+    "total": 4,
+    "pass": 1,
+    "fail": 0,
+    "not_verified": 3,
+    "invalid": 0
+  },
+  "gates": [
+    {
+      "gate_id": "C0_FXLMS_GRADIENT_FINITE_DIFF",
+      "description": "C0: Analytical Filtered-X gradient matches numerical finite difference (<1e-6)",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "runtime_gradient_check + tests/unit/test_phase_c_m45_m5.py",
+      "notes": ""
+    },
+    {
+      "gate_id": "C1_M45_6B_MIMO_GAIN_MARGIN",
+      "description": "C1 [M4.5 6B Boundary | FINAL_TEST T01-T04 | Interior 5% FB]: Min MIMO Small-Gain Margin",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 8.19,
+      "threshold": ">= 6.0 dB",
+      "evidence_ref": "results/v4.1/phase_c/feedback_stability_m45.json::final_test_by_config.boundary_array_6bars",
+      "notes": ""
+    },
+    {
+      "gate_id": "C1_M45_6B_EXTERIOR_GLOBAL_DL",
+      "description": "C1 [M4.5 6B Boundary | FINAL_TEST T01-T04 | Exterior 18dB Glass + 5% FBN]: Global ΔL",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 6.086,
+      "threshold": ">= 3.0 dB",
+      "evidence_ref": "results/v4.1/phase_c/feedback_stability_m45.json::final_test_by_config.boundary_array_6bars",
+      "notes": ""
+    },
+    {
+      "gate_id": "C1_M45_6B_HIGH_FB_15PCT_NO_HOWLING",
+      "description": "C1 [M4.5 6B Boundary | R03 Stress | Interior 15% FB + SNR 30 dB]: Global ΔL (No Howling)",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 3.598,
+      "threshold": ">= 0.0 dB",
+      "evidence_ref": "results/v4.1/phase_c/feedback_stability_m45.json::r03_high_fb_15pct_stress.boundary_array_6bars",
+      "notes": ""
+    },
+    {
+      "gate_id": "C2_RMT_VIRTUAL_SENSING_NMSE",
+      "description": "C2 [M5 RMT Virtual Sensing | 8 Wall Mics -> 24 Virtual Pts | FINAL_TEST]: Held-Out NMSE",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": -21.3985,
+      "threshold": "<= -6.0 dB",
+      "evidence_ref": "results/v4.1/phase_c/virtual_sensing_spe_audit.json",
+      "notes": ""
+    },
+    {
+      "gate_id": "C2_ONLINE_SPE_PHYSICAL_SNR_MISALIGN",
+      "description": "C2 [M5 Physical-SNR Online SPE | 15 dB at Mic Out | R03 6B]: Modal Freq Misalignment",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": -17.257,
+      "threshold": "<= -15.0 dB",
+      "evidence_ref": "results/v4.1/phase_c/virtual_sensing_spe_audit.json::rooms.R03.online_spe_6b_boundary",
+      "notes": ""
+    },
+    {
+      "gate_id": "C3_M5_ADAPTIVE_6B_FINALTEST_GLOBAL_DL",
+      "description": "C3 [M5 Tier-C PBFDAF + RMT | 6B Boundary | FINAL_TEST T01-T04]: Global 80-250 Hz ΔL",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 4.837,
+      "threshold": ">= 3.0 dB",
+      "evidence_ref": "results/v4.1/phase_c/global_anc_results.json::final_test_summary.boundary_array_6bars",
+      "notes": ""
+    },
+    {
+      "gate_id": "C3_M5_ADAPTIVE_6B_FINALTEST_COV3",
+      "description": "C3 [M5 Tier-C PBFDAF + RMT | 6B Boundary | FINAL_TEST]: Coverage >= 3 dB",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 86.75,
+      "threshold": ">= 60.0 %",
+      "evidence_ref": "results/v4.1/phase_c/global_anc_results.json::final_test_summary.boundary_array_6bars",
+      "notes": ""
+    },
+    {
+      "gate_id": "C3_M5_ADAPTIVE_6B_FINALTEST_COV6",
+      "description": "C3 [M5 Tier-C PBFDAF + RMT | 6B Boundary | FINAL_TEST]: Coverage >= 6 dB",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 28.33,
+      "threshold": ">= 20.0 %",
+      "evidence_ref": "results/v4.1/phase_c/global_anc_results.json::final_test_summary.boundary_array_6bars",
+      "notes": ""
+    },
+    {
+      "gate_id": "C3_M5_ADAPTIVE_6B_FINALTEST_P05_AMP",
+      "description": "C3 [M5 Tier-C PBFDAF + RMT | 6B Boundary | FINAL_TEST]: Worst-5% Tail Amplification",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 0.0,
+      "threshold": "<= 1.0 dB",
+      "evidence_ref": "results/v4.1/phase_c/global_anc_results.json::final_test_summary.boundary_array_6bars",
+      "notes": ""
+    },
+    {
+      "gate_id": "C5_SEPARATE_4BAR_ADAPTIVE_GLOBAL_DL",
+      "description": "C5 [SEPARATE 4B GATE | M5 Tier-C Best + RMT | 4B Boundary | FINAL_TEST]: Global ΔL",
+      "mandatory": false,
+      "status": "PASS",
+      "measured_value": 3.411,
+      "threshold": ">= 3.0 dB",
+      "evidence_ref": "results/v4.1/phase_c/global_anc_results.json::final_test_summary.boundary_array_4bars",
+      "notes": ""
+    },
+    {
+      "gate_id": "FUTURE_M6_FULL_ROBUSTNESS_MONTECARLO",
+      "description": "M6 Full Robustness & 100-Room Monte Carlo",
+      "mandatory": false,
+      "status": "NOT VERIFIED",
+      "measured_value": null,
+      "threshold": "PASS",
+      "evidence_ref": "not_executed_in_phase_c",
+      "notes": ""
+    },
+    {
+      "gate_id": "FUTURE_M7_FIVE_MODES_INTEGRATION",
+      "description": "M7 Privacy / Transparency / Adaptive / Immersive Modes",
+      "mandatory": false,
+      "status": "NOT VERIFIED",
+      "measured_value": null,
+      "threshold": "PASS",
+      "evidence_ref": "not_executed_in_phase_c",
+      "notes": ""
+    },
+    {
+      "gate_id": "FUTURE_M8_HARDWARE_WORKLOAD_BENCH",
+      "description": "M8 Full Hardware Profiling & Supervised Bench Measurements",
+      "mandatory": false,
+      "status": "NOT VERIFIED",
+      "measured_value": null,
+      "threshold": "PASS",
+      "evidence_ref": "not_executed_in_phase_c",
+      "notes": ""
+    }
+  ],
+  "schema_version": "4.1.2",
+  "phase": "Phase C (M4.5 Feedback Stabilizer + M5 Tier-C Adaptive Global MIMO)",
+  "pcb_hardware_signoff": "NO-GO (Requires M6 Monte Carlo, M7 Five Modes & M8 Bench Validation)",
+  "separate_4bar_status": "PASS",
+  "provenance": {
+    "timestamp_utc": "2026-12-03T15:15:58.023758+00:00",
+    "git_sha": "2479f3837871f3933ee51e42c670243d0826b5a8",
+    "git_branch": "research/acoustic-v41",
+    "git_dirty": true,
+    "random_seed": 20261203,
+    "python_version": "3.10.0",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "package_versions": {
+      "numpy": "1.26.4",
+      "scipy": "1.15.3",
+      "matplotlib": "3.10.5",
+      "pyroomacoustics": "0.10.1",
+      "soundfile": "0.13.1",
+      "numba": "0.60.0",
+      "PyYAML": "6.0.3",
+      "pytest": "8.4.2"
+    },
+    "config_sha256": {
+      "configs/benchmarks/phase_c_gates.yaml": "3d9e258fde30aaf003a68bfdd17e89f1ae14914f3af70970ec015dd78cab1a93",
+      "configs/rooms/phase_b_rooms.yaml": "54d61208e4f3dd3c64db402200cdacc592cce642c104523f0faf0e4ec78c7674"
+    },
+    "dataset_sha256": {
+      "data/input/traffic_urban_noise_48k.wav": "c8097b7a6fc496fe60c5769179b2ad7979a6227d9d7800b28ea801c69b91a969",
+      "data/input/karaoke_neighbor_48k.wav": "b1daba88305f1da11fd88a80e03688f85180c6d2717d38da06f1d4108261d4d7",
+      "data/input/construction_site_48k.wav": "3d0a34263837a9484d94b0657fda39b0a8ed5f786bcc511788e27ae83c905ad7",
+      "data/input/nature_rain_stream_48k.wav": "04d4e850e9666c3bb55bb2b37abfb77b4f8cdb819cc471cb27cc133bbea5cfab"
+    },
+    "eval_window": {
+      "phase": "Phase C (M4.5 + M5)",
+      "eval_rooms": [
+        "R03",
+        "R07",
+        "R08",
+        "T01",
+        "T02",
+        "T03",
+        "T04"
+      ],
+      "quick": false
+    }
+  }
+}

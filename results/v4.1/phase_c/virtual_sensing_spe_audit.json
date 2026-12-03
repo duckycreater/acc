@@ -1,0 +1,95 @@
+{
+  "schema_version": "4.1.2",
+  "milestone": "M5_virtual_sensing_and_spe",
+  "rooms": {
+    "R03": {
+      "split": "dev",
+      "rmt_virtual_sensing": {
+        "best_lambda_rel": 0.0001,
+        "cal_val_nmse_db": -26.56,
+        "heldout_global_nmse_db": -26.058,
+        "heldout_median_mic_nmse_db": -27.643,
+        "heldout_worst_mic_nmse_db": -19.051
+      },
+      "online_spe_6b_boundary": {
+        "mic_output_snr_db": 15.0,
+        "duration_s": 3.5,
+        "final_rir_misalignment_db": -16.217,
+        "final_modal_freq_misalignment_db": -17.257,
+        "misalignment_curve_db": [
+          -4.165,
+          -8.611,
+          -13.728,
+          -16.217
+        ],
+        "drift_tracking_test": {
+          "drift_spec": "+2 dB gain + 1-sample (250 us) shift on even bars",
+          "pre_reacq_misalignment_db": -2.49,
+          "post_reacq_misalignment_db": -16.81,
+          "reacq_duration_s": 3.5,
+          "recovered": true
+        }
+      }
+    },
+    "R07": {
+      "split": "val",
+      "rmt_virtual_sensing": {
+        "best_lambda_rel": 0.0001,
+        "cal_val_nmse_db": -17.627,
+        "heldout_global_nmse_db": -17.39,
+        "heldout_median_mic_nmse_db": -17.01,
+        "heldout_worst_mic_nmse_db": -13.634
+      }
+    },
+    "R08": {
+      "split": "val",
+      "rmt_virtual_sensing": {
+        "best_lambda_rel": 0.0001,
+        "cal_val_nmse_db": -15.857,
+        "heldout_global_nmse_db": -16.854,
+        "heldout_median_mic_nmse_db": -17.404,
+        "heldout_worst_mic_nmse_db": -10.295
+      }
+    },
+    "T01": {
+      "split": "final_test",
+      "rmt_virtual_sensing": {
+        "best_lambda_rel": 0.0001,
+        "cal_val_nmse_db": -22.11,
+        "heldout_global_nmse_db": -22.279,
+        "heldout_median_mic_nmse_db": -23.977,
+        "heldout_worst_mic_nmse_db": -18.182
+      }
+    },
+    "T02": {
+      "split": "final_test",
+      "rmt_virtual_sensing": {
+        "best_lambda_rel": 0.0001,
+        "cal_val_nmse_db": -30.964,
+        "heldout_global_nmse_db": -30.362,
+        "heldout_median_mic_nmse_db": -30.131,
+        "heldout_worst_mic_nmse_db": -26.718
+      }
+    },
+    "T03": {
+      "split": "final_test",
+      "rmt_virtual_sensing": {
+        "best_lambda_rel": 0.0001,
+        "cal_val_nmse_db": -14.145,
+        "heldout_global_nmse_db": -14.188,
+        "heldout_median_mic_nmse_db": -14.922,
+        "heldout_worst_mic_nmse_db": -10.898
+      }
+    },
+    "T04": {
+      "split": "final_test",
+      "rmt_virtual_sensing": {
+        "best_lambda_rel": 0.0001,
+        "cal_val_nmse_db": -18.875,
+        "heldout_global_nmse_db": -18.765,
+        "heldout_median_mic_nmse_db": -19.67,
+        "heldout_worst_mic_nmse_db": -13.177
+      }
+    }
+  }
+}
