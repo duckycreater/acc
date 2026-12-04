@@ -923,16 +923,16 @@ def run_phase_c1(quick: bool = False) -> dict[str, Any]:
     ]
 
     # Add explicit NOT VERIFIED future/hardware gates
-    from src.evaluation.gates import GateResult, GateStatus
+    from src.evaluation.gates import GateResult
     for fid, fdesc in [
         ("C1_G5_THERMAL_TRANSIENT_MODEL", "Voice-coil transient thermal Rth/Cth model (requires datasheet/bench)"),
         ("FUTURE_M6_MONTECARLO_100_ROOMS", "M6 Full 100-Room Monte Carlo Robustness"),
         ("FUTURE_M7_FIVE_MODES_INTEGRATION", "M7 Quiet / Privacy / Transparency / Adaptive / Immersive Modes"),
         ("FUTURE_M8_MCU_BENCH_VALIDATION", "M8 MCU Real-Time Profiling & Supervised Safe-Volume Bench Tests"),
     ]:
-        gates.append(GateResult(fid, fdesc, False, GateStatus.NOT_VERIFIED, None, "PASS", "not_executed_in_phase_c1", ""))
+        gates.append(GateResult(fid, fdesc, False, "NOT VERIFIED", None, "PASS", "not_executed_in_phase_c1", ""))
 
-    mand_pass = all(g.status == GateStatus.PASS for g in gates if g.mandatory)
+    mand_pass = all(g.status == "PASS" for g in gates if g.mandatory)
     verdict_str = (
         "GO FOR M6 MONTE CARLO ROBUSTNESS RESEARCH (NOT PCB / NOT COMMERCIAL)"
         if mand_pass
@@ -944,26 +944,14 @@ def run_phase_c1(quick: bool = False) -> dict[str, Any]:
         "schema_version": cfg["metadata"]["schema_version"],
         "phase": "Phase C.1 — Realizability Audit & Streaming Architecture (BUG-017..025)",
         "overall": verdict_str,
-        "separate_4bar_status": gate_4b.status.value,
+        "separate_4bar_status": gate_4b.status,
         "pcb_hardware_signoff": "NO-GO (Requires M6 Monte Carlo, M7 Five Modes & M8 Bench Validation)",
         "mandatory_summary": {
             "total": sum(1 for g in gates if g.mandatory),
-            "pass": sum(1 for g in gates if g.mandatory and g.status == GateStatus.PASS),
-            "fail": sum(1 for g in gates if g.mandatory and g.status == GateStatus.FAIL),
+            "pass": sum(1 for g in gates if g.mandatory and g.status == "PASS"),
+            "fail": sum(1 for g in gates if g.mandatory and g.status == "FAIL"),
         },
-        "gates": [
-            {
-                "gate_id": g.gate_id,
-                "description": g.description,
-                "mandatory": g.mandatory,
-                "status": g.status.value,
-                "measured_value": g.measured_value,
-                "threshold": g.threshold,
-                "evidence_ref": g.evidence_ref,
-                "notes": g.notes,
-            }
-            for g in gates
-        ],
+        "gates": [g.to_dict() for g in gates],
         "provenance": provenance,
     }
     save_json(verdict_payload, PHASE_C1_DIR / "acceptance_verdict.json")
@@ -1018,7 +1006,7 @@ def run_phase_c1(quick: bool = False) -> dict[str, Any]:
         f"**Frozen Phase C Baseline:** `{cfg['metadata']['phase_c_frozen_commit']}`  ",
         f"**Generated (UTC):** `{provenance['timestamp_utc']}`  ",
         f"**Phase C.1 Verdict:** **`{verdict_str}`**  ",
-        f"**Separate 4-Bar Entry SKU Gate:** **`{gate_4b.status.value}`** (`{gate_4b.measured_value} dB`)  ",
+        f"**Separate 4-Bar Entry SKU Gate:** **`{gate_4b.status}`** (`{gate_4b.measured_value} dB`)  ",
         "**PCB / Hardware Sign-Off:** **`NO-GO (Requires M6 Monte Carlo, M7 Five Modes & M8 Bench Validation)`**",
         "",
         "## 1. Phase C.1 Acceptance Gates (`C1-G0 .. C1-G6`)",
@@ -1028,7 +1016,7 @@ def run_phase_c1(quick: bool = False) -> dict[str, Any]:
     ]
     for g in gates:
         sc_lbl = "Mandatory" if g.mandatory else "Advisory"
-        rep.append(f"| `{g.gate_id}` | `{sc_lbl}` | `{g.measured_value}` | `{g.threshold}` | **{g.status.value}** |")
+        rep.append(f"| `{g.gate_id}` | `{sc_lbl}` | `{g.measured_value}` | `{g.threshold}` | **{g.status}** |")
 
     rep += [
         "",
@@ -1083,7 +1071,17 @@ def run_phase_c1(quick: bool = False) -> dict[str, Any]:
             f"`{r['max_v_peak_v']:.2f}` | `{r['max_p_active_w']:.2f}` | `{r['max_x_peak_mm']:.2f}` | `{r['watchdog_events']}` |"
         )
 
+    # Per-room / per-source honesty audit (flags any room passing on mean while failing individually)
+    ft6_si_ok = sum(1 for r in ft_all_primary if r["n_bars"] == 6 and r["within_si_bounds"])
+    ft6_si_tot = sum(1 for r in ft_all_primary if r["n_bars"] == 6)
+    ft4_si_fail = [f"{r['room_id']} {r['topology']}_4B ({r['max_x_util_pct']}% Xmax)" for r in ft_all_primary if r["n_bars"] == 4 and not r["within_si_bounds"]]
+    rain_below_3 = [f"{r['room_id']} ({r['global_dl_db']:+.2f} dB)" for r in ft_6b_rain if r["global_dl_db"] < 3.0]
     rep += [
+        "",
+        "### 5.1 Per-Room & Per-Source Honesty Notes (No Mean Masking)",
+        f"- **6-Bar SI Bounds:** `{ft6_si_ok}/{ft6_si_tot}` unseen `U01–U04` 6-bar runs stayed strictly inside `Vmax`, `Xmax`, and steady `Pmax` limits.",
+        f"- **4-Bar SI Bounds Exceedances:** `{', '.join(ft4_si_fail) if ft4_si_fail else 'None'}` (proves voltage-only rail limiting does not prevent low-frequency cone excursion overshoot on 4-bar arrays at 75 dB SPL).",
+        f"- **Per-Room Rain `< 3.0 dB` (even when mean ≥ 3 dB):** `{', '.join(rain_below_3) if rain_below_3 else 'None'}`.",
         "",
         "## 6. Visual Evidence",
         "",
@@ -1095,7 +1093,7 @@ def run_phase_c1(quick: bool = False) -> dict[str, Any]:
     print("\n" + "=" * 88)
     print(f"PHASE C.1 COMPLETE in {time.time() - t0_all:.1f}s")
     print(f"PHASE C.1 VERDICT : {verdict_str}")
-    print(f"SEPARATE 4B GATE  : {gate_4b.status.value} ({gate_4b.measured_value} dB)")
+    print(f"SEPARATE 4B GATE  : {gate_4b.status} ({gate_4b.measured_value} dB)")
     print(f"GIT DIRTY FLAG    : {provenance['git_dirty']} (SHA {provenance['git_sha'][:10]})")
     print(f"REPORT WRITTEN    : {PHASE_C1_DIR / 'report_c1.md'}")
     print("=" * 88)
