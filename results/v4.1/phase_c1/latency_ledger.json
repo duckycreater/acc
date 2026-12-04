@@ -1,0 +1,402 @@
+{
+  "r03_dev_sweep": [
+    {
+      "room_id": "R03",
+      "block_size_samples": 1,
+      "fir_len_taps": 64,
+      "dma_buffer_latency_ms": 0.25,
+      "total_electronic_loop_ms": 0.575,
+      "global_dl_db": 4.799,
+      "cov3_pct": 85.0,
+      "cov6_pct": 30.67,
+      "p05_signed_db": 1.9645,
+      "mean_fg_compute_us": 77.7,
+      "streaming_ram_kb": 3943.9
+    },
+    {
+      "room_id": "R03",
+      "block_size_samples": 4,
+      "fir_len_taps": 64,
+      "dma_buffer_latency_ms": 1.0,
+      "total_electronic_loop_ms": 1.325,
+      "global_dl_db": 3.931,
+      "cov3_pct": 74.0,
+      "cov6_pct": 12.0,
+      "p05_signed_db": 1.3972,
+      "mean_fg_compute_us": 207.91,
+      "streaming_ram_kb": 3944.0
+    },
+    {
+      "room_id": "R03",
+      "block_size_samples": 8,
+      "fir_len_taps": 64,
+      "dma_buffer_latency_ms": 2.0,
+      "total_electronic_loop_ms": 2.325,
+      "global_dl_db": 2.833,
+      "cov3_pct": 47.33,
+      "cov6_pct": 0.33,
+      "p05_signed_db": 0.328,
+      "mean_fg_compute_us": 230.08,
+      "streaming_ram_kb": 3944.0
+    },
+    {
+      "room_id": "R03",
+      "block_size_samples": 16,
+      "fir_len_taps": 64,
+      "dma_buffer_latency_ms": 4.0,
+      "total_electronic_loop_ms": 4.325,
+      "global_dl_db": 2.048,
+      "cov3_pct": 21.67,
+      "cov6_pct": 0.0,
+      "p05_signed_db": -0.2997,
+      "mean_fg_compute_us": 218.35,
+      "streaming_ram_kb": 3944.2
+    },
+    {
+      "room_id": "R03",
+      "block_size_samples": 32,
+      "fir_len_taps": 64,
+      "dma_buffer_latency_ms": 8.0,
+      "total_electronic_loop_ms": 8.325,
+      "global_dl_db": 1.563,
+      "cov3_pct": 1.0,
+      "cov6_pct": 0.0,
+      "p05_signed_db": 0.0071,
+      "mean_fg_compute_us": 261.76,
+      "streaming_ram_kb": 3944.4
+    },
+    {
+      "room_id": "R03",
+      "block_size_samples": 64,
+      "fir_len_taps": 64,
+      "dma_buffer_latency_ms": 16.0,
+      "total_electronic_loop_ms": 16.325,
+      "global_dl_db": 0.995,
+      "cov3_pct": 0.33,
+      "cov6_pct": 0.0,
+      "p05_signed_db": -0.3114,
+      "mean_fg_compute_us": 301.15,
+      "streaming_ram_kb": 3944.9
+    }
+  ],
+  "itemized_ledgers": {
+    "K_io_1": {
+      "fs_hz": 4000,
+      "fir_len_taps": 64,
+      "block_size_samples": 1,
+      "effective_block_size_samples": 1,
+      "decoupled_from_fir_len": true,
+      "components_us": {
+        "adc_conversion_us": {
+          "value": 80.0,
+          "provenance": "assumed_pre_m8"
+        },
+        "dac_conversion_us": {
+          "value": 80.0,
+          "provenance": "assumed_pre_m8"
+        },
+        "antialias_filter_us": {
+          "value": 90.0,
+          "provenance": "assumed_pre_m8"
+        },
+        "src_delay_us": {
+          "value": 0.0,
+          "provenance": "assumed_pre_m8"
+        },
+        "transport_sync_us": {
+          "value": 50.0,
+          "provenance": "assumed_pre_m8"
+        },
+        "dsp_frame_buffer_us": {
+          "value": 250.0,
+          "provenance": "deterministic_block_io"
+        },
+        "dsp_compute_measured_host_us": {
+          "value": 77.7,
+          "provenance": "host_python_timing_not_mcu"
+        },
+        "scheduling_jitter_max_us": {
+          "value": 25.0,
+          "provenance": "assumed_rtos_budget"
+        },
+        "speaker_group_delay_100hz_us": {
+          "value": 2044.06,
+          "provenance": "speaker_digital_twin_v2_physics"
+        },
+        "acoustic_propagation_note": "Included directly in room ISM RIRs (NOT double-counted in electrical delay)."
+      },
+      "totals": {
+        "electrical_io_only_us": 300.0,
+        "total_electronic_loop_us": 575.0,
+        "total_electronic_loop_ms": 0.575,
+        "total_electronic_plus_speaker_ms": 2.619
+      },
+      "provenance_warning": "ADC/DAC, anti-alias, transport, and jitter numbers are engineering assumptions; NOT hardware-measured until M8."
+    },
+    "K_io_4": {
+      "fs_hz": 4000,
+      "fir_len_taps": 64,
+      "block_size_samples": 4,
+      "effective_block_size_samples": 4,
+      "decoupled_from_fir_len": true,
+      "components_us": {
+        "adc_conversion_us": {
+          "value": 80.0,
+          "provenance": "assumed_pre_m8"
+        },
+        "dac_conversion_us": {
+          "value": 80.0,
+          "provenance": "assumed_pre_m8"
+        },
+        "antialias_filter_us": {
+          "value": 90.0,
+          "provenance": "assumed_pre_m8"
+        },
+        "src_delay_us": {
+          "value": 0.0,
+          "provenance": "assumed_pre_m8"
+        },
+        "transport_sync_us": {
+          "value": 50.0,
+          "provenance": "assumed_pre_m8"
+        },
+        "dsp_frame_buffer_us": {
+          "value": 1000.0,
+          "provenance": "deterministic_block_io"
+        },
+        "dsp_compute_measured_host_us": {
+          "value": 207.91,
+          "provenance": "host_python_timing_not_mcu"
+        },
+        "scheduling_jitter_max_us": {
+          "value": 25.0,
+          "provenance": "assumed_rtos_budget"
+        },
+        "speaker_group_delay_100hz_us": {
+          "value": 2044.06,
+          "provenance": "speaker_digital_twin_v2_physics"
+        },
+        "acoustic_propagation_note": "Included directly in room ISM RIRs (NOT double-counted in electrical delay)."
+      },
+      "totals": {
+        "electrical_io_only_us": 300.0,
+        "total_electronic_loop_us": 1325.0,
+        "total_electronic_loop_ms": 1.325,
+        "total_electronic_plus_speaker_ms": 3.369
+      },
+      "provenance_warning": "ADC/DAC, anti-alias, transport, and jitter numbers are engineering assumptions; NOT hardware-measured until M8."
+    },
+    "K_io_8": {
+      "fs_hz": 4000,
+      "fir_len_taps": 64,
+      "block_size_samples": 8,
+      "effective_block_size_samples": 8,
+      "decoupled_from_fir_len": true,
+      "components_us": {
+        "adc_conversion_us": {
+          "value": 80.0,
+          "provenance": "assumed_pre_m8"
+        },
+        "dac_conversion_us": {
+          "value": 80.0,
+          "provenance": "assumed_pre_m8"
+        },
+        "antialias_filter_us": {
+          "value": 90.0,
+          "provenance": "assumed_pre_m8"
+        },
+        "src_delay_us": {
+          "value": 0.0,
+          "provenance": "assumed_pre_m8"
+        },
+        "transport_sync_us": {
+          "value": 50.0,
+          "provenance": "assumed_pre_m8"
+        },
+        "dsp_frame_buffer_us": {
+          "value": 2000.0,
+          "provenance": "deterministic_block_io"
+        },
+        "dsp_compute_measured_host_us": {
+          "value": 230.08,
+          "provenance": "host_python_timing_not_mcu"
+        },
+        "scheduling_jitter_max_us": {
+          "value": 25.0,
+          "provenance": "assumed_rtos_budget"
+        },
+        "speaker_group_delay_100hz_us": {
+          "value": 2044.06,
+          "provenance": "speaker_digital_twin_v2_physics"
+        },
+        "acoustic_propagation_note": "Included directly in room ISM RIRs (NOT double-counted in electrical delay)."
+      },
+      "totals": {
+        "electrical_io_only_us": 300.0,
+        "total_electronic_loop_us": 2325.0,
+        "total_electronic_loop_ms": 2.325,
+        "total_electronic_plus_speaker_ms": 4.369
+      },
+      "provenance_warning": "ADC/DAC, anti-alias, transport, and jitter numbers are engineering assumptions; NOT hardware-measured until M8."
+    },
+    "K_io_16": {
+      "fs_hz": 4000,
+      "fir_len_taps": 64,
+      "block_size_samples": 16,
+      "effective_block_size_samples": 16,
+      "decoupled_from_fir_len": true,
+      "components_us": {
+        "adc_conversion_us": {
+          "value": 80.0,
+          "provenance": "assumed_pre_m8"
+        },
+        "dac_conversion_us": {
+          "value": 80.0,
+          "provenance": "assumed_pre_m8"
+        },
+        "antialias_filter_us": {
+          "value": 90.0,
+          "provenance": "assumed_pre_m8"
+        },
+        "src_delay_us": {
+          "value": 0.0,
+          "provenance": "assumed_pre_m8"
+        },
+        "transport_sync_us": {
+          "value": 50.0,
+          "provenance": "assumed_pre_m8"
+        },
+        "dsp_frame_buffer_us": {
+          "value": 4000.0,
+          "provenance": "deterministic_block_io"
+        },
+        "dsp_compute_measured_host_us": {
+          "value": 218.35,
+          "provenance": "host_python_timing_not_mcu"
+        },
+        "scheduling_jitter_max_us": {
+          "value": 25.0,
+          "provenance": "assumed_rtos_budget"
+        },
+        "speaker_group_delay_100hz_us": {
+          "value": 2044.06,
+          "provenance": "speaker_digital_twin_v2_physics"
+        },
+        "acoustic_propagation_note": "Included directly in room ISM RIRs (NOT double-counted in electrical delay)."
+      },
+      "totals": {
+        "electrical_io_only_us": 300.0,
+        "total_electronic_loop_us": 4325.0,
+        "total_electronic_loop_ms": 4.325,
+        "total_electronic_plus_speaker_ms": 6.369
+      },
+      "provenance_warning": "ADC/DAC, anti-alias, transport, and jitter numbers are engineering assumptions; NOT hardware-measured until M8."
+    },
+    "K_io_32": {
+      "fs_hz": 4000,
+      "fir_len_taps": 64,
+      "block_size_samples": 32,
+      "effective_block_size_samples": 32,
+      "decoupled_from_fir_len": true,
+      "components_us": {
+        "adc_conversion_us": {
+          "value": 80.0,
+          "provenance": "assumed_pre_m8"
+        },
+        "dac_conversion_us": {
+          "value": 80.0,
+          "provenance": "assumed_pre_m8"
+        },
+        "antialias_filter_us": {
+          "value": 90.0,
+          "provenance": "assumed_pre_m8"
+        },
+        "src_delay_us": {
+          "value": 0.0,
+          "provenance": "assumed_pre_m8"
+        },
+        "transport_sync_us": {
+          "value": 50.0,
+          "provenance": "assumed_pre_m8"
+        },
+        "dsp_frame_buffer_us": {
+          "value": 8000.0,
+          "provenance": "deterministic_block_io"
+        },
+        "dsp_compute_measured_host_us": {
+          "value": 261.76,
+          "provenance": "host_python_timing_not_mcu"
+        },
+        "scheduling_jitter_max_us": {
+          "value": 25.0,
+          "provenance": "assumed_rtos_budget"
+        },
+        "speaker_group_delay_100hz_us": {
+          "value": 2044.06,
+          "provenance": "speaker_digital_twin_v2_physics"
+        },
+        "acoustic_propagation_note": "Included directly in room ISM RIRs (NOT double-counted in electrical delay)."
+      },
+      "totals": {
+        "electrical_io_only_us": 300.0,
+        "total_electronic_loop_us": 8325.0,
+        "total_electronic_loop_ms": 8.325,
+        "total_electronic_plus_speaker_ms": 10.369
+      },
+      "provenance_warning": "ADC/DAC, anti-alias, transport, and jitter numbers are engineering assumptions; NOT hardware-measured until M8."
+    },
+    "K_io_64": {
+      "fs_hz": 4000,
+      "fir_len_taps": 64,
+      "block_size_samples": 64,
+      "effective_block_size_samples": 64,
+      "decoupled_from_fir_len": true,
+      "components_us": {
+        "adc_conversion_us": {
+          "value": 80.0,
+          "provenance": "assumed_pre_m8"
+        },
+        "dac_conversion_us": {
+          "value": 80.0,
+          "provenance": "assumed_pre_m8"
+        },
+        "antialias_filter_us": {
+          "value": 90.0,
+          "provenance": "assumed_pre_m8"
+        },
+        "src_delay_us": {
+          "value": 0.0,
+          "provenance": "assumed_pre_m8"
+        },
+        "transport_sync_us": {
+          "value": 50.0,
+          "provenance": "assumed_pre_m8"
+        },
+        "dsp_frame_buffer_us": {
+          "value": 16000.0,
+          "provenance": "deterministic_block_io"
+        },
+        "dsp_compute_measured_host_us": {
+          "value": 301.15,
+          "provenance": "host_python_timing_not_mcu"
+        },
+        "scheduling_jitter_max_us": {
+          "value": 25.0,
+          "provenance": "assumed_rtos_budget"
+        },
+        "speaker_group_delay_100hz_us": {
+          "value": 2044.06,
+          "provenance": "speaker_digital_twin_v2_physics"
+        },
+        "acoustic_propagation_note": "Included directly in room ISM RIRs (NOT double-counted in electrical delay)."
+      },
+      "totals": {
+        "electrical_io_only_us": 300.0,
+        "total_electronic_loop_us": 16325.0,
+        "total_electronic_loop_ms": 16.325,
+        "total_electronic_plus_speaker_ms": 18.369
+      },
+      "provenance_warning": "ADC/DAC, anti-alias, transport, and jitter numbers are engineering assumptions; NOT hardware-measured until M8."
+    }
+  }
+}

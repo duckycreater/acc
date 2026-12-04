@@ -1,0 +1,25 @@
+{
+  "sample_vs_block_equivalence": {
+    "short_fb_6_lt_16": {
+      "max_abs_diff_v": 0.0,
+      "pass": true
+    },
+    "long_fb_48_gt_16": {
+      "max_abs_diff_v": 0.0,
+      "pass": true
+    },
+    "zero_fb": {
+      "max_abs_diff_v": 0.0,
+      "pass": true
+    }
+  },
+  "prefix_invariance": {
+    "max_abs_diff_v": 0.0,
+    "pass": true
+  },
+  "ground_truth_isolation": {
+    "max_abs_diff_v": 0.0,
+    "pass": true
+  },
+  "all_streaming_fixtures_pass": true
+}

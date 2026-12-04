@@ -1,0 +1,51 @@
+{
+  "target_case": "T01_boundary_array_6bars_rain",
+  "D1_output_audit": {
+    "legacy_phase_c": {
+      "u_rms": 0.0,
+      "u_peak": 0.0,
+      "zero_sample_fraction_eval": 1.0,
+      "final_w_fro_norm": 0.0
+    },
+    "fixed_phase_c1_streaming": {
+      "u_rms_v": 0.9853,
+      "u_peak_v": 6.4476,
+      "zero_sample_fraction_eval": 0.0,
+      "final_w_fro_norm": 6.8907,
+      "global_dl_db": 3.745,
+      "cov3_pct": 79.33,
+      "p05_signed_db": 2.096
+    }
+  },
+  "D2_watchdog_audit": {
+    "legacy_pbfdaf_failsafe_triggered": true,
+    "legacy_pbfdaf_failsafe_block": 79,
+    "legacy_pbfdaf_trigger_time_s": 1.264,
+    "fixed_c1_watchdog_events": [],
+    "root_cause_finding": "Legacy Phase C PBFDAF triggered its unrecoverable failsafe latch (W=0 permanently) due to unprojected block-tail feedback mismatch + missing small-gain bound + non-feedback-aligned xf; Phase C.1 streaming closed-loop Filtered-X + online small-gain projection eliminates the false divergence."
+  },
+  "D3_numerical_conditioning": {
+    "c1_max_r0_cond": 72.57,
+    "c1_min_r0_eig": 0.02528595028933737,
+    "c1_max_cg_rel_res": 0.20577,
+    "c1_min_pAp": 1.484806714601422,
+    "c1_early_breaks": 0,
+    "c1_stability_projections": 0,
+    "c1_any_nan_inf": false
+  },
+  "D4_signal_and_sensing_on_rain": {
+    "mean_ref_to_mon_coherence_80_250hz": 0.8402,
+    "min_ref_to_mon_coherence_80_250hz": 0.2184,
+    "rmt_nmse_on_rain_db": -17.12,
+    "roving_spe_modal_misalign_db": -17.275
+  },
+  "D5_block_rls_vs_batch_fixture": {
+    "relative_weight_error_vs_exact_batch": 0.001141,
+    "fixture_pass": true,
+    "algorithm_name_note": "Strictly identified as Online Causal Block-RLS / Regularized Recursive Wiener (NOT raw FxLMS gradient descent)."
+  },
+  "D6_closed_loop_filtered_x_audit": {
+    "legacy_phase_c_bug": "Precomputed xf_virt from feedback-free x_ref_ctrl across full N tensor.",
+    "phase_c1_fix": "Computes xf_blk strictly online per frame from measured x_ref_meas (including sample-accurate closed-loop feedback) delayed by declared DMA I/O latency."
+  }
+}

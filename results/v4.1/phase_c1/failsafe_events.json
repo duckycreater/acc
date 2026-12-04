@@ -1,0 +1,21 @@
+{
+  "nominal_runs_events_count": 0,
+  "nominal_runs_events": [],
+  "adversarial_dropout_stress": {
+    "scenario": "R03_6B_ref_dropout_7.0_to_7.6s",
+    "events_detected": 1,
+    "events": [
+      {
+        "timestamp_s": 7.344,
+        "block_idx": 7344,
+        "reason": "reference_dropout",
+        "action": "safe_bypass_zero_output_and_reset_weights",
+        "residual_ratio_db": 0.0,
+        "recovery_time_s": 0.752,
+        "recovered": true
+      }
+    ],
+    "all_outputs_finite": true,
+    "recovered_cleanly": true
+  }
+}

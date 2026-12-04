@@ -1,0 +1,226 @@
+{
+  "schema_version": "4.1.3",
+  "phase": "Phase C.1 — Realizability Audit & Streaming Architecture (BUG-017..025)",
+  "overall": "NO-GO FOR M6 (MANDATORY PHASE C.1 GATE FAILED — SEE GATE LEDGER)",
+  "separate_4bar_status": "FAIL",
+  "pcb_hardware_signoff": "NO-GO (Requires M6 Monte Carlo, M7 Five Modes & M8 Bench Validation)",
+  "mandatory_summary": {
+    "total": 12,
+    "pass": 10,
+    "fail": 2
+  },
+  "gates": [
+    {
+      "gate_id": "C1_G0_ISOLATION_AND_FIXTURES",
+      "description": "C1-G0: Ground-truth isolation + prefix invariance + Block-RLS batch objective fixture",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "results/v4.1/phase_c1/streaming_tests.json + rain_debug.json::D5",
+      "notes": ""
+    },
+    {
+      "gate_id": "C1_G1_STREAMING_TIMING_AND_FEEDBACK",
+      "description": "C1-G1: Sample vs Block equivalence (short/long/zero feedback) + Unified Latency Ledger",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "results/v4.1/phase_c1/streaming_tests.json + latency_ledger.json",
+      "notes": ""
+    },
+    {
+      "gate_id": "C1_G2_RMT_VIRTUAL_SENSING_NMSE",
+      "description": "C1-G2 [FINAL_TEST_C1 U01-U04]: RMT Held-Out Global NMSE (8 wall mics -> 24 virtual pts)",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": -19.528,
+      "threshold": "<= -6.0 dB",
+      "evidence_ref": "results/v4.1/phase_c1/sensing_results.json",
+      "notes": ""
+    },
+    {
+      "gate_id": "C1_G2_PHYSICAL_SPE_MISALIGN",
+      "description": "C1-G2 [FINAL_TEST_C1 U01-U04]: Worst of Physical Wall Monitor SPE & Roving Mic SPE",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": -15.913,
+      "threshold": "<= -15.0 dB",
+      "evidence_ref": "results/v4.1/phase_c1/sensing_results.json",
+      "notes": ""
+    },
+    {
+      "gate_id": "C1_G3_6B_TRAFFIC_GLOBAL_DL",
+      "description": "C1-G3 [6B Boundary | Unseen U01-U04 | Traffic]: Mean Global 80-250 Hz ΔL",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 3.826,
+      "threshold": ">= 3.0 dB",
+      "evidence_ref": "results/v4.1/phase_c1/per_room_source.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "C1_G3_6B_TRAFFIC_COV3",
+      "description": "C1-G3 [6B Boundary | Unseen U01-U04 | Traffic]: Mean Coverage >= 3 dB",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 79.25,
+      "threshold": ">= 60.0 %",
+      "evidence_ref": "results/v4.1/phase_c1/per_room_source.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "C1_G3_6B_TRAFFIC_COV6",
+      "description": "C1-G3 [6B Boundary | Unseen U01-U04 | Traffic]: Mean Coverage >= 6 dB",
+      "mandatory": true,
+      "status": "FAIL",
+      "measured_value": 6.16,
+      "threshold": ">= 20.0 %",
+      "evidence_ref": "results/v4.1/phase_c1/per_room_source.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "C1_G3_6B_RAIN_NO_ZERO_COLLAPSE",
+      "description": "C1-G3 [6B Boundary | Unseen U01-U04 | Rain]: Mean Global ΔL (fixes Phase C 0.00 dB bug)",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 3.018,
+      "threshold": ">= 3.0 dB",
+      "evidence_ref": "results/v4.1/phase_c1/per_room_source.csv + rain_debug.json",
+      "notes": ""
+    },
+    {
+      "gate_id": "C1_G4_NO_UNHANDLED_DIVERGENCE_AND_WATCHDOG",
+      "description": "C1-G4: Zero unhandled divergence/NaN/Inf on U01-U04 + Watchdog dropout recovery verified",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "results/v4.1/phase_c1/failsafe_events.json + per_room_source.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "C1_G4_WORST_P05_AMPLIFICATION",
+      "description": "C1-G4 [All Mandatory U01-U04 Runs]: Worst-Case P05 Amplification",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 0.267,
+      "threshold": "<= 1.0 dB",
+      "evidence_ref": "results/v4.1/phase_c1/per_room_source.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "C1_G5_SI_ACTUATOR_BOUNDS",
+      "description": "C1-G5: All U01-U04 runs within SI Vmax (15.5V), Xmax (5.1mm), and steady Pmax (30W)",
+      "mandatory": true,
+      "status": "FAIL",
+      "measured_value": "FAIL",
+      "threshold": "PASS",
+      "evidence_ref": "results/v4.1/phase_c1/actuator_telemetry.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "C1_G6_CLEAN_COMMIT_REPRODUCIBILITY",
+      "description": "C1-G6: Benchmark executed from clean git commit (git_dirty == False) with frozen DEV/VAL controller",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "results/v4.1/phase_c1/manifest.json",
+      "notes": ""
+    },
+    {
+      "gate_id": "C1_SEPARATE_4B_ENTRY_SKU_GLOBAL_DL",
+      "description": "Advisory [SEPARATE 4B GATE | Unseen U01-U04 | Traffic]: Mean Global ΔL",
+      "mandatory": false,
+      "status": "FAIL",
+      "measured_value": 2.753,
+      "threshold": ">= 3.0 dB",
+      "evidence_ref": "results/v4.1/phase_c1/per_room_source.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "C1_G5_THERMAL_TRANSIENT_MODEL",
+      "description": "Voice-coil transient thermal Rth/Cth model (requires datasheet/bench)",
+      "mandatory": false,
+      "status": "NOT VERIFIED",
+      "measured_value": null,
+      "threshold": "PASS",
+      "evidence_ref": "not_executed_in_phase_c1",
+      "notes": ""
+    },
+    {
+      "gate_id": "FUTURE_M6_MONTECARLO_100_ROOMS",
+      "description": "M6 Full 100-Room Monte Carlo Robustness",
+      "mandatory": false,
+      "status": "NOT VERIFIED",
+      "measured_value": null,
+      "threshold": "PASS",
+      "evidence_ref": "not_executed_in_phase_c1",
+      "notes": ""
+    },
+    {
+      "gate_id": "FUTURE_M7_FIVE_MODES_INTEGRATION",
+      "description": "M7 Quiet / Privacy / Transparency / Adaptive / Immersive Modes",
+      "mandatory": false,
+      "status": "NOT VERIFIED",
+      "measured_value": null,
+      "threshold": "PASS",
+      "evidence_ref": "not_executed_in_phase_c1",
+      "notes": ""
+    },
+    {
+      "gate_id": "FUTURE_M8_MCU_BENCH_VALIDATION",
+      "description": "M8 MCU Real-Time Profiling & Supervised Safe-Volume Bench Tests",
+      "mandatory": false,
+      "status": "NOT VERIFIED",
+      "measured_value": null,
+      "threshold": "PASS",
+      "evidence_ref": "not_executed_in_phase_c1",
+      "notes": ""
+    }
+  ],
+  "provenance": {
+    "timestamp_utc": "2026-12-04T20:42:08.737052+00:00",
+    "git_sha": "203ab0f2efb35f6238207ac831aaf37a78e2b157",
+    "git_branch": "research/acoustic-v41-c1",
+    "git_dirty": false,
+    "random_seed": 20261204,
+    "python_version": "3.10.0",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "package_versions": {
+      "numpy": "1.26.4",
+      "scipy": "1.15.3",
+      "matplotlib": "3.10.5",
+      "pyroomacoustics": "0.10.1",
+      "soundfile": "0.13.1",
+      "numba": "0.60.0",
+      "PyYAML": "6.0.3",
+      "pytest": "8.4.2"
+    },
+    "config_sha256": {
+      "configs/benchmarks/phase_c1_gates.yaml": "44a2bcae147b93e80de054386f4983c418719878d101238f6fa32cf0ae4c224a",
+      "configs/rooms/phase_c1_rooms.yaml": "9fb8b7adbdca3a91dbc828f5bf0346b0f4423148d880565d6abac360b047602e"
+    },
+    "dataset_sha256": {
+      "data/input/traffic_urban_noise_48k.wav": "c8097b7a6fc496fe60c5769179b2ad7979a6227d9d7800b28ea801c69b91a969",
+      "data/input/karaoke_neighbor_48k.wav": "b1daba88305f1da11fd88a80e03688f85180c6d2717d38da06f1d4108261d4d7",
+      "data/input/construction_site_48k.wav": "3d0a34263837a9484d94b0657fda39b0a8ed5f786bcc511788e27ae83c905ad7",
+      "data/input/nature_rain_stream_48k.wav": "04d4e850e9666c3bb55bb2b37abfb77b4f8cdb819cc471cb27cc133bbea5cfab"
+    },
+    "eval_window": {
+      "phase": "Phase C.1 (BUG-017..025 Realizability Audit)",
+      "eval_rooms": [
+        "R03",
+        "R07",
+        "T01",
+        "U01",
+        "U02",
+        "U03",
+        "U04"
+      ],
+      "quick": false
+    }
+  }
+}

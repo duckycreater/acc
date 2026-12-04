@@ -1,0 +1,334 @@
+{
+  "protocol_summary": "Physical wall monitor SPE (15 dB SNR) + Temporary roving commissioning mic (18 dB SNR, 1.5 cm jitter) + Blind O*S_m audit.",
+  "rooms": {
+    "R03": {
+      "split": "dev",
+      "physical_monitor_spe": {
+        "duration_s": 3.5,
+        "mic_output_snr_db": 15.0,
+        "rir_misalign_db": -16.695,
+        "modal_misalign_db": -18.429
+      },
+      "physical_feedback_id": {
+        "rir_misalign_db": -17.237,
+        "modal_misalign_db": -16.796
+      },
+      "rmt_primary_observation": {
+        "cal_duration_s": 5.0,
+        "best_lambda_rel": 0.0001,
+        "heldout_global_nmse_db": -25.732,
+        "heldout_median_mic_nmse_db": -27.315,
+        "heldout_worst_mic_nmse_db": -18.762
+      },
+      "virtual_secondary_3level_comparison": {
+        "level_1_oracle_reference_only": {
+          "modal_misalign_db": -99.0,
+          "deployable": false,
+          "note": "Ground-truth ceiling reference ONLY; forbidden in deployable controller."
+        },
+        "level_2_roving_calibration_mic_temp": {
+          "duration_s": 3.5,
+          "mic_snr_db": 18.0,
+          "placement_jitter_m": 0.015,
+          "rir_misalign_db": -14.68,
+          "modal_misalign_db": -17.2,
+          "per_point_modal_min_db": -20.402,
+          "per_point_modal_max_db": -15.581,
+          "deployable": true,
+          "requires_commissioning_mic": true
+        },
+        "level_3_blind_projection_O_Sm": {
+          "rir_misalign_db": 11.045,
+          "modal_misalign_db": 8.016,
+          "per_point_modal_min_db": -3.473,
+          "per_point_modal_max_db": 12.465,
+          "deployable": true,
+          "sufficient_for_global_anc": false,
+          "note": "O is trained on primary aperture waves and does NOT generally transfer to bar radiation."
+        }
+      }
+    },
+    "R07": {
+      "split": "val",
+      "physical_monitor_spe": {
+        "duration_s": 3.5,
+        "mic_output_snr_db": 15.0,
+        "rir_misalign_db": -16.179,
+        "modal_misalign_db": -17.756
+      },
+      "physical_feedback_id": {
+        "rir_misalign_db": -16.777,
+        "modal_misalign_db": -16.652
+      },
+      "rmt_primary_observation": {
+        "cal_duration_s": 5.0,
+        "best_lambda_rel": 0.0001,
+        "heldout_global_nmse_db": -17.077,
+        "heldout_median_mic_nmse_db": -16.718,
+        "heldout_worst_mic_nmse_db": -13.995
+      },
+      "virtual_secondary_3level_comparison": {
+        "level_1_oracle_reference_only": {
+          "modal_misalign_db": -99.0,
+          "deployable": false,
+          "note": "Ground-truth ceiling reference ONLY; forbidden in deployable controller."
+        },
+        "level_2_roving_calibration_mic_temp": {
+          "duration_s": 3.5,
+          "mic_snr_db": 18.0,
+          "placement_jitter_m": 0.015,
+          "rir_misalign_db": -13.65,
+          "modal_misalign_db": -14.979,
+          "per_point_modal_min_db": -18.552,
+          "per_point_modal_max_db": -13.154,
+          "deployable": true,
+          "requires_commissioning_mic": true
+        },
+        "level_3_blind_projection_O_Sm": {
+          "rir_misalign_db": 16.621,
+          "modal_misalign_db": 10.689,
+          "per_point_modal_min_db": -6.171,
+          "per_point_modal_max_db": 15.939,
+          "deployable": true,
+          "sufficient_for_global_anc": false,
+          "note": "O is trained on primary aperture waves and does NOT generally transfer to bar radiation."
+        }
+      }
+    },
+    "T01": {
+      "split": "regression",
+      "physical_monitor_spe": {
+        "duration_s": 3.5,
+        "mic_output_snr_db": 15.0,
+        "rir_misalign_db": -16.544,
+        "modal_misalign_db": -17.944
+      },
+      "physical_feedback_id": {
+        "rir_misalign_db": -17.563,
+        "modal_misalign_db": -19.11
+      },
+      "rmt_primary_observation": {
+        "cal_duration_s": 5.0,
+        "best_lambda_rel": 0.0001,
+        "heldout_global_nmse_db": -22.543,
+        "heldout_median_mic_nmse_db": -23.952,
+        "heldout_worst_mic_nmse_db": -18.53
+      },
+      "virtual_secondary_3level_comparison": {
+        "level_1_oracle_reference_only": {
+          "modal_misalign_db": -99.0,
+          "deployable": false,
+          "note": "Ground-truth ceiling reference ONLY; forbidden in deployable controller."
+        },
+        "level_2_roving_calibration_mic_temp": {
+          "duration_s": 3.5,
+          "mic_snr_db": 18.0,
+          "placement_jitter_m": 0.015,
+          "rir_misalign_db": -14.975,
+          "modal_misalign_db": -17.275,
+          "per_point_modal_min_db": -20.973,
+          "per_point_modal_max_db": -15.652,
+          "deployable": true,
+          "requires_commissioning_mic": true
+        },
+        "level_3_blind_projection_O_Sm": {
+          "rir_misalign_db": 16.843,
+          "modal_misalign_db": 8.345,
+          "per_point_modal_min_db": -6.463,
+          "per_point_modal_max_db": 14.506,
+          "deployable": true,
+          "sufficient_for_global_anc": false,
+          "note": "O is trained on primary aperture waves and does NOT generally transfer to bar radiation."
+        }
+      }
+    },
+    "U01": {
+      "split": "final_test_c1",
+      "physical_monitor_spe": {
+        "duration_s": 3.5,
+        "mic_output_snr_db": 15.0,
+        "rir_misalign_db": -16.74,
+        "modal_misalign_db": -18.223
+      },
+      "physical_feedback_id": {
+        "rir_misalign_db": -17.603,
+        "modal_misalign_db": -16.948
+      },
+      "rmt_primary_observation": {
+        "cal_duration_s": 5.0,
+        "best_lambda_rel": 0.0001,
+        "heldout_global_nmse_db": -22.769,
+        "heldout_median_mic_nmse_db": -23.218,
+        "heldout_worst_mic_nmse_db": -17.855
+      },
+      "virtual_secondary_3level_comparison": {
+        "level_1_oracle_reference_only": {
+          "modal_misalign_db": -99.0,
+          "deployable": false,
+          "note": "Ground-truth ceiling reference ONLY; forbidden in deployable controller."
+        },
+        "level_2_roving_calibration_mic_temp": {
+          "duration_s": 3.5,
+          "mic_snr_db": 18.0,
+          "placement_jitter_m": 0.015,
+          "rir_misalign_db": -14.462,
+          "modal_misalign_db": -16.66,
+          "per_point_modal_min_db": -20.408,
+          "per_point_modal_max_db": -14.591,
+          "deployable": true,
+          "requires_commissioning_mic": true
+        },
+        "level_3_blind_projection_O_Sm": {
+          "rir_misalign_db": 14.268,
+          "modal_misalign_db": 8.149,
+          "per_point_modal_min_db": -4.211,
+          "per_point_modal_max_db": 11.889,
+          "deployable": true,
+          "sufficient_for_global_anc": false,
+          "note": "O is trained on primary aperture waves and does NOT generally transfer to bar radiation."
+        }
+      }
+    },
+    "U02": {
+      "split": "final_test_c1",
+      "physical_monitor_spe": {
+        "duration_s": 3.5,
+        "mic_output_snr_db": 15.0,
+        "rir_misalign_db": -16.317,
+        "modal_misalign_db": -17.853
+      },
+      "physical_feedback_id": {
+        "rir_misalign_db": -17.209,
+        "modal_misalign_db": -17.491
+      },
+      "rmt_primary_observation": {
+        "cal_duration_s": 5.0,
+        "best_lambda_rel": 0.0001,
+        "heldout_global_nmse_db": -21.61,
+        "heldout_median_mic_nmse_db": -21.752,
+        "heldout_worst_mic_nmse_db": -18.297
+      },
+      "virtual_secondary_3level_comparison": {
+        "level_1_oracle_reference_only": {
+          "modal_misalign_db": -99.0,
+          "deployable": false,
+          "note": "Ground-truth ceiling reference ONLY; forbidden in deployable controller."
+        },
+        "level_2_roving_calibration_mic_temp": {
+          "duration_s": 3.5,
+          "mic_snr_db": 18.0,
+          "placement_jitter_m": 0.015,
+          "rir_misalign_db": -13.844,
+          "modal_misalign_db": -15.398,
+          "per_point_modal_min_db": -18.499,
+          "per_point_modal_max_db": -11.561,
+          "deployable": true,
+          "requires_commissioning_mic": true
+        },
+        "level_3_blind_projection_O_Sm": {
+          "rir_misalign_db": 12.911,
+          "modal_misalign_db": 5.257,
+          "per_point_modal_min_db": -8.204,
+          "per_point_modal_max_db": 9.889,
+          "deployable": true,
+          "sufficient_for_global_anc": false,
+          "note": "O is trained on primary aperture waves and does NOT generally transfer to bar radiation."
+        }
+      }
+    },
+    "U03": {
+      "split": "final_test_c1",
+      "physical_monitor_spe": {
+        "duration_s": 3.5,
+        "mic_output_snr_db": 15.0,
+        "rir_misalign_db": -15.996,
+        "modal_misalign_db": -16.78
+      },
+      "physical_feedback_id": {
+        "rir_misalign_db": -16.984,
+        "modal_misalign_db": -15.39
+      },
+      "rmt_primary_observation": {
+        "cal_duration_s": 5.0,
+        "best_lambda_rel": 0.0001,
+        "heldout_global_nmse_db": -18.031,
+        "heldout_median_mic_nmse_db": -17.805,
+        "heldout_worst_mic_nmse_db": -13.926
+      },
+      "virtual_secondary_3level_comparison": {
+        "level_1_oracle_reference_only": {
+          "modal_misalign_db": -99.0,
+          "deployable": false,
+          "note": "Ground-truth ceiling reference ONLY; forbidden in deployable controller."
+        },
+        "level_2_roving_calibration_mic_temp": {
+          "duration_s": 3.5,
+          "mic_snr_db": 18.0,
+          "placement_jitter_m": 0.015,
+          "rir_misalign_db": -14.917,
+          "modal_misalign_db": -16.032,
+          "per_point_modal_min_db": -19.413,
+          "per_point_modal_max_db": -12.712,
+          "deployable": true,
+          "requires_commissioning_mic": true
+        },
+        "level_3_blind_projection_O_Sm": {
+          "rir_misalign_db": 13.962,
+          "modal_misalign_db": 6.62,
+          "per_point_modal_min_db": -8.142,
+          "per_point_modal_max_db": 10.871,
+          "deployable": true,
+          "sufficient_for_global_anc": false,
+          "note": "O is trained on primary aperture waves and does NOT generally transfer to bar radiation."
+        }
+      }
+    },
+    "U04": {
+      "split": "final_test_c1",
+      "physical_monitor_spe": {
+        "duration_s": 3.5,
+        "mic_output_snr_db": 15.0,
+        "rir_misalign_db": -15.826,
+        "modal_misalign_db": -17.241
+      },
+      "physical_feedback_id": {
+        "rir_misalign_db": -16.682,
+        "modal_misalign_db": -16.412
+      },
+      "rmt_primary_observation": {
+        "cal_duration_s": 5.0,
+        "best_lambda_rel": 0.0001,
+        "heldout_global_nmse_db": -15.703,
+        "heldout_median_mic_nmse_db": -16.067,
+        "heldout_worst_mic_nmse_db": -11.998
+      },
+      "virtual_secondary_3level_comparison": {
+        "level_1_oracle_reference_only": {
+          "modal_misalign_db": -99.0,
+          "deployable": false,
+          "note": "Ground-truth ceiling reference ONLY; forbidden in deployable controller."
+        },
+        "level_2_roving_calibration_mic_temp": {
+          "duration_s": 3.5,
+          "mic_snr_db": 18.0,
+          "placement_jitter_m": 0.015,
+          "rir_misalign_db": -13.662,
+          "modal_misalign_db": -15.562,
+          "per_point_modal_min_db": -19.384,
+          "per_point_modal_max_db": -13.274,
+          "deployable": true,
+          "requires_commissioning_mic": true
+        },
+        "level_3_blind_projection_O_Sm": {
+          "rir_misalign_db": 16.881,
+          "modal_misalign_db": 8.613,
+          "per_point_modal_min_db": -6.686,
+          "per_point_modal_max_db": 12.595,
+          "deployable": true,
+          "sufficient_for_global_anc": false,
+          "note": "O is trained on primary aperture waves and does NOT generally transfer to bar radiation."
+        }
+      }
+    }
+  }
+}
