@@ -1,0 +1,96 @@
+# AAS-Bar Acoustic Research V4.1 — Phase C.1 Realizability & Streaming Benchmark Gates
+# Fixes BUG-017 through BUG-025. All thresholds are internal R&D targets, NOT commercial commitments.
+
+metadata:
+  schema_version: "4.1.3"
+  status: "rd_phase_c1_realizability_audit"
+  phase_c_frozen_commit: "9b2386d2a4b413cdeda46d0c5627aec5f7ec4ce5"
+  random_seed: 20261204
+
+frequency_bands_hz:
+  modal: [80.0, 250.0]
+
+streaming_engine:
+  fs_sim_hz: 4000
+  ism_max_order: 8
+  rir_len_s: 0.16
+  fir_len_taps: 64
+  # Decoupled foreground I/O block sizes tested in C1.2 streaming/latency sweep (with L_w fixed at 64!)
+  block_size_sweep_samples: [1, 4, 8, 16, 32, 64]
+  frozen_block_size_samples: 1           # 0.25 ms sample-by-sample foreground ISR @ 4 kHz + 16 ms background Block-RLS!
+  min_feedback_delay_samples: 1          # Strict k_min >= 1 physical causality
+  ref_sensor_snr_db: 40.0
+  mon_sensor_snr_db: 45.0
+  exterior_glass_isolation_db: 18.0
+  fbn_residual_gain: 0.05                # Effective closed-loop fb = 0.05 * 10^(-18/20) = 0.0063
+  nominal_indoor_spl_db: 75.0
+
+latency_ledger_us:
+  adc_conversion_us: 80.0                # Assumed sigma-delta ADC group delay (verify on hardware bench M8)
+  dac_conversion_us: 80.0                # Assumed sigma-delta DAC group delay (verify on hardware bench M8)
+  antialias_filter_us: 90.0              # Assumed analog + decimation filter delay (total ADC/DAC+AA = 250 us)
+  src_delay_us: 0.0                      # Native 4 kHz decimation stage included above
+  transport_sync_us: 50.0                # Inter-bar TDM/I2S framing + sync skew assumption
+  scheduling_jitter_max_us: 25.0         # RTOS ISR scheduling jitter budget
+  provenance_note: "ADC/DAC, anti-alias, transport, and jitter numbers are engineering assumptions; NOT hardware-measured until M8."
+
+sensing_and_calibration:
+  n_phys_monitor_mics: 8
+  n_virtual_control_pts: 24
+  rmt_filter_len: 32
+  rmt_cal_duration_s: 5.0
+  spe_probe_duration_s: 3.5
+  spe_mic_output_snr_db: 15.0
+  roving_cal_duration_s: 3.5             # Temporary roving-mic calibration duration per commissioning session
+  roving_cal_mic_snr_db: 18.0            # Physical roving calibration mic SNR during commissioning sweep
+  roving_cal_pos_jitter_m: 0.015         # Realistic 1.5 cm hand-held calibration placement jitter
+
+stability_and_watchdog:
+  max_mimo_loop_gain_gamma: 0.50         # Target >= 6.02 dB MIMO Small-Gain margin at EVERY update
+  feedback_uncertainty_delta_f: 0.25     # +25% multiplicative F uncertainty envelope -> effective gamma = 0.50 / 1.25 = 0.40
+  watchdog_div_threshold_db: 3.0
+  watchdog_div_hold_s: 0.50
+  watchdog_cooldown_s: 0.75
+  watchdog_max_clip_ratio: 0.10
+
+actuator_limits:
+  driver_id: "dayton_nd91_4"
+  vb_liters: 1.10
+  vmax_v: 15.5
+  xmax_mm: 5.10
+  pmax_w_steady_datasheet: 30.0
+  thermal_transient_model_status: "NOT VERIFIED"
+  soft_limiter_knee_ratio: 0.85
+
+# Controller hyperparameters FROZEN from DEV/VAL (NEVER tuned on FINAL_TEST_C1 U01-U04!)
+frozen_controller:
+  selected_algorithm: "dual_rate_streaming_block_rls"
+  fir_len_taps: 64
+  block_size_samples: 1                  # 0.25 ms foreground FIR ISR (decoupled from 16 ms bg chunk & L_w = 64!)
+  bg_chunk_samples: 64                   # 16 ms background RMT/SPE/RLS partition chunk
+  update_stride_samples: 128             # 32 ms adaptive CG update cadence
+  forgetting_beta: 0.985
+  reg_lambda_rel: 0.005
+  cg_iters: 5
+  fxlms_mu: 0.015
+  fxlms_leak: 0.0001
+  duration_s: 14.0
+  eval_start_s: 6.0
+
+# Separate audio recording splits per evaluation group (BUG-024: distinct recordings, not slices of one clip!)
+audio_split_seeds:
+  dev: 20261211
+  val: 20261222
+  regression: 20261233
+  final_test_c1: 20261244
+
+phase_c1_gates:
+  C1_G2_rmt_max_nmse_db: -6.0
+  C1_G2_spe_max_misalign_db: -15.0
+  C1_G3_global_min_db: 3.0
+  C1_G3_cov3_min_pct: 60.0
+  C1_G3_cov6_min_pct: 20.0
+  C1_G4_p05_amp_max_db: 1.0
+  C1_G5_max_rail_util_pct: 100.0
+  C1_G5_max_excursion_util_pct: 100.0
+  C1_G5_max_active_power_w: 30.0

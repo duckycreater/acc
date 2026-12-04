@@ -1,0 +1,52 @@
+# AAS-Bar Acoustic Research V4.1 — Phase C.1 Room Suite (BUG-024 / BUG-025 Fix)
+# Freezes Phase B/C FINAL_TEST (T01-T04) strictly as a historical REGRESSION set,
+# and introduces 4 brand-new unseen rooms (U01-U04) for FINAL_TEST_C1 evaluation.
+# Hyperparameters, topology, and calibration policy MUST be frozen using DEV/VAL only!
+
+metadata:
+  schema_version: "4.1.3"
+  status: "phase_c1_strict_unseen_split"
+  phase_c_frozen_commit: "9b2386d2a4b413cdeda46d0c5627aec5f7ec4ce5"
+  speed_of_sound_m_s: 343.0
+  air_density_kg_m3: 1.204
+  p_ref_pa: 2.0e-5
+
+splits:
+  dev: ["R01", "R02", "R03", "R04", "R05", "R06"]
+  val: ["R07", "R08", "R09", "R10"]
+  regression: ["T01", "T02", "T03", "T04"]
+  final_test_c1: ["U01", "U02", "U03", "U04"]
+
+final_test_c1_rooms:
+  U01:
+    name: "Compact Urban Living"
+    label_vi: "Phòng khách đô thị gọn (Final Test C1)"
+    dimensions_m: [4.5, 3.5, 2.70]
+    rt60_s: 0.46
+    split: "final_test_c1"
+    held_out: true
+    primary_aperture_rel: [0.02, 0.38, 0.48]
+  U02:
+    name: "Master Suite Rectangular"
+    label_vi: "Phòng ngủ chính chữ nhật (Final Test C1)"
+    dimensions_m: [5.1, 3.9, 2.85]
+    rt60_s: 0.52
+    split: "final_test_c1"
+    held_out: true
+    primary_aperture_rel: [0.02, 0.62, 0.52]
+  U03:
+    name: "Narrow Townhouse Hall"
+    label_vi: "Phòng ống nhà phố (Final Test C1)"
+    dimensions_m: [6.8, 3.3, 3.05]
+    rt60_s: 0.56
+    split: "final_test_c1"
+    held_out: true
+    primary_aperture_rel: [0.02, 0.50, 0.46]
+  U04:
+    name: "Wide Acoustic Lounge"
+    label_vi: "Phòng sinh hoạt rộng (Final Test C1)"
+    dimensions_m: [5.8, 4.7, 3.20]
+    rt60_s: 0.60
+    split: "final_test_c1"
+    held_out: true
+    primary_aperture_rel: [0.02, 0.44, 0.50]
