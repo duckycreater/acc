@@ -427,6 +427,7 @@ def run_phase_c2(quick: bool = False) -> dict[str, Any]:
             room_cfgs = [("boundary_frame_asym", 6)]
 
         room_prim_cache = None
+        room_rmt_cache = None
         for tp, nb in room_cfgs:
             bars = generate_m3_topology_positions(room, tp, nb)
             sc = compute_ism_scene_rirs(
@@ -442,7 +443,7 @@ def run_phase_c2(quick: bool = False) -> dict[str, Any]:
                 }
             mon = compute_mon_scene_rirs(room, bars, phys_mics, fs_sim=fs_hz, max_order=ism_order, rir_len_s=rir_len_s)
 
-            # Use C2.3 Sequential Commissioning V2 on 24 points (honest sequential protocol!)
+            # Use C2.3 Sequential Commissioning V2 on 24 points (reusing room-only primary RMT O_seq across topologies!)
             cal_seq = run_sequential_commissioning_v2(
                 room=room, bar_coords=bars, ctrl_coords_full=grids.control_coords,
                 scene_rirs=sc, mon_rirs=mon, speaker=spk,
@@ -458,7 +459,10 @@ def run_phase_c2(quick: bool = False) -> dict[str, Any]:
                 roving_mic_snr_db=float(com_cfg["roving_mic_snr_db"]),
                 band_hz=band_modal,  # type: ignore[arg-type]
                 replicate_tag=f"{tp}_{nb}",
+                cached_rmt_bundle=room_rmt_cache,
             )
+            if room_rmt_cache is None:
+                room_rmt_cache = cal_seq["rmt_cache_bundle"]
             if tp == "boundary_frame_asym" and nb == 6 and sp_label == "final_test_c2":
                 v_sensing_audit[rid] = cal_seq["audit"]
 

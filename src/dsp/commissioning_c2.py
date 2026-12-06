@@ -79,6 +79,7 @@ def run_sequential_commissioning_v2(
     roving_mic_snr_db: float = 18.0,
     band_hz: tuple[float, float] = (80.0, 250.0),
     replicate_tag: str = "nom",
+    cached_rmt_bundle: dict[str, Any] | None = None,
 ) -> dict[str, Any]:
     """
     Execute realistic SEQUENTIAL commissioning across `n_cal_points` living-zone positions.
@@ -157,45 +158,46 @@ def run_sequential_commissioning_v2(
     spe_seq_err = _misalignment_db(S_virt_sub_true, S_virt_seq_hat, fs_hz=fs_hz, band_hz=band_hz)
 
     # Step 3: Sequential per-point RMT primary calibration (disjoint ambient segment per visited point!)
-    N_pt = int(round(ambient_rmt_s_per_pt * fs_hz))
-    N_ev = int(round(4.0 * fs_hz))
-    # Build long continuous ambient stream by phase-independent stitching if needed
-    need_tot = M_sel * N_pt + N_ev + 2048
-    if cal_audio_stream.size < need_tot:
-        # Repeat with sign/segment shifts for disjoint per-point ambient segments
-        reps = int(np.ceil(need_tot / max(cal_audio_stream.size, 1)))
-        stream_long = np.concatenate([
-            np.roll(cal_audio_stream, int(rng.integers(0, cal_audio_stream.size)))
-            for _ in range(reps)
-        ])[:need_tot]
+    # Primary-field RMT O depends ONLY on room primary aperture -> wall monitors -> virtual points,
+    # so it may be reused across bar topologies in the same room via `cached_rmt_bundle`.
+    if cached_rmt_bundle is not None and cached_rmt_bundle["n_cal_points"] == M_sel:
+        rmt_seq = cached_rmt_bundle["rmt_estimator_seq"]
+        rmt_ev = cached_rmt_bundle["rmt_ev"]
     else:
-        stream_long = cal_audio_stream[:need_tot]
+        N_pt = int(round(ambient_rmt_s_per_pt * fs_hz))
+        N_ev = int(round(4.0 * fs_hz))
+        need_tot = M_sel * N_pt + N_ev + 2048
+        if cal_audio_stream.size < need_tot:
+            reps = int(np.ceil(need_tot / max(cal_audio_stream.size, 1)))
+            stream_long = np.concatenate([
+                np.roll(cal_audio_stream, int(rng.integers(0, cal_audio_stream.size)))
+                for _ in range(reps)
+            ])[:need_tot]
+        else:
+            stream_long = cal_audio_stream[:need_tot]
 
-    O_seq = np.zeros((M_sel, E, rmt_filter_len), dtype=np.float64)
-    for v in range(M_sel):
-        s0 = v * N_pt
-        seg = stream_long[s0 : s0 + N_pt]
-        d_m_seg = np.array([signal.oaconvolve(seg, mon_rirs["prim_to_mon"][e])[:N_pt] for e in range(E)])
-        d_v_seg = signal.oaconvolve(seg, scene_rirs["prim_to_ctrl"][sel_idx[v]])[:N_pt] * orient_gains[v]
-        # Apply small clock offset to roving mic measurement relative to fixed wall monitor reference
-        if abs(clock_offsets_s[v]) > 1e-4:
-            fd_clk = CausalFractionalDelay(max(0.0, float(clock_offsets_s[v]) * (1e6 / fs_hz)), fs_hz)
-            d_v_seg = fd_clk.apply(d_v_seg)
-        d_m_n = d_m_seg + rng.standard_normal(d_m_seg.shape) * (np.std(d_m_seg) * 10.0 ** (-45.0 / 20.0))
-        d_v_n = (d_v_seg + rng.standard_normal(d_v_seg.shape) * (np.std(d_v_seg) * 10.0 ** (-45.0 / 20.0)))[None, :]
-        cal_v = calibrate_rmt_observation_filter(
-            d_m_n, d_v_n, filter_len=rmt_filter_len, fs_sim=fs_hz, band_hz=band_hz,
-        )
-        O_seq[v] = cal_v["estimator"].O[0]
+        O_seq = np.zeros((M_sel, E, rmt_filter_len), dtype=np.float64)
+        for v in range(M_sel):
+            s0 = v * N_pt
+            seg = stream_long[s0 : s0 + N_pt]
+            d_m_seg = np.array([signal.oaconvolve(seg, mon_rirs["prim_to_mon"][e])[:N_pt] for e in range(E)])
+            d_v_seg = signal.oaconvolve(seg, scene_rirs["prim_to_ctrl"][sel_idx[v]])[:N_pt] * orient_gains[v]
+            if abs(clock_offsets_s[v]) > 1e-4:
+                fd_clk = CausalFractionalDelay(max(0.0, float(clock_offsets_s[v]) * (1e6 / fs_hz)), fs_hz)
+                d_v_seg = fd_clk.apply(d_v_seg)
+            d_m_n = d_m_seg + rng.standard_normal(d_m_seg.shape) * (np.std(d_m_seg) * 10.0 ** (-45.0 / 20.0))
+            d_v_n = (d_v_seg + rng.standard_normal(d_v_seg.shape) * (np.std(d_v_seg) * 10.0 ** (-45.0 / 20.0)))[None, :]
+            cal_v = calibrate_rmt_observation_filter(
+                d_m_n, d_v_n, filter_len=rmt_filter_len, fs_sim=fs_hz, band_hz=band_hz,
+            )
+            O_seq[v] = cal_v["estimator"].O[0]
 
-    rmt_seq = RemoteMicrophoneEstimator(O_filter=O_seq)
-
-    # Evaluate RMT strictly on disjoint future held-out segment (uncorrupted true virtual targets!)
-    ev_seg = stream_long[-N_ev:]
-    d_m_ev = np.array([signal.oaconvolve(ev_seg, mon_rirs["prim_to_mon"][e])[:N_ev] for e in range(E)])
-    d_v_ev = np.array([signal.oaconvolve(ev_seg, scene_rirs["prim_to_ctrl"][idx])[:N_ev] for idx in sel_idx])
-    d_m_ev_n = d_m_ev + rng.standard_normal(d_m_ev.shape) * (np.std(d_m_ev) * 10.0 ** (-45.0 / 20.0))
-    rmt_ev = evaluate_rmt_heldout_nmse(rmt_seq, d_m_ev_n, d_v_ev, fs_sim=fs_hz, band_hz=band_hz)
+        rmt_seq = RemoteMicrophoneEstimator(O_filter=O_seq)
+        ev_seg = stream_long[-N_ev:]
+        d_m_ev = np.array([signal.oaconvolve(ev_seg, mon_rirs["prim_to_mon"][e])[:N_ev] for e in range(E)])
+        d_v_ev = np.array([signal.oaconvolve(ev_seg, scene_rirs["prim_to_ctrl"][idx])[:N_ev] for idx in sel_idx])
+        d_m_ev_n = d_m_ev + rng.standard_normal(d_m_ev.shape) * (np.std(d_m_ev) * 10.0 ** (-45.0 / 20.0))
+        rmt_ev = evaluate_rmt_heldout_nmse(rmt_seq, d_m_ev_n, d_v_ev, fs_sim=fs_hz, band_hz=band_hz)
 
     # Honest total whole-room commissioning time (NEVER claims 3.5 s!)
     total_time_s = round(
@@ -210,6 +212,7 @@ def run_sequential_commissioning_v2(
         "F_hat_ref_unit": spe_fb["S_hat"],
         "S_hat_virt_seq": S_virt_seq_hat,
         "rmt_estimator_seq": rmt_seq,
+        "rmt_cache_bundle": {"n_cal_points": M_sel, "rmt_estimator_seq": rmt_seq, "rmt_ev": rmt_ev},
         "audit": {
             "n_cal_points": M_sel,
             "total_commissioning_time_s": total_time_s,

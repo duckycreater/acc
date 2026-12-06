@@ -130,14 +130,24 @@ def evaluate_multiband_hybrid_oracle(
     bar_coords = generate_hybrid_candidate_positions(room, candidate_spec)
     B = bar_coords.shape[0]
     n_refs = int(candidate_spec["n_refs"])
-    # Place n_refs exterior reference mics across the aperture width
+    # For high-channel Track B (up to 32 channels), ensure control grid has M_c >= 60 points
+    # strictly disjoint from validation grid so G_c (M_c x B) is NEVER underdetermined!
     Lx, Ly, Lz = room.dimensions_m
+    if ctrl_coords.shape[0] < 60:
+        xs_c = np.linspace(0.42, Lx - 0.42, 6)
+        ys_c = np.linspace(0.42, Ly - 0.42, 5)
+        zs_c = np.array([1.02, 1.42])
+        ctrl_coords_mb = np.array([[x, y, z] for x in xs_c for y in ys_c for z in zs_c], dtype=np.float64)
+    else:
+        ctrl_coords_mb = ctrl_coords
+
+    # Place n_refs exterior reference mics across the aperture width
     ax, ay, az = room.primary_aperture_m
     ref_ys = np.linspace(max(0.25, ay - 0.6), min(Ly - 0.25, ay + 0.6), n_refs)
     ref_coords = np.array([[max(0.05, ax), float(y), az] for y in ref_ys], dtype=np.float64)
 
     rirs = _compute_multiband_rirs(
-        room, bar_coords, ref_coords, ctrl_coords, eval_coords, fs_mb=fs_mb, rir_len_s=0.20, max_order=8
+        room, bar_coords, ref_coords, ctrl_coords_mb, eval_coords, fs_mb=fs_mb, rir_len_s=0.20, max_order=8
     )
 
     # Full 30 Hz – 20 kHz log-spaced evaluation grid (active simulated up to 1000 Hz; >1000 Hz passive-only!)
@@ -197,7 +207,7 @@ def evaluate_multiband_hybrid_oracle(
     U_con_f = np.zeros((B, K_s, F_a), dtype=np.complex128)
     U_unc_f = np.zeros((B, K_s, F_a), dtype=np.complex128)
 
-    v_lim_f = speaker.compute_physical_limits(f_act)["v_lim_v"]  # per-bin SI ceiling [V]
+    v_lim_f = speaker.compute_physical_limits(f_act)["v_lim_peak_v"]  # per-bin SI ceiling [V]
     # Allocate peak budget across frequency bins conservatively so time-domain crest factor stays <= Vmax/Xmax
     df_a = float(fs_mb / nfft)
 
@@ -221,18 +231,22 @@ def evaluate_multiband_hybrid_oracle(
         eff_rank = int(np.sum(sv >= 0.05 * sv_max))
         cond_g = float(sv_max / max(float(sv[-1]), 1e-18))
 
-        # 1. Unconstrained (mildly regularized diagnostic ceiling: lam = 1e-4 * sv_max^2)
-        lam_unc = 1e-4 * (sv_max ** 2)
+        # 1. Unconstrained (mildly regularized diagnostic ceiling: lam = 1e-2 * sv_max^2 to avoid spatial aliasing)
+        lam_unc = 1.0e-2 * (sv_max ** 2)
         filt_unc = sv / (sv ** 2 + lam_unc)
         U_u = -(Vh_s.conj().T * filt_unc[None, :]) @ (U_s.conj().T @ D_c)  # (B, K_s)
-        U_unc_f[:, :, fi] = U_u
         R_u = D_e_B + G_e @ U_u
-        E_C_unc[fi] = np.sum(np.abs(R_u) ** 2, axis=1)
+        e_u_bin = np.sum(np.abs(R_u) ** 2, axis=1)
+        # Multiband Supervisor crossover: if spatial aliasing exceeds primary at high f, switch active OFF (U=0)
+        if float(np.sum(e_u_bin)) > float(np.sum(E_B[fi])):
+            U_u = np.zeros_like(U_u)
+            e_u_bin = E_B[fi].copy()
+        U_unc_f[:, :, fi] = U_u
+        E_C_unc[fi] = e_u_bin
 
-        # 2. SI-Constrained Oracle (adaptive Tikhonov bisection so per-channel bin effort obeys SI budget!)
-        # Target bin RMS voltage <= v_lim_f[fi] / sqrt(F_a * 0.25) so broadband crest factor obeys Vmax/Xmax
+        # 2. SI-Constrained Oracle (Tikhonov grid honoring SI budget + Multiband Supervisor crossover)
         v_bin_budget = float(v_lim_f[fi]) / np.sqrt(max(F_a * 0.18, 1.0))
-        lam_c = 1e-3 * (sv_max ** 2)
+        lam_c = 2.0e-2 * (sv_max ** 2)
         for _ in range(10):
             filt_c = sv / (sv ** 2 + lam_c)
             U_c = -(Vh_s.conj().T * filt_c[None, :]) @ (U_s.conj().T @ D_c)
@@ -240,9 +254,13 @@ def evaluate_multiband_hybrid_oracle(
             if float(np.max(u_rms_bar)) <= v_bin_budget:
                 break
             lam_c *= 3.0
-        U_con_f[:, :, fi] = U_c
         R_c = D_e_B + G_e @ U_c
-        E_C_con[fi] = np.sum(np.abs(R_c) ** 2, axis=1)
+        e_c_bin = np.sum(np.abs(R_c) ** 2, axis=1)
+        if float(np.sum(e_c_bin)) > float(np.sum(E_B[fi])):
+            U_c = np.zeros_like(U_c)
+            e_c_bin = E_B[fi].copy()
+        U_con_f[:, :, fi] = U_c
+        E_C_con[fi] = e_c_bin
 
         if fi % 4 == 0:
             rank_rows.append({
@@ -422,7 +440,7 @@ def _evaluate_multiband_causal_tier_b(
                         G_mat[c1 * L_w + l1, c2 * L_w + l2] = R_lags[c1, c2, lag] if lag >= 0 else R_lags[c2, c1, -lag]
         G_mat = 0.5 * (G_mat + G_mat.T)
         tr = max(float(np.trace(G_mat)) / (C * L_w), 1e-18)
-        w = np.linalg.solve(G_mat + (2e-3 * tr) * np.eye(C * L_w), -r_lags.reshape(-1)).reshape(B, R, L_w)
+        w = np.linalg.solve(G_mat + (1.5e-2 * tr) * np.eye(C * L_w), -r_lags.reshape(-1)).reshape(B, R, L_w)
 
         # Strictly causal evaluation on future disjoint clip [N_tr : N_tot]
         u = np.zeros((B, N_tot))

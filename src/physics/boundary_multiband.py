@@ -160,9 +160,9 @@ def validate_l1_modal_vs_l2_ism_transfer(
     """
     if freqs_hz is None:
         freqs_hz = np.linspace(50.0, 300.0, 51)
-    solver = AnalyticalModalSolver(room, max_freq_hz=450.0)
+    solver = AnalyticalModalSolver(room, f_max_modes_hz=450.0)
     H_l1 = solver.transfer_matrix(
-        np.atleast_2d(src_pos), np.atleast_2d(mic_pos), freqs_hz
+        np.atleast_2d(mic_pos), np.atleast_2d(src_pos), freqs_hz
     )[:, 0, 0]  # (F,)
 
     absorption, _ = pra.inverse_sabine(room.rt60_s, list(room.dimensions_m))
