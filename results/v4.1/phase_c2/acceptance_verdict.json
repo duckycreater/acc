@@ -1,0 +1,285 @@
+{
+  "schema_version": "4.2.0",
+  "phase": "Phase C.2 — Track A Realizability Closure + Track B High-Attenuation Hybrid Research",
+  "track_a_verdict": "NO-GO FOR M6 ON TRACK A (MANDATORY GATE FAILED — SEE GATE LEDGER)",
+  "track_b_verdict": "HOLD COMPLEX MULTIBAND ADAPTIVE (SCREENING GATE NOT MET — REVIEW ORACLE/CAUSAL PARETO)",
+  "pcb_hardware_signoff": "NO-GO (Software-only research; requires M6, M7 & supervised M8 bench)",
+  "track_a_mandatory_summary": {
+    "total": 11,
+    "pass": 9,
+    "fail": 2
+  },
+  "gates": [
+    {
+      "gate_id": "A0_INTEGRITY_REPLAY_AND_CLEAN_COMMIT",
+      "description": "Track A0: Two-process bit-exact SHA-256 replay + clean commit (git_dirty==False) + frozen split",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "results/v4.1/phase_c2/track_a/c1_replay_diff.json + manifest.json",
+      "notes": ""
+    },
+    {
+      "gate_id": "A1_SEQUENTIAL_RMT_NMSE",
+      "description": "Track A1 [V01-V04]: Sequential 24-pt RMT Held-Out NMSE",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": -19.331,
+      "threshold": "<= -6.0 dB",
+      "evidence_ref": "results/v4.1/phase_c2/track_a/commissioning_tradeoff.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "A1_WORST_ROOM_PHYSICAL_SPE",
+      "description": "Track A1 [V01-V04]: Worst-Room Wall Monitor & Sequential Roving SPE Misalignment",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": -15.178,
+      "threshold": "<= -15.0 dB",
+      "evidence_ref": "results/v4.1/phase_c2/report_c2.md",
+      "notes": ""
+    },
+    {
+      "gate_id": "A2_6B_TRAFFIC_GLOBAL_DL",
+      "description": "Track A2 [6B Frame Asym | Unseen V01-V04 | Traffic]: Mean Global ΔL",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 3.412,
+      "threshold": ">= 3.0 dB",
+      "evidence_ref": "results/v4.1/phase_c2/track_a/spatial_robustness.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "A2_6B_TRAFFIC_COV3",
+      "description": "Track A2 [6B Frame Asym | Unseen V01-V04 | Traffic]: Mean Coverage >= 3 dB",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 65.0,
+      "threshold": ">= 60.0 %",
+      "evidence_ref": "results/v4.1/phase_c2/track_a/spatial_robustness.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "A2_6B_TRAFFIC_COV6",
+      "description": "Track A2 [6B Frame Asym | Unseen V01-V04 | Traffic]: Mean Coverage >= 6 dB",
+      "mandatory": true,
+      "status": "FAIL",
+      "measured_value": 8.25,
+      "threshold": ">= 20.0 %",
+      "evidence_ref": "results/v4.1/phase_c2/track_a/spatial_robustness.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "A2_6B_RAIN_MEAN_DL",
+      "description": "Track A2 [6B Frame Asym | Unseen V01-V04 | Rain]: Mean Global ΔL",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 3.462,
+      "threshold": ">= 3.0 dB",
+      "evidence_ref": "results/v4.1/phase_c2/track_a/spatial_robustness.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "A3_ROBUSTNESS_WATCHDOG_AND_STABILITY",
+      "description": "Track A3: Zero unhandled divergence/NaN + full-band drift/dropout stress verified",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "results/v4.1/phase_c2/track_a/stability_stress.json",
+      "notes": ""
+    },
+    {
+      "gate_id": "A3_WORST_P05_AMPLIFICATION",
+      "description": "Track A3 [All Unseen V01-V04 Runs]: Worst-Case P05 Amplification",
+      "mandatory": true,
+      "status": "FAIL",
+      "measured_value": 1.892,
+      "threshold": "<= 1.0 dB",
+      "evidence_ref": "results/v4.1/phase_c2/track_a/spatial_robustness.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "A4_ACTUATOR_SI_BOUNDS_ALL_CONFIGS_AND_U04_CLOSURE",
+      "description": "Track A4: 100% of V01-V04 runs (including 4B!) AND U04 4B regression strictly within SI V/X/P bounds",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "results/v4.1/phase_c2/track_a/actuator_bounds.csv + limiter_ablation.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "A5_REALTIME_SCHEDULER_AND_PRECISION_PROFILE",
+      "description": "Track A5: Async deadline-miss handling (non-blocking FG) + float32/RAM profile generated",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "results/v4.1/phase_c2/track_a/deadline_events.json + precision_profile.json",
+      "notes": ""
+    },
+    {
+      "gate_id": "A2_STRETCH_6B_TRAFFIC_GLOBAL_DL",
+      "description": "Stretch [6B Frame Asym | V01-V04 | Traffic]: Mean Global ΔL >= 4.0 dB",
+      "mandatory": false,
+      "status": "FAIL",
+      "measured_value": 3.412,
+      "threshold": ">= 4.0 dB",
+      "evidence_ref": "results/v4.1/phase_c2/track_a/spatial_robustness.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "A2_SEPARATE_4B_ENTRY_SKU_DL",
+      "description": "Advisory [SEPARATE 4B GATE | V01-V04 | Traffic]: Mean Global ΔL",
+      "mandatory": false,
+      "status": "PASS",
+      "measured_value": 3.096,
+      "threshold": ">= 3.0 dB",
+      "evidence_ref": "results/v4.1/phase_c2/track_a/spatial_robustness.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "B0_PHYSICS_AND_ABC_CONSISTENCY",
+      "description": "Track B0: L1/L2 transfer cross-check + 3-baseline A/B/C linear-energy consistency",
+      "mandatory": false,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "results/v4.1/phase_c2/track_b/transfer_validation.json",
+      "notes": ""
+    },
+    {
+      "gate_id": "B1_ORACLE_MULTIBAND_AND_PARETO_COMPLETE",
+      "description": "Track B1: 4..32ch SI-constrained Multiband Oracle + rank + time-domain peak verification",
+      "mandatory": false,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "results/v4.1/phase_c2/track_b/topology_pareto.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "B2_CAUSAL_16CH_HYBRID_MODAL_80_250",
+      "description": "Track B2 [16ch Hybrid | Unseen V01-V04]: Tier-B Causal Active ΔL (80-250 Hz)",
+      "mandatory": false,
+      "status": "FAIL",
+      "measured_value": 0.857,
+      "threshold": ">= 6.0 dB",
+      "evidence_ref": "results/v4.1/phase_c2/track_b/causal_multiband.json",
+      "notes": ""
+    },
+    {
+      "gate_id": "B2_CAUSAL_16CH_HYBRID_MIDLOW_250_500",
+      "description": "Track B2 [16ch Hybrid | Unseen V01-V04]: Tier-B Causal Active ΔL (250-500 Hz)",
+      "mandatory": false,
+      "status": "FAIL",
+      "measured_value": 0.188,
+      "threshold": ">= 3.0 dB",
+      "evidence_ref": "results/v4.1/phase_c2/track_b/causal_multiband.json",
+      "notes": ""
+    },
+    {
+      "gate_id": "C2_REAL_RECORDING_GENERALIZATION",
+      "description": "Multi-recording independent audio generalization (only 1 base WAV/class local)",
+      "mandatory": false,
+      "status": "NOT VERIFIED",
+      "measured_value": null,
+      "threshold": "PASS",
+      "evidence_ref": "not_executed_in_phase_c2",
+      "notes": ""
+    },
+    {
+      "gate_id": "C2_THERMAL_TRANSIENT_MODEL",
+      "description": "Voice-coil transient thermal Rth/Cth model (requires datasheet/bench)",
+      "mandatory": false,
+      "status": "NOT VERIFIED",
+      "measured_value": null,
+      "threshold": "PASS",
+      "evidence_ref": "not_executed_in_phase_c2",
+      "notes": ""
+    },
+    {
+      "gate_id": "FUTURE_M6_MONTECARLO_100_ROOMS",
+      "description": "M6 Full 100-Room Monte Carlo Robustness",
+      "mandatory": false,
+      "status": "NOT VERIFIED",
+      "measured_value": null,
+      "threshold": "PASS",
+      "evidence_ref": "not_executed_in_phase_c2",
+      "notes": ""
+    },
+    {
+      "gate_id": "FUTURE_M7_FIVE_MODES_INTEGRATION",
+      "description": "M7 Quiet / Privacy / Transparency / Adaptive / Immersive Modes",
+      "mandatory": false,
+      "status": "NOT VERIFIED",
+      "measured_value": null,
+      "threshold": "PASS",
+      "evidence_ref": "not_executed_in_phase_c2",
+      "notes": ""
+    },
+    {
+      "gate_id": "FUTURE_M8_MCU_BENCH_VALIDATION",
+      "description": "M8 Target MCU Profiling & Supervised Safe-Volume Bench Validation",
+      "mandatory": false,
+      "status": "NOT VERIFIED",
+      "measured_value": null,
+      "threshold": "PASS",
+      "evidence_ref": "not_executed_in_phase_c2",
+      "notes": ""
+    }
+  ],
+  "provenance": {
+    "timestamp_utc": "2026-12-06T09:09:20.306818+00:00",
+    "git_sha": "85802489d6606269677bbc2a33481e17b454f8a5",
+    "git_branch": "research/acoustic-v41-c2",
+    "git_dirty": false,
+    "random_seed": 1197206338,
+    "python_version": "3.10.0",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "package_versions": {
+      "numpy": "1.26.4",
+      "scipy": "1.15.3",
+      "matplotlib": "3.10.5",
+      "pyroomacoustics": "0.10.1",
+      "soundfile": "0.13.1",
+      "numba": "0.60.0",
+      "PyYAML": "6.0.3",
+      "pytest": "8.4.2"
+    },
+    "config_sha256": {
+      "configs/benchmarks/phase_c2_gates.yaml": "878b1db225ecb7908b8a8f07584093ec24dbce4cf61abbb6b251d2f66def21c2",
+      "configs/rooms/phase_c2_rooms.yaml": "3fbf2ad462e4482c8c1f585b0611c7ad83a1c8e2e9186e379541de43a823246b",
+      "configs/topologies/hybrid_candidates.yaml": "5222da486aefd5bdd721568c7ab7f47e06c267c4e6384eabdcee0975e109470e"
+    },
+    "dataset_sha256": {
+      "data/input/traffic_urban_noise_48k.wav": "c8097b7a6fc496fe60c5769179b2ad7979a6227d9d7800b28ea801c69b91a969",
+      "data/input/karaoke_neighbor_48k.wav": "b1daba88305f1da11fd88a80e03688f85180c6d2717d38da06f1d4108261d4d7",
+      "data/input/construction_site_48k.wav": "3d0a34263837a9484d94b0657fda39b0a8ed5f786bcc511788e27ae83c905ad7",
+      "data/input/nature_rain_stream_48k.wav": "04d4e850e9666c3bb55bb2b37abfb77b4f8cdb819cc471cb27cc133bbea5cfab"
+    },
+    "eval_window": {
+      "phase": "Phase C.2 (Track A + Track B)",
+      "track_a_rooms": [
+        "R03",
+        "R07",
+        "U04",
+        "V01",
+        "V02",
+        "V03",
+        "V04"
+      ],
+      "track_b_rooms": [
+        "R03",
+        "R07",
+        "V01",
+        "V02",
+        "V03",
+        "V04"
+      ],
+      "quick": false
+    }
+  }
+}

@@ -1,0 +1,56 @@
+{
+  "phase_c1_frozen_head": "32e1a8923e445f4bad74c9dece08b3b13de03271",
+  "phase_c1_frozen_code_sha": "203ab0f2efb35f6238207ac831aaf37a78e2b157",
+  "audio_provenance_policy": "Phase-randomized variants from single local base WAVs are explicitly labeled synthetic_surrogate; real_recording_generalization remains NOT VERIFIED until multi-recording dataset is collected.",
+  "provenance": {
+    "timestamp_utc": "2026-12-06T09:09:20.306818+00:00",
+    "git_sha": "85802489d6606269677bbc2a33481e17b454f8a5",
+    "git_branch": "research/acoustic-v41-c2",
+    "git_dirty": false,
+    "random_seed": 1197206338,
+    "python_version": "3.10.0",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "package_versions": {
+      "numpy": "1.26.4",
+      "scipy": "1.15.3",
+      "matplotlib": "3.10.5",
+      "pyroomacoustics": "0.10.1",
+      "soundfile": "0.13.1",
+      "numba": "0.60.0",
+      "PyYAML": "6.0.3",
+      "pytest": "8.4.2"
+    },
+    "config_sha256": {
+      "configs/benchmarks/phase_c2_gates.yaml": "878b1db225ecb7908b8a8f07584093ec24dbce4cf61abbb6b251d2f66def21c2",
+      "configs/rooms/phase_c2_rooms.yaml": "3fbf2ad462e4482c8c1f585b0611c7ad83a1c8e2e9186e379541de43a823246b",
+      "configs/topologies/hybrid_candidates.yaml": "5222da486aefd5bdd721568c7ab7f47e06c267c4e6384eabdcee0975e109470e"
+    },
+    "dataset_sha256": {
+      "data/input/traffic_urban_noise_48k.wav": "c8097b7a6fc496fe60c5769179b2ad7979a6227d9d7800b28ea801c69b91a969",
+      "data/input/karaoke_neighbor_48k.wav": "b1daba88305f1da11fd88a80e03688f85180c6d2717d38da06f1d4108261d4d7",
+      "data/input/construction_site_48k.wav": "3d0a34263837a9484d94b0657fda39b0a8ed5f786bcc511788e27ae83c905ad7",
+      "data/input/nature_rain_stream_48k.wav": "04d4e850e9666c3bb55bb2b37abfb77b4f8cdb819cc471cb27cc133bbea5cfab"
+    },
+    "eval_window": {
+      "phase": "Phase C.2 (Track A + Track B)",
+      "track_a_rooms": [
+        "R03",
+        "R07",
+        "U04",
+        "V01",
+        "V02",
+        "V03",
+        "V04"
+      ],
+      "track_b_rooms": [
+        "R03",
+        "R07",
+        "V01",
+        "V02",
+        "V03",
+        "V04"
+      ],
+      "quick": false
+    }
+  }
+}

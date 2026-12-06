@@ -1,0 +1,494 @@
+{
+  "seeds": [
+    {
+      "room_id": "R03",
+      "split": "dev",
+      "topology": "boundary_array_6B",
+      "source": "traffic",
+      "seed_sha256_u32": 1294264024,
+      "audio_provenance": "base_wav_recording (traffic)"
+    },
+    {
+      "room_id": "R03",
+      "split": "dev",
+      "topology": "boundary_frame_asym_6B",
+      "source": "traffic",
+      "seed_sha256_u32": 80778784,
+      "audio_provenance": "base_wav_recording (traffic)"
+    },
+    {
+      "room_id": "R03",
+      "split": "dev",
+      "topology": "boundary_array_4B",
+      "source": "traffic",
+      "seed_sha256_u32": 746545350,
+      "audio_provenance": "base_wav_recording (traffic)"
+    },
+    {
+      "room_id": "R03",
+      "split": "dev",
+      "topology": "hybrid_4B",
+      "source": "traffic",
+      "seed_sha256_u32": 1209439900,
+      "audio_provenance": "base_wav_recording (traffic)"
+    },
+    {
+      "room_id": "R07",
+      "split": "val",
+      "topology": "boundary_array_6B",
+      "source": "traffic",
+      "seed_sha256_u32": 808091506,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_traffic_wav"
+    },
+    {
+      "room_id": "R07",
+      "split": "val",
+      "topology": "boundary_frame_asym_6B",
+      "source": "traffic",
+      "seed_sha256_u32": 1789598017,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_traffic_wav"
+    },
+    {
+      "room_id": "R07",
+      "split": "val",
+      "topology": "boundary_array_4B",
+      "source": "traffic",
+      "seed_sha256_u32": 1614244696,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_traffic_wav"
+    },
+    {
+      "room_id": "R07",
+      "split": "val",
+      "topology": "hybrid_4B",
+      "source": "traffic",
+      "seed_sha256_u32": 236922797,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_traffic_wav"
+    },
+    {
+      "room_id": "V01",
+      "split": "final_test_c2",
+      "topology": "boundary_array_6B",
+      "source": "traffic",
+      "seed_sha256_u32": 697920856,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_traffic_wav"
+    },
+    {
+      "room_id": "V01",
+      "split": "final_test_c2",
+      "topology": "boundary_array_6B",
+      "source": "rain",
+      "seed_sha256_u32": 1506684181,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_rain_wav"
+    },
+    {
+      "room_id": "V01",
+      "split": "final_test_c2",
+      "topology": "boundary_frame_asym_6B",
+      "source": "traffic",
+      "seed_sha256_u32": 16741285,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_traffic_wav"
+    },
+    {
+      "room_id": "V01",
+      "split": "final_test_c2",
+      "topology": "boundary_frame_asym_6B",
+      "source": "karaoke",
+      "seed_sha256_u32": 1875718990,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_karaoke_wav"
+    },
+    {
+      "room_id": "V01",
+      "split": "final_test_c2",
+      "topology": "boundary_frame_asym_6B",
+      "source": "construction",
+      "seed_sha256_u32": 1836916875,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_construction_wav"
+    },
+    {
+      "room_id": "V01",
+      "split": "final_test_c2",
+      "topology": "boundary_frame_asym_6B",
+      "source": "rain",
+      "seed_sha256_u32": 882093024,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_rain_wav"
+    },
+    {
+      "room_id": "V01",
+      "split": "final_test_c2",
+      "topology": "boundary_frame_asym_6B",
+      "source": "hvac",
+      "seed_sha256_u32": 1430145257,
+      "audio_provenance": "synthetic_procedural_hvac_tonal_fan"
+    },
+    {
+      "room_id": "V01",
+      "split": "final_test_c2",
+      "topology": "boundary_frame_asym_6B",
+      "source": "speech",
+      "seed_sha256_u32": 463068157,
+      "audio_provenance": "synthetic_procedural_speech_envelope_surrogate"
+    },
+    {
+      "room_id": "V01",
+      "split": "final_test_c2",
+      "topology": "boundary_frame_asym_6B",
+      "source": "mixture_traffic_speech",
+      "seed_sha256_u32": 541660282,
+      "audio_provenance": "synthetic_mixture_traffic_plus_speech_surrogate"
+    },
+    {
+      "room_id": "V01",
+      "split": "final_test_c2",
+      "topology": "boundary_frame_asym_6B",
+      "source": "transient_impact",
+      "seed_sha256_u32": 1400683781,
+      "audio_provenance": "synthetic_surrogate_traffic_plus_damped_impacts"
+    },
+    {
+      "room_id": "V01",
+      "split": "final_test_c2",
+      "topology": "boundary_array_4B",
+      "source": "traffic",
+      "seed_sha256_u32": 1430903185,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_traffic_wav"
+    },
+    {
+      "room_id": "V01",
+      "split": "final_test_c2",
+      "topology": "hybrid_4B",
+      "source": "traffic",
+      "seed_sha256_u32": 989688743,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_traffic_wav"
+    },
+    {
+      "room_id": "V02",
+      "split": "final_test_c2",
+      "topology": "boundary_array_6B",
+      "source": "traffic",
+      "seed_sha256_u32": 37641011,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_traffic_wav"
+    },
+    {
+      "room_id": "V02",
+      "split": "final_test_c2",
+      "topology": "boundary_array_6B",
+      "source": "rain",
+      "seed_sha256_u32": 1090917445,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_rain_wav"
+    },
+    {
+      "room_id": "V02",
+      "split": "final_test_c2",
+      "topology": "boundary_frame_asym_6B",
+      "source": "traffic",
+      "seed_sha256_u32": 2061665295,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_traffic_wav"
+    },
+    {
+      "room_id": "V02",
+      "split": "final_test_c2",
+      "topology": "boundary_frame_asym_6B",
+      "source": "karaoke",
+      "seed_sha256_u32": 130893570,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_karaoke_wav"
+    },
+    {
+      "room_id": "V02",
+      "split": "final_test_c2",
+      "topology": "boundary_frame_asym_6B",
+      "source": "construction",
+      "seed_sha256_u32": 1206800250,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_construction_wav"
+    },
+    {
+      "room_id": "V02",
+      "split": "final_test_c2",
+      "topology": "boundary_frame_asym_6B",
+      "source": "rain",
+      "seed_sha256_u32": 263960902,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_rain_wav"
+    },
+    {
+      "room_id": "V02",
+      "split": "final_test_c2",
+      "topology": "boundary_frame_asym_6B",
+      "source": "hvac",
+      "seed_sha256_u32": 943125174,
+      "audio_provenance": "synthetic_procedural_hvac_tonal_fan"
+    },
+    {
+      "room_id": "V02",
+      "split": "final_test_c2",
+      "topology": "boundary_frame_asym_6B",
+      "source": "speech",
+      "seed_sha256_u32": 514512937,
+      "audio_provenance": "synthetic_procedural_speech_envelope_surrogate"
+    },
+    {
+      "room_id": "V02",
+      "split": "final_test_c2",
+      "topology": "boundary_frame_asym_6B",
+      "source": "mixture_traffic_speech",
+      "seed_sha256_u32": 1355788089,
+      "audio_provenance": "synthetic_mixture_traffic_plus_speech_surrogate"
+    },
+    {
+      "room_id": "V02",
+      "split": "final_test_c2",
+      "topology": "boundary_frame_asym_6B",
+      "source": "transient_impact",
+      "seed_sha256_u32": 883288818,
+      "audio_provenance": "synthetic_surrogate_traffic_plus_damped_impacts"
+    },
+    {
+      "room_id": "V02",
+      "split": "final_test_c2",
+      "topology": "boundary_array_4B",
+      "source": "traffic",
+      "seed_sha256_u32": 569153176,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_traffic_wav"
+    },
+    {
+      "room_id": "V02",
+      "split": "final_test_c2",
+      "topology": "hybrid_4B",
+      "source": "traffic",
+      "seed_sha256_u32": 1683999085,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_traffic_wav"
+    },
+    {
+      "room_id": "V03",
+      "split": "final_test_c2",
+      "topology": "boundary_array_6B",
+      "source": "traffic",
+      "seed_sha256_u32": 1732346119,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_traffic_wav"
+    },
+    {
+      "room_id": "V03",
+      "split": "final_test_c2",
+      "topology": "boundary_array_6B",
+      "source": "rain",
+      "seed_sha256_u32": 180327092,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_rain_wav"
+    },
+    {
+      "room_id": "V03",
+      "split": "final_test_c2",
+      "topology": "boundary_frame_asym_6B",
+      "source": "traffic",
+      "seed_sha256_u32": 1633502274,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_traffic_wav"
+    },
+    {
+      "room_id": "V03",
+      "split": "final_test_c2",
+      "topology": "boundary_frame_asym_6B",
+      "source": "karaoke",
+      "seed_sha256_u32": 2111161106,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_karaoke_wav"
+    },
+    {
+      "room_id": "V03",
+      "split": "final_test_c2",
+      "topology": "boundary_frame_asym_6B",
+      "source": "construction",
+      "seed_sha256_u32": 1553144276,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_construction_wav"
+    },
+    {
+      "room_id": "V03",
+      "split": "final_test_c2",
+      "topology": "boundary_frame_asym_6B",
+      "source": "rain",
+      "seed_sha256_u32": 929630130,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_rain_wav"
+    },
+    {
+      "room_id": "V03",
+      "split": "final_test_c2",
+      "topology": "boundary_frame_asym_6B",
+      "source": "hvac",
+      "seed_sha256_u32": 2017787234,
+      "audio_provenance": "synthetic_procedural_hvac_tonal_fan"
+    },
+    {
+      "room_id": "V03",
+      "split": "final_test_c2",
+      "topology": "boundary_frame_asym_6B",
+      "source": "speech",
+      "seed_sha256_u32": 826843745,
+      "audio_provenance": "synthetic_procedural_speech_envelope_surrogate"
+    },
+    {
+      "room_id": "V03",
+      "split": "final_test_c2",
+      "topology": "boundary_frame_asym_6B",
+      "source": "mixture_traffic_speech",
+      "seed_sha256_u32": 1400207308,
+      "audio_provenance": "synthetic_mixture_traffic_plus_speech_surrogate"
+    },
+    {
+      "room_id": "V03",
+      "split": "final_test_c2",
+      "topology": "boundary_frame_asym_6B",
+      "source": "transient_impact",
+      "seed_sha256_u32": 1511895149,
+      "audio_provenance": "synthetic_surrogate_traffic_plus_damped_impacts"
+    },
+    {
+      "room_id": "V03",
+      "split": "final_test_c2",
+      "topology": "boundary_array_4B",
+      "source": "traffic",
+      "seed_sha256_u32": 1415493009,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_traffic_wav"
+    },
+    {
+      "room_id": "V03",
+      "split": "final_test_c2",
+      "topology": "hybrid_4B",
+      "source": "traffic",
+      "seed_sha256_u32": 387633229,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_traffic_wav"
+    },
+    {
+      "room_id": "V04",
+      "split": "final_test_c2",
+      "topology": "boundary_array_6B",
+      "source": "traffic",
+      "seed_sha256_u32": 1225168606,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_traffic_wav"
+    },
+    {
+      "room_id": "V04",
+      "split": "final_test_c2",
+      "topology": "boundary_array_6B",
+      "source": "rain",
+      "seed_sha256_u32": 1433513826,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_rain_wav"
+    },
+    {
+      "room_id": "V04",
+      "split": "final_test_c2",
+      "topology": "boundary_frame_asym_6B",
+      "source": "traffic",
+      "seed_sha256_u32": 1949648164,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_traffic_wav"
+    },
+    {
+      "room_id": "V04",
+      "split": "final_test_c2",
+      "topology": "boundary_frame_asym_6B",
+      "source": "karaoke",
+      "seed_sha256_u32": 1540565614,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_karaoke_wav"
+    },
+    {
+      "room_id": "V04",
+      "split": "final_test_c2",
+      "topology": "boundary_frame_asym_6B",
+      "source": "construction",
+      "seed_sha256_u32": 956011207,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_construction_wav"
+    },
+    {
+      "room_id": "V04",
+      "split": "final_test_c2",
+      "topology": "boundary_frame_asym_6B",
+      "source": "rain",
+      "seed_sha256_u32": 1961561634,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_rain_wav"
+    },
+    {
+      "room_id": "V04",
+      "split": "final_test_c2",
+      "topology": "boundary_frame_asym_6B",
+      "source": "hvac",
+      "seed_sha256_u32": 1452645624,
+      "audio_provenance": "synthetic_procedural_hvac_tonal_fan"
+    },
+    {
+      "room_id": "V04",
+      "split": "final_test_c2",
+      "topology": "boundary_frame_asym_6B",
+      "source": "speech",
+      "seed_sha256_u32": 1129156193,
+      "audio_provenance": "synthetic_procedural_speech_envelope_surrogate"
+    },
+    {
+      "room_id": "V04",
+      "split": "final_test_c2",
+      "topology": "boundary_frame_asym_6B",
+      "source": "mixture_traffic_speech",
+      "seed_sha256_u32": 1116852386,
+      "audio_provenance": "synthetic_mixture_traffic_plus_speech_surrogate"
+    },
+    {
+      "room_id": "V04",
+      "split": "final_test_c2",
+      "topology": "boundary_frame_asym_6B",
+      "source": "transient_impact",
+      "seed_sha256_u32": 1456636285,
+      "audio_provenance": "synthetic_surrogate_traffic_plus_damped_impacts"
+    },
+    {
+      "room_id": "V04",
+      "split": "final_test_c2",
+      "topology": "boundary_array_4B",
+      "source": "traffic",
+      "seed_sha256_u32": 1315300825,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_traffic_wav"
+    },
+    {
+      "room_id": "V04",
+      "split": "final_test_c2",
+      "topology": "hybrid_4B",
+      "source": "traffic",
+      "seed_sha256_u32": 1958726019,
+      "audio_provenance": "synthetic_surrogate_phase_randomized_from_traffic_wav"
+    }
+  ],
+  "audio_provenance_by_split": {
+    "dev": {
+      "traffic": "base_wav_recording (traffic)",
+      "karaoke": "base_wav_recording (karaoke)",
+      "construction": "base_wav_recording (construction)",
+      "rain": "base_wav_recording (rain)",
+      "hvac": "synthetic_procedural_hvac_tonal_fan",
+      "speech": "synthetic_procedural_speech_envelope_surrogate",
+      "mixture_traffic_speech": "synthetic_mixture_traffic_plus_speech_surrogate",
+      "transient_impact": "synthetic_surrogate_traffic_plus_damped_impacts"
+    },
+    "val": {
+      "traffic": "synthetic_surrogate_phase_randomized_from_traffic_wav",
+      "karaoke": "synthetic_surrogate_phase_randomized_from_karaoke_wav",
+      "construction": "synthetic_surrogate_phase_randomized_from_construction_wav",
+      "rain": "synthetic_surrogate_phase_randomized_from_rain_wav",
+      "hvac": "synthetic_procedural_hvac_tonal_fan",
+      "speech": "synthetic_procedural_speech_envelope_surrogate",
+      "mixture_traffic_speech": "synthetic_mixture_traffic_plus_speech_surrogate",
+      "transient_impact": "synthetic_surrogate_traffic_plus_damped_impacts"
+    },
+    "regression_c1": {
+      "traffic": "synthetic_surrogate_phase_randomized_from_traffic_wav",
+      "karaoke": "synthetic_surrogate_phase_randomized_from_karaoke_wav",
+      "construction": "synthetic_surrogate_phase_randomized_from_construction_wav",
+      "rain": "synthetic_surrogate_phase_randomized_from_rain_wav",
+      "hvac": "synthetic_procedural_hvac_tonal_fan",
+      "speech": "synthetic_procedural_speech_envelope_surrogate",
+      "mixture_traffic_speech": "synthetic_mixture_traffic_plus_speech_surrogate",
+      "transient_impact": "synthetic_surrogate_traffic_plus_damped_impacts"
+    },
+    "final_test_c2": {
+      "traffic": "synthetic_surrogate_phase_randomized_from_traffic_wav",
+      "karaoke": "synthetic_surrogate_phase_randomized_from_karaoke_wav",
+      "construction": "synthetic_surrogate_phase_randomized_from_construction_wav",
+      "rain": "synthetic_surrogate_phase_randomized_from_rain_wav",
+      "hvac": "synthetic_procedural_hvac_tonal_fan",
+      "speech": "synthetic_procedural_speech_envelope_surrogate",
+      "mixture_traffic_speech": "synthetic_mixture_traffic_plus_speech_surrogate",
+      "transient_impact": "synthetic_surrogate_traffic_plus_damped_impacts"
+    }
+  }
+}

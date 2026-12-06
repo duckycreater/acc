@@ -1,0 +1,49 @@
+{
+  "l1_vs_l2_r03": {
+    "room_id": "R03",
+    "rt60_s": 0.52,
+    "fs_ism_hz": 8000,
+    "l1_vs_l2_mag_db_corr_50_300hz": 0.8075,
+    "rir_energy_retained_160ms_pct": 100.0,
+    "rir_energy_retained_250ms_pct": 100.0,
+    "model_limitation_note": "ISM assumes specular ShoeBox boundaries; structural flanking & diffraction are modeled via lumped TL envelope."
+  },
+  "wavelength_grid_audit_r03": [
+    {
+      "freq_hz": 80.0,
+      "wavelength_m": 4.2875,
+      "half_wavelength_m": 2.1437,
+      "grid_max_spacing_m": 0.3889,
+      "pts_per_wavelength": 11.02,
+      "nyquist_spatial_ok_ge_4": true,
+      "required_grid_spacing_m": 1.0719
+    },
+    {
+      "freq_hz": 250.0,
+      "wavelength_m": 1.372,
+      "half_wavelength_m": 0.686,
+      "grid_max_spacing_m": 0.3889,
+      "pts_per_wavelength": 3.53,
+      "nyquist_spatial_ok_ge_4": false,
+      "required_grid_spacing_m": 0.343
+    },
+    {
+      "freq_hz": 500.0,
+      "wavelength_m": 0.686,
+      "half_wavelength_m": 0.343,
+      "grid_max_spacing_m": 0.3889,
+      "pts_per_wavelength": 1.76,
+      "nyquist_spatial_ok_ge_4": false,
+      "required_grid_spacing_m": 0.1715
+    },
+    {
+      "freq_hz": 1000.0,
+      "wavelength_m": 0.343,
+      "half_wavelength_m": 0.1715,
+      "grid_max_spacing_m": 0.3889,
+      "pts_per_wavelength": 0.88,
+      "nyquist_spatial_ok_ge_4": false,
+      "required_grid_spacing_m": 0.0858
+    }
+  ]
+}

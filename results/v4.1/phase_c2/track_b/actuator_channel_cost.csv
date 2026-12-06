@@ -1,0 +1,9 @@
+id,family,n_physical_bars,n_independent_channels,n_refs,n_monitors,cost_proxy_usd,routing_complexity
+boundary_4ch_4bar,boundary_frame,4,4,2,8,220,low
+boundary_6ch_6bar,boundary_frame,6,6,2,8,320,medium
+boundary_asym_6ch_6bar,boundary_frame_asym,6,6,2,8,330,medium
+boundary_8ch_8bar,boundary_frame,8,8,3,8,420,medium
+hybrid_12ch_6bar_dual,hybrid_boundary_modal,6,12,4,12,580,high
+hybrid_16ch_8bar_dual,hybrid_boundary_modal,8,16,4,12,760,high
+distributed_24ch_12bar,hybrid_boundary_modal,12,24,6,16,1120,very_high
+dense_32ch_16bar,hybrid_boundary_modal,16,32,8,16,1480,extreme

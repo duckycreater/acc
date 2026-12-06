@@ -1,0 +1,13 @@
+stress_case,constraint_mode,v_peak_v,rail_util_pct,x_peak_mm,x_util_pct,p_active_w,projected_pct,infeasible_fallbacks,within_si_bounds,thermal_transient_status,global_dl_db
+resonant_low_freq_surge,voltage_only,15.5,100.0,7.033,137.89,2.6,2.7563,0,False,NOT VERIFIED,
+resonant_low_freq_surge,band_gain_scheduling,13.323,85.96,4.772,93.56,0.835,99.9938,0,True,NOT VERIFIED,
+resonant_low_freq_surge,state_space_excursion_qp,14.725,95.0,4.386,86.0,2.884,99.9875,0,True,NOT VERIFIED,
+high_crest_transient,voltage_only,15.5,100.0,7.282,142.78,0.635,0.3125,0,False,NOT VERIFIED,
+high_crest_transient,band_gain_scheduling,14.676,94.68,4.673,91.62,0.538,100.0,0,True,NOT VERIFIED,
+high_crest_transient,state_space_excursion_qp,14.725,95.0,4.386,86.0,0.596,99.9875,0,True,NOT VERIFIED,
+driver_drift_plus10pct_cms_plus6pct_bl,voltage_only,15.5,100.0,6.526,127.96,1.618,0.7438,0,False,NOT VERIFIED,
+driver_drift_plus10pct_cms_plus6pct_bl,band_gain_scheduling,11.325,73.06,3.941,77.27,0.514,99.9938,0,True,NOT VERIFIED,
+driver_drift_plus10pct_cms_plus6pct_bl,state_space_excursion_qp,14.725,95.0,4.359,85.46,1.811,99.9875,0,True,NOT VERIFIED,
+U04_regression_4B_boundary_traffic_75dB,voltage_only,14.9457,96.42,7.6393,149.79,1.4436,0.0054,0,False,NOT VERIFIED,2.257
+U04_regression_4B_boundary_traffic_75dB,band_gain_scheduling,9.0963,58.69,3.9318,77.09,0.4022,99.3143,0,True,NOT VERIFIED,1.794
+U04_regression_4B_boundary_traffic_75dB,state_space_excursion_qp,14.53,93.74,4.59,90.0,1.408,99.2116,0,True,NOT VERIFIED,1.836

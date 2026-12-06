@@ -1,0 +1,49 @@
+{
+  "profiles": [
+    {
+      "profile": "float64_24pt_standard",
+      "dtype": "float64",
+      "n_control_pts": 24,
+      "compact_ram_reuse": false,
+      "global_dl_db": 5.766,
+      "cov3_pct": 94.33,
+      "cov6_pct": 47.0,
+      "max_r0_cond": 303.62,
+      "streaming_ram_kb": 3943.8,
+      "fg_mean_host_us": 98.5,
+      "fg_p99_host_us": 296.5,
+      "bg_p99_host_ms": 10.461,
+      "mcu_status": "NOT VERIFIED (host Python timing only; MCU proof deferred to M8)"
+    },
+    {
+      "profile": "float32_24pt_compact",
+      "dtype": "float32",
+      "n_control_pts": 24,
+      "compact_ram_reuse": true,
+      "global_dl_db": 5.768,
+      "cov3_pct": 94.33,
+      "cov6_pct": 47.0,
+      "max_r0_cond": 303.62,
+      "streaming_ram_kb": 1119.7,
+      "fg_mean_host_us": 98.11,
+      "fg_p99_host_us": 306.8,
+      "bg_p99_host_ms": 10.499,
+      "mcu_status": "NOT VERIFIED (host Python timing only; MCU proof deferred to M8)"
+    },
+    {
+      "profile": "float32_12pt_compact",
+      "dtype": "float32",
+      "n_control_pts": 12,
+      "compact_ram_reuse": true,
+      "global_dl_db": 5.37,
+      "cov3_pct": 89.33,
+      "cov6_pct": 40.67,
+      "max_r0_cond": 274.67,
+      "streaming_ram_kb": 657.8,
+      "fg_mean_host_us": 98.22,
+      "fg_p99_host_us": 302.4,
+      "bg_p99_host_ms": 7.198,
+      "mcu_status": "NOT VERIFIED (host Python timing only; MCU proof deferred to M8)"
+    }
+  ]
+}

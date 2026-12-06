@@ -1,0 +1,4 @@
+room_id,topology,n_cal_points,total_commissioning_time_s,total_commissioning_time_min,wall_monitor_spe_modal_db,sequential_roving_spe_rir_db,sequential_roving_spe_modal_db,sequential_rmt_heldout_nmse_db,sequential_rmt_worst_mic_nmse_db,downstream_global_dl_db,downstream_cov3_pct,downstream_cov6_pct
+R03,boundary_frame_asym_6B,6,54.5,0.91,-17.941,-11.744,-17.155,-24.99,-18.442,2.96,52.67,2.33
+R03,boundary_frame_asym_6B,12,105.5,1.76,-18.407,-12.038,-16.478,-24.156,-18.424,5.282,88.0,39.0
+R03,boundary_frame_asym_6B,24,207.5,3.46,-18.391,-11.096,-16.273,-23.627,-18.027,5.766,94.33,47.0

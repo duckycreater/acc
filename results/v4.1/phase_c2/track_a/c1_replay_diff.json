@@ -1,0 +1,16 @@
+{
+  "proc_1_hashseed_101": {
+    "dl": -0.1714033580052293,
+    "u_sum": -5.651835770065377,
+    "x_pk": 0.6398
+  },
+  "proc_2_hashseed_909": {
+    "dl": -0.1714033580052293,
+    "u_sum": -5.651835770065377,
+    "x_pk": 0.6398
+  },
+  "abs_diff_dl_db": 0.0,
+  "abs_diff_u_sum": 0.0,
+  "abs_diff_x_pk_mm": 0.0,
+  "bit_exact_match": true
+}

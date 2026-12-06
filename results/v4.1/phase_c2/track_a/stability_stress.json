@@ -1,0 +1,19 @@
+{
+  "scenario": "R03_6B_Asym_plus3dB_fb_drift_and_0.5s_ref_dropout",
+  "min_fullband_mimo_gm_db": 11.68,
+  "n_fullband_projections": 0,
+  "watchdog_events": [
+    {
+      "timestamp_s": 7.392,
+      "block_idx": 29568,
+      "reason": "reference_dropout",
+      "action": "safe_bypass_zero_output_and_reset_weights",
+      "residual_ratio_db": 0.0,
+      "recovery_time_s": 0.752,
+      "recovered": true
+    }
+  ],
+  "all_outputs_finite": true,
+  "within_si_bounds": true,
+  "global_dl_db": 3.541
+}

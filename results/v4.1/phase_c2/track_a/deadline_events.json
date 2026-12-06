@@ -1,0 +1,82 @@
+{
+  "scenario": "R03_6B_Asym_tight_7.53ms_bg_deadline_with_25us_jitter",
+  "deadline_ms": 7.53,
+  "deadline_misses_logged": 51,
+  "total_bg_updates_committed": 384,
+  "sample_events": [
+    {
+      "timestamp_s": 0.128,
+      "update_idx": 2,
+      "bg_elapsed_ms": 9.134,
+      "deadline_ms": 7.53,
+      "action": "retain_stale_weights_atomic"
+    },
+    {
+      "timestamp_s": 0.288,
+      "update_idx": 6,
+      "bg_elapsed_ms": 8.211,
+      "deadline_ms": 7.53,
+      "action": "retain_stale_weights_atomic"
+    },
+    {
+      "timestamp_s": 0.448,
+      "update_idx": 10,
+      "bg_elapsed_ms": 8.043,
+      "deadline_ms": 7.53,
+      "action": "retain_stale_weights_atomic"
+    },
+    {
+      "timestamp_s": 0.64,
+      "update_idx": 15,
+      "bg_elapsed_ms": 9.075,
+      "deadline_ms": 7.53,
+      "action": "retain_stale_weights_atomic"
+    },
+    {
+      "timestamp_s": 0.672,
+      "update_idx": 15,
+      "bg_elapsed_ms": 8.499,
+      "deadline_ms": 7.53,
+      "action": "retain_stale_weights_atomic"
+    },
+    {
+      "timestamp_s": 0.704,
+      "update_idx": 15,
+      "bg_elapsed_ms": 8.751,
+      "deadline_ms": 7.53,
+      "action": "retain_stale_weights_atomic"
+    },
+    {
+      "timestamp_s": 0.736,
+      "update_idx": 15,
+      "bg_elapsed_ms": 7.934,
+      "deadline_ms": 7.53,
+      "action": "retain_stale_weights_atomic"
+    },
+    {
+      "timestamp_s": 0.832,
+      "update_idx": 17,
+      "bg_elapsed_ms": 8.517,
+      "deadline_ms": 7.53,
+      "action": "retain_stale_weights_atomic"
+    },
+    {
+      "timestamp_s": 1.376,
+      "update_idx": 33,
+      "bg_elapsed_ms": 8.585,
+      "deadline_ms": 7.53,
+      "action": "retain_stale_weights_atomic"
+    },
+    {
+      "timestamp_s": 1.504,
+      "update_idx": 36,
+      "bg_elapsed_ms": 7.682,
+      "deadline_ms": 7.53,
+      "action": "retain_stale_weights_atomic"
+    }
+  ],
+  "global_dl_db_under_misses": 5.746,
+  "p05_signed_db": 2.9804,
+  "watchdog_events": 0,
+  "foreground_blocked": false
+}

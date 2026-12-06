@@ -1,0 +1,274 @@
+{
+  "causal_multiband": [
+    {
+      "room_id": "R03",
+      "split": "dev",
+      "candidate_id": "boundary_asym_6ch_6bar",
+      "n_independent_channels": 6,
+      "causal_bands": {
+        "80-250": {
+          "oracle_si_active_db": 5.392,
+          "causal_tier_b_db": 0.46,
+          "energy_retention_eta_pct": 14.1
+        },
+        "250-500": {
+          "oracle_si_active_db": 0.28,
+          "causal_tier_b_db": -0.008,
+          "energy_retention_eta_pct": -2.9
+        }
+      }
+    },
+    {
+      "room_id": "R03",
+      "split": "dev",
+      "candidate_id": "hybrid_12ch_6bar_dual",
+      "n_independent_channels": 12,
+      "causal_bands": {
+        "80-250": {
+          "oracle_si_active_db": 5.875,
+          "causal_tier_b_db": 1.093,
+          "energy_retention_eta_pct": 30.0
+        },
+        "250-500": {
+          "oracle_si_active_db": 0.911,
+          "causal_tier_b_db": 0.044,
+          "energy_retention_eta_pct": 5.4
+        }
+      }
+    },
+    {
+      "room_id": "R03",
+      "split": "dev",
+      "candidate_id": "hybrid_16ch_8bar_dual",
+      "n_independent_channels": 16,
+      "causal_bands": {
+        "80-250": {
+          "oracle_si_active_db": 6.718,
+          "causal_tier_b_db": 1.219,
+          "energy_retention_eta_pct": 31.1
+        },
+        "250-500": {
+          "oracle_si_active_db": 0.936,
+          "causal_tier_b_db": -0.01,
+          "energy_retention_eta_pct": -1.2
+        }
+      }
+    },
+    {
+      "room_id": "V01",
+      "split": "final_test_c2",
+      "candidate_id": "boundary_asym_6ch_6bar",
+      "n_independent_channels": 6,
+      "causal_bands": {
+        "80-250": {
+          "oracle_si_active_db": 5.687,
+          "causal_tier_b_db": 0.51,
+          "energy_retention_eta_pct": 15.2
+        },
+        "250-500": {
+          "oracle_si_active_db": 0.438,
+          "causal_tier_b_db": 0.092,
+          "energy_retention_eta_pct": 21.9
+        }
+      }
+    },
+    {
+      "room_id": "V01",
+      "split": "final_test_c2",
+      "candidate_id": "hybrid_12ch_6bar_dual",
+      "n_independent_channels": 12,
+      "causal_bands": {
+        "80-250": {
+          "oracle_si_active_db": 6.082,
+          "causal_tier_b_db": 1.109,
+          "energy_retention_eta_pct": 29.9
+        },
+        "250-500": {
+          "oracle_si_active_db": 1.148,
+          "causal_tier_b_db": 0.255,
+          "energy_retention_eta_pct": 24.6
+        }
+      }
+    },
+    {
+      "room_id": "V01",
+      "split": "final_test_c2",
+      "candidate_id": "hybrid_16ch_8bar_dual",
+      "n_independent_channels": 16,
+      "causal_bands": {
+        "80-250": {
+          "oracle_si_active_db": 6.901,
+          "causal_tier_b_db": 1.293,
+          "energy_retention_eta_pct": 32.4
+        },
+        "250-500": {
+          "oracle_si_active_db": 1.041,
+          "causal_tier_b_db": 0.298,
+          "energy_retention_eta_pct": 31.1
+        }
+      }
+    },
+    {
+      "room_id": "V02",
+      "split": "final_test_c2",
+      "candidate_id": "boundary_asym_6ch_6bar",
+      "n_independent_channels": 6,
+      "causal_bands": {
+        "80-250": {
+          "oracle_si_active_db": 4.93,
+          "causal_tier_b_db": 0.406,
+          "energy_retention_eta_pct": 13.1
+        },
+        "250-500": {
+          "oracle_si_active_db": 0.433,
+          "causal_tier_b_db": 0.059,
+          "energy_retention_eta_pct": 14.3
+        }
+      }
+    },
+    {
+      "room_id": "V02",
+      "split": "final_test_c2",
+      "candidate_id": "hybrid_12ch_6bar_dual",
+      "n_independent_channels": 12,
+      "causal_bands": {
+        "80-250": {
+          "oracle_si_active_db": 5.342,
+          "causal_tier_b_db": 0.876,
+          "energy_retention_eta_pct": 25.8
+        },
+        "250-500": {
+          "oracle_si_active_db": 0.877,
+          "causal_tier_b_db": 0.145,
+          "energy_retention_eta_pct": 18.0
+        }
+      }
+    },
+    {
+      "room_id": "V02",
+      "split": "final_test_c2",
+      "candidate_id": "hybrid_16ch_8bar_dual",
+      "n_independent_channels": 16,
+      "causal_bands": {
+        "80-250": {
+          "oracle_si_active_db": 5.914,
+          "causal_tier_b_db": 0.956,
+          "energy_retention_eta_pct": 26.6
+        },
+        "250-500": {
+          "oracle_si_active_db": 0.937,
+          "causal_tier_b_db": 0.174,
+          "energy_retention_eta_pct": 20.2
+        }
+      }
+    },
+    {
+      "room_id": "V03",
+      "split": "final_test_c2",
+      "candidate_id": "boundary_asym_6ch_6bar",
+      "n_independent_channels": 6,
+      "causal_bands": {
+        "80-250": {
+          "oracle_si_active_db": 4.792,
+          "causal_tier_b_db": 0.16,
+          "energy_retention_eta_pct": 5.4
+        },
+        "250-500": {
+          "oracle_si_active_db": 0.414,
+          "causal_tier_b_db": 0.028,
+          "energy_retention_eta_pct": 7.1
+        }
+      }
+    },
+    {
+      "room_id": "V03",
+      "split": "final_test_c2",
+      "candidate_id": "hybrid_12ch_6bar_dual",
+      "n_independent_channels": 12,
+      "causal_bands": {
+        "80-250": {
+          "oracle_si_active_db": 5.166,
+          "causal_tier_b_db": 0.7,
+          "energy_retention_eta_pct": 21.4
+        },
+        "250-500": {
+          "oracle_si_active_db": 0.821,
+          "causal_tier_b_db": 0.055,
+          "energy_retention_eta_pct": 7.3
+        }
+      }
+    },
+    {
+      "room_id": "V03",
+      "split": "final_test_c2",
+      "candidate_id": "hybrid_16ch_8bar_dual",
+      "n_independent_channels": 16,
+      "causal_bands": {
+        "80-250": {
+          "oracle_si_active_db": 5.393,
+          "causal_tier_b_db": 0.608,
+          "energy_retention_eta_pct": 18.4
+        },
+        "250-500": {
+          "oracle_si_active_db": 0.972,
+          "causal_tier_b_db": 0.154,
+          "energy_retention_eta_pct": 17.4
+        }
+      }
+    },
+    {
+      "room_id": "V04",
+      "split": "final_test_c2",
+      "candidate_id": "boundary_asym_6ch_6bar",
+      "n_independent_channels": 6,
+      "causal_bands": {
+        "80-250": {
+          "oracle_si_active_db": 4.756,
+          "causal_tier_b_db": 0.328,
+          "energy_retention_eta_pct": 10.9
+        },
+        "250-500": {
+          "oracle_si_active_db": 0.183,
+          "causal_tier_b_db": 0.046,
+          "energy_retention_eta_pct": 25.6
+        }
+      }
+    },
+    {
+      "room_id": "V04",
+      "split": "final_test_c2",
+      "candidate_id": "hybrid_12ch_6bar_dual",
+      "n_independent_channels": 12,
+      "causal_bands": {
+        "80-250": {
+          "oracle_si_active_db": 4.9,
+          "causal_tier_b_db": 0.652,
+          "energy_retention_eta_pct": 20.6
+        },
+        "250-500": {
+          "oracle_si_active_db": 0.444,
+          "causal_tier_b_db": 0.096,
+          "energy_retention_eta_pct": 22.5
+        }
+      }
+    },
+    {
+      "room_id": "V04",
+      "split": "final_test_c2",
+      "candidate_id": "hybrid_16ch_8bar_dual",
+      "n_independent_channels": 16,
+      "causal_bands": {
+        "80-250": {
+          "oracle_si_active_db": 5.308,
+          "causal_tier_b_db": 0.57,
+          "energy_retention_eta_pct": 17.4
+        },
+        "250-500": {
+          "oracle_si_active_db": 0.53,
+          "causal_tier_b_db": 0.126,
+          "energy_retention_eta_pct": 24.9
+        }
+      }
+    }
+  ]
+}
