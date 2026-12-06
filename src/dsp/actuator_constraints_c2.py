@@ -26,8 +26,130 @@ from typing import Any
 
 import numpy as np
 import scipy.signal as signal
+from numba import njit
 
 from src.physics.speaker_twin_v2 import SpeakerDigitalTwinV2
+
+
+@njit(fastmath=False)
+def _numba_excursion_qp_core(
+    v_in,         # (B, K)
+    s_state,      # (B, 3) modified in place
+    v_prev,       # (B,) modified in place
+    p_win,        # (B,) modified in place
+    A,            # (3, 3)
+    B_vec,        # (3,)
+    C_xh,         # (H+1, 3)
+    g_xh,         # (H+1,)
+    C_i,          # (3,)
+    D_i,
+    v_lim,
+    x_lim,
+    pmax_w,
+    lam_slew,
+    pow_alpha,
+):
+    """Exact bit-for-bit Numba-JIT closed-form causal short-horizon excursion QP."""
+    B, K = v_in.shape
+    H_p1 = C_xh.shape[0]
+    v_out = np.zeros((B, K), dtype=np.float64)
+    n_proj = 0
+    n_infeas = 0
+
+    for j in range(K):
+        for b in range(B):
+            s0 = s_state[b, 0]
+            s1 = s_state[b, 1]
+            s2 = s_state[b, 2]
+            v_cmd = v_in[b, j]
+            v_lo = -v_lim
+            v_hi = v_lim
+
+            if p_win[b] > 0.85 * pmax_w:
+                ratio_p = (0.85 * pmax_w) / p_win[b]
+                if ratio_p < 0.1:
+                    ratio_p = 0.1
+                scale_p = np.sqrt(ratio_p)
+                v_lo *= scale_p
+                v_hi *= scale_p
+
+            # Compute x_free[h] and intersect bounds across h = 0..H
+            for h in range(H_p1):
+                xf_h = C_xh[h, 0] * s0 + C_xh[h, 1] * s1 + C_xh[h, 2] * s2
+                g = g_xh[h]
+                if abs(g) < 1e-12:
+                    continue
+                lo_h = (-x_lim - xf_h) / g
+                hi_h = (x_lim - xf_h) / g
+                if g < 0.0:
+                    tmp = lo_h
+                    lo_h = hi_h
+                    hi_h = tmp
+                if lo_h > v_lo:
+                    v_lo = lo_h
+                if hi_h < v_hi:
+                    v_hi = hi_h
+
+            if v_lo <= v_hi:
+                v_unc = (v_cmd + lam_slew * v_prev[b]) / (1.0 + lam_slew)
+                if v_unc < v_lo:
+                    v_star = v_lo
+                elif v_unc > v_hi:
+                    v_star = v_hi
+                else:
+                    v_star = v_unc
+                if abs(v_star - v_cmd) > 1e-5:
+                    n_proj += 1
+            else:
+                n_infeas += 1
+                n_proj += 1
+                best_v = 0.0
+                best_pk = 1e30
+                # Test -v_lim, 0, +v_lim, and each zero-crossing -xf_h / g_h
+                for ci in range(H_p1 + 2):
+                    if ci == 0:
+                        vc = -v_lim
+                    elif ci == 1:
+                        vc = 0.0
+                    elif ci == 2:
+                        vc = v_lim
+                    else:
+                        hh = ci - 2
+                        gg = g_xh[hh]
+                        if abs(gg) <= 1e-12:
+                            continue
+                        xf_hh = C_xh[hh, 0] * s0 + C_xh[hh, 1] * s1 + C_xh[hh, 2] * s2
+                        vc = -xf_hh / gg
+                        if vc < -v_lim:
+                            vc = -v_lim
+                        elif vc > v_lim:
+                            vc = v_lim
+                    pk = 0.0
+                    for h in range(H_p1):
+                        val = abs((C_xh[h, 0] * s0 + C_xh[h, 1] * s1 + C_xh[h, 2] * s2) + g_xh[h] * vc)
+                        if val > pk:
+                            pk = val
+                    if pk < best_pk:
+                        best_pk = pk
+                        best_v = vc
+                v_star = best_v
+
+            i_est = C_i[0] * s0 + C_i[1] * s1 + C_i[2] * s2 + D_i * v_star
+            p_inst = v_star * i_est
+            if p_inst < 0.0:
+                p_inst = 0.0
+            p_win[b] = (1.0 - pow_alpha) * p_win[b] + pow_alpha * p_inst
+
+            ns0 = A[0, 0] * s0 + A[0, 1] * s1 + A[0, 2] * s2 + B_vec[0] * v_star
+            ns1 = A[1, 0] * s0 + A[1, 1] * s1 + A[1, 2] * s2 + B_vec[1] * v_star
+            ns2 = A[2, 0] * s0 + A[2, 1] * s1 + A[2, 2] * s2 + B_vec[2] * v_star
+            s_state[b, 0] = ns0
+            s_state[b, 1] = ns1
+            s_state[b, 2] = ns2
+            v_prev[b] = v_star
+            v_out[b, j] = v_star
+
+    return v_out, n_proj, n_infeas
 
 
 # ---------------------------------------------------------------------------
@@ -209,75 +331,27 @@ class ActuatorConstrainedProjectorC2:
             self.n_total_bar_samples += int(self.B * K)
             return v_out
 
-        # Exact State-Space Causal Constrained QP (`state_space_excursion_qp`)
-        A = self.ss.A
-        B_vec = self.ss.B
-        C_xh = self.ss.C_xh
-        g_xh = self.ss.g_xh
-        C_i = self.ss.C_i
-        D_i = self.ss.D_i
-        H = self.ss.horizon_H
-
-        for j in range(K):
-            for b in range(self.B):
-                self.n_total_bar_samples += 1
-                s_b = self._s[b]
-                v_cmd = float(v_in[b, j])
-                v_lo = -self.v_lim
-                v_hi = self.v_lim
-
-                # Windowed active power backoff if P_win approaches P_lim
-                if self._p_win[b] > 0.85 * self.pmax_w:
-                    scale_p = float(np.sqrt(max(0.85 * self.pmax_w / max(self._p_win[b], 1e-9), 0.1)))
-                    v_lo *= scale_p
-                    v_hi *= scale_p
-
-                # Intersect exact causal inertial braking-horizon excursion bounds h = 0..H
-                x_free = C_xh @ s_b  # (H+1,)
-                for h in range(H + 1):
-                    g = float(g_xh[h])
-                    if abs(g) < 1e-12:
-                        continue
-                    lo_h = (-self.x_lim - float(x_free[h])) / g
-                    hi_h = (self.x_lim - float(x_free[h])) / g
-                    if g < 0.0:
-                        lo_h, hi_h = hi_h, lo_h
-                    if lo_h > v_lo:
-                        v_lo = lo_h
-                    if hi_h < v_hi:
-                        v_hi = hi_h
-
-                if v_lo <= v_hi:
-                    # Exact closed-form QP optimum for min (v - v_cmd)^2 + lam*(v - v_prev)^2
-                    v_unc = (v_cmd + self.lam_slew * self._v_prev[b]) / (1.0 + self.lam_slew)
-                    v_star = float(np.clip(v_unc, v_lo, v_hi))
-                    if abs(v_star - v_cmd) > 1e-5:
-                        self.n_projected_samples += 1
-                else:
-                    # Infeasible emergency braking: choose v in [-v_lim, v_lim] minimizing worst |x_free + g*v|
-                    self.n_infeasible_braking_fallbacks += 1
-                    self.n_projected_samples += 1
-                    # Evaluate candidate endpoints + braking zero-crossings
-                    cands = [-self.v_lim, 0.0, self.v_lim]
-                    for h in range(1, H + 1):
-                        if abs(g_xh[h]) > 1e-12:
-                            cands.append(float(np.clip(-x_free[h] / g_xh[h], -self.v_lim, self.v_lim)))
-                    best_v = 0.0
-                    best_pk = float("inf")
-                    for vc in cands:
-                        pk = float(np.max(np.abs(x_free + g_xh * vc)))
-                        if pk < best_pk:
-                            best_pk = pk
-                            best_v = vc
-                    v_star = best_v
-
-                # Advance controller's internal estimated actuator state
-                i_est = float(C_i @ s_b + D_i * v_star)
-                self._p_win[b] = (1.0 - self.pow_alpha) * self._p_win[b] + self.pow_alpha * max(v_star * i_est, 0.0)
-                self._s[b] = A @ s_b + B_vec * v_star
-                self._v_prev[b] = v_star
-                v_out[b, j] = v_star
-
+        # Exact State-Space Causal Constrained QP (`state_space_excursion_qp`) via Numba JIT
+        v_out, n_p, n_inf = _numba_excursion_qp_core(
+            np.ascontiguousarray(v_in, dtype=np.float64),
+            self._s,
+            self._v_prev,
+            self._p_win,
+            self.ss.A,
+            self.ss.B,
+            self.ss.C_xh,
+            self.ss.g_xh,
+            self.ss.C_i,
+            self.ss.D_i,
+            self.v_lim,
+            self.x_lim,
+            self.pmax_w,
+            self.lam_slew,
+            self.pow_alpha,
+        )
+        self.n_projected_samples += int(n_p)
+        self.n_infeasible_braking_fallbacks += int(n_inf)
+        self.n_total_bar_samples += int(self.B * K)
         return v_out
 
     def summary(self) -> dict[str, Any]:
