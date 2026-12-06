@@ -80,6 +80,7 @@ def run_sequential_commissioning_v2(
     band_hz: tuple[float, float] = (80.0, 250.0),
     replicate_tag: str = "nom",
     cached_rmt_bundle: dict[str, Any] | None = None,
+    ism_order: int = 8,
 ) -> dict[str, Any]:
     """
     Execute realistic SEQUENTIAL commissioning across `n_cal_points` living-zone positions.
@@ -133,7 +134,7 @@ def run_sequential_commissioning_v2(
     pra.constants.set("frac_delay_length", 9)
     pad_s = 4
     absorption, _ = pra.inverse_sabine(room.rt60_s, list(room.dimensions_m))
-    sb_j = pra.ShoeBox(list(room.dimensions_m), fs=fs_hz, materials=pra.Material(absorption), max_order=8)
+    sb_j = pra.ShoeBox(list(room.dimensions_m), fs=fs_hz, materials=pra.Material(absorption), max_order=ism_order)
     for pt in bar_coords:
         sb_j.add_source(pt.tolist())
     sb_j.add_microphone_array(ctrl_visited.T)

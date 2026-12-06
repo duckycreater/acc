@@ -460,6 +460,7 @@ def run_phase_c2(quick: bool = False) -> dict[str, Any]:
                 band_hz=band_modal,  # type: ignore[arg-type]
                 replicate_tag=f"{tp}_{nb}",
                 cached_rmt_bundle=room_rmt_cache,
+                ism_order=ism_order,
             )
             if room_rmt_cache is None:
                 room_rmt_cache = cal_seq["rmt_cache_bundle"]
@@ -519,7 +520,7 @@ def run_phase_c2(quick: bool = False) -> dict[str, Any]:
                         room, bars, grids.control_coords, sc, mon, spk,
                         cal_audio_by_split["dev"], n_cal_points=n_pts,
                         electrical_delay_us=elec_delay_us, fs_hz=fs_hz,
-                        band_hz=band_modal, replicate_tag=f"sweep_{n_pts}",  # type: ignore[arg-type]
+                        band_hz=band_modal, replicate_tag=f"sweep_{n_pts}", ism_order=ism_order,  # type: ignore[arg-type]
                     )
                     ct_k = DualRateConstrainedBlockRLSC2(
                         c_k["S_hat_mon"], c_k["S_hat_virt_seq"], eff_fb * c_k["F_hat_ref_unit"],
@@ -545,7 +546,7 @@ def run_phase_c2(quick: bool = False) -> dict[str, Any]:
                     room, bars, grids.control_coords, sc, mon, spk,
                     cal_audio_by_split["dev"], n_cal_points=12,
                     electrical_delay_us=elec_delay_us, fs_hz=fs_hz,
-                    band_hz=band_modal, replicate_tag="compact_12",  # type: ignore[arg-type]
+                    band_hz=band_modal, replicate_tag="compact_12", ism_order=ism_order,  # type: ignore[arg-type]
                 )
                 for p_lbl, c_use, dt_s, cmp_r in [
                     ("float64_24pt_standard", cal_seq, "float64", False),
@@ -578,18 +579,22 @@ def run_phase_c2(quick: bool = False) -> dict[str, Any]:
                         "mcu_status": "NOT VERIFIED (host Python timing only; MCU proof deferred to M8)",
                     })
 
-                # C2.4 Deadline-Miss Scheduling Stress (tight 2.5 ms simulated background deadline!)
+                # C2.4 Deadline-Miss Scheduling Stress (tight p60 simulated background deadline so ~40% updates miss!)
+                ref_bg_p99 = precision_profiles[0]["bg_p99_host_ms"] if precision_profiles else 6.5
+                tight_deadline_ms = round(max(2.5, 0.72 * float(ref_bg_p99)), 2)
                 ct_dl = DualRateConstrainedBlockRLSC2(
                     cal_seq["S_hat_mon"], cal_seq["S_hat_virt_seq"], eff_fb * cal_seq["F_hat_ref_unit"],
                     cal_seq["rmt_estimator_seq"], spk, n_refs=2,
-                    simulate_bg_deadline_ms=2.5, jitter_us=float(st_cfg["scheduling_jitter_us"]),
+                    simulate_bg_deadline_ms=tight_deadline_ms, jitter_us=float(st_cfg["scheduling_jitter_us"]),
                     seed=stable_seed_sha256("R03_deadline_stress"),
                 )
                 run_closed_loop_streaming_episode(pl_r03, ct_dl, block_size_samples=1)
                 m_dl = evaluator.observe(pl_r03.export_private_state(), eval_start_sample=ev0)
                 deadline_stress = {
-                    "scenario": "R03_6B_Asym_tight_2.5ms_bg_deadline_with_25us_jitter",
+                    "scenario": f"R03_6B_Asym_tight_{tight_deadline_ms}ms_bg_deadline_with_25us_jitter",
+                    "deadline_ms": tight_deadline_ms,
                     "deadline_misses_logged": len(ct_dl.deadline_events),
+                    "total_bg_updates_committed": int(ct_dl._update_idx),
                     "sample_events": ct_dl.deadline_events[:10],
                     "global_dl_db_under_misses": round(float(m_dl["global_energy_atten_db"]), 3),
                     "p05_signed_db": m_dl["p05_signed_db"],
@@ -821,8 +826,9 @@ def run_phase_c2(quick: bool = False) -> dict[str, Any]:
     def _write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
         if not rows:
             return
+        fieldnames = list(dict.fromkeys(k for r in rows for k in r.keys()))
         with path.open("w", newline="", encoding="utf-8") as fh:
-            w = csv.DictWriter(fh, fieldnames=list(rows[0].keys()))
+            w = csv.DictWriter(fh, fieldnames=fieldnames, restval="")
             w.writeheader()
             w.writerows(rows)
 
@@ -1101,7 +1107,7 @@ def run_phase_c2(quick: bool = False) -> dict[str, Any]:
             f"`{r['global_dl_db']:+.2f} dB` | `{r['cov6_pct']:.1f}%` | `{r['max_r0_cond']:.1f}` | `{r['fg_p99_host_us']:.1f} µs` | `{r['bg_p99_host_ms']:.2f} ms` |"
         )
     rep += [
-        f"- **Tight Deadline Stress (`2.5 ms` BG deadline + `25 µs` jitter):** `{deadline_stress.get('deadline_misses_logged', 0)}` misses logged & handled atomically with stale weights (`foreground_blocked=False`, `ΔL = {deadline_stress.get('global_dl_db_under_misses', 0):+.2f} dB`, `0` watchdog trips).",
+        f"- **Tight Deadline Stress (`{deadline_stress.get('deadline_ms', 5.0)} ms` BG deadline + `25 µs` jitter):** `{deadline_stress.get('deadline_misses_logged', 0)}` misses logged & `{deadline_stress.get('total_bg_updates_committed', 0)}` updates committed atomically (`foreground_blocked=False`, `ΔL = {deadline_stress.get('global_dl_db_under_misses', 0):+.2f} dB`, `{deadline_stress.get('watchdog_events', 0)}` watchdog trips).",
         f"- **Full-Band `[0, fs/2]` Stability Stress (`+3 dB` FB drift + `0.5 s` ref dropout):** Min full-band MIMO GM = `{stability_stress.get('min_fullband_mimo_gm_db', 0)} dB`, watchdog trips = `{len(stability_stress.get('watchdog_events', []))}`, finite = `{stability_stress.get('all_outputs_finite')}`, SI bounds = `{stability_stress.get('within_si_bounds')}`.",
         "",
         "## 3. Track A Final Unseen Benchmark (`FINAL_TEST_C2: V01–V04`, Frozen DEV/VAL Controller)",
