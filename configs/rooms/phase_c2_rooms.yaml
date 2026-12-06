@@ -1,0 +1,54 @@
+# AAS-Bar Acoustic Research V4.1 — Phase C.2 Room Suite (BUG-028/029 Strict Split)
+# Freezes Phase C.1 U01-U04 strictly as historical REGRESSION_C1,
+# and introduces 4 brand-new unseen rooms (V01-V04) for FINAL_TEST_C2 evaluation.
+# Hyperparameters, topology shortlist, and calibration policy MUST be frozen on DEV/VAL only!
+
+metadata:
+  schema_version: "4.2.0"
+  status: "phase_c2_strict_unseen_split"
+  phase_c1_frozen_head: "32e1a8923e445f4bad74c9dece08b3b13de03271"
+  phase_c1_frozen_code_sha: "203ab0f2efb35f6238207ac831aaf37a78e2b157"
+  speed_of_sound_m_s: 343.0
+  air_density_kg_m3: 1.204
+  p_ref_pa: 2.0e-5
+
+splits:
+  dev: ["R01", "R02", "R03", "R04", "R05", "R06"]
+  val: ["R07", "R08", "R09", "R10"]
+  regression_c0: ["T01", "T02", "T03", "T04"]
+  regression_c1: ["U01", "U02", "U03", "U04"]
+  final_test_c2: ["V01", "V02", "V03", "V04"]
+
+final_test_c2_rooms:
+  V01:
+    name: "City Micro-Living"
+    label_vi: "Phòng khách nhỏ mặt phố (Final Test C2)"
+    dimensions_m: [4.3, 3.4, 2.65]
+    rt60_s: 0.44
+    split: "final_test_c2"
+    held_out: true
+    primary_aperture_rel: [0.02, 0.45, 0.50]
+  V02:
+    name: "Corner Study-Bedroom"
+    label_vi: "Phòng làm việc kết hợp ngủ (Final Test C2)"
+    dimensions_m: [4.9, 3.7, 2.80]
+    rt60_s: 0.50
+    split: "final_test_c2"
+    held_out: true
+    primary_aperture_rel: [0.02, 0.60, 0.48]
+  V03:
+    name: "Long Apartment Lounge"
+    label_vi: "Phòng khách chung cư dài (Final Test C2)"
+    dimensions_m: [6.2, 3.6, 2.90]
+    rt60_s: 0.54
+    split: "final_test_c2"
+    held_out: true
+    primary_aperture_rel: [0.02, 0.40, 0.52]
+  V04:
+    name: "Large Family Living"
+    label_vi: "Phòng sinh hoạt gia đình rộng (Final Test C2)"
+    dimensions_m: [5.6, 4.5, 3.10]
+    rt60_s: 0.58
+    split: "final_test_c2"
+    held_out: true
+    primary_aperture_rel: [0.02, 0.52, 0.48]

@@ -1,0 +1,87 @@
+# AAS-Bar Acoustic Research V4.1 — Track B Multiband Hybrid Topology Candidates
+# Explicitly separates physical bar count from independent actuator channel count,
+# and records routing/sync/cost proxy (simulation-only; NOT a frozen BOM or PCB spec).
+
+metadata:
+  schema_version: "4.2.0"
+  status: "simulation_topology_search_only"
+  note: "Independent actuator channels require dedicated amp/DAC/TDM routing; more channels != automatically better."
+
+passive_boundary_envelope:
+  # Frequency-dependent Transmission Loss (dB) of realistic acoustic door/window/seal + flanking model
+  # Model limitation: lumped aperture + flanking path approximation (not 3D FEM vibro-acoustics).
+  original_room_tl_db:
+    freqs_hz: [30, 63, 125, 250, 500, 1000, 2000, 4000, 8000, 16000]
+    tl_db:    [ 6,  8,  10,  12,  14,   16,   17,   18,   19,    20]
+  passive_upgraded_envelope_tl_db:
+    freqs_hz: [30, 63, 125, 250, 500, 1000, 2000, 4000, 8000, 16000]
+    # Improved laminated glazing + perimeter compression seals + damped frame; structural flanking caps HF at ~32 dB
+    tl_db:    [ 8, 11,  14,  18,  23,   27,   30,   32,   32,    32]
+  flanking_limit_db: 32.0
+  sensitivity_envelope_db: [-3.0, 0.0, +3.0]
+
+candidates:
+  - id: "boundary_4ch_4bar"
+    family: "boundary_frame"
+    n_physical_bars: 4
+    n_independent_channels: 4
+    n_refs: 2
+    n_monitors: 8
+    cost_proxy_usd: 220
+    routing_complexity: "low"
+  - id: "boundary_6ch_6bar"
+    family: "boundary_frame"
+    n_physical_bars: 6
+    n_independent_channels: 6
+    n_refs: 2
+    n_monitors: 8
+    cost_proxy_usd: 320
+    routing_complexity: "medium"
+  - id: "boundary_asym_6ch_6bar"
+    family: "boundary_frame_asym"
+    n_physical_bars: 6
+    n_independent_channels: 6
+    n_refs: 2
+    n_monitors: 8
+    cost_proxy_usd: 330
+    routing_complexity: "medium"
+  - id: "boundary_8ch_8bar"
+    family: "boundary_frame"
+    n_physical_bars: 8
+    n_independent_channels: 8
+    n_refs: 3
+    n_monitors: 8
+    cost_proxy_usd: 420
+    routing_complexity: "medium"
+  - id: "hybrid_12ch_6bar_dual"
+    family: "hybrid_boundary_modal"
+    n_physical_bars: 6
+    n_independent_channels: 12         # 6 dual-driver bars: 8 boundary-frame + 4 modal corner drivers
+    n_refs: 4
+    n_monitors: 12
+    cost_proxy_usd: 580
+    routing_complexity: "high"
+  - id: "hybrid_16ch_8bar_dual"
+    family: "hybrid_boundary_modal"
+    n_physical_bars: 8
+    n_independent_channels: 16         # 12 dense aperture-boundary + 4 corner modal channels
+    n_refs: 4
+    n_monitors: 12
+    cost_proxy_usd: 760
+    routing_complexity: "high"
+  - id: "distributed_24ch_12bar"
+    family: "hybrid_boundary_modal"
+    n_physical_bars: 12
+    n_independent_channels: 24         # 16 dense boundary + 8 distributed wall/modal channels
+    n_refs: 6
+    n_monitors: 16
+    cost_proxy_usd: 1120
+    routing_complexity: "very_high"
+  - id: "dense_32ch_16bar"
+    family: "hybrid_boundary_modal"
+    n_physical_bars: 16
+    n_independent_channels: 32         # 24 dense aperture + 8 distributed room modal channels
+    n_refs: 8
+    n_monitors: 16
+    cost_proxy_usd: 1480
+    routing_complexity: "extreme"

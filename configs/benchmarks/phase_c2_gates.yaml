@@ -1,0 +1,99 @@
+# AAS-Bar Acoustic Research V4.1 — Phase C.2 Dual-Track Gates (Track A Closure + Track B Hybrid)
+# Mandatory research gates and stretch North-Star hypotheses are strictly separated.
+# Passing simulation gates is NEVER a commercial claim or PCB/hardware sign-off.
+
+metadata:
+  schema_version: "4.2.0"
+  status: "rd_phase_c2_software_only"
+  phase_c1_frozen_head: "32e1a8923e445f4bad74c9dece08b3b13de03271"
+  phase_c1_frozen_code_sha: "203ab0f2efb35f6238207ac831aaf37a78e2b157"
+  audio_provenance_policy: "Phase-randomized variants from single local base WAVs are explicitly labeled synthetic_surrogate; real_recording_generalization remains NOT VERIFIED until multi-recording dataset is collected."
+
+frequency_bands_hz:
+  modal_primary: [80.0, 250.0]
+  multiband_six:
+    - [30.0, 80.0]
+    - [80.0, 250.0]
+    - [250.0, 500.0]
+    - [500.0, 1000.0]
+    - [1000.0, 4000.0]
+    - [4000.0, 20000.0]
+
+actuator_constraints:
+  driver_id: "dayton_nd91_4"
+  driver_model_provenance: "Modeled T/S spec (Xmax=5.10 mm, Vmax=15.5 V, Pmax=30 W steady); independent datasheet/bench verification pending M8."
+  vb_liters: 1.10
+  vmax_v: 15.5
+  xmax_mm: 5.10
+  pmax_w_steady: 30.0
+  robust_x_margin_ratio: 0.90          # Controller targets <= 90% Xmax (4.59 mm) so plant stays <= 100% even under model drift!
+  robust_v_margin_ratio: 0.95
+  slew_penalty_lambda: 0.05
+  power_window_s: 0.25
+  thermal_transient_status: "NOT VERIFIED"
+
+spatial_robust_controller:
+  # Selected strictly from DEV/VAL (R03/R07), frozen before touching FINAL_TEST_C2 (V01-V04)!
+  selected_primary_topology: "boundary_frame_asym"
+  selected_primary_n_bars: 6
+  comparison_topologies:
+    - ["boundary_array", 6]
+    - ["boundary_frame_asym", 6]
+    - ["boundary_array", 4]
+    - ["hybrid", 4]
+  fir_len_taps: 64
+  block_size_samples: 1                # 0.25 ms foreground ISR @ 4 kHz
+  bg_chunk_samples: 64                 # 16 ms background chunk
+  update_stride_samples: 128           # 32 ms CG cadence
+  forgetting_beta: 0.985
+  reg_lambda_rel: 0.0035
+  cg_iters: 6
+  cvar_tail_alpha: 0.15                # Reweight worst 15% virtual control points to suppress hotspots & boost Cov>=6dB
+  cvar_tail_weight: 0.45
+  effort_penalty_rel: 0.001
+  duration_s: 14.0
+  eval_start_s: 6.0
+
+commissioning_v2:
+  point_counts_sweep: [6, 12, 24]
+  move_and_settle_s_per_pt: 2.5        # Realistic human movement + settling per point
+  spe_probe_s_per_pt: 3.5
+  ambient_rmt_s_per_pt: 2.5
+  pos_jitter_m: 0.015
+  orientation_gain_err_db: 0.6         # Realistic directional mic tilt / orientation error
+  clock_offset_samples_max: 0.25       # Residual sub-sample sync offset relative to wall monitor reference
+  spe_mic_snr_db: 15.0
+  roving_mic_snr_db: 18.0
+
+stability_and_scheduler:
+  gamma_max: 0.50                      # >= 6.02 dB MIMO Small-Gain margin
+  delta_f_multiplicative: 0.25         # +25% multiplicative feedback path uncertainty
+  delta_f_additive: 0.005              # Additive high-frequency unmodeled feedback floor across full [0, fs/2]
+  full_band_nfft: 1024
+  fg_deadline_us: 250.0
+  bg_deadline_ms: 16.0
+  scheduling_jitter_us: 25.0
+  transport_skew_us: 50.0
+  clock_drift_ppm: 50.0
+
+track_a_gates:
+  A1_rmt_max_nmse_db: -6.0
+  A1_spe_max_misalign_db: -15.0
+  A2_traffic_global_min_db: 3.0
+  A2_traffic_cov3_min_pct: 60.0
+  A2_traffic_cov6_min_pct: 20.0
+  A2_traffic_stretch_global_db: 4.0
+  A2_traffic_stretch_cov3_pct: 80.0
+  A2_rain_mean_min_db: 3.0
+  A2_rain_per_room_stretch_db: 3.0
+  A3_p05_amp_max_db: 1.0
+  A4_max_rail_util_pct: 100.0
+  A4_max_excursion_util_pct: 100.0
+  A4_max_active_power_w: 30.0
+
+track_b_screening:
+  # DEV-frozen screening criteria before considering complex multiband adaptive controllers
+  B2_causal_modal_min_db: 6.0
+  B2_causal_midlow_250_500_min_db: 3.0
+  B2_stretch_active_target_db: 10.0
+  B2_min_energy_retention_eta: 0.45
