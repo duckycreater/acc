@@ -1,0 +1,39 @@
+schema_version: "4.2.0"
+provenance_note: >
+  Analytical complex mass-law/coincidence + slit-gap + flanking models and reduced-order L3
+  panel-cavity benchmark. Explicitly labeled lumped/reduced-order analytical models (NOT
+  full-room 3D commercial structural FEM validated on physical mockups).
+
+air:
+  rho0_kg_m3: 1.21
+  c0_m_s: 343.0
+
+boundary_models:
+  single_glass_6mm:
+    description: "Standard 6 mm monolithic annealed window glass (Baseline A reference)"
+    surface_mass_kg_m2: 15.0
+    coincidence_freq_hz: 2100.0
+    structural_loss_factor: 0.04
+    default_gap_area_ratio: 0.005
+    default_flanking_tl_db: 31.0
+  double_glazed_laminated:
+    description: "Upgraded 6-12-4 mm double glazing (Passive B envelope comparison only)"
+    surface_mass_kg_m2: 26.0
+    coincidence_freq_hz: 1650.0
+    structural_loss_factor: 0.08
+    cavity_depth_m: 0.012
+    default_gap_area_ratio: 0.0025
+    default_flanking_tl_db: 34.0
+
+l3_panel_cavity_benchmark:
+  description: "Reduced-order coupled double-panel + air cavity modal benchmark (1.2 m x 1.6 m x 0.12 m)"
+  width_m: 1.20
+  height_m: 1.60
+  cavity_depth_m: 0.12
+  panel1_mass_kg_m2: 15.0
+  panel2_mass_kg_m2: 10.0
+  panel1_stiffness_d_nm: 1200.0
+  panel2_stiffness_d_nm: 550.0
+  damping_ratio: 0.035
+  cavity_loss_factor: 0.04
+  mode_sweep: [4, 9, 16, 25, 36]
