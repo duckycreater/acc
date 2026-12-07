@@ -270,8 +270,9 @@ def assemble_coupled_scene(
     # Actuator transfers G(f) [Pa/V]: multiply room ISM transfer [1/m] by SpeakerDigitalTwinV2 P_1m_per_V [Pa*m/V]
     # Note: pyroomacoustics ISM uses 1/(4*pi*r) free-field factor; our speaker P_1m_per_V is for half-space 2*pi
     # at r=1m, so multiplying ISM by (4*pi) * P_1m_per_V gives exact SI [Pa/V] without double-counting 1/r!
-    fr_spk = speaker.evaluate_frequency_response(f)
-    spk_scale = (4.0 * np.pi) * fr_spk["P_1m_per_V_pa_v"]  # [Pa * m / V]
+    fr_spk = speaker.evaluate_frequency_response(np.maximum(f, 0.5))
+    spk_scale = (4.0 * np.pi) * fr_spk["P_1m_per_V_pa_v"].copy()  # [Pa * m / V]
+    spk_scale[f <= 0.0] = 0.0  # Sealed loudspeaker radiates zero acoustic pressure at DC!
     G_eval = H_all[:M_eval, P_ap:, :] * spk_scale[None, None, :]
     G_mon = H_all[M_eval:, P_ap:, :] * spk_scale[None, None, :]
 
