@@ -1,0 +1,26 @@
+{
+  "R03": {
+    "ranked_top_3": [
+      "A_boundary_screen",
+      "C_structural_asac",
+      "Hybrid_C_plus_E"
+    ],
+    "A_plus_E_vs_max_standalone_80_250_db": -4.209,
+    "D_plus_E_vs_max_standalone_80_250_db": -2.199,
+    "C_structural_high_order_spillover_pct": 83.37,
+    "D_cavity_mass_air_mass_resonance_hz": 70.77,
+    "B_impedance_min_passive_re_z_rayl": 261.47
+  },
+  "R07": {
+    "ranked_top_3": [
+      "A_boundary_screen",
+      "C_structural_asac",
+      "Hybrid_C_plus_E"
+    ],
+    "A_plus_E_vs_max_standalone_80_250_db": -3.449,
+    "D_plus_E_vs_max_standalone_80_250_db": -1.93,
+    "C_structural_high_order_spillover_pct": 83.37,
+    "D_cavity_mass_air_mass_resonance_hz": 70.77,
+    "B_impedance_min_passive_re_z_rayl": 261.47
+  }
+}

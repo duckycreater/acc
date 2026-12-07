@@ -1,0 +1,40 @@
+{
+  "scheduler_audits": [
+    {
+      "room_id": "W01",
+      "n_actuators": 16,
+      "fg_budget_us": 250.0,
+      "fg_mean_us": 45.749,
+      "fg_p99_us": 77.532,
+      "fg_max_us": 242.3,
+      "fg_overrun_count": 0,
+      "foreground_blocked_measured": false,
+      "bg_mean_ms": 0.039,
+      "bg_p99_ms": 0.059,
+      "live_numpy_buffers_kb": 194.0,
+      "peak_tracemalloc_kb": 166.7,
+      "hardware_mcu_timing_status": "NOT VERIFIED (host Python measurements only)",
+      "bg_deadline_ms": 0.5,
+      "bg_deadline_misses": 0,
+      "bg_atomic_commits": 16
+    },
+    {
+      "room_id": "W01",
+      "n_actuators": 32,
+      "fg_budget_us": 250.0,
+      "fg_mean_us": 55.995,
+      "fg_p99_us": 104.785,
+      "fg_max_us": 160.1,
+      "fg_overrun_count": 0,
+      "foreground_blocked_measured": false,
+      "bg_mean_ms": 0.065,
+      "bg_p99_ms": 0.119,
+      "live_numpy_buffers_kb": 386.0,
+      "peak_tracemalloc_kb": 289.51,
+      "hardware_mcu_timing_status": "NOT VERIFIED (host Python measurements only)",
+      "bg_deadline_ms": 0.5,
+      "bg_deadline_misses": 0,
+      "bg_atomic_commits": 16
+    }
+  ]
+}

@@ -1,0 +1,36 @@
+frozen_from_splits:
+- R03
+- R07
+zero_final_test_leakage: true
+crossover_selected_on_dev_val_hz:
+- 25.0
+- 500.0
+shortlist:
+- candidate_id: A_boundary_screen_16ch_8ref
+  family: A_active_boundary
+  n_actuators: 16
+  n_refs: 8
+  role: practical_mid_tier
+- candidate_id: A_boundary_screen_32ch_8ref
+  family: A_active_boundary
+  n_actuators: 32
+  n_refs: 8
+  role: high_attenuation_candidate
+- candidate_id: A_boundary_screen_64ch_16ref
+  family: A_active_boundary
+  n_actuators: 64
+  n_refs: 16
+  role: bound_research_upper_envelope
+rejected_candidates_sample_r03:
+- n_channels: 4
+  stage: Stage1_rank
+  reason: Insufficient modal rank/projection (< 10 dB at 80-250 Hz)
+- n_channels: 64
+  stage: Stage1_mechanical_scope
+  reason: Tagged bound_research_only (>=64ch exceeds standard 95 mm driver bezel footprint)
+- n_channels: 96
+  stage: Stage1_mechanical_scope
+  reason: Tagged bound_research_only (>=64ch exceeds standard 95 mm driver bezel footprint)
+- n_channels: 128
+  stage: Stage1_mechanical_scope
+  reason: Tagged bound_research_only (>=64ch exceeds standard 95 mm driver bezel footprint)

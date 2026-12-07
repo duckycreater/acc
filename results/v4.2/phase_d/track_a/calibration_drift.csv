@@ -1,0 +1,4 @@
+room_id,scenario,cal_points,commissioning_time_min,global_dl_db,cov3_pct,cov6_pct,worst_p05_amp_db,within_si_bounds
+R03,nominal_24pt_seq,24,3.46,5.61,92.33,44.0,0.0,True
+R03,furniture_rt60_drift_stale_cal,24,3.46,5.422,91.0,36.0,0.0,True
+R03,furniture_rt60_drift_recal_12pt,12,1.76,5.069,83.67,34.67,0.0,True

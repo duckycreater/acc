@@ -1,0 +1,12 @@
+{
+  "schema_version": "4.2.0",
+  "fidelity_ladder": [
+    "L0_analytic_1d",
+    "L1_modal_green",
+    "L2_coupled_ism",
+    "L3_reduced_panel_cavity"
+  ],
+  "model_limitation_note": "L2/L3 use analytical complex mass-law/coincidence + slit-gap + flanking + reduced-order coupled panel-cavity modal benchmark; NOT full-room 3D structural FEM.",
+  "passivity_verified": true,
+  "l1_vs_l2_corr": 0.8179
+}

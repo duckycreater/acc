@@ -1,0 +1,36 @@
+{
+  "audio_provenance_policy": "Local repo contains 1 base WAV per noise class; W01-W06 clips are phase-randomized synthetic_surrogate realizations + procedural signals.",
+  "real_recording_generalization_status": "NOT VERIFIED",
+  "splits_provenance": {
+    "dev": {
+      "traffic": "base_wav_recording (traffic)",
+      "karaoke": "base_wav_recording (karaoke)",
+      "construction": "base_wav_recording (construction)",
+      "rain": "base_wav_recording (rain)",
+      "hvac": "synthetic_procedural_hvac_tonal_fan",
+      "speech": "synthetic_procedural_speech_envelope_surrogate",
+      "mixture_traffic_speech": "synthetic_mixture_traffic_plus_speech_surrogate",
+      "transient_impact": "synthetic_surrogate_traffic_plus_damped_impacts"
+    },
+    "regression_v": {
+      "traffic": "synthetic_surrogate_phase_randomized_from_traffic_wav",
+      "karaoke": "synthetic_surrogate_phase_randomized_from_karaoke_wav",
+      "construction": "synthetic_surrogate_phase_randomized_from_construction_wav",
+      "rain": "synthetic_surrogate_phase_randomized_from_rain_wav",
+      "hvac": "synthetic_procedural_hvac_tonal_fan",
+      "speech": "synthetic_procedural_speech_envelope_surrogate",
+      "mixture_traffic_speech": "synthetic_mixture_traffic_plus_speech_surrogate",
+      "transient_impact": "synthetic_surrogate_traffic_plus_damped_impacts"
+    },
+    "final_test_d_w": {
+      "traffic": "synthetic_surrogate_phase_randomized_from_traffic_wav",
+      "karaoke": "synthetic_surrogate_phase_randomized_from_karaoke_wav",
+      "construction": "synthetic_surrogate_phase_randomized_from_construction_wav",
+      "rain": "synthetic_surrogate_phase_randomized_from_rain_wav",
+      "hvac": "synthetic_procedural_hvac_tonal_fan",
+      "speech": "synthetic_procedural_speech_envelope_surrogate",
+      "mixture_traffic_speech": "synthetic_mixture_traffic_plus_speech_surrogate",
+      "transient_impact": "synthetic_surrogate_traffic_plus_damped_impacts"
+    }
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "l0_analytic": {
+    "level": "L0_analytic_1d_partition",
+    "max_energy_balance_err": 6.661338147750939e-16,
+    "max_impl_match_err": 0.0,
+    "passed": true
+  },
+  "boundary_passivity": {
+    "max_sv_off": 0.308247047593543,
+    "passivity_verified": true
+  },
+  "l1_vs_l2": {
+    "room_id": "R03",
+    "l1_reciprocity_rel_err": 0.0,
+    "l1_vs_l2_mag_db_corr_50_300hz": 0.8179,
+    "direct_path_delay_exact_ms": 6.78,
+    "direct_path_delay_ism_ms": 6.75,
+    "direct_path_delay_err_ms": 0.03
+  },
+  "l3_panel_cavity": {
+    "level": "L3_reduced_order_panel_cavity_modal_benchmark",
+    "model_scope_note": "Reduced-order coupled double-panel + cavity modal benchmark; NOT full-room 3D structural FEM.",
+    "mode_convergence_sweep": [
+      {
+        "n_modes": 4,
+        "rel_l2_diff_vs_finest": 0.026789
+      },
+      {
+        "n_modes": 9,
+        "rel_l2_diff_vs_finest": 0.000977
+      },
+      {
+        "n_modes": 16,
+        "rel_l2_diff_vs_finest": 8.3e-05
+      },
+      {
+        "n_modes": 25,
+        "rel_l2_diff_vs_finest": 4e-06
+      },
+      {
+        "n_modes": 36,
+        "rel_l2_diff_vs_finest": 0.0
+      }
+    ],
+    "converged_lt_2pct": true
+  },
+  "all_d1_checks_passed": true
+}

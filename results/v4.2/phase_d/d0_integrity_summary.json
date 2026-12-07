@@ -1,0 +1,66 @@
+{
+  "parseval_and_units": {
+    "max_parseval_and_unit_rel_err": 6.727031817847099e-16,
+    "tone_rms_rel_err": 1.2560739669470203e-16,
+    "white_parseval_rel_err": 6.727031817847099e-16,
+    "pink_parseval_rel_err": 0.0,
+    "multichannel_40seed_cov_rel_err": 0.0029472055264776666,
+    "si_power_mean_vi_rel_err": 2.881098302403871e-16,
+    "si_velocity_dx_dt_rel_err": 3.1562108656993584e-16,
+    "si_sample_values": {
+      "freq_hz": 125.0,
+      "v_rms_v": 1.7677669529663687,
+      "i_rms_a": 0.17273242907663625,
+      "x_peak_mm": 0.6328207672195016,
+      "vel_peak_ms": 0.497016268333961,
+      "p_elec_w": 0.19267357585453285,
+      "p1m_rms_pa": 0.15987761540468812,
+      "spl_1m_db": 78.05515332828048
+    },
+    "crest_factor_audit": {
+      "multi_seed_24_mean": 3.885,
+      "multi_seed_24_p95": 4.3,
+      "multi_seed_24_max": 4.373,
+      "single_4x_repeated_cf": 3.326,
+      "note": "Multi-seed realizations required for peak/crest statistics; 4x repetition freezes one realization."
+    },
+    "passed": true
+  },
+  "frozen_c2_hashes": {
+    "all_c2_hashes_intact": true,
+    "files": {
+      "acceptance_verdict_json": {
+        "expected": "7f56cf93ee48cb8d44d3769e20285c3a1222145c6f120b466d03b5dcf0e412fb",
+        "actual": "7f56cf93ee48cb8d44d3769e20285c3a1222145c6f120b466d03b5dcf0e412fb",
+        "match": true
+      },
+      "manifest_json": {
+        "expected": "730a94b8977b8e87714337004a4804709f7a7699b13bf6cca9bf7f4238fa9c5c",
+        "actual": "730a94b8977b8e87714337004a4804709f7a7699b13bf6cca9bf7f4238fa9c5c",
+        "match": true
+      },
+      "report_c2_md": {
+        "expected": "e4ca1ada78d865be6fbb281047e0754e6bba2e5a5bd8d0fd693d6e4a11d0e82b",
+        "actual": "e4ca1ada78d865be6fbb281047e0754e6bba2e5a5bd8d0fd693d6e4a11d0e82b",
+        "match": true
+      }
+    }
+  },
+  "two_process_replay": {
+    "process_a_hashseed": "101",
+    "process_b_hashseed": "909",
+    "process_a_sha256": "900160b247ce5e99be837c2ba4d4f3838a9ca43b2ce2761070744ebc3dc73c35",
+    "process_b_sha256": "900160b247ce5e99be837c2ba4d4f3838a9ca43b2ce2761070744ebc3dc73c35",
+    "sha256_exact_match": true,
+    "process_a_arrays": {
+      "source_wf": "ae3f230d482030045bd64cdd61bff1726e1f8dcfe81488ecf7b8051c0f01f8b9"
+    },
+    "process_b_arrays": {
+      "source_wf": "ae3f230d482030045bd64cdd61bff1726e1f8dcfe81488ecf7b8051c0f01f8b9"
+    },
+    "process_a_wall_s": 0.7349,
+    "process_b_wall_s": 0.7266
+  },
+  "git_dirty": false,
+  "d0_gate_pass": true
+}

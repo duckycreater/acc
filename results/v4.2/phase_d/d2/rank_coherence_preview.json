@@ -1,0 +1,35 @@
+{
+  "R03_32ch_8ref": {
+    "inv_reg_sensitivity_80_250_db": {
+      "eps_0e+00": 50.176,
+      "eps_1e-08": 50.155,
+      "eps_1e-06": 48.456,
+      "eps_1e-04": 33.509
+    },
+    "preview_histogram": {
+      "diagnostic_note": "Delay diagnostic only (necessary, NOT sufficient for causal broadband cancellation).",
+      "electronics_delay_us": 300.0,
+      "nearest_actuator_preview_ms": {
+        "p05": 0.865,
+        "p25": 1.013,
+        "median": 1.207,
+        "p75": 1.575,
+        "frac_positive_pct": 100.0,
+        "frac_ge_1ms_pct": 76.67
+      },
+      "all_actuator_pairs_preview_ms": {
+        "p05": -1.286,
+        "median": 0.534,
+        "frac_positive_pct": 73.51
+      }
+    },
+    "coherence_theory_table": {
+      "10dB": 90.0,
+      "15dB": 96.838,
+      "20dB": 99.0,
+      "25dB": 99.684,
+      "30dB": 99.9
+    },
+    "model_dependence_note": "Bounds are fundamental strictly within the validated D1 exterior-boundary-interior model class."
+  }
+}

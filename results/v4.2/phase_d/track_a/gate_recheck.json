@@ -1,0 +1,91 @@
+{
+  "verdict": "TRACK A NO-GO FOR M6 (MANDATORY C.2 THRESHOLD FAILED ON UNSEEN W01-W06 — SEE GATE RECHECK)",
+  "all_mandatory_passed": false,
+  "gates": [
+    {
+      "gate_id": "TA_RMT_NMSE_W",
+      "description": "Track A [W01-W06]: Sequential 24-pt RMT NMSE",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": -20.151,
+      "threshold": "<= -6.0 dB",
+      "evidence_ref": "results/v4.2/phase_d/track_a/w01_w06_benchmark.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "TA_WORST_SPE_W",
+      "description": "Track A [W01-W06]: Worst-Room Wall/Roving SPE",
+      "mandatory": true,
+      "status": "FAIL",
+      "measured_value": -14.546,
+      "threshold": "<= -15.0 dB",
+      "evidence_ref": "results/v4.2/phase_d/track_a/w01_w06_benchmark.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "TA_6B_TRAFFIC_DL_W",
+      "description": "Track A [6B Asym | Unseen W01-W06 | Traffic]: Mean Global ΔL",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 5.507,
+      "threshold": ">= 3.0 dB",
+      "evidence_ref": "results/v4.2/phase_d/track_a/w01_w06_benchmark.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "TA_6B_TRAFFIC_COV3_W",
+      "description": "Track A [6B Asym | Unseen W01-W06 | Traffic]: Mean Cov >= 3 dB",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 94.0,
+      "threshold": ">= 60.0 %",
+      "evidence_ref": "results/v4.2/phase_d/track_a/w01_w06_benchmark.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "TA_6B_TRAFFIC_COV6_W",
+      "description": "Track A [6B Asym | Unseen W01-W06 | Traffic]: Mean Cov >= 6 dB (Unchanged C.2 Threshold)",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 36.72,
+      "threshold": ">= 20.0 %",
+      "evidence_ref": "results/v4.2/phase_d/track_a/w01_w06_benchmark.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "TA_6B_RAIN_DL_W",
+      "description": "Track A [6B Asym | Unseen W01-W06 | Rain]: Mean Global ΔL",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 4.39,
+      "threshold": ">= 3.0 dB",
+      "evidence_ref": "results/v4.2/phase_d/track_a/w01_w06_benchmark.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "TA_WORST_P05_AMP_W",
+      "description": "Track A [All Unseen W01-W06 Runs]: Worst P05 Amplification (Unchanged C.2 Threshold)",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 0.0,
+      "threshold": "<= 1.0 dB",
+      "evidence_ref": "results/v4.2/phase_d/track_a/w01_w06_benchmark.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "TA_100PCT_SI_BOUNDS_W",
+      "description": "Track A [All Unseen W01-W06 Runs]: 100% Within SI Bounds & Finite",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "results/v4.2/phase_d/track_a/w01_w06_benchmark.csv",
+      "notes": ""
+    }
+  ],
+  "not_verified": [
+    "REAL_RECORDING_GENERALIZATION",
+    "THERMAL_TRANSIENT_MODEL",
+    "HARDWARE_MCU_TIMING"
+  ]
+}

@@ -1,0 +1,348 @@
+{
+  "schema_version": "4.2.0",
+  "phase": "Phase D — Fundamental Limits & Active Acoustic Architecture (D0-D6)",
+  "phase_d_decision": "PIVOT (Validated D1-D5 physics shows neither causal Tier-B nor practical 32ch Oracle reaches 250-1000 Hz whole-room active screening targets; pivot boundary/interface scope or narrow active band)",
+  "track_a_verdict": "TRACK A NO-GO FOR M6 (MANDATORY C.2 THRESHOLD FAILED ON UNSEEN W01-W06 — SEE GATE RECHECK)",
+  "pcb_hardware_signoff": "NO-GO (Software-only research; hardware/PCB strictly deferred until post-M8)",
+  "north_star_status": {
+    "label": "R&D_HYPOTHESIS_ONLY_NOT_PRO3_VERIFIED",
+    "tier_b_32ch_w01_w06_means_db": {
+      "30-80": 0.597,
+      "80-250": 4.734,
+      "250-500": 2.632,
+      "500-1000": 0.379
+    },
+    "tier_a1_32ch_w01_w06_means_db": {
+      "80-250": 15.629,
+      "250-500": 4.771,
+      "500-1000": 1.426
+    },
+    "north_star_targets_db": {
+      "30-80": 30.0,
+      "80-250": 30.0,
+      "250-500": 25.0,
+      "500-1000": 20.0
+    },
+    "north_star_met": false
+  },
+  "phase_d_gates": [
+    {
+      "gate_id": "D0_INTEGRITY_AND_CLEAN_COMMIT",
+      "description": "D0: Parseval <=1e-6, frozen C.2 SHA intact, 2-process SHA replay & git_dirty==False",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "results/v4.2/phase_d/d0_integrity_summary.json",
+      "notes": ""
+    },
+    {
+      "gate_id": "D1_COUPLED_FIELD_L0_L3_AND_GRID",
+      "description": "D1: L0-L3 validation, passivity, L1/L2 cross-check & 4 pts/lambda @ 2 kHz grid audit",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "results/v4.2/phase_d/d1/field_engine_validation.json",
+      "notes": ""
+    },
+    {
+      "gate_id": "D2_FUNDAMENTAL_LIMITS_DECOMPOSITION",
+      "description": "D2: Projection, Coherence, Joint A2 & Preview Bounds cleanly decomposed",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "results/v4.2/phase_d/d2/limit_decomposition.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "D3_D4_ARCHITECTURES_AND_FROZEN_SHORTLIST",
+      "description": "D3-D4: 5 families + hybrids, 4..128ch Pareto, multi-seed SI audit & DEV/VAL shortlist frozen",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "results/v4.2/phase_d/d4/frozen_shortlist.yaml",
+      "notes": ""
+    },
+    {
+      "gate_id": "D5_MATCHED_CAUSAL_PREFIX_AND_ZERO_LEAKAGE",
+      "description": "D5: Matched A0/A1/A2/B contract, exact causal prefix invariance & honest scheduler",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "results/v4.2/phase_d/d5/matched_causal_summary.json",
+      "notes": ""
+    },
+    {
+      "gate_id": "D6_SCREEN_B_30_80",
+      "description": "D6 Screening [Tier B 32ch/8ref | W01-W06]: Active 30-80 Hz",
+      "mandatory": true,
+      "status": "FAIL",
+      "measured_value": 0.597,
+      "threshold": ">= 10.0 dB",
+      "evidence_ref": "results/v4.2/phase_d/d5/matched_causal_tiers.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "D6_SCREEN_B_80_250",
+      "description": "D6 Screening [Tier B 32ch/8ref | W01-W06]: Active 80-250 Hz",
+      "mandatory": true,
+      "status": "FAIL",
+      "measured_value": 4.734,
+      "threshold": ">= 10.0 dB",
+      "evidence_ref": "results/v4.2/phase_d/d5/matched_causal_tiers.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "D6_SCREEN_B_250_500",
+      "description": "D6 Screening [Tier B 32ch/8ref | W01-W06]: Active 250-500 Hz",
+      "mandatory": true,
+      "status": "FAIL",
+      "measured_value": 2.632,
+      "threshold": ">= 6.0 dB",
+      "evidence_ref": "results/v4.2/phase_d/d5/matched_causal_tiers.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "D6_SCREEN_B_500_1000",
+      "description": "D6 Screening [Tier B 32ch/8ref | W01-W06]: Active 500-1000 Hz",
+      "mandatory": true,
+      "status": "FAIL",
+      "measured_value": 0.379,
+      "threshold": ">= 3.0 dB",
+      "evidence_ref": "results/v4.2/phase_d/d5/matched_causal_tiers.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "D6_SCREEN_COV10_80_250",
+      "description": "D6 Screening [Tier B 32ch/8ref | W01-W06]: Coverage >= 10 dB (80-250 Hz)",
+      "mandatory": true,
+      "status": "FAIL",
+      "measured_value": 0.0,
+      "threshold": ">= 80.0 %",
+      "evidence_ref": "results/v4.2/phase_d/d5/matched_causal_tiers.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "D6_SCREEN_ETA_80_250",
+      "description": "D6 Screening [Tier B vs A1 | W01-W06]: Unclipped Retention eta (80-250 Hz)",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 68.21,
+      "threshold": ">= 60.0 %",
+      "evidence_ref": "results/v4.2/phase_d/d5/matched_causal_summary.json",
+      "notes": ""
+    },
+    {
+      "gate_id": "D6_SCREEN_WORST_P05_AMP",
+      "description": "D6 Screening [Tier B 32ch/8ref | W01-W06]: Worst P05 Amplification",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 0.0,
+      "threshold": "<= 1.0 dB",
+      "evidence_ref": "results/v4.2/phase_d/d5/matched_causal_tiers.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "PRO3_ACTIVE_ONLY_BENCHMARK",
+      "description": "No verified controlled fixture ON/OFF active-only dataset for AirPods Pro 3 available locally.",
+      "mandatory": false,
+      "status": "NOT VERIFIED",
+      "measured_value": null,
+      "threshold": "PASS",
+      "evidence_ref": "not_verified_in_phase_d",
+      "notes": ""
+    },
+    {
+      "gate_id": "REAL_RECORDING_GENERALIZATION",
+      "description": "Only 1 base WAV per noise class exists locally; surrogate splits cannot prove multi-recording generalization.",
+      "mandatory": false,
+      "status": "NOT VERIFIED",
+      "measured_value": null,
+      "threshold": "PASS",
+      "evidence_ref": "not_verified_in_phase_d",
+      "notes": ""
+    },
+    {
+      "gate_id": "THERMAL_TRANSIENT_MODEL",
+      "description": "Transient voice-coil Rth/Cth thermal model requires datasheet/bench characterization.",
+      "mandatory": false,
+      "status": "NOT VERIFIED",
+      "measured_value": null,
+      "threshold": "PASS",
+      "evidence_ref": "not_verified_in_phase_d",
+      "notes": ""
+    },
+    {
+      "gate_id": "HARDWARE_MCU_TIMING",
+      "description": "Host Python timing and tracemalloc only; real MCU/DSP target profiling deferred to M8.",
+      "mandatory": false,
+      "status": "NOT VERIFIED",
+      "measured_value": null,
+      "threshold": "PASS",
+      "evidence_ref": "not_verified_in_phase_d",
+      "notes": ""
+    },
+    {
+      "gate_id": "FUTURE_M6_MONTECARLO_100_ROOMS",
+      "description": "Paused pending Phase D architecture decision and Track A gate closure.",
+      "mandatory": false,
+      "status": "NOT VERIFIED",
+      "measured_value": null,
+      "threshold": "PASS",
+      "evidence_ref": "not_verified_in_phase_d",
+      "notes": ""
+    },
+    {
+      "gate_id": "FUTURE_M7_FIVE_MODES_INTEGRATION",
+      "description": "Paused pending M6.",
+      "mandatory": false,
+      "status": "NOT VERIFIED",
+      "measured_value": null,
+      "threshold": "PASS",
+      "evidence_ref": "not_verified_in_phase_d",
+      "notes": ""
+    },
+    {
+      "gate_id": "FUTURE_M8_BENCH_VALIDATION",
+      "description": "Paused pending M7; no hardware/PCB work in Phase D.",
+      "mandatory": false,
+      "status": "NOT VERIFIED",
+      "measured_value": null,
+      "threshold": "PASS",
+      "evidence_ref": "not_verified_in_phase_d",
+      "notes": ""
+    }
+  ],
+  "track_a_gates": [
+    {
+      "gate_id": "TA_RMT_NMSE_W",
+      "description": "Track A [W01-W06]: Sequential 24-pt RMT NMSE",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": -20.151,
+      "threshold": "<= -6.0 dB",
+      "evidence_ref": "results/v4.2/phase_d/track_a/w01_w06_benchmark.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "TA_WORST_SPE_W",
+      "description": "Track A [W01-W06]: Worst-Room Wall/Roving SPE",
+      "mandatory": true,
+      "status": "FAIL",
+      "measured_value": -14.546,
+      "threshold": "<= -15.0 dB",
+      "evidence_ref": "results/v4.2/phase_d/track_a/w01_w06_benchmark.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "TA_6B_TRAFFIC_DL_W",
+      "description": "Track A [6B Asym | Unseen W01-W06 | Traffic]: Mean Global ΔL",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 5.507,
+      "threshold": ">= 3.0 dB",
+      "evidence_ref": "results/v4.2/phase_d/track_a/w01_w06_benchmark.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "TA_6B_TRAFFIC_COV3_W",
+      "description": "Track A [6B Asym | Unseen W01-W06 | Traffic]: Mean Cov >= 3 dB",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 94.0,
+      "threshold": ">= 60.0 %",
+      "evidence_ref": "results/v4.2/phase_d/track_a/w01_w06_benchmark.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "TA_6B_TRAFFIC_COV6_W",
+      "description": "Track A [6B Asym | Unseen W01-W06 | Traffic]: Mean Cov >= 6 dB (Unchanged C.2 Threshold)",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 36.72,
+      "threshold": ">= 20.0 %",
+      "evidence_ref": "results/v4.2/phase_d/track_a/w01_w06_benchmark.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "TA_6B_RAIN_DL_W",
+      "description": "Track A [6B Asym | Unseen W01-W06 | Rain]: Mean Global ΔL",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 4.39,
+      "threshold": ">= 3.0 dB",
+      "evidence_ref": "results/v4.2/phase_d/track_a/w01_w06_benchmark.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "TA_WORST_P05_AMP_W",
+      "description": "Track A [All Unseen W01-W06 Runs]: Worst P05 Amplification (Unchanged C.2 Threshold)",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 0.0,
+      "threshold": "<= 1.0 dB",
+      "evidence_ref": "results/v4.2/phase_d/track_a/w01_w06_benchmark.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "TA_100PCT_SI_BOUNDS_W",
+      "description": "Track A [All Unseen W01-W06 Runs]: 100% Within SI Bounds & Finite",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "results/v4.2/phase_d/track_a/w01_w06_benchmark.csv",
+      "notes": ""
+    }
+  ],
+  "provenance": {
+    "timestamp_utc": "2026-12-07T14:17:46.079667+00:00",
+    "git_sha": "31a83f9f0dddca57af9bb264fcf839beac14cd86",
+    "git_branch": "research/acoustic-v42-phase-d",
+    "git_dirty": false,
+    "random_seed": 679578760,
+    "python_version": "3.10.0",
+    "platform": "Windows-10-10.0.26200-SP0",
+    "package_versions": {
+      "numpy": "1.26.4",
+      "scipy": "1.15.3",
+      "matplotlib": "3.10.5",
+      "pyroomacoustics": "0.10.1",
+      "soundfile": "0.13.1",
+      "numba": "0.60.0",
+      "PyYAML": "6.0.3",
+      "pytest": "8.4.2"
+    },
+    "config_sha256": {
+      "configs/benchmarks/phase_d_gates.yaml": "80c74f66708c83942c2a0dfc9d1d2bd0487fc647b317688340f0008c872f6e6a",
+      "configs/rooms/phase_d_rooms.yaml": "c087cdb14e2bd6c82b4303cef0b5e9a3450eaefe75f589ca8cf5113c24f224f9",
+      "configs/physics/transmission_models.yaml": "abad84ce25d4676270be6c1ed530e01d0096ccdea6984aece6a522fd6269a2d9"
+    },
+    "dataset_sha256": {
+      "data/input/traffic_urban_noise_48k.wav": "c8097b7a6fc496fe60c5769179b2ad7979a6227d9d7800b28ea801c69b91a969",
+      "data/input/karaoke_neighbor_48k.wav": "b1daba88305f1da11fd88a80e03688f85180c6d2717d38da06f1d4108261d4d7",
+      "data/input/construction_site_48k.wav": "3d0a34263837a9484d94b0657fda39b0a8ed5f786bcc511788e27ae83c905ad7",
+      "data/input/nature_rain_stream_48k.wav": "04d4e850e9666c3bb55bb2b37abfb77b4f8cdb819cc471cb27cc133bbea5cfab"
+    },
+    "eval_window": {
+      "phase": "Phase D (V4.2 D0-D6 + Track A)",
+      "dev_val_rooms": [
+        "R03",
+        "R07"
+      ],
+      "final_test_d": [
+        "W01",
+        "W02",
+        "W03",
+        "W04",
+        "W05",
+        "W06"
+      ],
+      "quick": false
+    }
+  }
+}
