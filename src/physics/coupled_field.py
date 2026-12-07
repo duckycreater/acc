@@ -223,9 +223,11 @@ def assemble_coupled_scene(
     """
     f = np.asarray(freqs_hz, dtype=np.float64)
     ap_pts_ext, ap_areas = build_aperture_patch_grid(room.primary_aperture_m, aperture_size_m, n_y=3, n_z=3)
-    # Interior radiating side of aperture sits just inside x = 0.05 m
+    # Interior radiating side of aperture sits just inside x = 0.05 m (strictly clipped inside room!)
     ap_pts_int = ap_pts_ext.copy()
+    dims = np.asarray(room.dimensions_m, dtype=np.float64)
     ap_pts_int[:, 0] = 0.05
+    ap_pts_int = np.clip(ap_pts_int, 0.04, dims[None, :] - 0.04)
     ref_coords_ext = build_exterior_reference_mics(room.primary_aperture_m, aperture_size_m, n_refs=n_refs, standoff_m=ref_standoff_m)
 
     # 1. True exterior field (x < 0)
