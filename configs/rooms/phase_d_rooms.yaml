@@ -1,0 +1,70 @@
+schema_version: "4.2.0"
+description: >
+  Phase D locked room splits:
+    - dev / val: inherited from benchmark_10_rooms.yaml for tuning, ablation & shortlist freeze.
+    - regression: T01-T04, U01-U04, V01-V04 frozen regression targets (V01 is Track A A-R1 regression).
+    - final_test_d (W01-W06): 6 brand-new unseen rooms with varied dimensions, RT60,
+      transmission apertures, flanking strengths & exterior multi-source geometries.
+      ZERO tuning or topology selection permitted on W01-W06!
+
+splits:
+  dev: ["R03", "R01", "R02"]
+  val: ["R07", "R08"]
+  regression: ["T01", "T02", "T03", "T04", "U01", "U02", "U03", "U04", "V01", "V02", "V03", "V04"]
+  final_test_d: ["W01", "W02", "W03", "W04", "W05", "W06"]
+
+final_test_d_rooms:
+  - id: "W01"
+    name: "Compact Urban Studio (Glazed Street Facade)"
+    dimensions_m: [4.15, 3.35, 2.68]
+    rt60_s: 0.42
+    primary_aperture_m: [0.05, 1.68, 1.32]
+    aperture_size_m: [1.20, 1.65]
+    flanking_tl_db: 31.0
+    gap_area_ratio: 0.0045
+    exterior_source_angles_deg: [-28.0, 14.0, 42.0]
+  - id: "W02"
+    name: "Medium Living Room (Offset Balcony Door + Corner Window)"
+    dimensions_m: [5.45, 4.10, 2.88]
+    rt60_s: 0.56
+    primary_aperture_m: [0.05, 1.45, 1.25]
+    aperture_size_m: [1.45, 2.05]
+    flanking_tl_db: 33.0
+    gap_area_ratio: 0.0035
+    exterior_source_angles_deg: [-35.0, 5.0, 32.0]
+  - id: "W03"
+    name: "Reverberant Loft Bedroom (High Ceiling)"
+    dimensions_m: [4.95, 3.90, 3.25]
+    rt60_s: 0.74
+    primary_aperture_m: [0.05, 2.15, 1.50]
+    aperture_size_m: [1.30, 1.85]
+    flanking_tl_db: 30.0
+    gap_area_ratio: 0.0055
+    exterior_source_angles_deg: [-18.0, 22.0, 48.0]
+  - id: "W04"
+    name: "Damped Home Office (Double-Glazed Narrow Wall)"
+    dimensions_m: [3.85, 3.10, 2.62]
+    rt60_s: 0.38
+    primary_aperture_m: [0.05, 1.55, 1.28]
+    aperture_size_m: [1.05, 1.45]
+    flanking_tl_db: 35.0
+    gap_area_ratio: 0.0025
+    exterior_source_angles_deg: [-40.0, -8.0, 26.0]
+  - id: "W05"
+    name: "Large Open-Plan Lounge (Wide Glass Curtain)"
+    dimensions_m: [6.40, 4.75, 2.95]
+    rt60_s: 0.64
+    primary_aperture_m: [0.05, 2.40, 1.35]
+    aperture_size_m: [1.80, 2.10]
+    flanking_tl_db: 31.5
+    gap_area_ratio: 0.0040
+    exterior_source_angles_deg: [-45.0, 10.0, 38.0]
+  - id: "W06"
+    name: "Asymmetric Deep Corridor-Adjacent Room"
+    dimensions_m: [5.85, 3.45, 2.75]
+    rt60_s: 0.52
+    primary_aperture_m: [0.05, 2.35, 1.22]
+    aperture_size_m: [1.15, 1.90]
+    flanking_tl_db: 32.5
+    gap_area_ratio: 0.0038
+    exterior_source_angles_deg: [-22.0, 18.0, 52.0]

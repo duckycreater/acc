@@ -1,0 +1,89 @@
+metadata:
+  schema_version: "4.2.0"
+  phase: "Phase D — Fundamental Limits & Active Acoustic Architecture (D0-D6)"
+  revision: "1.0"
+  branch: "research/acoustic-v42-phase-d"
+  frozen_c2_head_sha: "75c322716574261cba2d15de6c2506a9031ea87e"
+  frozen_c2_code_sha: "85802489d6606269677bbc2a33481e17b454f8a5"
+  frozen_c2_artifact_sha256:
+    acceptance_verdict_json: "7f56cf93ee48cb8d44d3769e20285c3a1222145c6f120b466d03b5dcf0e412fb"
+    manifest_json: "730a94b8977b8e87714337004a4804709f7a7699b13bf6cca9bf7f4238fa9c5c"
+    report_c2_md: "e4ca1ada78d865be6fbb281047e0754e6bba2e5a5bd8d0fd693d6e4a11d0e82b"
+  units:
+    pressure: "Pa"
+    voltage: "V"
+    current: "A"
+    excursion: "m"
+    velocity: "m/s"
+    power: "W"
+    psd_pressure: "Pa^2/Hz"
+    psd_voltage: "V^2/Hz"
+    frequency: "Hz"
+    length: "m"
+    time: "s"
+  active_definition: "B = ANC OFF; C = ANC ON on identical structure/materials/geometry/sources/room. Passive A->B NEVER counted as active ANC."
+  hardware_signoff_policy: "NO-GO PCB / hardware / commercial sign-off during Phase D software-only research."
+
+d0_integrity_gates:
+  parseval_max_rel_err: 1.0e-6
+  two_process_sha256_exact: true
+  matched_ab_contract_required: true
+  leakage_guard_required: true
+  git_dirty_must_be_false: true
+
+frequency_bands_hz:
+  exploratory_sub: [20.0, 30.0]
+  low_bass: [30.0, 80.0]
+  modal_primary: [80.0, 250.0]
+  mid_low: [250.0, 500.0]
+  mid: [500.0, 1000.0]
+  exploratory_high: [1000.0, 2000.0]
+
+d6_screening_causal_gates:
+  # Research screening thresholds (Tier B matched causal active-only B->C).
+  # Explicitly NOT AirPods Pro 3 verified specifications and NOT product commitments.
+  active_30_80_min_db: 10.0
+  active_80_250_min_db: 10.0
+  active_250_500_min_db: 6.0
+  active_500_1000_min_db: 3.0
+  coverage_screening_min_pct: 80.0
+  retention_eta_min_pct: 60.0
+  worst_p05_amp_max_db: 1.0
+  si_and_stability_required: true
+
+d6_north_star_hypothesis:
+  # R&D North Star hypothesis only; reported separately and never conflated with Pro 3 verified ON/OFF.
+  status_label: "R&D_HYPOTHESIS_ONLY_NOT_PRO3_VERIFIED"
+  active_30_80_db: 30.0
+  active_80_250_db: 30.0
+  active_250_500_db: 25.0
+  active_500_1000_db: 20.0
+  coverage_pct: 95.0
+  retention_eta_pct: 90.0
+
+track_a_closure_gates:
+  # Strictly preserved from Phase C.2 — thresholds NEVER lowered!
+  traffic_global_min_db: 3.0
+  traffic_cov3_min_pct: 60.0
+  traffic_cov6_min_pct: 20.0
+  rain_mean_min_db: 3.0
+  worst_p05_amp_max_db: 1.0
+  rmt_max_nmse_db: -6.0
+  spe_max_misalign_db: -15.0
+  si_bounds_100pct_required: true
+
+not_verified_boundaries:
+  - id: "PRO3_ACTIVE_ONLY_BENCHMARK"
+    reason: "No verified controlled fixture ON/OFF active-only dataset for AirPods Pro 3 available locally."
+  - id: "REAL_RECORDING_GENERALIZATION"
+    reason: "Only 1 base WAV per noise class exists locally; surrogate splits cannot prove multi-recording generalization."
+  - id: "THERMAL_TRANSIENT_MODEL"
+    reason: "Transient voice-coil Rth/Cth thermal model requires datasheet/bench characterization."
+  - id: "HARDWARE_MCU_TIMING"
+    reason: "Host Python timing and tracemalloc only; real MCU/DSP target profiling deferred to M8."
+  - id: "FUTURE_M6_MONTECARLO_100_ROOMS"
+    reason: "Paused pending Phase D architecture decision and Track A gate closure."
+  - id: "FUTURE_M7_FIVE_MODES_INTEGRATION"
+    reason: "Paused pending M6."
+  - id: "FUTURE_M8_BENCH_VALIDATION"
+    reason: "Paused pending M7; no hardware/PCB work in Phase D."
