@@ -330,6 +330,7 @@ def _worker_eval_x_room(task: dict[str, Any]) -> dict[str, Any]:
 
     for arch_id in shortlist:
         act_coords = _build_arch_actuators(room, ap_size, arch_id, n_channels=n_channels)
+        H_all_cache: np.ndarray | None = None
 
         for seed_idx, seed_base in enumerate(seeds):
             for reg_name, reg_kw in regimes:
@@ -352,7 +353,10 @@ def _worker_eval_x_room(task: dict[str, Any]) -> dict[str, Any]:
                     spectral_slope=reg_kw["spectral_slope"],
                     max_order=max_order,
                     seed=ep_seed,
+                    precomputed_H_all=H_all_cache,
                 )
+                if H_all_cache is None:
+                    H_all_cache = sc["H_all_ism"]
                 N_tr = int(sc["N_tr"])
 
                 # Run full matched causal ladder on first seed of S1 to get exact A0/A1/A2/B0/B1 ceilings
@@ -1375,36 +1379,40 @@ def run_full_final_evaluation(
     x_tasks: list[dict[str, Any]] = []
     for r_ent in x_rooms:
         rm = r_ent["room"]
-        thash = hashlib.sha256(json.dumps({
-            "room": rm.room_id, "shortlist": shortlist_archs, "seeds": seeds_x,
-            "regimes": [r[0] for r in regimes_x], "smoke": smoke, "commit": man["git_commit"],
-        }, sort_keys=True).encode()).hexdigest()[:16]
-        x_tasks.append({
-            "task_hash": thash,
-            "room_entry": r_ent,
-            "shortlist": shortlist_archs,
-            "seeds": seeds_x,
-            "regimes": regimes_x,
-            "fs_hz": 4000,
-            "duration_s": 4.0 if smoke else 6.0,
-            "fir_len_taps": 64 if smoke else 96,
-            "n_refs": 4 if smoke else int(shortlist["n_refs"]),
-            "n_channels": 8 if smoke else int(shortlist["channel_budget"]),
-            "max_order": 4 if smoke else 6,
-            "dense_eval": not smoke,
-            "checkpoint_path": str(ckpt_dir / f"x_{rm.room_id}_{thash}.json"),
-        })
+        for arch_id in shortlist_archs:
+            thash = hashlib.sha256(json.dumps({
+                "room": rm.room_id, "shortlist": [arch_id], "seeds": seeds_x,
+                "regimes": [r[0] for r in regimes_x], "smoke": smoke, "commit": man["git_commit"],
+            }, sort_keys=True).encode()).hexdigest()[:16]
+            x_tasks.append({
+                "task_hash": thash,
+                "room_entry": r_ent,
+                "shortlist": [arch_id],
+                "seeds": seeds_x,
+                "regimes": regimes_x,
+                "fs_hz": 4000,
+                "duration_s": 4.0 if smoke else 6.0,
+                "fir_len_taps": 64 if smoke else 96,
+                "n_refs": 4 if smoke else int(shortlist["n_refs"]),
+                "n_channels": 8 if smoke else int(shortlist["channel_budget"]),
+                "max_order": 4 if smoke else 6,
+                "dense_eval": not smoke,
+                "checkpoint_path": str(ckpt_dir / f"x_{rm.room_id}_{arch_id}_{thash}.json"),
+            })
 
     d16_all_rows: list[dict[str, Any]] = []
     d16_stress_rows: list[dict[str, Any]] = []
     with ProcessPoolExecutor(max_workers=n_workers, initializer=_worker_init) as ex:
-        futs = {ex.submit(_worker_eval_x_room, t): t["room_entry"]["room"].room_id for t in x_tasks}
+        futs = {
+            ex.submit(_worker_eval_x_room, t): f"{t['room_entry']['room'].room_id}/{t['shortlist'][0]}"
+            for t in x_tasks
+        }
         for fut in as_completed(futs):
-            rid = futs[fut]
+            tag = futs[fut]
             res = fut.result()
             d16_all_rows.extend(res["all_rows"])
             d16_stress_rows.extend(res["stress_rows"])
-            print(f"  [D1.6] Completed {rid} ({len(res['all_rows'])} episodes + {len(res['stress_rows'])} stress)", flush=True)
+            print(f"  [D1.6] Completed {tag} ({len(res['all_rows'])} episodes + {len(res['stress_rows'])} stress)", flush=True)
 
     # Sort deterministically
     d16_all_rows.sort(key=lambda r: (r["room_id"], r["architecture"], r["seed"], r["source_regime"]))

@@ -143,6 +143,7 @@ def build_extended_coupled_scene_d1(
     spectral_slope: str = "urban_traffic",
     max_order: int = 8,
     seed: int = 42,
+    precomputed_H_all: np.ndarray | None = None,
 ) -> dict[str, Any]:
     """
     Build a strictly matched Phase D.1 time- and frequency-domain coupled acoustic scene
@@ -214,9 +215,12 @@ def build_extended_coupled_scene_d1(
     int_noise_src = np.clip(int_noise_src, 0.15, dims[None, :] - 0.15)
     all_src = np.vstack([ap_pts_int, act_clipped, int_noise_src])
     all_rec = np.vstack([ctrl_coords, eval_coords])
-    H_all, _ = compute_interior_ism_tf(
-        room, all_src, all_rec, f_rir, fs_ism=fs_hz, max_order=max_order, rir_len_s=L_rir / float(fs_hz),
-    )
+    if precomputed_H_all is not None:
+        H_all = precomputed_H_all
+    else:
+        H_all, _ = compute_interior_ism_tf(
+            room, all_src, all_rec, f_rir, fs_ism=fs_hz, max_order=max_order, rir_len_s=L_rir / float(fs_hz),
+        )
 
     H_int_ap_ctrl = H_all[:M_c, :P_ap, :] / float(P_ap)
     H_int_ap_eval = H_all[M_c:, :P_ap, :] / float(P_ap)
@@ -361,6 +365,7 @@ def build_extended_coupled_scene_d1(
         "N_ev": N_ev,
         "L_rir": L_rir,
         "freqs_rir": f_rir,
+        "H_all_ism": H_all,
         "exterior_mode": exterior_mode,
         "s_ext": s_ext,
         "s_flank_ind": scale_fi * s_unobs_raw[0:1],
