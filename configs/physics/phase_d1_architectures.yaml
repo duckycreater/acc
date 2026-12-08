@@ -1,0 +1,106 @@
+metadata:
+  schema_version: "4.2.1"
+  primary_fem_solver: "scikit-fem==12.0.2 (BSD-3-Clause)"
+  independent_reference_solver: "pure_numpy_scipy_fd_robin_helmholtz"
+  cross_solver_tolerances:
+    max_global_atten_diff_db: 0.5
+    max_coverage_diff_pp: 5.0
+  mesh_convergence_tolerances:
+    max_global_atten_diff_db: 0.5
+    max_coverage_diff_pp: 5.0
+
+device_twins:
+  loudspeaker_nd91_4:
+    device_class: "electrodynamic_loudspeaker"
+    model_name: "Dayton Audio ND91-4"
+    used_for_families: ["A_active_boundary", "D_active_cavity", "E_volumetric_mimo", "F_coupled_cavity_impedance_screen"]
+    datasheet_provenance: "Verified public Dayton Audio ND91-4 datasheet"
+    si_feasibility_status: "SPECIFIED_WITH_THERMAL_TRANSIENT_NOT_VERIFIED"
+    params:
+      Re_ohm: 3.60
+      Le_mh: 0.43
+      Fs_hz: 65.4
+      Qts: 0.53
+      Qes: 0.62
+      Qms: 3.65
+      Vas_l: 1.25
+      Vb_l: 1.10
+      Bl_tm: 4.30
+      Sd_cm2: 30.2
+      Xmax_mm: 5.10
+      Pmax_w: 30.0
+      Vmax_v: 15.5
+
+  impedance_cell_nd65_4:
+    device_class: "active_impedance_cell_transducer"
+    model_name: "Dayton Audio ND65-4 (0.25 L Acoustic Impedance Cell)"
+    used_for_families: ["B_active_impedance", "F_coupled_cavity_impedance_screen"]
+    datasheet_provenance: "Verified public Dayton Audio ND65-4 datasheet (Re=3.5 Ohm, Le=0.44 mH, Fs=89.5 Hz, Qts=0.61, Vas=0.53 L, Xmax=3.5 mm, Bl=2.68 T*m, Mms=2.5 g, Sd=15.6 cm^2, P_rms=15 W)"
+    si_feasibility_status: "SPECIFIED_WITH_THERMAL_TRANSIENT_NOT_VERIFIED"
+    params:
+      Re_ohm: 3.50
+      Le_mh: 0.44
+      Fs_hz: 89.5
+      Qts: 0.61
+      Qes: 0.72
+      Qms: 4.00
+      Vas_l: 0.53
+      Vb_l: 0.25
+      Bl_tm: 2.68
+      Mms_g: 2.50
+      Sd_cm2: 15.6
+      Xmax_mm: 3.50
+      Pmax_w: 15.0
+      Vmax_v: 11.0
+      passive_liner_resistance_rayl: 740.0  # ~1.8 * rho0 * c0 strictly passive in OFF state
+      collocated_feedback_bw_hz: [45.0, 900.0]
+
+  structural_exciter_daex32ep_4:
+    device_class: "inertial_structural_exciter"
+    model_name: "Dayton Audio DAEX32EP-4 Thruster 32mm"
+    used_for_families: ["C_structural_asac"]
+    datasheet_provenance: "Verified public Dayton Audio DAEX32EP-4 datasheet (Re=3.3 Ohm, Le=0.21 mH, Fs=395 Hz, Bl=4.2 T*m, Mms=5.4 g, Cms=0.08 mm/N, Qts=1.38, P_rms=40 W; Xmax NOT SPECIFIED by manufacturer)"
+    si_feasibility_status: "NOT_VERIFIED_XMAX_MISSING_IN_DATASHEET"
+    params:
+      Re_ohm: 3.30
+      Le_mh: 0.21
+      Fs_hz: 395.0
+      Qts: 1.38
+      Bl_tm: 4.20
+      Mms_g: 5.40
+      Cms_mm_n: 0.08
+      Pmax_w: 40.0
+      Vmax_v: 16.0
+      Xmax_mm: null
+      Xmax_sensitivity_sweep_mm: [0.5, 1.0, 1.5, 2.0]
+
+  structural_exciter_teax32c30_4b:
+    device_class: "inertial_structural_exciter_crosscheck"
+    model_name: "Tectonic TEAX32C30-4/B"
+    used_for_families: ["C_structural_asac"]
+    datasheet_provenance: "Verified public Tectonic TEAX32C30-4/B datasheet (Re=3.4 Ohm, Fs=265 Hz, Bl=3.6 T*m, P_rms=30 W; Xmax NOT SPECIFIED)"
+    si_feasibility_status: "NOT_VERIFIED_XMAX_MISSING_IN_DATASHEET"
+    params:
+      Re_ohm: 3.40
+      Le_mh: 0.18
+      Fs_hz: 265.0
+      Qts: 1.10
+      Bl_tm: 3.60
+      Mms_g: 4.80
+      Cms_mm_n: 0.075
+      Pmax_w: 30.0
+      Vmax_v: 14.0
+      Xmax_mm: null
+      Xmax_sensitivity_sweep_mm: [0.5, 1.0, 1.5, 2.0]
+
+architecture_families:
+  - A_active_boundary
+  - B_active_impedance
+  - C_structural_asac
+  - D_active_cavity
+  - E_volumetric_mimo
+  - F_coupled_cavity_impedance_screen
+
+pareto_channel_counts:
+  practical: [4, 8, 12, 16, 24, 32]
+  diagnostic_ceiling: [48, 64]
