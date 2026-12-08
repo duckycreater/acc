@@ -1,0 +1,6 @@
+{
+  "selected_objective_mode": "balanced_multiband",
+  "selected_solver_method": "precond_cg",
+  "all_exact_solvers_converged_le_1e5": false,
+  "n_sweep_cases": 75
+}

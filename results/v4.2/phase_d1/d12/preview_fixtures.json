@@ -1,0 +1,19 @@
+{
+  "positive_preview_fixture": {
+    "causal_80_250_db": 46.1383,
+    "causal_250_500_db": 45.6209,
+    "causal_500_1000_db": 45.6359,
+    "noncausal_250_500_db": 45.6597,
+    "noncausal_500_1000_db": 45.6373
+  },
+  "negative_preview_fixture": {
+    "causal_80_250_db": 0.0239,
+    "causal_250_500_db": 0.0932,
+    "causal_500_1000_db": -0.103,
+    "noncausal_250_500_db": 45.6047,
+    "noncausal_500_1000_db": 45.6371
+  },
+  "positive_passed": true,
+  "negative_passed": true,
+  "passed": true
+}

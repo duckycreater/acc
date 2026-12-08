@@ -1,0 +1,13 @@
+room_id,split,spe_method,n_cal_points,probe_s_per_pt,commissioning_min,spe_modal_db,spe_rir_db,rmt_nmse_db,passes_spe_neg15
+R03,DEV_VAL,M0_white_noise_baseline,24,3.5,3.46,-16.421,-12.355,-21.195,True
+R03,DEV_VAL,M1_golay_orthogonal_tdm,24,3.456,3.44,-21.564,-12.675,-21.195,True
+R03,DEV_VAL,M2_schroeder_multisine_orth,24,3.1,3.29,-21.868,-8.285,-21.195,True
+R03,DEV_VAL,M3_multisine_bayesian_rir,24,3.1,3.29,-21.743,-8.557,-21.195,True
+VAL_D1_01,DEV_VAL,M0_white_noise_baseline,24,3.5,3.46,-16.522,-11.729,-20.464,True
+VAL_D1_01,DEV_VAL,M1_golay_orthogonal_tdm,24,3.456,3.44,-22.094,-12.755,-20.464,True
+VAL_D1_01,DEV_VAL,M2_schroeder_multisine_orth,24,3.1,3.29,-21.618,-8.198,-20.464,True
+VAL_D1_01,DEV_VAL,M3_multisine_bayesian_rir,24,3.1,3.29,-22.12,-8.638,-20.464,True
+VAL_D1_02,DEV_VAL,M0_white_noise_baseline,24,3.5,3.46,-15.236,-12.769,-15.234,True
+VAL_D1_02,DEV_VAL,M1_golay_orthogonal_tdm,24,3.456,3.44,-22.427,-13.781,-15.234,True
+VAL_D1_02,DEV_VAL,M2_schroeder_multisine_orth,24,3.1,3.29,-21.867,-7.953,-15.234,True
+VAL_D1_02,DEV_VAL,M3_multisine_bayesian_rir,24,3.1,3.29,-22.828,-8.682,-15.234,True

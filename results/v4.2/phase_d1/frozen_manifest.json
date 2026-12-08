@@ -1,0 +1,44 @@
+{
+  "schema_version": "4.2.1",
+  "frozen_at_utc": "2026-12-08T14:06:10.049162+00:00",
+  "git_commit_at_freeze": "fff42063131171677d11a46be6dd6af204b5b382",
+  "git_dirty_at_freeze": true,
+  "shortlist_path": "results/v4.2/phase_d1/frozen_shortlist.yaml",
+  "shortlist_sha256": "a3aad1ab23ca5eb1d75ea6fc729db3bc90ae9b5a2eb91af2677d70a24122e3a9",
+  "gates_yaml_sha256": "c1ffea60be98c4b217d238afc1d5eeb372019699dcde57f77f56a75655452875",
+  "splits_yaml_sha256": "d03f0add869a6ac16c5fbca2ccf36becd66b4144fef3b15ba45e70c1f0a93283",
+  "architectures_yaml_sha256": "e192e8765ff5b972bfc5e75e9818494eb529913dee4458b54a4571472c74677d",
+  "shortlist": {
+    "schema_version": "4.2.1",
+    "frozen_from_splits": [
+      "DEV",
+      "VAL"
+    ],
+    "final_splits_unopened_at_freeze": [
+      "FINAL_TEST_D1 (X01-X12)",
+      "FINAL_TRACK_A (XA01-XA06)",
+      "RESERVE (Y01-Y12, YA01-YA06)"
+    ],
+    "shortlist_architectures": [
+      "AE_coupled_boundary_volumetric",
+      "B_active_impedance"
+    ],
+    "channel_budget": 16,
+    "n_refs": 8,
+    "fir_len_taps": 128,
+    "d11_objective_mode": "balanced_multiband",
+    "d11_solver_method": "precond_cg",
+    "d13_ml_predictor_adopted": false,
+    "d13_adopted_ml_family": null,
+    "d14_controller_mode": "fullband_balanced",
+    "track_a_frozen_spe_method": "M3_multisine_bayesian_rir",
+    "dev_val_distinct_active_scores_db": {
+      "A_active_boundary": 14.692,
+      "B_active_impedance": 14.795,
+      "D_active_cavity": 12.618,
+      "E_volumetric_mimo": 8.252,
+      "F_coupled_cavity_impedance_screen": 11.586
+    }
+  },
+  "dev_elapsed_s": 2790.03
+}

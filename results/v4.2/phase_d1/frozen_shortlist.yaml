@@ -1,0 +1,26 @@
+schema_version: 4.2.1
+frozen_from_splits:
+- DEV
+- VAL
+final_splits_unopened_at_freeze:
+- FINAL_TEST_D1 (X01-X12)
+- FINAL_TRACK_A (XA01-XA06)
+- RESERVE (Y01-Y12, YA01-YA06)
+shortlist_architectures:
+- AE_coupled_boundary_volumetric
+- B_active_impedance
+channel_budget: 16
+n_refs: 8
+fir_len_taps: 128
+d11_objective_mode: balanced_multiband
+d11_solver_method: precond_cg
+d13_ml_predictor_adopted: false
+d13_adopted_ml_family: null
+d14_controller_mode: fullband_balanced
+track_a_frozen_spe_method: M3_multisine_bayesian_rir
+dev_val_distinct_active_scores_db:
+  A_active_boundary: 14.692
+  B_active_impedance: 14.795
+  D_active_cavity: 12.618
+  E_volumetric_mimo: 8.252
+  F_coupled_cavity_impedance_screen: 11.586

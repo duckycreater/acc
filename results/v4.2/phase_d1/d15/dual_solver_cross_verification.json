@@ -1,0 +1,27 @@
+{
+  "primary_fem_skfem": {
+    "global_active_atten_db": 13.0991,
+    "cov10_pct": 83.93,
+    "per_freq_atten_db": {
+      "60Hz": 34.8635,
+      "150Hz": 38.727,
+      "300Hz": 33.5022,
+      "480Hz": 7.9353
+    }
+  },
+  "reference_fd_numpy": {
+    "global_active_atten_db": 13.0364,
+    "cov10_pct": 88.1,
+    "per_freq_atten_db": {
+      "60Hz": 34.863,
+      "150Hz": 38.7195,
+      "300Hz": 33.4804,
+      "480Hz": 7.8184
+    }
+  },
+  "global_atten_diff_db": 0.0627,
+  "cov10_diff_pp": 4.17,
+  "tolerance_db": 0.5,
+  "tolerance_cov_pp": 5.0,
+  "passed": true
+}

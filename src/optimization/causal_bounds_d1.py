@@ -746,14 +746,14 @@ def run_matched_causal_ladder_d1(
     ub = proj_b.project_block(linear_mimo_apply(x_mut, fit_b0["W_fir"]))
     prefix_diff = float(np.max(np.abs(ua[:, :cut] - ub[:, :cut])))
 
-    # Lag-space noncausal shift test (shift x_ref backward by +L_w//2 to give artificial +L_w//2 lookahead)
-    # Measures exact causality penalty on the identical FIR solver!
+    # Lag-space noncausal shift test: cover [-shift .. fir_len_taps - 1] (strict superset of causal lags [0 .. L_w - 1])
+    # so causality_penalty = A2_noncausal_fir - B0_causal_unc is never corrupted by truncating causal lags!
     shift = fir_len_taps // 2
     x_shift_tr = np.zeros_like(scene["x_ref"][:, :N_tr])
     x_shift_tr[:, :-shift] = scene["x_ref"][:, shift:N_tr]
     fit_nc_lag = fit_causal_field_fir_d1(
         x_shift_tr, scene["d_ctrl"][:, :N_tr], scene["g_ctrl_rir"],
-        fs_hz=fs_hz, L_w=fir_len_taps, reg_rel=reg_rel_causal, smooth_rel=smooth_rel_causal,
+        fs_hz=fs_hz, L_w=fir_len_taps + shift, reg_rel=reg_rel_causal, smooth_rel=smooth_rel_causal,
         objective_mode=objective_mode, solver_method="precond_cg", tol=1e-6, max_iter=250,
     )
     x_shift_full = np.zeros_like(scene["x_ref"])

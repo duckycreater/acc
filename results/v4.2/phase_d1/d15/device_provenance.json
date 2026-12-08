@@ -1,0 +1,22 @@
+{
+  "loudspeaker_nd91_4": {
+    "model": "Dayton Audio ND91-4 (3-1/2 in Aluminum Cone Full-Range)",
+    "xmax_mm": 5.1,
+    "pmax_w": 30.0
+  },
+  "impedance_cell_nd65_4": {
+    "model": "Dayton Audio ND65-4 (0.25 L Acoustic Impedance Cell)",
+    "provenance": "Verified public Dayton Audio ND65-4 datasheet (Re=3.5 Ohm, Le=0.44 mH, Fs=89.5 Hz, Qts=0.61, Vas=0.53 L, Xmax=3.5 mm, Bl=2.68 T*m, Mms=2.5 g, Sd=15.6 cm^2, P_rms=15 W)",
+    "si_status": "SPECIFIED_WITH_THERMAL_TRANSIENT_NOT_VERIFIED"
+  },
+  "structural_exciter_daex32ep_4": {
+    "model": "Dayton Audio DAEX32EP-4 Thruster 32mm",
+    "provenance": "Verified public Dayton Audio DAEX32EP-4 datasheet (Re=3.3 Ohm, Le=0.21 mH, Fs=395 Hz, Bl=4.2 T*m, Mms=5.4 g, Cms=0.08 mm/N, Qts=1.38, P_rms=40 W; Xmax NOT SPECIFIED by manufacturer)",
+    "si_status": "NOT_VERIFIED_XMAX_MISSING_IN_DATASHEET"
+  },
+  "structural_exciter_teax32c30_4b": {
+    "model": "Tectonic TEAX32C30-4/B",
+    "provenance": "Verified public Tectonic TEAX32C30-4/B datasheet (Re=3.4 Ohm, Fs=265 Hz, Bl=3.6 T*m, P_rms=30 W; Xmax NOT SPECIFIED)",
+    "si_status": "NOT_VERIFIED_XMAX_MISSING_IN_DATASHEET"
+  }
+}

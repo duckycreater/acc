@@ -1,0 +1,44 @@
+{
+  "solver": "scikit-fem==12.0.2",
+  "freqs_hz": [
+    60.0,
+    150.0,
+    300.0,
+    480.0
+  ],
+  "mesh_rows": [
+    {
+      "h_target_m": 0.09,
+      "pts_per_min_lambda": 8.04,
+      "n_dofs": 1702,
+      "global_active_atten_db": 44.6505,
+      "cov10_pct": 100.0,
+      "interface_power_flux_off_w_m": 0.000846,
+      "interface_power_flux_on_w_m": 0.0,
+      "interface_power_flux_reduction_db": 45.119
+    },
+    {
+      "h_target_m": 0.055,
+      "pts_per_min_lambda": 13.04,
+      "n_dofs": 4440,
+      "global_active_atten_db": 46.0963,
+      "cov10_pct": 100.0,
+      "interface_power_flux_off_w_m": 0.001351,
+      "interface_power_flux_on_w_m": 0.0,
+      "interface_power_flux_reduction_db": 45.236
+    },
+    {
+      "h_target_m": 0.038,
+      "pts_per_min_lambda": 18.94,
+      "n_dofs": 9202,
+      "global_active_atten_db": 46.3044,
+      "cov10_pct": 100.0,
+      "interface_power_flux_off_w_m": 0.001546,
+      "interface_power_flux_on_w_m": 0.0,
+      "interface_power_flux_reduction_db": 45.328
+    }
+  ],
+  "fine_vs_medium_atten_diff_db": 0.2081,
+  "fine_vs_medium_cov10_diff_pp": 0.0,
+  "converged": true
+}

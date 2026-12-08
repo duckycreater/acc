@@ -1,0 +1,11 @@
+{
+  "preview_fixtures_passed": true,
+  "all_ladders_monotonic": true,
+  "exterior_modes_evaluated": [
+    "discrete_angles",
+    "angular_distribution",
+    "diffuse_plane_waves",
+    "moving_source_path",
+    "mixed_coherent_incoherent"
+  ]
+}

@@ -1,0 +1,6 @@
+room_id,stress_case,dl_30_80_db,dl_80_250_db,dl_250_500_db,dl_500_1000_db,worst_p05_amp_db,within_si_bounds
+VAL_D1_01,nominal,2.3905,2.4941,-0.1308,-0.0982,0.412,True
+VAL_D1_01,feedback_drift_plus6db,2.3867,2.4869,-0.1308,-0.0982,0.412,True
+VAL_D1_01,actuator_drift_pm15pct,2.3928,2.1476,-0.1299,-0.0977,0.3786,True
+VAL_D1_01,sensor_dropout_ref0,2.0,1.184,-3.8694,-1.794,6.3305,True
+VAL_D1_01,timing_jitter_1samp,2.3136,1.9521,-0.1944,-0.1083,0.5093,True

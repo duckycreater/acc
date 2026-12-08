@@ -1,0 +1,4 @@
+room_id,mode,dl_30_80_db,dl_80_250_db,dl_250_500_db,dl_500_1000_db,dl_LAeq_active_db,worst_p05_amp_db,within_si_bounds,ff_mimo_gm_db,fb_mimo_gm_db
+VAL_D1_01,fullband_balanced,2.3905,2.4941,-0.1308,-0.0982,-4.311,0.412,True,64.0,
+VAL_D1_01,parallel_multiband,1.8168,3.0185,-0.0635,-0.0902,-6.493,0.2764,True,61.19,
+VAL_D1_01,hybrid_ff_fb,3.0003,2.6419,-0.1572,-0.1123,-4.307,0.4832,True,64.0,6.02

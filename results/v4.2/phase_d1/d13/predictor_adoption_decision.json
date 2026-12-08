@@ -1,0 +1,6 @@
+{
+  "controls_passed": true,
+  "ml_predictor_adopted": false,
+  "adopted_ml_family": null,
+  "adoption_rule": ">= 1.0 dB VAL priority-band closed-loop ANC gain, <= 0.5 dB regression elsewhere, worst_p05_amp <= 1.0 dB, prefix-invariant"
+}
