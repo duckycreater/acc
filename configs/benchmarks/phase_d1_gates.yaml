@@ -1,0 +1,119 @@
+metadata:
+  schema_version: "4.2.1"
+  phase: "Phase D.1 — Causality, Physical Interface & Architecture Research (D1.0–D1.6 + Track A)"
+  revision: "1.0"
+  branch: "research/acoustic-v42-phase-d1"
+  frozen_phase_d_head_sha: "8b5eb09395f68af37a9c0a75a6d3f6cb1819f380"
+  frozen_phase_d_code_sha: "31a83f9f0dddca57af9bb264fcf839beac14cd86"
+  frozen_c2_head_sha: "75c322716574261cba2d15de6c2506a9031ea87e"
+  frozen_c2_code_sha: "85802489d6606269677bbc2a33481e17b454f8a5"
+  frozen_artifact_sha256:
+    phase_d_acceptance_verdict: "fc8190e9f8ffc87b4d5b0703bed910b294e8ef8382c309b94ec2e17c30d8818c"
+    phase_d_manifest: "02d0f7103dced2575d6a1cb281703717cc150356c882bdff7e8c273150560281"
+    phase_d_report: "b144dc5a417cc036702939062072359f77ad05f854566c6f5d436d7f1947ba71"
+    phase_d_track_a_gate_recheck: "4b460620fdec0b76b0fc6e99803c10a6bac4bd70210d6cd612ccefb7924bf57a"
+    phase_c2_acceptance_verdict: "7f56cf93ee48cb8d44d3769e20285c3a1222145c6f120b466d03b5dcf0e412fb"
+    phase_c2_manifest: "730a94b8977b8e87714337004a4804709f7a7699b13bf6cca9bf7f4238fa9c5c"
+    phase_c2_report: "e4ca1ada78d865be6fbb281047e0754e6bba2e5a5bd8d0fd693d6e4a11d0e82b"
+  units:
+    pressure: "Pa"
+    voltage: "V"
+    current: "A"
+    excursion: "m"
+    velocity: "m/s"
+    force: "N"
+    power: "W"
+    psd_pressure: "Pa^2/Hz"
+    psd_voltage: "V^2/Hz"
+    frequency: "Hz"
+    length: "m"
+    time: "s"
+  active_definition: "B = ANC OFF; C = ANC ON on identical passive envelope, room, geometry and incident noise. Passive A->B NEVER credited as active ANC."
+  hardware_signoff_policy: "NO-GO PCB / hardware / commercial sign-off during Phase D.1 software-only research."
+
+d10_fixture_gates:
+  parseval_max_rel_err: 1.0e-6
+  covariance_max_rel_frob_err: 0.02
+  covariance_min_realizations: 40
+  linear_conv_max_rel_rms_err: 1.0e-8
+  impulse_onset_max_err_samples: 1.0
+  negative_contract_reject_pct: 100.0
+  two_process_sha256_exact: true
+  git_dirty_must_be_false: true
+
+d11_solver_gates:
+  exact_ls_max_rel_err: 1.0e-6
+  adjoint_max_rel_err: 1.0e-6
+  gradient_fd_max_rel_err: 1.0e-6
+  solver_max_rel_residual: 1.0e-5
+  marginal_convergence_db: 0.25
+
+d13_predictor_adoption_gate:
+  min_val_priority_band_gain_db: 1.0
+  max_other_priority_band_regression_db: 0.5
+  max_p05_amp_db: 1.0
+  optional_adoption: true
+
+d15_architecture_gates:
+  cross_solver_max_atten_diff_db: 0.5
+  cross_solver_max_cov_diff_pp: 5.0
+  mesh_conv_max_atten_diff_db: 0.5
+  mesh_conv_max_cov_diff_pp: 5.0
+
+frequency_bands_hz:
+  exploratory_sub: [20.0, 30.0]
+  low_bass: [30.0, 80.0]
+  modal_primary: [80.0, 250.0]
+  mid_low: [250.0, 500.0]
+  mid: [500.0, 1000.0]
+  exploratory_high: [1000.0, 2000.0]
+
+performance_gates_unchanged:
+  # Unchanged from Phase D screening thresholds; applied to realizable Tier C (and separately reported for Tier B).
+  P1_30_80_min_db: 10.0
+  P2_80_250_min_db: 10.0
+  P3_250_500_min_db: 6.0
+  P4_500_1000_min_db: 3.0
+  P5_cov10_80_250_min_pct: 80.0
+  P6_retention_eta_min_pct: 60.0
+  P7_worst_p05_amp_max_db: 1.0
+
+north_star_hypothesis:
+  status_label: "R&D_HYPOTHESIS_ONLY_NOT_PRO3_VERIFIED"
+  active_30_80_db: 30.0
+  active_80_250_db: 30.0
+  active_250_500_db: 25.0
+  active_500_1000_db: 20.0
+  coverage_pct: 95.0
+  retention_eta_pct: 90.0
+
+track_a_closure_gates_unchanged:
+  # Unchanged C.2 gates evaluated on exclusive FINAL_TRACK_A (XA01-XA06)
+  rmt_max_nmse_db: -6.0
+  spe_max_misalign_db: -15.0
+  spe_stretch_target_db: -20.0
+  commissioning_target_max_min: 4.0
+  commissioning_hard_max_min: 5.0
+  probe_target_max_s_per_pt: 3.5
+  traffic_global_min_db: 3.0
+  traffic_cov3_min_pct: 60.0
+  traffic_cov6_min_pct: 20.0
+  rain_mean_min_db: 3.0
+  worst_p05_amp_max_db: 1.0
+  si_bounds_100pct_required: true
+
+not_verified_boundaries:
+  - id: "PRO3_ACTIVE_ONLY_BENCHMARK"
+    reason: "No verified controlled fixture ON/OFF active-only dataset for AirPods Pro 3 available locally."
+  - id: "REAL_RECORDING_GENERALIZATION"
+    reason: "Local repository holds 1 base WAV per class; stimuli are synthetic_surrogate and procedural signals."
+  - id: "THERMAL_TRANSIENT_MODEL"
+    reason: "Voice-coil transient thermal Rth/Cth model requires independent bench validation."
+  - id: "HARDWARE_MCU_TIMING"
+    reason: "Host Python timing, tracemalloc and RSS only; embedded target MCU profiling deferred to M8."
+  - id: "FUTURE_M6_MONTECARLO_100_ROOMS"
+    reason: "Paused pending Phase D.1 decision and Track A XA01-XA06 closure."
+  - id: "FUTURE_M7_FIVE_MODES_INTEGRATION"
+    reason: "Paused pending M6."
+  - id: "FUTURE_M8_BENCH_VALIDATION"
+    reason: "Paused pending M7; strictly simulation/software in Phase D.1."

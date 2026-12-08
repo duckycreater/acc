@@ -1,0 +1,262 @@
+schema_version: "4.2.1"
+split_generator_seed_sha256_tag: "AAS_BAR_V42_PHASE_D1_SPLITS_REV1"
+description: >
+  Strictly isolated Phase D.1 room splits (ALL historical rooms T/U/V/W reclassified non-final!):
+    - dev: R01-R06 + regression_historical (T01-T04, U01-U04, V01-V04, W01-W06)
+    - val: R07-R10 + new VAL_D1_01..VAL_D1_04 (used for model selection, predictor adoption, SPE freeze)
+    - final_test_d1 (X01-X12): EXCLUSIVE to D1.6 new architectures (ZERO tuning permitted)
+    - final_test_track_a (XA01-XA06): EXCLUSIVE to Track A closure (ZERO tuning permitted)
+    - reserve_unopened_d1 (Y01-Y12) & reserve_unopened_track_a (YA01-YA06): LOCKED & UNOPENED in Phase D.1!
+
+splits:
+  dev: ["R01", "R02", "R03", "R04", "R05", "R06"]
+  regression_historical: ["T01", "T02", "T03", "T04", "U01", "U02", "U03", "U04", "V01", "V02", "V03", "V04", "W01", "W02", "W03", "W04", "W05", "W06"]
+  val: ["R07", "R08", "R09", "R10", "VAL_D1_01", "VAL_D1_02", "VAL_D1_03", "VAL_D1_04"]
+  final_test_d1: ["X01", "X02", "X03", "X04", "X05", "X06", "X07", "X08", "X09", "X10", "X11", "X12"]
+  final_test_track_a: ["XA01", "XA02", "XA03", "XA04", "XA05", "XA06"]
+  reserve_unopened_d1: ["Y01", "Y02", "Y03", "Y04", "Y05", "Y06", "Y07", "Y08", "Y09", "Y10", "Y11", "Y12"]
+  reserve_unopened_track_a: ["YA01", "YA02", "YA03", "YA04", "YA05", "YA06"]
+
+val_d1_rooms:
+  - id: "VAL_D1_01"
+    name: "VAL-D1 Narrow Urban Bedroom (High Glazing)"
+    dimensions_m: [4.35, 3.25, 2.72]
+    rt60_s: 0.46
+    primary_aperture_m: [0.05, 1.62, 1.34]
+    aperture_size_m: [1.30, 1.75]
+    flanking_tl_db: 32.0
+    indep_flanking_ratio_db: -24.0
+    gap_area_ratio: 0.0040
+    exterior_source_angles_deg: [-32.0, 8.0, 38.0]
+  - id: "VAL_D1_02"
+    name: "VAL-D1 Reverberant Dining Loft"
+    dimensions_m: [5.65, 4.25, 3.10]
+    rt60_s: 0.68
+    primary_aperture_m: [0.05, 2.05, 1.42]
+    aperture_size_m: [1.55, 1.95]
+    flanking_tl_db: 30.5
+    indep_flanking_ratio_db: -22.0
+    gap_area_ratio: 0.0048
+    exterior_source_angles_deg: [-25.0, 15.0, 45.0]
+  - id: "VAL_D1_03"
+    name: "VAL-D1 Damped Study (Small Window)"
+    dimensions_m: [3.95, 3.05, 2.60]
+    rt60_s: 0.36
+    primary_aperture_m: [0.05, 1.48, 1.28]
+    aperture_size_m: [1.05, 1.40]
+    flanking_tl_db: 35.0
+    indep_flanking_ratio_db: -27.0
+    gap_area_ratio: 0.0028
+    exterior_source_angles_deg: [-42.0, -5.0, 29.0]
+  - id: "VAL_D1_04"
+    name: "VAL-D1 Asymmetric Studio"
+    dimensions_m: [5.15, 3.70, 2.82]
+    rt60_s: 0.54
+    primary_aperture_m: [0.05, 2.25, 1.30]
+    aperture_size_m: [1.25, 1.85]
+    flanking_tl_db: 31.5
+    indep_flanking_ratio_db: -23.5
+    gap_area_ratio: 0.0036
+    exterior_source_angles_deg: [-18.0, 20.0, 50.0]
+
+final_test_d1_rooms:
+  - id: "X01"
+    name: "X01 Compact Street Micro-Studio"
+    dimensions_m: [3.75, 3.08, 2.58]
+    rt60_s: 0.39
+    primary_aperture_m: [0.05, 1.54, 1.26]
+    aperture_size_m: [1.10, 1.50]
+    flanking_tl_db: 33.5
+    indep_flanking_ratio_db: -25.0
+    gap_area_ratio: 0.0032
+    exterior_source_angles_deg: [-34.0, 6.0, 41.0]
+  - id: "X02"
+    name: "X02 Medium Living Room (Centered Sliding Door)"
+    dimensions_m: [5.10, 3.92, 2.78]
+    rt60_s: 0.51
+    primary_aperture_m: [0.05, 1.96, 1.32]
+    aperture_size_m: [1.50, 2.00]
+    flanking_tl_db: 31.5
+    indep_flanking_ratio_db: -23.0
+    gap_area_ratio: 0.0042
+    exterior_source_angles_deg: [-22.0, 16.0, 44.0]
+  - id: "X03"
+    name: "X03 High-Ceiling Heritage Room"
+    dimensions_m: [4.85, 3.78, 3.38]
+    rt60_s: 0.76
+    primary_aperture_m: [0.05, 1.88, 1.58]
+    aperture_size_m: [1.25, 1.95]
+    flanking_tl_db: 30.0
+    indep_flanking_ratio_db: -21.5
+    gap_area_ratio: 0.0052
+    exterior_source_angles_deg: [-40.0, -10.0, 28.0]
+  - id: "X04"
+    name: "X04 Acoustic-Treated Office"
+    dimensions_m: [4.22, 3.44, 2.66]
+    rt60_s: 0.34
+    primary_aperture_m: [0.05, 1.38, 1.30]
+    aperture_size_m: [1.12, 1.48]
+    flanking_tl_db: 35.5
+    indep_flanking_ratio_db: -28.0
+    gap_area_ratio: 0.0022
+    exterior_source_angles_deg: [-15.0, 12.0, 36.0]
+  - id: "X05"
+    name: "X05 Wide Corner Lounge"
+    dimensions_m: [6.25, 4.55, 2.92]
+    rt60_s: 0.62
+    primary_aperture_m: [0.05, 2.28, 1.38]
+    aperture_size_m: [1.75, 2.05]
+    flanking_tl_db: 31.0
+    indep_flanking_ratio_db: -22.5
+    gap_area_ratio: 0.0044
+    exterior_source_angles_deg: [-46.0, 4.0, 39.0]
+  - id: "X06"
+    name: "X06 Asymmetric Bedroom (Offset Window)"
+    dimensions_m: [4.58, 3.32, 2.70]
+    rt60_s: 0.48
+    primary_aperture_m: [0.05, 2.12, 1.28]
+    aperture_size_m: [1.18, 1.62]
+    flanking_tl_db: 32.5
+    indep_flanking_ratio_db: -24.5
+    gap_area_ratio: 0.0035
+    exterior_source_angles_deg: [-28.0, 22.0, 51.0]
+  - id: "X07"
+    name: "X07 Deep Narrow Apartment Room"
+    dimensions_m: [6.05, 3.22, 2.74]
+    rt60_s: 0.58
+    primary_aperture_m: [0.05, 1.61, 1.30]
+    aperture_size_m: [1.22, 1.78]
+    flanking_tl_db: 32.0
+    indep_flanking_ratio_db: -24.0
+    gap_area_ratio: 0.0038
+    exterior_source_angles_deg: [-31.0, -4.0, 33.0]
+  - id: "X08"
+    name: "X08 Square Modern Den"
+    dimensions_m: [4.45, 4.28, 2.84]
+    rt60_s: 0.53
+    primary_aperture_m: [0.05, 2.14, 1.36]
+    aperture_size_m: [1.38, 1.82]
+    flanking_tl_db: 33.0
+    indep_flanking_ratio_db: -25.0
+    gap_area_ratio: 0.0030
+    exterior_source_angles_deg: [-20.0, 14.0, 47.0]
+  - id: "X09"
+    name: "X09 Reverberant Minimalist Studio"
+    dimensions_m: [5.38, 4.05, 3.05]
+    rt60_s: 0.79
+    primary_aperture_m: [0.05, 1.72, 1.44]
+    aperture_size_m: [1.42, 1.90]
+    flanking_tl_db: 30.5
+    indep_flanking_ratio_db: -22.0
+    gap_area_ratio: 0.0046
+    exterior_source_angles_deg: [-38.0, 9.0, 35.0]
+  - id: "X10"
+    name: "X10 Low-Ceiling Compact Suite"
+    dimensions_m: [4.08, 3.55, 2.48]
+    rt60_s: 0.43
+    primary_aperture_m: [0.05, 1.78, 1.20]
+    aperture_size_m: [1.26, 1.48]
+    flanking_tl_db: 34.0
+    indep_flanking_ratio_db: -26.0
+    gap_area_ratio: 0.0029
+    exterior_source_angles_deg: [-26.0, 18.0, 42.0]
+  - id: "X11"
+    name: "X11 Large Family Living Area"
+    dimensions_m: [6.55, 4.82, 2.98]
+    rt60_s: 0.65
+    primary_aperture_m: [0.05, 2.65, 1.40]
+    aperture_size_m: [1.85, 2.12]
+    flanking_tl_db: 31.2
+    indep_flanking_ratio_db: -23.0
+    gap_area_ratio: 0.0041
+    exterior_source_angles_deg: [-44.0, -7.0, 31.0]
+  - id: "X12"
+    name: "X12 Mid-Size Quiet Bedroom (Double Frame)"
+    dimensions_m: [4.72, 3.64, 2.76]
+    rt60_s: 0.45
+    primary_aperture_m: [0.05, 1.82, 1.34]
+    aperture_size_m: [1.16, 1.70]
+    flanking_tl_db: 34.5
+    indep_flanking_ratio_db: -26.5
+    gap_area_ratio: 0.0026
+    exterior_source_angles_deg: [-19.0, 11.0, 39.0]
+
+final_test_track_a_rooms:
+  - id: "XA01"
+    name: "XA01 Track-A Compact Bedroom"
+    dimensions_m: [4.05, 3.28, 2.65]
+    rt60_s: 0.41
+    primary_aperture_m: [0.05, 1.64, 1.30]
+    aperture_size_m: [1.15, 1.60]
+    flanking_tl_db: 32.5
+    gap_area_ratio: 0.0036
+    exterior_source_angles_deg: [-29.0, 10.0, 38.0]
+  - id: "XA02"
+    name: "XA02 Track-A Medium Living Room"
+    dimensions_m: [5.30, 4.02, 2.86]
+    rt60_s: 0.55
+    primary_aperture_m: [0.05, 1.68, 1.32]
+    aperture_size_m: [1.40, 1.95]
+    flanking_tl_db: 31.8
+    gap_area_ratio: 0.0040
+    exterior_source_angles_deg: [-33.0, 4.0, 35.0]
+  - id: "XA03"
+    name: "XA03 Track-A High-Ceiling Studio"
+    dimensions_m: [4.78, 3.72, 3.22]
+    rt60_s: 0.71
+    primary_aperture_m: [0.05, 2.02, 1.48]
+    aperture_size_m: [1.28, 1.85]
+    flanking_tl_db: 30.5
+    gap_area_ratio: 0.0048
+    exterior_source_angles_deg: [-21.0, 17.0, 46.0]
+  - id: "XA04"
+    name: "XA04 Track-A Damped Home Office"
+    dimensions_m: [3.92, 3.18, 2.60]
+    rt60_s: 0.37
+    primary_aperture_m: [0.05, 1.59, 1.26]
+    aperture_size_m: [1.08, 1.45]
+    flanking_tl_db: 34.5
+    gap_area_ratio: 0.0026
+    exterior_source_angles_deg: [-38.0, -6.0, 27.0]
+  - id: "XA05"
+    name: "XA05 Track-A Open Lounge"
+    dimensions_m: [6.18, 4.62, 2.94]
+    rt60_s: 0.61
+    primary_aperture_m: [0.05, 2.31, 1.36]
+    aperture_size_m: [1.72, 2.05]
+    flanking_tl_db: 31.2
+    gap_area_ratio: 0.0042
+    exterior_source_angles_deg: [-42.0, 8.0, 36.0]
+  - id: "XA06"
+    name: "XA06 Track-A Asymmetric Corridor Room"
+    dimensions_m: [5.68, 3.48, 2.74]
+    rt60_s: 0.50
+    primary_aperture_m: [0.05, 2.22, 1.24]
+    aperture_size_m: [1.20, 1.82]
+    flanking_tl_db: 32.8
+    gap_area_ratio: 0.0034
+    exterior_source_angles_deg: [-24.0, 19.0, 49.0]
+
+reserve_unopened_d1_rooms:
+  # LOCKED & UNOPENED IN PHASE D.1 (generated with independent geometries for future phases ONLY)
+  - {id: "Y01", name: "Y01 Reserve Compact", dimensions_m: [3.88, 3.15, 2.62], rt60_s: 0.40, primary_aperture_m: [0.05, 1.58, 1.28]}
+  - {id: "Y02", name: "Y02 Reserve Medium", dimensions_m: [5.22, 3.88, 2.82], rt60_s: 0.54, primary_aperture_m: [0.05, 1.94, 1.34]}
+  - {id: "Y03", name: "Y03 Reserve Loft", dimensions_m: [4.92, 3.82, 3.30], rt60_s: 0.73, primary_aperture_m: [0.05, 1.91, 1.52]}
+  - {id: "Y04", name: "Y04 Reserve Study", dimensions_m: [4.12, 3.38, 2.64], rt60_s: 0.36, primary_aperture_m: [0.05, 1.44, 1.28]}
+  - {id: "Y05", name: "Y05 Reserve Lounge", dimensions_m: [6.32, 4.68, 2.96], rt60_s: 0.63, primary_aperture_m: [0.05, 2.34, 1.38]}
+  - {id: "Y06", name: "Y06 Reserve Offset", dimensions_m: [4.66, 3.40, 2.72], rt60_s: 0.49, primary_aperture_m: [0.05, 2.15, 1.28]}
+  - {id: "Y07", name: "Y07 Reserve Deep", dimensions_m: [5.95, 3.28, 2.76], rt60_s: 0.57, primary_aperture_m: [0.05, 1.64, 1.30]}
+  - {id: "Y08", name: "Y08 Reserve Square", dimensions_m: [4.52, 4.35, 2.86], rt60_s: 0.52, primary_aperture_m: [0.05, 2.18, 1.36]}
+  - {id: "Y09", name: "Y09 Reserve Reverb", dimensions_m: [5.48, 4.12, 3.08], rt60_s: 0.77, primary_aperture_m: [0.05, 1.82, 1.44]}
+  - {id: "Y10", name: "Y10 Reserve LowCeil", dimensions_m: [4.16, 3.58, 2.50], rt60_s: 0.44, primary_aperture_m: [0.05, 1.79, 1.22]}
+  - {id: "Y11", name: "Y11 Reserve Family", dimensions_m: [6.48, 4.76, 2.94], rt60_s: 0.66, primary_aperture_m: [0.05, 2.58, 1.40]}
+  - {id: "Y12", name: "Y12 Reserve Quiet", dimensions_m: [4.80, 3.68, 2.78], rt60_s: 0.46, primary_aperture_m: [0.05, 1.84, 1.34]}
+
+reserve_unopened_track_a_rooms:
+  # LOCKED & UNOPENED IN PHASE D.1
+  - {id: "YA01", name: "YA01 Reserve Compact", dimensions_m: [4.10, 3.30, 2.66], rt60_s: 0.42, primary_aperture_m: [0.05, 1.65, 1.30]}
+  - {id: "YA02", name: "YA02 Reserve Medium", dimensions_m: [5.36, 4.06, 2.88], rt60_s: 0.56, primary_aperture_m: [0.05, 1.72, 1.32]}
+  - {id: "YA03", name: "YA03 Reserve Loft", dimensions_m: [4.84, 3.76, 3.24], rt60_s: 0.72, primary_aperture_m: [0.05, 2.04, 1.48]}
+  - {id: "YA04", name: "YA04 Reserve Study", dimensions_m: [3.96, 3.22, 2.62], rt60_s: 0.38, primary_aperture_m: [0.05, 1.61, 1.26]}
+  - {id: "YA05", name: "YA05 Reserve Lounge", dimensions_m: [6.22, 4.66, 2.96], rt60_s: 0.62, primary_aperture_m: [0.05, 2.33, 1.36]}
+  - {id: "YA06", name: "YA06 Reserve Corridor", dimensions_m: [5.74, 3.52, 2.76], rt60_s: 0.51, primary_aperture_m: [0.05, 2.24, 1.24]}
