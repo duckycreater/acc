@@ -1,0 +1,366 @@
+{
+  "schema_version": "4.2.1",
+  "phase": "Phase D.1 — Causality, Physical Interface & Architecture Research",
+  "phase_d1_decision": "PIVOT",
+  "track_a_closure_decision": "GO",
+  "pcb_hardware_signoff": "NO-GO",
+  "lead_shortlist_architecture": "AE_coupled_boundary_volumetric",
+  "shortlist_architectures_evaluated": [
+    "AE_coupled_boundary_volumetric",
+    "B_active_impedance"
+  ],
+  "ml_predictor_adopted": false,
+  "track_a_frozen_spe_method": "M3_multisine_bayesian_rir",
+  "integrity_gates_passed": "5/5",
+  "performance_gates_passed": "1/7",
+  "track_a_gates_passed": "9/9",
+  "integrity_gates": [
+    {
+      "gate_id": "I0_D10_FIXTURES_AND_HASHES",
+      "description": "D1.0 Fixtures, Frozen C.2/D Hashes & Clean Tree",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "results/v4.2/phase_d1/d10/integrity_audit.json",
+      "notes": ""
+    },
+    {
+      "gate_id": "I1_SOLVER_AND_LADDER_MONOTONIC",
+      "description": "D1.1 Exact Solver Convergence & D1.2 Ladder Monotonicity",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "results/v4.2/phase_d1/d16/final_x01_x12_all_runs.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "I2_DUAL_SOLVER_AND_MESH_CONV",
+      "description": "D1.5 scikit-fem vs NumPy Reference & Mesh Convergence",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "results/v4.2/phase_d1/d15/dual_solver_cross_verification.json",
+      "notes": ""
+    },
+    {
+      "gate_id": "I3_UNOPENED_RESERVE_ISOLATION",
+      "description": "Y01-Y12 & YA01-YA06 Strictly Unopened & Split Disjoint",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "configs/rooms/phase_d1_splits.yaml",
+      "notes": ""
+    },
+    {
+      "gate_id": "I4_CLOSED_LOOP_SI_AND_STRESS",
+      "description": "D1.4/D1.6 100% SI Actuator Bounds Across Nominal & Stress",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "results/v4.2/phase_d1/d16/final_x01_x12_stress.csv",
+      "notes": ""
+    }
+  ],
+  "performance_gates": [
+    {
+      "gate_id": "P1_ACTIVE_30_80",
+      "description": "Tier C Active 30-80 Hz (AE_coupled_boundary_volumetric on X01-X12)",
+      "mandatory": true,
+      "status": "FAIL",
+      "measured_value": 4.518,
+      "threshold": ">= 10.0 dB",
+      "evidence_ref": "results/v4.2/phase_d1/d16/final_x01_x12_bootstrap_ci.json",
+      "notes": ""
+    },
+    {
+      "gate_id": "P2_ACTIVE_80_250",
+      "description": "Tier C Active 80-250 Hz (AE_coupled_boundary_volumetric on X01-X12)",
+      "mandatory": true,
+      "status": "FAIL",
+      "measured_value": 2.847,
+      "threshold": ">= 10.0 dB",
+      "evidence_ref": "results/v4.2/phase_d1/d16/final_x01_x12_bootstrap_ci.json",
+      "notes": ""
+    },
+    {
+      "gate_id": "P3_ACTIVE_250_500",
+      "description": "Tier C Active 250-500 Hz (AE_coupled_boundary_volumetric on X01-X12)",
+      "mandatory": true,
+      "status": "FAIL",
+      "measured_value": -2.13,
+      "threshold": ">= 6.0 dB",
+      "evidence_ref": "results/v4.2/phase_d1/d16/final_x01_x12_bootstrap_ci.json",
+      "notes": ""
+    },
+    {
+      "gate_id": "P4_ACTIVE_500_1000",
+      "description": "Tier C Active 500-1000 Hz (AE_coupled_boundary_volumetric on X01-X12)",
+      "mandatory": true,
+      "status": "FAIL",
+      "measured_value": -1.619,
+      "threshold": ">= 3.0 dB",
+      "evidence_ref": "results/v4.2/phase_d1/d16/final_x01_x12_bootstrap_ci.json",
+      "notes": ""
+    },
+    {
+      "gate_id": "P5_COV10_80_250",
+      "description": "Tier C Cov>=10dB 80-250 Hz (AE_coupled_boundary_volumetric on X01-X12)",
+      "mandatory": true,
+      "status": "FAIL",
+      "measured_value": 0.212,
+      "threshold": ">= 80.0 %",
+      "evidence_ref": "results/v4.2/phase_d1/d16/final_x01_x12_bootstrap_ci.json",
+      "notes": ""
+    },
+    {
+      "gate_id": "P6_RETENTION_ETA",
+      "description": "Tier C Unclipped Retention eta (AE_coupled_boundary_volumetric on X01-X12)",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 63.677,
+      "threshold": ">= 60.0 %",
+      "evidence_ref": "results/v4.2/phase_d1/d16/final_x01_x12_bootstrap_ci.json",
+      "notes": ""
+    },
+    {
+      "gate_id": "P7_WORST_P05_AMP",
+      "description": "Tier C Worst P05 Amplification (AE_coupled_boundary_volumetric on X01-X12)",
+      "mandatory": true,
+      "status": "FAIL",
+      "measured_value": 19.46,
+      "threshold": "<= 1.0 dB",
+      "evidence_ref": "results/v4.2/phase_d1/d16/final_x01_x12_bootstrap_ci.json",
+      "notes": ""
+    }
+  ],
+  "track_a_gates": [
+    {
+      "gate_id": "TA_RMT_XA",
+      "description": "Track-A Worst RMT Held-out NMSE on XA01-XA06",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": -14.739,
+      "threshold": "<= -6.0 dB",
+      "evidence_ref": "results/v4.2/phase_d1/track_a/final_xa01_xa06_results.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "TA_SPE_XA",
+      "description": "Track-A Worst Sequential Roving SPE on XA01-XA06",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": -21.882,
+      "threshold": "<= -15.0 dB",
+      "evidence_ref": "results/v4.2/phase_d1/track_a/final_xa01_xa06_results.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "TA_COMM_XA",
+      "description": "Track-A Max Whole-Room Commissioning Time on XA01-XA06",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 3.29,
+      "threshold": "<= 5.0 min",
+      "evidence_ref": "results/v4.2/phase_d1/track_a/final_xa01_xa06_results.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "TA_TRAFFIC_DL_XA",
+      "description": "Track-A Mean Traffic Active ANC on XA01-XA06",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 5.5465,
+      "threshold": ">= 3.0 dB",
+      "evidence_ref": "results/v4.2/phase_d1/track_a/final_xa01_xa06_results.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "TA_COV3_XA",
+      "description": "Track-A Mean Traffic Cov>=3dB on XA01-XA06",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 95.11,
+      "threshold": ">= 60.0 %",
+      "evidence_ref": "results/v4.2/phase_d1/track_a/final_xa01_xa06_results.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "TA_COV6_XA",
+      "description": "Track-A Mean Traffic Cov>=6dB on XA01-XA06",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 39.8317,
+      "threshold": ">= 20.0 %",
+      "evidence_ref": "results/v4.2/phase_d1/track_a/final_xa01_xa06_results.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "TA_RAIN_DL_XA",
+      "description": "Track-A Mean Rain Active ANC on XA01-XA06",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 4.5083,
+      "threshold": ">= 3.0 dB",
+      "evidence_ref": "results/v4.2/phase_d1/track_a/final_xa01_xa06_results.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "TA_P05_AMP_XA",
+      "description": "Track-A Worst P05 Amplification on XA01-XA06",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 0.0,
+      "threshold": "<= 1.0 dB",
+      "evidence_ref": "results/v4.2/phase_d1/track_a/final_xa01_xa06_results.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "TA_SI_100PCT_XA",
+      "description": "Track-A 100% SI Actuator Bounds on XA01-XA06",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "results/v4.2/phase_d1/track_a/final_xa01_xa06_results.csv",
+      "notes": ""
+    }
+  ],
+  "x01_x12_room_level_bootstrap_ci": {
+    "AE_coupled_boundary_volumetric": {
+      "dl_30_80_db": {
+        "n_rooms": 12,
+        "mean": 4.518,
+        "median": 4.971,
+        "worst": 2.114,
+        "ci95_lo": 3.888,
+        "ci95_hi": 4.998
+      },
+      "dl_80_250_db": {
+        "n_rooms": 12,
+        "mean": 2.847,
+        "median": 2.837,
+        "worst": 1.581,
+        "ci95_lo": 2.475,
+        "ci95_hi": 3.24
+      },
+      "dl_250_500_db": {
+        "n_rooms": 12,
+        "mean": -2.13,
+        "median": -2.089,
+        "worst": -2.647,
+        "ci95_lo": -2.282,
+        "ci95_hi": -1.984
+      },
+      "dl_500_1000_db": {
+        "n_rooms": 12,
+        "mean": -1.619,
+        "median": -1.607,
+        "worst": -1.875,
+        "ci95_lo": -1.686,
+        "ci95_hi": -1.557
+      },
+      "cov10_80_250_pct": {
+        "n_rooms": 12,
+        "mean": 0.212,
+        "median": 0.05,
+        "worst": 0.0,
+        "ci95_lo": 0.031,
+        "ci95_hi": 0.501
+      },
+      "eta_80_250_pct": {
+        "n_rooms": 12,
+        "mean": 63.677,
+        "median": 62.715,
+        "worst": 46.62,
+        "ci95_lo": 59.087,
+        "ci95_hi": 68.325
+      },
+      "worst_p05_amp_db": 19.46,
+      "si_100pct_ok": true
+    },
+    "B_active_impedance": {
+      "dl_30_80_db": {
+        "n_rooms": 12,
+        "mean": 4.225,
+        "median": 4.63,
+        "worst": 2.824,
+        "ci95_lo": 3.731,
+        "ci95_hi": 4.722
+      },
+      "dl_80_250_db": {
+        "n_rooms": 12,
+        "mean": 1.911,
+        "median": 1.975,
+        "worst": 0.213,
+        "ci95_lo": 1.371,
+        "ci95_hi": 2.39
+      },
+      "dl_250_500_db": {
+        "n_rooms": 12,
+        "mean": -2.326,
+        "median": -2.282,
+        "worst": -2.804,
+        "ci95_lo": -2.496,
+        "ci95_hi": -2.171
+      },
+      "dl_500_1000_db": {
+        "n_rooms": 12,
+        "mean": -1.702,
+        "median": -1.707,
+        "worst": -1.868,
+        "ci95_lo": -1.747,
+        "ci95_hi": -1.655
+      },
+      "cov10_80_250_pct": {
+        "n_rooms": 12,
+        "mean": 0.026,
+        "median": 0.0,
+        "worst": 0.0,
+        "ci95_lo": 0.001,
+        "ci95_hi": 0.073
+      },
+      "eta_80_250_pct": {
+        "n_rooms": 12,
+        "mean": 59.459,
+        "median": 59.715,
+        "worst": 40.6,
+        "ci95_lo": 53.009,
+        "ci95_hi": 65.376
+      },
+      "worst_p05_amp_db": 19.591,
+      "si_100pct_ok": true
+    }
+  },
+  "reserve_splits_unopened": [
+    "Y01",
+    "Y02",
+    "Y03",
+    "Y04",
+    "Y05",
+    "Y06",
+    "Y07",
+    "Y08",
+    "Y09",
+    "Y10",
+    "Y11",
+    "Y12",
+    "YA01",
+    "YA02",
+    "YA03",
+    "YA04",
+    "YA05",
+    "YA06"
+  ],
+  "figures": [
+    "results/v4.2/phase_d1/maps/d1_solver_and_bounds.png",
+    "results/v4.2/phase_d1/maps/d1_predictors_and_streaming.png",
+    "results/v4.2/phase_d1/maps/d1_architecture_6family_and_fem.png",
+    "results/v4.2/phase_d1/maps/d1_final_x01_x12_and_track_a_xa01_xa06.png"
+  ],
+  "total_runtime_s": 6868.01
+}

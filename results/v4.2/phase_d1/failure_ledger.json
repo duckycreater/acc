@@ -1,0 +1,72 @@
+{
+  "n_failed_gates": 6,
+  "failed_gates": [
+    {
+      "gate_id": "P1_ACTIVE_30_80",
+      "description": "Tier C Active 30-80 Hz (AE_coupled_boundary_volumetric on X01-X12)",
+      "measured_value": 4.518,
+      "threshold": ">= 10.0 dB",
+      "status": "FAIL",
+      "category": "PERFORMANCE_D1"
+    },
+    {
+      "gate_id": "P2_ACTIVE_80_250",
+      "description": "Tier C Active 80-250 Hz (AE_coupled_boundary_volumetric on X01-X12)",
+      "measured_value": 2.847,
+      "threshold": ">= 10.0 dB",
+      "status": "FAIL",
+      "category": "PERFORMANCE_D1"
+    },
+    {
+      "gate_id": "P3_ACTIVE_250_500",
+      "description": "Tier C Active 250-500 Hz (AE_coupled_boundary_volumetric on X01-X12)",
+      "measured_value": -2.13,
+      "threshold": ">= 6.0 dB",
+      "status": "FAIL",
+      "category": "PERFORMANCE_D1"
+    },
+    {
+      "gate_id": "P4_ACTIVE_500_1000",
+      "description": "Tier C Active 500-1000 Hz (AE_coupled_boundary_volumetric on X01-X12)",
+      "measured_value": -1.619,
+      "threshold": ">= 3.0 dB",
+      "status": "FAIL",
+      "category": "PERFORMANCE_D1"
+    },
+    {
+      "gate_id": "P5_COV10_80_250",
+      "description": "Tier C Cov>=10dB 80-250 Hz (AE_coupled_boundary_volumetric on X01-X12)",
+      "measured_value": 0.212,
+      "threshold": ">= 80.0 %",
+      "status": "FAIL",
+      "category": "PERFORMANCE_D1"
+    },
+    {
+      "gate_id": "P7_WORST_P05_AMP",
+      "description": "Tier C Worst P05 Amplification (AE_coupled_boundary_volumetric on X01-X12)",
+      "measured_value": 19.46,
+      "threshold": "<= 1.0 dB",
+      "status": "FAIL",
+      "category": "PERFORMANCE_D1"
+    }
+  ],
+  "bugs_closed_in_phase_d1": [
+    "BUG-041",
+    "BUG-042",
+    "BUG-043",
+    "BUG-044",
+    "BUG-045",
+    "BUG-046",
+    "BUG-047",
+    "BUG-048"
+  ],
+  "not_verified_boundaries": [
+    "PRO3_ACTIVE_ONLY_BENCHMARK = NOT VERIFIED",
+    "REAL_RECORDING_GENERALIZATION = NOT VERIFIED (synthetic_surrogate only)",
+    "THERMAL_TRANSIENT_MODEL = NOT VERIFIED",
+    "HARDWARE_MCU_TIMING = NOT VERIFIED (host Python only)",
+    "ASAC_DAEX32EP_4_SI_FEASIBILITY = NOT VERIFIED (Xmax missing in datasheet)",
+    "PCB / HARDWARE / COMMERCIAL SIGN-OFF = NO-GO",
+    "M6-M8 = NOT VERIFIED"
+  ]
+}

@@ -1,0 +1,106 @@
+{
+  "AE_coupled_boundary_volumetric": {
+    "dl_30_80_db": {
+      "n_rooms": 12,
+      "mean": 4.518,
+      "median": 4.971,
+      "worst": 2.114,
+      "ci95_lo": 3.888,
+      "ci95_hi": 4.998
+    },
+    "dl_80_250_db": {
+      "n_rooms": 12,
+      "mean": 2.847,
+      "median": 2.837,
+      "worst": 1.581,
+      "ci95_lo": 2.475,
+      "ci95_hi": 3.24
+    },
+    "dl_250_500_db": {
+      "n_rooms": 12,
+      "mean": -2.13,
+      "median": -2.089,
+      "worst": -2.647,
+      "ci95_lo": -2.282,
+      "ci95_hi": -1.984
+    },
+    "dl_500_1000_db": {
+      "n_rooms": 12,
+      "mean": -1.619,
+      "median": -1.607,
+      "worst": -1.875,
+      "ci95_lo": -1.686,
+      "ci95_hi": -1.557
+    },
+    "cov10_80_250_pct": {
+      "n_rooms": 12,
+      "mean": 0.212,
+      "median": 0.05,
+      "worst": 0.0,
+      "ci95_lo": 0.031,
+      "ci95_hi": 0.501
+    },
+    "eta_80_250_pct": {
+      "n_rooms": 12,
+      "mean": 63.677,
+      "median": 62.715,
+      "worst": 46.62,
+      "ci95_lo": 59.087,
+      "ci95_hi": 68.325
+    },
+    "worst_p05_amp_db": 19.46,
+    "si_100pct_ok": true
+  },
+  "B_active_impedance": {
+    "dl_30_80_db": {
+      "n_rooms": 12,
+      "mean": 4.225,
+      "median": 4.63,
+      "worst": 2.824,
+      "ci95_lo": 3.731,
+      "ci95_hi": 4.722
+    },
+    "dl_80_250_db": {
+      "n_rooms": 12,
+      "mean": 1.911,
+      "median": 1.975,
+      "worst": 0.213,
+      "ci95_lo": 1.371,
+      "ci95_hi": 2.39
+    },
+    "dl_250_500_db": {
+      "n_rooms": 12,
+      "mean": -2.326,
+      "median": -2.282,
+      "worst": -2.804,
+      "ci95_lo": -2.496,
+      "ci95_hi": -2.171
+    },
+    "dl_500_1000_db": {
+      "n_rooms": 12,
+      "mean": -1.702,
+      "median": -1.707,
+      "worst": -1.868,
+      "ci95_lo": -1.747,
+      "ci95_hi": -1.655
+    },
+    "cov10_80_250_pct": {
+      "n_rooms": 12,
+      "mean": 0.026,
+      "median": 0.0,
+      "worst": 0.0,
+      "ci95_lo": 0.001,
+      "ci95_hi": 0.073
+    },
+    "eta_80_250_pct": {
+      "n_rooms": 12,
+      "mean": 59.459,
+      "median": 59.715,
+      "worst": 40.6,
+      "ci95_lo": 53.009,
+      "ci95_hi": 65.376
+    },
+    "worst_p05_amp_db": 19.591,
+    "si_100pct_ok": true
+  }
+}

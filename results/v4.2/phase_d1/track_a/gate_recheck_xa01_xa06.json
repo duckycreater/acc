@@ -1,0 +1,101 @@
+{
+  "split": "FINAL_TRACK_A (XA01-XA06)",
+  "frozen_spe_method": "M3_multisine_bayesian_rir",
+  "all_track_a_gates_passed": true,
+  "worst_spe_modal_db": -21.882,
+  "mean_spe_modal_db": -22.206,
+  "spe_stretch_neg20_met": true,
+  "max_commissioning_min": 3.29,
+  "gates": [
+    {
+      "gate_id": "TA_RMT_XA",
+      "description": "Track-A Worst RMT Held-out NMSE on XA01-XA06",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": -14.739,
+      "threshold": "<= -6.0 dB",
+      "evidence_ref": "results/v4.2/phase_d1/track_a/final_xa01_xa06_results.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "TA_SPE_XA",
+      "description": "Track-A Worst Sequential Roving SPE on XA01-XA06",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": -21.882,
+      "threshold": "<= -15.0 dB",
+      "evidence_ref": "results/v4.2/phase_d1/track_a/final_xa01_xa06_results.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "TA_COMM_XA",
+      "description": "Track-A Max Whole-Room Commissioning Time on XA01-XA06",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 3.29,
+      "threshold": "<= 5.0 min",
+      "evidence_ref": "results/v4.2/phase_d1/track_a/final_xa01_xa06_results.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "TA_TRAFFIC_DL_XA",
+      "description": "Track-A Mean Traffic Active ANC on XA01-XA06",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 5.5465,
+      "threshold": ">= 3.0 dB",
+      "evidence_ref": "results/v4.2/phase_d1/track_a/final_xa01_xa06_results.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "TA_COV3_XA",
+      "description": "Track-A Mean Traffic Cov>=3dB on XA01-XA06",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 95.11,
+      "threshold": ">= 60.0 %",
+      "evidence_ref": "results/v4.2/phase_d1/track_a/final_xa01_xa06_results.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "TA_COV6_XA",
+      "description": "Track-A Mean Traffic Cov>=6dB on XA01-XA06",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 39.8317,
+      "threshold": ">= 20.0 %",
+      "evidence_ref": "results/v4.2/phase_d1/track_a/final_xa01_xa06_results.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "TA_RAIN_DL_XA",
+      "description": "Track-A Mean Rain Active ANC on XA01-XA06",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 4.5083,
+      "threshold": ">= 3.0 dB",
+      "evidence_ref": "results/v4.2/phase_d1/track_a/final_xa01_xa06_results.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "TA_P05_AMP_XA",
+      "description": "Track-A Worst P05 Amplification on XA01-XA06",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": 0.0,
+      "threshold": "<= 1.0 dB",
+      "evidence_ref": "results/v4.2/phase_d1/track_a/final_xa01_xa06_results.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "TA_SI_100PCT_XA",
+      "description": "Track-A 100% SI Actuator Bounds on XA01-XA06",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "results/v4.2/phase_d1/track_a/final_xa01_xa06_results.csv",
+      "notes": ""
+    }
+  ]
+}
