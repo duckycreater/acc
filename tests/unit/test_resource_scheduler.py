@@ -26,6 +26,8 @@ from src.utils.resource_scheduler import (
     ResourceScheduler,
     ResourceSchedulerTimeoutError,
     SchedulerConfig,
+    acquire_compute_slot,
+    compute_safe_worker_count,
     worker_initializer,
 )
 
@@ -327,7 +329,6 @@ def test_track_a_preempts_track_b_on_contention(tmp_path: Path):
 
     order: list[str] = []
     order_lock = threading.Lock()
-    release_holder = threading.Event()
     b_acquired = threading.Event()
 
     def _run_track(track_name: str, hold_for_event: threading.Event | None = None) -> None:
@@ -359,7 +360,6 @@ def test_track_a_preempts_track_b_on_contention(tmp_path: Path):
     finally:
         holder.release()
 
-    release_holder.set()
     b_acquired.set()
     t_a.join(timeout=5.0)
     t_b.join(timeout=5.0)
@@ -503,3 +503,255 @@ with sched.acquire_compute_slot("track_a", est_ram_gb=0.1, label=tag, timeout_s=
 
     with parent_sched.acquire_compute_slot("track_a", est_ram_gb=0.1, timeout_s=5.0) as recovered:
         assert recovered.pid == os.getpid()
+
+
+def test_corrupt_state_json_and_malformed_entries_resilience(tmp_path: Path):
+    sched_dir = tmp_path / "corrupt_scheduler"
+    sched_dir.mkdir(parents=True, exist_ok=True)
+    now = 1000.0
+    cfg = SchedulerConfig(
+        scheduler_dir=sched_dir,
+        lease_ttl_s=30.0,
+        heartbeat_interval_s=0.0,
+        enforce_env=False,
+        enforce_torch=False,
+    )
+    sched = ResourceScheduler(
+        cfg,
+        ram_provider=lambda: _snap(10.0, percent=42.0),
+        rss_provider=lambda _pid: 0.2,
+        pid_exists_fn=lambda pid: pid == os.getpid(),
+        pid_create_time_fn=lambda _pid: 500.0,
+        wall_clock_fn=lambda: now,
+        mono_clock_fn=lambda: now,
+        sleep_fn=lambda _dt: None,
+    )
+
+    corrupt_payloads = (
+        b"",
+        b"   \n\t ",
+        b'{"schema_version": 1, "active_slots": [',
+        b"null",
+        b"[]",
+        b"123",
+        b'{"active_slots": null, "wait_queue": []}',
+        b'{"active_slots": [], "wait_queue": null}',
+        b'{"active_slots": [{}], "wait_queue": []}',
+        b"\xff\xfe\x00\x01corrupt",
+    )
+    state_path = sched_dir / "state.json"
+    for payload in corrupt_payloads:
+        state_path.write_bytes(payload)
+        status = sched.get_status()
+        assert status["active_slots"] == []
+        assert status["wait_queue"] == []
+        with sched.acquire_compute_slot("track_a", est_ram_gb=0.5, timeout_s=0.1) as slot:
+            assert slot.recommended_workers >= 1
+
+    valid_slot = {
+        "slot_id": "valid-active",
+        "track": "track_a",
+        "priority": 1,
+        "pid": os.getpid(),
+        "pid_create_time": 500.0,
+        "est_ram_gb": 1.0,
+        "heartbeat_at": now,
+        "enqueued_at": now - 1.0,
+        "lease_ttl_s": 30.0,
+    }
+    valid_waiter = {
+        "slot_id": "valid-waiter",
+        "track": "track_b",
+        "priority": 2,
+        "pid": os.getpid(),
+        "pid_create_time": 500.0,
+        "est_ram_gb": 1.0,
+        "heartbeat_at": now,
+        "enqueued_at": now,
+        "lease_ttl_s": 30.0,
+    }
+    malformed_entries = [
+        "not-a-dict",
+        123,
+        {},
+        {"slot_id": "", "pid": os.getpid(), "priority": 1, "enqueued_at": now, "est_ram_gb": 1.0, "heartbeat_at": now, "lease_ttl_s": 30.0},
+        {"slot_id": "bad-bool-pid", "pid": True, "priority": 1, "enqueued_at": now, "est_ram_gb": 1.0, "heartbeat_at": now, "lease_ttl_s": 30.0},
+        {"slot_id": "bad-str-pid", "pid": "999", "priority": 1, "enqueued_at": now, "est_ram_gb": 1.0, "heartbeat_at": now, "lease_ttl_s": 30.0},
+        {"slot_id": "bad-nan-prio", "pid": os.getpid(), "priority": float("nan"), "enqueued_at": now, "est_ram_gb": 1.0, "heartbeat_at": now, "lease_ttl_s": 30.0},
+        {"slot_id": "bad-inf-enq", "pid": os.getpid(), "priority": 1, "enqueued_at": float("inf"), "est_ram_gb": 1.0, "heartbeat_at": now, "lease_ttl_s": 30.0},
+        {"slot_id": "bad-neg-ram", "pid": os.getpid(), "priority": 1, "enqueued_at": now, "est_ram_gb": -0.5, "heartbeat_at": now, "lease_ttl_s": 30.0},
+        {"slot_id": "bad-hb", "pid": os.getpid(), "priority": 1, "enqueued_at": now, "est_ram_gb": 1.0, "heartbeat_at": "bad", "lease_ttl_s": 30.0},
+        {"slot_id": "bad-ttl", "pid": os.getpid(), "priority": 1, "enqueued_at": now, "est_ram_gb": 1.0, "heartbeat_at": now, "lease_ttl_s": 0.0},
+    ]
+    mixed_payload = json.dumps(
+        {
+            "schema_version": 1,
+            "active_slots": malformed_entries + [valid_slot],
+            "wait_queue": malformed_entries + [valid_waiter],
+        },
+        allow_nan=True,
+    )
+    state_path.write_text(mixed_payload, encoding="utf-8")
+    status = sched.get_status()
+    assert [s["slot_id"] for s in status["active_slots"]] == ["valid-active"]
+    assert [w["slot_id"] for w in status["wait_queue"]] == ["valid-waiter"]
+
+
+def test_nan_inf_and_invalid_numeric_validation(tmp_path: Path):
+    sched_dir = tmp_path / "nan_scheduler"
+    cfg = SchedulerConfig(
+        scheduler_dir=sched_dir,
+        heartbeat_interval_s=0.0,
+        enforce_env=False,
+        enforce_torch=False,
+    )
+    sched = ResourceScheduler(
+        cfg,
+        ram_provider=lambda: _snap(10.0, percent=42.0),
+        rss_provider=lambda _pid: 0.2,
+    )
+
+    for bad_ram in (float("nan"), float("inf"), float("-inf"), -0.001, 21.42, 25.0):
+        with pytest.raises(ValueError):
+            sched.acquire_compute_slot("track_a", est_ram_gb=bad_ram)
+        status = sched.get_status()
+        assert status["active_slots"] == []
+        assert status["wait_queue"] == []
+
+    for bad_val in (float("nan"), float("inf"), float("-inf"), -0.1):
+        with pytest.raises(ValueError):
+            sched.acquire_compute_slot("track_a", est_ram_gb=0.5, timeout_s=bad_val)
+        with pytest.raises(ValueError):
+            sched.acquire_compute_slot("track_a", est_ram_gb=0.5, poll_interval_s=bad_val)
+
+    for bad_pw in (0.0, -1.0, float("nan"), float("inf"), float("-inf")):
+        with pytest.raises(ValueError):
+            sched.acquire_compute_slot("track_a", est_ram_gb=0.5, per_worker_ram_gb=bad_pw)
+        with pytest.raises(ValueError):
+            sched.compute_worker_cap(per_worker_ram_gb=bad_pw, cpu_phys=8)
+
+    for bad_res in (float("nan"), float("inf"), float("-inf"), -0.5):
+        with pytest.raises(ValueError):
+            sched.compute_worker_cap(per_worker_ram_gb=1.0, cpu_phys=8, reserved_gb=bad_res)
+        with pytest.raises(ValueError):
+            compute_safe_worker_count(
+                per_worker_ram_gb=1.0,
+                reserve_ram_gb=bad_res,
+                scheduler_dir=sched_dir,
+            )
+
+    bad_ttl_sched = ResourceScheduler(
+        SchedulerConfig(
+            scheduler_dir=sched_dir,
+            lease_ttl_s=float("nan"),
+            enforce_env=False,
+            enforce_torch=False,
+        ),
+        ram_provider=lambda: _snap(10.0, percent=42.0),
+    )
+    with pytest.raises(ValueError):
+        bad_ttl_sched.acquire_compute_slot("track_a", est_ram_gb=0.5)
+    assert sched.get_status()["active_slots"] == []
+    assert sched.get_status()["wait_queue"] == []
+
+
+def test_acoustic_scheduler_dir_preserved_on_e_drive(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    cache_root = tmp_path / "cache_root"
+    pip_dir = tmp_path / "pip_cache"
+
+    # Unset, empty, or non-E: values must reset to cache_root / "scheduler".
+    monkeypatch.delenv("ACOUSTIC_SCHEDULER_DIR", raising=False)
+    applied_unset = configure_e_drive_env(
+        cache_root=cache_root, pip_cache_dir=pip_dir, force=True, create_dirs=True
+    )
+    assert Path(applied_unset["ACOUSTIC_SCHEDULER_DIR"]) == cache_root / "scheduler"
+
+    monkeypatch.setenv("ACOUSTIC_SCHEDULER_DIR", "C:/invalid_sched_dir")
+    applied_c = configure_e_drive_env(
+        cache_root=cache_root, pip_cache_dir=pip_dir, force=True, create_dirs=True
+    )
+    assert Path(applied_c["ACOUSTIC_SCHEDULER_DIR"]) == cache_root / "scheduler"
+    assert Path(os.environ["ACOUSTIC_SCHEDULER_DIR"]) == cache_root / "scheduler"
+
+    # Valid E: directory must be preserved across repeated acquire_compute_slot(enforce_env=True).
+    e_tmp_base = Path("E:/acoustic_cache/tmp")
+    e_tmp_base.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=str(e_tmp_base)) as custom_sched_dir:
+        monkeypatch.setenv("ACOUSTIC_SCHEDULER_DIR", custom_sched_dir)
+        monkeypatch.setattr(
+            "src.utils.resource_scheduler.get_ram_snapshot",
+            lambda: _snap(12.0, percent=50.0),
+        )
+        with acquire_compute_slot("track_a", est_ram_gb=0.1, enforce_env=True, enforce_torch=False) as h1:
+            assert h1.scheduler_dir == Path(custom_sched_dir)
+            assert os.environ["ACOUSTIC_SCHEDULER_DIR"] == custom_sched_dir
+        with acquire_compute_slot("track_a", est_ram_gb=0.1, enforce_env=True, enforce_torch=False) as h2:
+            assert h2.scheduler_dir == Path(custom_sched_dir)
+            assert os.environ["ACOUSTIC_SCHEDULER_DIR"] == custom_sched_dir
+
+
+def test_verify_e_drive_env_concurrent_thread_safety_and_recommended_workers(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    cache_root = tmp_path / "concurrent_cache"
+    pip_dir = tmp_path / "concurrent_pip"
+    for var in ("TEMP", "TMP", "NUMBA_CACHE_DIR", "MPLCONFIGDIR", "TORCH_HOME", "PIP_CACHE_DIR"):
+        monkeypatch.setenv(var, str(cache_root / var.lower()))
+    monkeypatch.setenv("ACOUSTIC_SCHEDULER_DIR", str(cache_root / "scheduler"))
+    configure_e_drive_env(cache_root=cache_root, pip_cache_dir=pip_dir, force=True, create_dirs=True)
+
+    num_threads = 10
+    barrier = threading.Barrier(num_threads)
+    failures: list[str] = []
+    lock = threading.Lock()
+
+    def _probe_worker() -> None:
+        barrier.wait(timeout=5.0)
+        for _ in range(10):
+            rep = verify_e_drive_env(require_e_drive=False, check_writable=True)
+            if not rep["ok"]:
+                with lock:
+                    failures.extend(rep["violations"])
+
+    threads = [threading.Thread(target=_probe_worker) for _ in range(num_threads)]
+    for t in threads:
+        t.start()
+    for t in threads:
+        t.join(timeout=10.0)
+        assert not t.is_alive()
+    assert failures == []
+
+    # Verify recommended_workers does not under-allocate near target_used_gb.
+    sched_dir = tmp_path / "worker_sizing_sched"
+    cfg = SchedulerConfig(
+        scheduler_dir=sched_dir,
+        heartbeat_interval_s=0.0,
+        enforce_env=False,
+        enforce_torch=False,
+    )
+    sched = ResourceScheduler(
+        cfg,
+        ram_provider=lambda: _snap(15.0, percent=63.0),
+        rss_provider=lambda _pid: None,
+    )
+    with sched.acquire_compute_slot("track_a", est_ram_gb=3.0, workers=4, timeout_s=0.5) as handle:
+        assert handle.throttled_mode is False
+        assert handle.recommended_workers == 4
+
+    # Also verify with an existing concurrent slot holding 1.0 GB unmaterialized reservation.
+    sched2 = ResourceScheduler(
+        SchedulerConfig(
+            scheduler_dir=tmp_path / "worker_sizing_sched2",
+            heartbeat_interval_s=0.0,
+            enforce_env=False,
+            enforce_torch=False,
+        ),
+        ram_provider=lambda: _snap(14.0, percent=58.8),
+        rss_provider=lambda _pid: None,
+    )
+    with sched2.acquire_compute_slot("track_b", est_ram_gb=1.0, workers=1, timeout_s=0.5):
+        with sched2.acquire_compute_slot("track_a", est_ram_gb=3.0, workers=4, timeout_s=0.5) as h2:
+            assert h2.throttled_mode is False
+            assert h2.recommended_workers == 4
