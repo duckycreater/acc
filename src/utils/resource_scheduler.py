@@ -247,8 +247,6 @@ class ResourceScheduler:
             fd = os.open(str(self.mutex_path), os.O_CREAT | os.O_RDWR)
             locked = False
             try:
-                if os.fstat(fd).st_size == 0:
-                    os.write(fd, b"\0")
                 while True:
                     try:
                         if os.name == "nt":
@@ -265,6 +263,10 @@ class ResourceScheduler:
                             )
                         time.sleep(random.uniform(0.005, 0.02))
 
+                if os.fstat(fd).st_size == 0:
+                    os.lseek(fd, 0, os.SEEK_SET)
+                    os.write(fd, b"\0")
+
                 state = self._read_state_unlocked()
                 new_state, result = fn(state)
                 if new_state is not None:
@@ -280,7 +282,10 @@ class ResourceScheduler:
                             fcntl.flock(fd, fcntl.LOCK_UN)
                     except OSError:
                         pass
-                os.close(fd)
+                try:
+                    os.close(fd)
+                except OSError:
+                    pass
 
     def _read_state_unlocked(self) -> dict[str, Any]:
         if not self.state_path.exists():
