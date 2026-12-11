@@ -913,3 +913,138 @@ def test_config_limits_nan_inf_and_requested_max_zero(
     )
     with pytest.raises(ValueError, match="max_ram_percent"):
         nan_sched.compute_worker_cap(0.5, cpu_phys=8, requested_max=0)
+
+
+def test_is_on_e_drive_rejects_driveless_relative_paths_even_when_cwd_on_e(
+    monkeypatch: pytest.MonkeyPatch,
+):
+    e_tmp_base = Path("E:/acoustic_cache/tmp")
+    e_tmp_base.mkdir(parents=True, exist_ok=True)
+    orig_cwd = os.getcwd()
+    with tempfile.TemporaryDirectory(dir=str(e_tmp_base)) as e_sandbox:
+        try:
+            os.chdir(e_sandbox)
+
+            rejected_paths = (
+                "rel_no_drive",
+                ".",
+                "sched",
+                "nested/rel_sched",
+                "E:relative_bad",
+                "E:foo",
+                "E:",
+                "",
+                "   ",
+                "\\\\server\\share\\dir",
+                "/acoustic_cache/scheduler",
+                "C:/Users/hostile/sched",
+                "D:/acoustic_cache/scheduler",
+            )
+            for bad in rejected_paths:
+                assert _is_on_e_drive(bad) is False, f"Expected False for {bad!r}"
+
+            for good in (
+                "E:\\acoustic_cache\\scheduler",
+                "E:/acoustic_cache/scheduler",
+                "e:/acoustic_cache/tmp",
+            ):
+                assert _is_on_e_drive(good) is True, f"Expected True for {good!r}"
+
+            expected_sched = str(Path("E:/acoustic_cache/scheduler"))
+            for rel_val in ("rel_no_drive", "."):
+                monkeypatch.setenv("ACOUSTIC_SCHEDULER_DIR", rel_val)
+                applied = configure_e_drive_env(force=True, create_dirs=False)
+                assert applied["ACOUSTIC_SCHEDULER_DIR"] == expected_sched
+                assert os.environ["ACOUSTIC_SCHEDULER_DIR"] == expected_sched
+        finally:
+            os.chdir(orig_cwd)
+
+
+def test_acquire_compute_slot_enforce_env_sanitizes_hostile_scheduler_dir(
+    monkeypatch: pytest.MonkeyPatch,
+):
+    e_tmp_base = Path("E:/acoustic_cache/tmp")
+    e_tmp_base.mkdir(parents=True, exist_ok=True)
+    expected_dir = Path("E:/acoustic_cache/scheduler")
+
+    orig_mkdir = Path.mkdir
+    c_drive_mkdirs: list[str] = []
+
+    def _guarded_mkdir(self: Path, *args, **kwargs) -> None:
+        if os.path.splitdrive(str(self))[0].upper() == "C:":
+            c_drive_mkdirs.append(str(self))
+            raise AssertionError(f"Refusing mkdir on drive C: {self}")
+        return orig_mkdir(self, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "mkdir", _guarded_mkdir)
+    monkeypatch.setattr(
+        "src.utils.resource_scheduler.get_ram_snapshot",
+        lambda: _snap(12.0, percent=50.0),
+    )
+
+    orig_cwd = os.getcwd()
+    with tempfile.TemporaryDirectory(dir=str(e_tmp_base)) as e_sandbox_str:
+        try:
+            e_sandbox = Path(e_sandbox_str)
+            os.chdir(e_sandbox)
+
+            reg_file = e_sandbox / "hostile_sched_file.txt"
+            reg_file.write_text("not a directory", encoding="utf-8")
+            nested_under_file = reg_file / "subdir"
+
+            hostile_values = (
+                str(reg_file),
+                str(nested_under_file),
+                "E:relative_bad",
+                "rel_no_drive",
+                "C:/Users/hostile/sched",
+            )
+
+            for hostile in hostile_values:
+                # 1. Module-level acquire_compute_slot(..., enforce_env=True)
+                monkeypatch.setenv("ACOUSTIC_SCHEDULER_DIR", hostile)
+                with acquire_compute_slot(
+                    "track_a",
+                    est_ram_gb=0.1,
+                    timeout_s=0.5,
+                    poll_interval_s=0.02,
+                    enforce_env=True,
+                    enforce_torch=False,
+                ) as h_mod:
+                    assert h_mod.scheduler_dir == expected_dir
+                    assert Path(os.environ["ACOUSTIC_SCHEDULER_DIR"]) == expected_dir
+
+                # 2. Class-level ResourceScheduler with hostile env present at __init__
+                monkeypatch.setenv("ACOUSTIC_SCHEDULER_DIR", hostile)
+                sched_init = ResourceScheduler(
+                    SchedulerConfig(enforce_env=True, enforce_torch=False),
+                    ram_provider=lambda: _snap(12.0, percent=50.0),
+                    rss_provider=lambda _pid: 0.2,
+                )
+                assert sched_init.scheduler_dir == expected_dir
+                with sched_init.acquire_compute_slot(
+                    "track_a", est_ram_gb=0.1, timeout_s=0.5, poll_interval_s=0.02
+                ) as h_cls_init:
+                    assert h_cls_init.scheduler_dir == expected_dir
+                    assert Path(os.environ["ACOUSTIC_SCHEDULER_DIR"]) == expected_dir
+
+                # 3. Class-level ResourceScheduler when env is mutated to hostile AFTER __init__
+                sched_late = ResourceScheduler(
+                    SchedulerConfig(enforce_env=True, enforce_torch=False),
+                    ram_provider=lambda: _snap(12.0, percent=50.0),
+                    rss_provider=lambda _pid: 0.2,
+                )
+                monkeypatch.setenv("ACOUSTIC_SCHEDULER_DIR", hostile)
+                with sched_late.acquire_compute_slot(
+                    "track_a", est_ram_gb=0.1, timeout_s=0.5, poll_interval_s=0.02
+                ) as h_cls_late:
+                    assert h_cls_late.scheduler_dir == expected_dir
+                    assert Path(os.environ["ACOUSTIC_SCHEDULER_DIR"]) == expected_dir
+
+            assert c_drive_mkdirs == []
+            assert reg_file.is_file()
+            assert not (e_sandbox / "rel_no_drive").exists()
+            assert not (e_sandbox / "relative_bad").exists()
+            assert not Path("E:relative_bad").exists()
+        finally:
+            os.chdir(orig_cwd)

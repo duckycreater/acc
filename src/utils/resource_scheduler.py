@@ -217,9 +217,9 @@ class ResourceScheduler:
         sleep_fn: Callable[[float], None] | None = None,
     ) -> None:
         self.config = config or SchedulerConfig()
-        self.scheduler_dir = self.config.resolved_scheduler_dir()
-        self.mutex_path = self.scheduler_dir / "mutex.lock"
-        self.state_path = self.scheduler_dir / "state.json"
+        if self.config.enforce_env:
+            configure_e_drive_env(force=True, create_dirs=True)
+        self._refresh_scheduler_paths()
 
         self._ram_provider = ram_provider or get_ram_snapshot
         self._rss_provider = rss_provider or _default_rss_gb
@@ -228,6 +228,13 @@ class ResourceScheduler:
         self._wall_clock = wall_clock_fn or time.time
         self._mono_clock = mono_clock_fn or time.monotonic
         self._sleep = sleep_fn or time.sleep
+
+    def _refresh_scheduler_paths(self) -> None:
+        resolved = self.config.resolved_scheduler_dir()
+        if getattr(self, "scheduler_dir", None) != resolved:
+            self.scheduler_dir = resolved
+            self.mutex_path = resolved / "mutex.lock"
+            self.state_path = resolved / "state.json"
 
     def _ensure_dir(self) -> None:
         self.scheduler_dir.mkdir(parents=True, exist_ok=True)
@@ -579,6 +586,7 @@ class ResourceScheduler:
 
         if self.config.enforce_env:
             configure_e_drive_env(force=True, create_dirs=True)
+            self._refresh_scheduler_paths()
         if self.config.enforce_torch:
             enforce_torch_single_thread()
 

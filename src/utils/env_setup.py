@@ -57,6 +57,9 @@ def _is_valid_e_drive_dir(path_value: str) -> bool:
         p = Path(path_value)
         if p.exists() and not p.is_dir():
             return False
+        for parent in p.parents:
+            if parent.exists() and not parent.is_dir():
+                return False
         return True
     except (OSError, ValueError):
         return False
@@ -125,10 +128,7 @@ def _is_on_e_drive(path_value: str) -> bool:
     if not path_value or not str(path_value).strip():
         return False
     p = Path(path_value)
-    if p.drive:
-        return p.drive.upper() == "E:" and p.root in ("\\", "/")
-    resolved = p.resolve()
-    return resolved.drive.upper() == "E:" and resolved.root in ("\\", "/")
+    return bool(p.drive.upper() == "E:" and p.root in ("\\", "/"))
 
 
 def verify_e_drive_env(
