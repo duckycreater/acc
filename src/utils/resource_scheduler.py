@@ -12,6 +12,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 import json
+import math
 import os
 from pathlib import Path
 import random
@@ -83,6 +84,22 @@ class SchedulerConfig:
 def _utc_iso(ts: float | None = None) -> str:
     dt = datetime.fromtimestamp(ts if ts is not None else time.time(), tz=timezone.utc)
     return dt.isoformat()
+
+
+def _empty_state() -> dict[str, Any]:
+    return {"schema_version": 1, "active_slots": [], "wait_queue": []}
+
+
+def _is_strict_int(val: Any) -> bool:
+    return isinstance(val, int) and not isinstance(val, bool)
+
+
+def _is_finite_number(val: Any) -> bool:
+    return (
+        isinstance(val, (int, float))
+        and not isinstance(val, bool)
+        and math.isfinite(float(val))
+    )
 
 
 def get_ram_snapshot() -> RamSnapshot:
@@ -260,18 +277,24 @@ class ResourceScheduler:
 
     def _read_state_unlocked(self) -> dict[str, Any]:
         if not self.state_path.exists():
-            return {"schema_version": 1, "active_slots": [], "wait_queue": []}
+            return _empty_state()
         try:
             raw = self.state_path.read_text(encoding="utf-8")
             if not raw.strip():
-                return {"schema_version": 1, "active_slots": [], "wait_queue": []}
+                return _empty_state()
             data = json.loads(raw)
-        except (OSError, json.JSONDecodeError):
-            return {"schema_version": 1, "active_slots": [], "wait_queue": []}
+        except (OSError, json.JSONDecodeError, UnicodeDecodeError, ValueError):
+            return _empty_state()
+        if not isinstance(data, dict):
+            return _empty_state()
+        active_slots = data.get("active_slots")
+        wait_queue = data.get("wait_queue")
+        if not isinstance(active_slots, list) or not isinstance(wait_queue, list):
+            return _empty_state()
         return {
             "schema_version": 1,
-            "active_slots": list(data.get("active_slots", [])),
-            "wait_queue": list(data.get("wait_queue", [])),
+            "active_slots": list(active_slots),
+            "wait_queue": list(wait_queue),
         }
 
     def _write_state_unlocked(self, state: dict[str, Any]) -> None:
@@ -294,7 +317,38 @@ class ResourceScheduler:
         if last_exc is not None:
             raise last_exc
 
-    def _is_entry_alive(self, entry: dict[str, Any], wall_now: float) -> bool:
+    def _is_valid_entry(self, entry: Any) -> bool:
+        if not isinstance(entry, dict):
+            return False
+        slot_id = entry.get("slot_id")
+        if not isinstance(slot_id, str) or not slot_id.strip():
+            return False
+        pid = entry.get("pid")
+        if not _is_strict_int(pid) or pid <= 0:
+            return False
+        if not _is_finite_number(entry.get("priority")):
+            return False
+        if not _is_finite_number(entry.get("enqueued_at")):
+            return False
+        est_ram_gb = entry.get("est_ram_gb")
+        if not _is_finite_number(est_ram_gb) or float(est_ram_gb) < 0.0:
+            return False
+        if not _is_finite_number(entry.get("heartbeat_at")):
+            return False
+        lease_ttl_s = entry.get("lease_ttl_s")
+        if not _is_finite_number(lease_ttl_s) or float(lease_ttl_s) <= 0.0:
+            return False
+        pid_ct = entry.get("pid_create_time")
+        if pid_ct is not None and not _is_finite_number(pid_ct):
+            return False
+        rss_acq = entry.get("rss_at_acquire_gb")
+        if rss_acq is not None and (not _is_finite_number(rss_acq) or float(rss_acq) < 0.0):
+            return False
+        return True
+
+    def _is_entry_alive(self, entry: Any, wall_now: float) -> bool:
+        if not self._is_valid_entry(entry):
+            return False
         pid = int(entry["pid"])
         if not self._pid_exists(pid):
             return False
@@ -303,15 +357,17 @@ class ResourceScheduler:
             current_ct = self._pid_create_time(pid)
             if current_ct is not None and abs(float(current_ct) - float(recorded_ct)) > 2.0:
                 return False
-        lease_ttl = float(entry.get("lease_ttl_s", self.config.lease_ttl_s))
-        heartbeat_at = float(entry.get("heartbeat_at", entry.get("enqueued_at", wall_now)))
+        lease_ttl = float(entry["lease_ttl_s"])
+        heartbeat_at = float(entry["heartbeat_at"])
         if (wall_now - heartbeat_at) > lease_ttl:
             return False
         return True
 
     def _reap_state(self, state: dict[str, Any], wall_now: float) -> tuple[dict[str, Any], int]:
-        active = state.get("active_slots", [])
-        queue = state.get("wait_queue", [])
+        raw_active = state.get("active_slots", [])
+        raw_queue = state.get("wait_queue", [])
+        active = raw_active if isinstance(raw_active, list) else []
+        queue = raw_queue if isinstance(raw_queue, list) else []
         kept_active = [e for e in active if self._is_entry_alive(e, wall_now)]
         kept_queue = [e for e in queue if self._is_entry_alive(e, wall_now)]
         reaped = (len(active) - len(kept_active)) + (len(queue) - len(kept_queue))
@@ -324,10 +380,12 @@ class ResourceScheduler:
     def _unmaterialized_reserved_gb(self, active_slots: list[dict[str, Any]]) -> float:
         total = 0.0
         for slot in active_slots:
-            est = max(0.0, float(slot.get("est_ram_gb", 0.0)))
+            if not self._is_valid_entry(slot):
+                continue
+            est = max(0.0, float(slot["est_ram_gb"]))
             rss_acq = slot.get("rss_at_acquire_gb")
             rss_now = self._rss_provider(int(slot["pid"]))
-            if rss_now is not None and rss_acq is not None:
+            if rss_now is not None and rss_acq is not None and _is_finite_number(rss_now):
                 materialized = max(0.0, float(rss_now) - float(rss_acq))
                 total += max(0.0, est - materialized)
             else:
@@ -374,8 +432,17 @@ class ResourceScheduler:
         active_count_override: int | None = None,
     ) -> int:
         """Dynamically compute safe worker count from live RAM and active slots."""
-        if per_worker_ram_gb <= 0:
-            raise ValueError(f"per_worker_ram_gb must be > 0, got {per_worker_ram_gb}")
+        if not _is_finite_number(per_worker_ram_gb) or float(per_worker_ram_gb) <= 0.0:
+            raise ValueError(
+                f"per_worker_ram_gb must be a finite number > 0, got {per_worker_ram_gb}"
+            )
+        per_worker_val = float(per_worker_ram_gb)
+        if reserved_gb is not None and (
+            not _is_finite_number(reserved_gb) or float(reserved_gb) < 0.0
+        ):
+            raise ValueError(f"reserved_gb must be a finite number >= 0, got {reserved_gb}")
+        if requested_max is not None and (not _is_strict_int(requested_max) or requested_max < 0):
+            raise ValueError(f"requested_max must be an integer >= 0, got {requested_max}")
 
         ram = self._ram_provider()
         if reserved_gb is None or active_count_override is None:
@@ -399,7 +466,7 @@ class ResourceScheduler:
             ram.percent >= self.config.max_ram_percent
             or ram.used_gb >= self.config.hard_ceiling_gb
             or effective_used >= self.config.hard_ceiling_gb
-            or (effective_used + per_worker_ram_gb) >= self.config.hard_ceiling_gb
+            or (effective_used + per_worker_val) >= self.config.hard_ceiling_gb
         ):
             return 0
 
@@ -411,13 +478,13 @@ class ResourceScheduler:
         soft_headroom = max(0.0, self.config.target_used_gb - effective_used)
         hard_headroom = max(0.0, self.config.hard_ceiling_gb - effective_used - 1e-6)
         usable_headroom = min(soft_headroom, hard_headroom)
-        ram_cap = int(usable_headroom // max(per_worker_ram_gb, 1e-6))
+        ram_cap = int(usable_headroom // max(per_worker_val, 1e-6))
 
         if ram_cap < 1:
             if (
                 self.config.allow_serial_above_target
                 and active_count <= 1
-                and (effective_used + per_worker_ram_gb) < self.config.hard_ceiling_gb
+                and (effective_used + per_worker_val) < self.config.hard_ceiling_gb
             ):
                 return 1
             return 0
@@ -443,13 +510,45 @@ class ResourceScheduler:
         worktree: str | None = None,
         timeout_s: float | None = None,
         poll_interval_s: float | None = None,
+        per_worker_ram_gb: float | None = None,
     ) -> SlotHandle:
         """Acquire a cross-process RAM-gated compute slot."""
         if track not in DEFAULT_TRACK_PRIORITIES:
             raise ValueError(f"Unsupported track '{track}'; expected 'track_a' or 'track_b'")
-        if est_ram_gb < 0.0 or est_ram_gb >= self.config.hard_ceiling_gb:
+        if not _is_finite_number(self.config.hard_ceiling_gb) or float(self.config.hard_ceiling_gb) <= 0.0:
             raise ValueError(
-                f"est_ram_gb must be in [0, {self.config.hard_ceiling_gb}), got {est_ram_gb}"
+                f"hard_ceiling_gb must be a finite number > 0, got {self.config.hard_ceiling_gb}"
+            )
+        if not _is_finite_number(self.config.target_used_gb) or float(self.config.target_used_gb) < 0.0:
+            raise ValueError(
+                f"target_used_gb must be a finite number >= 0, got {self.config.target_used_gb}"
+            )
+        if not _is_finite_number(self.config.lease_ttl_s) or float(self.config.lease_ttl_s) <= 0.0:
+            raise ValueError(
+                f"lease_ttl_s must be a finite number > 0, got {self.config.lease_ttl_s}"
+            )
+        if (
+            not _is_finite_number(est_ram_gb)
+            or float(est_ram_gb) < 0.0
+            or float(est_ram_gb) >= float(self.config.hard_ceiling_gb)
+        ):
+            raise ValueError(
+                f"est_ram_gb must be finite and in [0, {self.config.hard_ceiling_gb}), got {est_ram_gb}"
+            )
+        if not _is_strict_int(workers) or workers < 1:
+            raise ValueError(f"workers must be an integer >= 1, got {workers}")
+        if priority is not None and not _is_strict_int(priority):
+            raise ValueError(f"priority must be an integer, got {priority}")
+        poll_raw = self.config.poll_interval_s if poll_interval_s is None else poll_interval_s
+        if not _is_finite_number(poll_raw) or float(poll_raw) < 0.0:
+            raise ValueError(f"poll_interval_s must be a finite number >= 0, got {poll_raw}")
+        if timeout_s is not None and (not _is_finite_number(timeout_s) or float(timeout_s) < 0.0):
+            raise ValueError(f"timeout_s must be a finite number >= 0, got {timeout_s}")
+        if per_worker_ram_gb is not None and (
+            not _is_finite_number(per_worker_ram_gb) or float(per_worker_ram_gb) <= 0.0
+        ):
+            raise ValueError(
+                f"per_worker_ram_gb must be a finite number > 0, got {per_worker_ram_gb}"
             )
 
         if self.config.enforce_env:
@@ -463,7 +562,7 @@ class ResourceScheduler:
         slot_id = f"{track}-{pid}-{uuid.uuid4().hex[:8]}"
         enqueued_at = self._wall_clock()
         wt_name = worktree or _detect_worktree_label()
-        poll_s = self.config.poll_interval_s if poll_interval_s is None else float(poll_interval_s)
+        poll_s = float(poll_raw)
         deadline = None if timeout_s is None else (self._mono_clock() + float(timeout_s))
 
         waiter_entry = {
@@ -570,11 +669,18 @@ class ResourceScheduler:
                     if admitted["throttled_mode"]:
                         rec_workers = 1
                     else:
-                        per_w = max(float(est_ram_gb) / max(1, int(workers)), 0.25)
+                        per_w = (
+                            float(per_worker_ram_gb)
+                            if per_worker_ram_gb is not None
+                            else max(float(est_ram_gb) / max(1, int(workers)), 0.25)
+                        )
+                        reserved_for_sizing = max(
+                            0.0, admitted["reserved_after"] - float(est_ram_gb)
+                        )
                         rec_workers = self.compute_worker_cap(
                             per_worker_ram_gb=per_w,
                             requested_max=max(1, int(workers)),
-                            reserved_gb=admitted["reserved_after"],
+                            reserved_gb=reserved_for_sizing,
                             active_count_override=admitted["active_count"],
                         )
                         rec_workers = max(1, rec_workers)
@@ -606,7 +712,12 @@ class ResourceScheduler:
 
     def _remove_waiter(self, slot_id: str) -> None:
         def _op(state: dict[str, Any]) -> tuple[dict[str, Any], None]:
-            state["wait_queue"] = [w for w in state.get("wait_queue", []) if w["slot_id"] != slot_id]
+            raw_queue = state.get("wait_queue", [])
+            queue = raw_queue if isinstance(raw_queue, list) else []
+            state["wait_queue"] = [
+                w for w in queue
+                if isinstance(w, dict) and w.get("slot_id") != slot_id
+            ]
             return state, None
 
         try:
@@ -655,6 +766,7 @@ def acquire_compute_slot(
     poll_interval_s: float = 1.0,
     timeout_s: float | None = None,
     workers: int = 1,
+    per_worker_ram_gb: float | None = None,
     label: str = "",
     allow_serial_above_target: bool = True,
     enforce_env: bool = True,
@@ -680,6 +792,7 @@ def acquire_compute_slot(
         label=label,
         timeout_s=timeout_s,
         poll_interval_s=poll_interval_s,
+        per_worker_ram_gb=per_worker_ram_gb,
     )
 
 
@@ -723,12 +836,15 @@ def compute_safe_worker_count(
     scheduler_dir: str | Path | None = None,
 ) -> int:
     """Compatibility alias for dynamic worker cap computation."""
+    if not _is_finite_number(reserve_ram_gb) or float(reserve_ram_gb) < 0.0:
+        raise ValueError(f"reserve_ram_gb must be a finite number >= 0, got {reserve_ram_gb}")
+    reserve_val = float(reserve_ram_gb)
     return compute_worker_cap(
         per_worker_ram_gb=per_worker_ram_gb,
         requested_max=requested_max,
         target_used_gb=target_used_gb,
         hard_ceiling_gb=hard_ceiling_gb,
-        reserved_gb=reserve_ram_gb if reserve_ram_gb > 0.0 else None,
+        reserved_gb=reserve_val if reserve_val > 0.0 else None,
         scheduler_dir=scheduler_dir,
     )
 

@@ -6,7 +6,9 @@ import os
 from pathlib import Path
 import sys
 import tempfile
+import threading
 from typing import Any
+import uuid
 
 DEFAULT_CACHE_ROOT = "E:/acoustic_cache"
 DEFAULT_PIP_CACHE_DIR = "E:/PythonCache/pip"
@@ -45,6 +47,20 @@ def enforce_torch_single_thread() -> bool:
     return True
 
 
+def _is_valid_e_drive_dir(path_value: str) -> bool:
+    if not path_value:
+        return False
+    try:
+        if not _is_on_e_drive(path_value):
+            return False
+        p = Path(path_value)
+        if p.exists() and not p.is_dir():
+            return False
+        return True
+    except (OSError, ValueError):
+        return False
+
+
 def configure_e_drive_env(
     cache_root: str | Path | None = None,
     pip_cache_dir: str | Path | None = None,
@@ -58,6 +74,9 @@ def configure_e_drive_env(
     root_path = Path(cache_root) if cache_root is not None else Path(DEFAULT_CACHE_ROOT)
     pip_path = Path(pip_cache_dir) if pip_cache_dir is not None else Path(DEFAULT_PIP_CACHE_DIR)
 
+    existing_sched = os.environ.get("ACOUSTIC_SCHEDULER_DIR", "").strip()
+    preserve_sched = _is_valid_e_drive_dir(existing_sched)
+
     dir_mapping: dict[str, Path] = {
         "TEMP": root_path / "tmp",
         "TMP": root_path / "tmp",
@@ -66,7 +85,7 @@ def configure_e_drive_env(
         "TORCH_HOME": root_path / "torch",
         "XDG_CACHE_HOME": root_path,
         "ACOUSTIC_CACHE_DIR": root_path,
-        "ACOUSTIC_SCHEDULER_DIR": root_path / "scheduler",
+        "ACOUSTIC_SCHEDULER_DIR": Path(existing_sched) if preserve_sched else (root_path / "scheduler"),
         "PIP_CACHE_DIR": pip_path,
     }
 
@@ -75,6 +94,8 @@ def configure_e_drive_env(
             path.mkdir(parents=True, exist_ok=True)
 
     desired: dict[str, str] = {key: str(path) for key, path in dir_mapping.items()}
+    if preserve_sched:
+        desired["ACOUSTIC_SCHEDULER_DIR"] = existing_sched
     desired["PIP_CONFIG_FILE"] = "NUL"
     desired["PYTHONNOUSERSITE"] = "1"
     desired["PYTHONDONTWRITEBYTECODE"] = "1"
@@ -127,7 +148,7 @@ def verify_e_drive_env(
             if not path.exists() or not path.is_dir():
                 violations.append(f"{var} directory does not exist: {val}")
             else:
-                probe = path / f".env_probe_{os.getpid()}"
+                probe = path / f".env_probe_{os.getpid()}_{threading.get_ident()}_{uuid.uuid4().hex[:6]}"
                 try:
                     probe.write_text("ok", encoding="utf-8")
                     probe.unlink()
