@@ -1048,3 +1048,114 @@ def test_acquire_compute_slot_enforce_env_sanitizes_hostile_scheduler_dir(
             assert not Path("E:relative_bad").exists()
         finally:
             os.chdir(orig_cwd)
+
+
+def test_cold_start_concurrent_mutex_initialization_no_permission_error(tmp_path: Path):
+    sched_dir = tmp_path / "cold_start_scheduler"
+    sched_dir.mkdir(parents=True, exist_ok=True)
+    mutex_path = sched_dir / "mutex.lock"
+    state_path = sched_dir / "state.json"
+
+    n_workers = 5
+    n_rounds = 3
+
+    for round_idx in range(n_rounds):
+        mutex_path.unlink(missing_ok=True)
+        state_path.unlink(missing_ok=True)
+        assert not mutex_path.exists()
+
+        ready_dir = tmp_path / f"ready_{round_idx}"
+        ready_dir.mkdir(parents=True, exist_ok=True)
+        go_file = tmp_path / f"go_{round_idx}"
+        log_file = tmp_path / f"events_{round_idx}.log"
+
+        child_script = f"""
+import sys, time
+from pathlib import Path
+sys.path.insert(0, {str(REPO_ROOT)!r})
+from src.utils.resource_scheduler import ResourceScheduler, SchedulerConfig
+
+idx = sys.argv[1]
+cfg = SchedulerConfig(
+    scheduler_dir=Path({str(sched_dir)!r}),
+    target_used_gb=0.0,
+    hard_ceiling_gb=100.0,
+    max_ram_percent=99.9,
+    poll_interval_s=0.02,
+    heartbeat_interval_s=0.0,
+    allow_serial_above_target=True,
+    enforce_env=False,
+    enforce_torch=False,
+)
+sched = ResourceScheduler(cfg)
+(Path({str(ready_dir)!r}) / f"{{idx}}.ready").write_text("1", encoding="utf-8")
+go_path = Path({str(go_file)!r})
+wait_deadline = time.monotonic() + 15.0
+while not go_path.exists():
+    if time.monotonic() > wait_deadline:
+        raise TimeoutError("Timed out waiting for go signal")
+    time.sleep(0.001)
+
+track = "track_a" if int(idx) % 2 == 0 else "track_b"
+with sched.acquire_compute_slot(track, est_ram_gb=0.1, label=f"r{round_idx}-w{{idx}}", timeout_s=20.0):
+    with open({str(log_file)!r}, "a", encoding="utf-8") as fh:
+        fh.write(f"ENTER {{idx}}\\n")
+        fh.flush()
+    time.sleep(0.02)
+    with open({str(log_file)!r}, "a", encoding="utf-8") as fh:
+        fh.write(f"EXIT {{idx}}\\n")
+        fh.flush()
+"""
+
+        procs = [
+            subprocess.Popen(
+                [sys.executable, "-c", child_script, str(idx)],
+                cwd=str(REPO_ROOT),
+                stdout=subprocess.PIPE,
+                stderr=subprocess.PIPE,
+                text=True,
+            )
+            for idx in range(n_workers)
+        ]
+
+        ready_deadline = time.monotonic() + 15.0
+        while time.monotonic() < ready_deadline:
+            if len(list(ready_dir.glob("*.ready"))) == n_workers:
+                break
+            if any(p.poll() is not None for p in procs):
+                break
+            time.sleep(0.005)
+        else:
+            for p in procs:
+                p.kill()
+            pytest.fail(f"Round {round_idx}: workers failed to signal readiness")
+
+        go_file.write_text("go", encoding="utf-8")
+
+        results: list[tuple[int, str, str]] = []
+        for p in procs:
+            stdout, stderr = p.communicate(timeout=30)
+            results.append((p.returncode, stdout, stderr))
+
+        for idx, (rc, stdout, stderr) in enumerate(results):
+            assert "PermissionError" not in stderr, f"Round {round_idx} worker {idx} PermissionError: {stderr}"
+            assert "PermissionError" not in stdout, f"Round {round_idx} worker {idx} PermissionError: {stdout}"
+            assert rc == 0, f"Round {round_idx} worker {idx} exited with {rc}: {stderr or stdout}"
+
+        lines = [ln.strip() for ln in log_file.read_text(encoding="utf-8").splitlines() if ln.strip()]
+        assert len(lines) == 2 * n_workers
+        seen_workers: set[str] = set()
+        for pair_idx in range(0, len(lines), 2):
+            enter_parts = lines[pair_idx].split()
+            exit_parts = lines[pair_idx + 1].split()
+            assert enter_parts[0] == "ENTER"
+            assert exit_parts[0] == "EXIT"
+            assert enter_parts[1] == exit_parts[1]
+            seen_workers.add(enter_parts[1])
+        assert seen_workers == {str(i) for i in range(n_workers)}
+
+        assert mutex_path.exists()
+        assert state_path.exists()
+        final_state = json.loads(state_path.read_text(encoding="utf-8"))
+        assert final_state["active_slots"] == []
+        assert final_state["wait_queue"] == []
