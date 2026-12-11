@@ -432,6 +432,22 @@ class ResourceScheduler:
         active_count_override: int | None = None,
     ) -> int:
         """Dynamically compute safe worker count from live RAM and active slots."""
+        if not _is_finite_number(self.config.hard_ceiling_gb) or float(self.config.hard_ceiling_gb) <= 0.0:
+            raise ValueError(
+                f"hard_ceiling_gb must be a finite number > 0, got {self.config.hard_ceiling_gb}"
+            )
+        if not _is_finite_number(self.config.target_used_gb) or float(self.config.target_used_gb) < 0.0:
+            raise ValueError(
+                f"target_used_gb must be a finite number >= 0, got {self.config.target_used_gb}"
+            )
+        if (
+            not _is_finite_number(self.config.max_ram_percent)
+            or float(self.config.max_ram_percent) <= 0.0
+            or float(self.config.max_ram_percent) > 100.0
+        ):
+            raise ValueError(
+                f"max_ram_percent must be a finite number in (0, 100], got {self.config.max_ram_percent}"
+            )
         if not _is_finite_number(per_worker_ram_gb) or float(per_worker_ram_gb) <= 0.0:
             raise ValueError(
                 f"per_worker_ram_gb must be a finite number > 0, got {per_worker_ram_gb}"
@@ -443,6 +459,8 @@ class ResourceScheduler:
             raise ValueError(f"reserved_gb must be a finite number >= 0, got {reserved_gb}")
         if requested_max is not None and (not _is_strict_int(requested_max) or requested_max < 0):
             raise ValueError(f"requested_max must be an integer >= 0, got {requested_max}")
+        if requested_max == 0:
+            return 0
 
         ram = self._ram_provider()
         if reserved_gb is None or active_count_override is None:
@@ -522,6 +540,14 @@ class ResourceScheduler:
         if not _is_finite_number(self.config.target_used_gb) or float(self.config.target_used_gb) < 0.0:
             raise ValueError(
                 f"target_used_gb must be a finite number >= 0, got {self.config.target_used_gb}"
+            )
+        if (
+            not _is_finite_number(self.config.max_ram_percent)
+            or float(self.config.max_ram_percent) <= 0.0
+            or float(self.config.max_ram_percent) > 100.0
+        ):
+            raise ValueError(
+                f"max_ram_percent must be a finite number in (0, 100], got {self.config.max_ram_percent}"
             )
         if not _is_finite_number(self.config.lease_ttl_s) or float(self.config.lease_ttl_s) <= 0.0:
             raise ValueError(

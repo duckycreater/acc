@@ -22,6 +22,7 @@ foreach ($dir in $cacheDirs) {
 
 $env:TEMP = "E:\acoustic_cache\tmp"
 $env:TMP = "E:\acoustic_cache\tmp"
+$env:TMPDIR = "E:\acoustic_cache\tmp"
 $env:NUMBA_CACHE_DIR = "E:\acoustic_cache\numba"
 $env:MPLCONFIGDIR = "E:\acoustic_cache\mpl"
 $env:TORCH_HOME = "E:\acoustic_cache\torch"
@@ -53,7 +54,7 @@ if (-not $NoVenv) {
 }
 
 if (-not $Quiet) {
-    Write-Host "[env_e_drive] TEMP=$($env:TEMP) NUMBA_CACHE_DIR=$($env:NUMBA_CACHE_DIR) MPLCONFIGDIR=$($env:MPLCONFIGDIR)"
+    Write-Host "[env_e_drive] TEMP=$($env:TEMP) TMPDIR=$($env:TMPDIR) NUMBA_CACHE_DIR=$($env:NUMBA_CACHE_DIR) MPLCONFIGDIR=$($env:MPLCONFIGDIR)"
     Write-Host "[env_e_drive] PIP_CACHE_DIR=$($env:PIP_CACHE_DIR) ACOUSTIC_SCHEDULER_DIR=$($env:ACOUSTIC_SCHEDULER_DIR)"
     Write-Host "[env_e_drive] Threads=1 PYTHONNOUSERSITE=$($env:PYTHONNOUSERSITE) VIRTUAL_ENV=$($env:VIRTUAL_ENV)"
 }

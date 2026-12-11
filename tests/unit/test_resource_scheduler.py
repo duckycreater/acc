@@ -17,6 +17,7 @@ import pytest
 from src.evaluation.reproducibility import REPO_ROOT
 from src.utils.env_setup import (
     SINGLE_THREAD_ENV_VARS,
+    _is_on_e_drive,
     configure_e_drive_env,
     enforce_torch_single_thread,
     verify_e_drive_env,
@@ -28,6 +29,7 @@ from src.utils.resource_scheduler import (
     SchedulerConfig,
     acquire_compute_slot,
     compute_safe_worker_count,
+    compute_worker_cap,
     worker_initializer,
 )
 
@@ -755,3 +757,159 @@ def test_verify_e_drive_env_concurrent_thread_safety_and_recommended_workers(
         with sched2.acquire_compute_slot("track_a", est_ram_gb=3.0, workers=4, timeout_s=0.5) as h2:
             assert h2.throttled_mode is False
             assert h2.recommended_workers == 4
+
+
+def test_tmpdir_env_override_and_drive_relative_guard(monkeypatch: pytest.MonkeyPatch):
+    # Drive-relative paths like "E:relative_dir" or "E:" must be rejected, while rooted E: passes.
+    assert _is_on_e_drive("E:relative_dir") is False
+    assert _is_on_e_drive("E:") is False
+    assert _is_on_e_drive("") is False
+    assert _is_on_e_drive("C:/Users/hostile") is False
+    assert _is_on_e_drive("E:/acoustic_cache/tmp") is True
+    assert _is_on_e_drive("E:\\acoustic_cache\\tmp") is True
+
+    e_tmp_base = Path("E:/acoustic_cache/tmp")
+    e_tmp_base.mkdir(parents=True, exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=str(e_tmp_base)) as e_sandbox:
+        sandbox = Path(e_sandbox)
+        cache_root = sandbox / "cache"
+        pip_dir = sandbox / "pip"
+
+        # Pre-seed hostile TMPDIR on C: plus drive-relative ACOUSTIC_SCHEDULER_DIR on E:.
+        monkeypatch.setenv("TMPDIR", "C:/Users/hostile/AppData/Local/Temp")
+        monkeypatch.setenv("TEMP", str(cache_root / "tmp"))
+        monkeypatch.setenv("TMP", str(cache_root / "tmp"))
+        monkeypatch.setenv("ACOUSTIC_SCHEDULER_DIR", "E:relative_dir")
+
+        # Before configure_e_drive_env, verify_e_drive_env must flag non-E: TMPDIR and drive-relative var.
+        pre_report = verify_e_drive_env(require_e_drive=True, check_writable=False)
+        assert pre_report["ok"] is False
+        assert any("TMPDIR" in v for v in pre_report["violations"])
+        assert any("ACOUSTIC_SCHEDULER_DIR" in v for v in pre_report["violations"])
+
+        applied = configure_e_drive_env(
+            cache_root=cache_root, pip_cache_dir=pip_dir, force=True, create_dirs=True
+        )
+        assert Path(applied["TMPDIR"]) == cache_root / "tmp"
+        assert Path(os.environ["TMPDIR"]) == cache_root / "tmp"
+        assert Path(os.environ["ACOUSTIC_SCHEDULER_DIR"]) == cache_root / "scheduler"
+        assert Path(tempfile.gettempdir()) == cache_root / "tmp"
+
+        # Ensure TMPDIR takes precedence in Python's tempfile if it remained on another dir;
+        # after configure_e_drive_env(force=True), tempfile.tempdir is reset and points to E:.
+        alt_tmp = sandbox / "alt_tmp"
+        alt_tmp.mkdir(parents=True, exist_ok=True)
+        monkeypatch.setenv("TMPDIR", str(alt_tmp))
+        tempfile.tempdir = None
+        assert Path(tempfile.gettempdir()) == alt_tmp
+
+        configure_e_drive_env(
+            cache_root=cache_root, pip_cache_dir=pip_dir, force=True, create_dirs=True
+        )
+        post_report = verify_e_drive_env(require_e_drive=True, check_writable=True)
+        assert post_report["ok"] is True, post_report["violations"]
+        assert Path(post_report["tempdir"]) == cache_root / "tmp"
+        assert Path(post_report["env"]["TMPDIR"]) == cache_root / "tmp"
+
+
+def test_config_limits_nan_inf_and_requested_max_zero(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    sched_dir = tmp_path / "config_limit_sched"
+    monkeypatch.setattr(
+        "src.utils.resource_scheduler.get_ram_snapshot",
+        lambda: _snap(10.0, percent=42.0),
+    )
+
+    for bad_pct in (float("nan"), float("inf"), float("-inf"), 0.0, -5.0, 100.1):
+        bad_sched = ResourceScheduler(
+            SchedulerConfig(
+                scheduler_dir=sched_dir,
+                max_ram_percent=bad_pct,
+                enforce_env=False,
+                enforce_torch=False,
+            ),
+            ram_provider=lambda: _snap(10.0, percent=95.0),
+        )
+        with pytest.raises(ValueError, match="max_ram_percent"):
+            bad_sched.acquire_compute_slot("track_a", est_ram_gb=0.5)
+        with pytest.raises(ValueError, match="max_ram_percent"):
+            bad_sched.compute_worker_cap(per_worker_ram_gb=1.0, cpu_phys=8)
+        with pytest.raises(ValueError, match="max_ram_percent"):
+            acquire_compute_slot(
+                "track_a",
+                est_ram_gb=0.5,
+                scheduler_dir=sched_dir,
+                max_ram_percent=bad_pct,
+                enforce_env=False,
+                enforce_torch=False,
+            )
+        with pytest.raises(ValueError, match="max_ram_percent"):
+            compute_worker_cap(
+                per_worker_ram_gb=1.0,
+                scheduler_dir=sched_dir,
+                max_ram_percent=bad_pct,
+            )
+
+    for bad_ceil in (float("nan"), float("inf"), float("-inf"), 0.0, -2.0):
+        bad_ceil_sched = ResourceScheduler(
+            SchedulerConfig(
+                scheduler_dir=sched_dir,
+                hard_ceiling_gb=bad_ceil,
+                enforce_env=False,
+                enforce_torch=False,
+            ),
+            ram_provider=lambda: _snap(10.0, percent=42.0),
+        )
+        with pytest.raises(ValueError, match="hard_ceiling_gb"):
+            bad_ceil_sched.compute_worker_cap(per_worker_ram_gb=1.0, cpu_phys=8)
+        with pytest.raises(ValueError, match="hard_ceiling_gb"):
+            compute_worker_cap(
+                per_worker_ram_gb=1.0,
+                scheduler_dir=sched_dir,
+                hard_ceiling_gb=bad_ceil,
+            )
+
+    for bad_target in (float("nan"), float("inf"), float("-inf"), -1.0):
+        bad_target_sched = ResourceScheduler(
+            SchedulerConfig(
+                scheduler_dir=sched_dir,
+                target_used_gb=bad_target,
+                enforce_env=False,
+                enforce_torch=False,
+            ),
+            ram_provider=lambda: _snap(10.0, percent=42.0),
+        )
+        with pytest.raises(ValueError, match="target_used_gb"):
+            bad_target_sched.compute_worker_cap(per_worker_ram_gb=1.0, cpu_phys=8)
+        with pytest.raises(ValueError, match="target_used_gb"):
+            compute_worker_cap(
+                per_worker_ram_gb=1.0,
+                scheduler_dir=sched_dir,
+                target_used_gb=bad_target,
+            )
+
+    ok_sched = ResourceScheduler(
+        SchedulerConfig(
+            scheduler_dir=sched_dir,
+            enforce_env=False,
+            enforce_torch=False,
+        ),
+        ram_provider=lambda: _snap(10.0, percent=42.0),
+        rss_provider=lambda _pid: 0.2,
+    )
+    assert ok_sched.compute_worker_cap(0.5, cpu_phys=8, requested_max=0) == 0
+    assert compute_worker_cap(0.5, cpu_phys=8, scheduler_dir=sched_dir, requested_max=0) == 0
+
+    # Validation still takes precedence over requested_max=0.
+    nan_sched = ResourceScheduler(
+        SchedulerConfig(
+            scheduler_dir=sched_dir,
+            max_ram_percent=float("nan"),
+            enforce_env=False,
+            enforce_torch=False,
+        ),
+        ram_provider=lambda: _snap(10.0, percent=42.0),
+    )
+    with pytest.raises(ValueError, match="max_ram_percent"):
+        nan_sched.compute_worker_cap(0.5, cpu_phys=8, requested_max=0)

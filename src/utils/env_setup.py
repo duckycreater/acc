@@ -21,6 +21,7 @@ SINGLE_THREAD_ENV_VARS: tuple[str, ...] = (
 REQUIRED_CACHE_ENV_VARS: tuple[str, ...] = (
     "TEMP",
     "TMP",
+    "TMPDIR",
     "NUMBA_CACHE_DIR",
     "MPLCONFIGDIR",
     "TORCH_HOME",
@@ -80,6 +81,7 @@ def configure_e_drive_env(
     dir_mapping: dict[str, Path] = {
         "TEMP": root_path / "tmp",
         "TMP": root_path / "tmp",
+        "TMPDIR": root_path / "tmp",
         "NUMBA_CACHE_DIR": root_path / "numba",
         "MPLCONFIGDIR": root_path / "mpl",
         "TORCH_HOME": root_path / "torch",
@@ -120,11 +122,13 @@ def configure_e_drive_env(
 
 
 def _is_on_e_drive(path_value: str) -> bool:
+    if not path_value or not str(path_value).strip():
+        return False
     p = Path(path_value)
     if p.drive:
-        return p.drive.upper() == "E:"
-    resolved = str(p.resolve())
-    return resolved.upper().startswith("E:")
+        return p.drive.upper() == "E:" and p.root in ("\\", "/")
+    resolved = p.resolve()
+    return resolved.drive.upper() == "E:" and resolved.root in ("\\", "/")
 
 
 def verify_e_drive_env(
