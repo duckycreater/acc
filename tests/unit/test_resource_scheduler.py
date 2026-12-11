@@ -1,0 +1,505 @@
+"""Unit and multi-process tests for E: environment isolation and RAM-aware scheduler."""
+
+from __future__ import annotations
+
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+
+import psutil
+import pytest
+
+from src.evaluation.reproducibility import REPO_ROOT
+from src.utils.env_setup import (
+    SINGLE_THREAD_ENV_VARS,
+    configure_e_drive_env,
+    enforce_torch_single_thread,
+    verify_e_drive_env,
+)
+from src.utils.resource_scheduler import (
+    RamSnapshot,
+    ResourceScheduler,
+    ResourceSchedulerTimeoutError,
+    SchedulerConfig,
+    worker_initializer,
+)
+
+
+def _snap(used_gb: float, total_gb: float = 23.80, percent: float | None = None) -> RamSnapshot:
+    avail = max(0.0, total_gb - used_gb)
+    pct = (used_gb / total_gb * 100.0) if percent is None else percent
+    return RamSnapshot(
+        total_gb=total_gb,
+        available_gb=avail,
+        used_gb=used_gb,
+        percent=pct,
+        timestamp_utc="2026-12-11T00:00:00+00:00",
+    )
+
+
+def test_configure_and_verify_e_drive_env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    cache_root = tmp_path / "acoustic_cache"
+    pip_dir = tmp_path / "pip_cache"
+
+    for var in ("TEMP", "TMP", "NUMBA_CACHE_DIR", "MPLCONFIGDIR", "TORCH_HOME", "PIP_CACHE_DIR"):
+        monkeypatch.setenv(var, "C:/stale_dir")
+
+    applied = configure_e_drive_env(cache_root=cache_root, pip_cache_dir=pip_dir, force=True, create_dirs=True)
+    assert Path(applied["TEMP"]) == cache_root / "tmp"
+    assert Path(applied["TMP"]) == cache_root / "tmp"
+    assert Path(applied["NUMBA_CACHE_DIR"]) == cache_root / "numba"
+    assert Path(applied["MPLCONFIGDIR"]) == cache_root / "mpl"
+    assert Path(applied["TORCH_HOME"]) == cache_root / "torch"
+    assert Path(applied["PIP_CACHE_DIR"]) == pip_dir
+    assert applied["PIP_CONFIG_FILE"] == "NUL"
+    assert applied["PYTHONNOUSERSITE"] == "1"
+    for var in SINGLE_THREAD_ENV_VARS:
+        assert os.environ[var] == "1"
+
+    assert Path(tempfile.gettempdir()) == cache_root / "tmp"
+
+    report_local = verify_e_drive_env(require_e_drive=False, check_writable=True)
+    assert report_local["ok"] is True, report_local["violations"]
+
+    monkeypatch.setenv("TEMP", "C:/non_e_temp")
+    report_e = verify_e_drive_env(require_e_drive=True, check_writable=False)
+    assert report_e["ok"] is False
+    assert any("TEMP" in v for v in report_e["violations"])
+
+
+def test_utils_package_avoids_eager_heavy_imports():
+    code = (
+        "import sys, src.utils; "
+        "loaded = [m for m in ('numba', 'matplotlib', 'torch') if m in sys.modules]; "
+        "assert not loaded, f'Heavy modules eagerly imported: {loaded}'"
+    )
+    proc = subprocess.run(
+        [sys.executable, "-c", code],
+        cwd=str(REPO_ROOT),
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 0, proc.stderr or proc.stdout
+
+
+def test_slot_acquire_release_and_stale_reclamation(tmp_path: Path):
+    sched_dir = tmp_path / "scheduler"
+    now = [1000.0]
+    alive_pids = {os.getpid()}
+    create_times = {os.getpid(): 500.0, 22222: 100.0}
+
+    cfg = SchedulerConfig(
+        scheduler_dir=sched_dir,
+        lease_ttl_s=30.0,
+        heartbeat_interval_s=0.0,
+        enforce_env=False,
+        enforce_torch=False,
+    )
+    sched = ResourceScheduler(
+        cfg,
+        ram_provider=lambda: _snap(12.0),
+        rss_provider=lambda _pid: 0.2,
+        pid_exists_fn=lambda pid: pid in alive_pids,
+        pid_create_time_fn=lambda pid: create_times.get(pid),
+        wall_clock_fn=lambda: now[0],
+        mono_clock_fn=lambda: now[0],
+        sleep_fn=lambda _dt: None,
+    )
+
+    # Seed 3 stale slots: dead PID, reused PID create_time mismatch, and expired lease.
+    alive_pids.add(22222)  # alive PID but create_time will mismatch (100.0 vs 200.0)
+    alive_pids.add(33333)  # alive PID but lease expired
+    create_times[33333] = 300.0
+    sched_dir.mkdir(parents=True, exist_ok=True)
+    (sched_dir / "state.json").write_text(
+        json.dumps(
+            {
+                "schema_version": 1,
+                "active_slots": [
+                    {
+                        "slot_id": "dead-1",
+                        "track": "track_b",
+                        "priority": 2,
+                        "pid": 999999,
+                        "pid_create_time": 10.0,
+                        "est_ram_gb": 5.0,
+                        "heartbeat_at": 995.0,
+                        "lease_ttl_s": 30.0,
+                    },
+                    {
+                        "slot_id": "reused-2",
+                        "track": "track_b",
+                        "priority": 2,
+                        "pid": 22222,
+                        "pid_create_time": 200.0,
+                        "est_ram_gb": 5.0,
+                        "heartbeat_at": 995.0,
+                        "lease_ttl_s": 30.0,
+                    },
+                    {
+                        "slot_id": "expired-3",
+                        "track": "track_b",
+                        "priority": 2,
+                        "pid": 33333,
+                        "pid_create_time": 300.0,
+                        "est_ram_gb": 5.0,
+                        "heartbeat_at": 900.0,
+                        "lease_ttl_s": 30.0,
+                    },
+                ],
+                "wait_queue": [],
+            }
+        ),
+        encoding="utf-8",
+    )
+
+    reaped = sched.reap_stale_entries()
+    assert reaped == 3
+
+    with sched.acquire_compute_slot("track_a", est_ram_gb=2.0, label="unit") as handle:
+        status = sched.get_status()
+        assert len(status["active_slots"]) == 1
+        assert status["active_slots"][0]["slot_id"] == handle.slot_id
+        assert handle.throttled_mode is False
+
+    status_after = sched.get_status()
+    assert status_after["active_slots"] == []
+    assert status_after["wait_queue"] == []
+
+
+def test_hard_ceiling_blocks_and_recovers(tmp_path: Path):
+    sched_dir = tmp_path / "scheduler"
+    current_snap = [_snap(21.42, percent=90.0)]
+    mono = [0.0]
+
+    def fake_sleep(dt: float) -> None:
+        mono[0] += dt
+
+    cfg = SchedulerConfig(
+        scheduler_dir=sched_dir,
+        poll_interval_s=0.02,
+        heartbeat_interval_s=0.0,
+        enforce_env=False,
+        enforce_torch=False,
+    )
+    sched = ResourceScheduler(
+        cfg,
+        ram_provider=lambda: current_snap[0],
+        rss_provider=lambda _pid: None,
+        mono_clock_fn=lambda: mono[0],
+        sleep_fn=fake_sleep,
+    )
+
+    assert sched.compute_worker_cap(0.5, cpu_phys=8) == 0
+    with pytest.raises(ResourceSchedulerTimeoutError):
+        sched.acquire_compute_slot("track_a", est_ram_gb=0.5, timeout_s=0.05)
+
+    # Also test high percent even if used_gb is slightly under 21.42
+    current_snap[0] = _snap(20.5, percent=90.1)
+    assert sched.compute_worker_cap(0.5, cpu_phys=8) == 0
+    with pytest.raises(TimeoutError):
+        sched.acquire_compute_slot("track_b", est_ram_gb=0.5, timeout_s=0.05)
+
+    # Wait queue must be clean after timeouts
+    assert sched.get_status()["wait_queue"] == []
+
+    # Drop RAM below soft target -> acquisition succeeds
+    current_snap[0] = _snap(10.0, percent=42.0)
+    with sched.acquire_compute_slot("track_a", est_ram_gb=1.0, timeout_s=0.1) as slot:
+        assert slot.recommended_workers >= 1
+
+
+def test_soft_target_serial_fallback_and_stacking_prevention(tmp_path: Path):
+    sched_dir = tmp_path / "scheduler"
+    mono = [0.0]
+
+    def fake_sleep(dt: float) -> None:
+        mono[0] += dt
+
+    cfg = SchedulerConfig(
+        scheduler_dir=sched_dir,
+        poll_interval_s=0.02,
+        heartbeat_interval_s=0.0,
+        allow_serial_above_target=True,
+        enforce_env=False,
+        enforce_torch=False,
+    )
+    sched = ResourceScheduler(
+        cfg,
+        ram_provider=lambda: _snap(20.2, percent=84.9),
+        rss_provider=lambda _pid: None,
+        mono_clock_fn=lambda: mono[0],
+        sleep_fn=fake_sleep,
+    )
+
+    # In [19.0, 21.42) with 0 active slots: serial fallback yields 1 worker & 1 slot.
+    assert sched.compute_worker_cap(0.5, cpu_phys=8) == 1
+    with sched.acquire_compute_slot("track_a", est_ram_gb=0.5, workers=4, timeout_s=0.1) as first:
+        assert first.throttled_mode is True
+        assert first.recommended_workers == 1
+        # A second concurrent slot must NOT stack in the soft-target zone.
+        with pytest.raises(ResourceSchedulerTimeoutError):
+            sched.acquire_compute_slot("track_b", est_ram_gb=0.2, timeout_s=0.05)
+
+    # With allow_serial_above_target=False, even the first slot is blocked above 19.0 GB.
+    strict_cfg = SchedulerConfig(
+        scheduler_dir=tmp_path / "scheduler_strict",
+        poll_interval_s=0.02,
+        heartbeat_interval_s=0.0,
+        allow_serial_above_target=False,
+        enforce_env=False,
+        enforce_torch=False,
+    )
+    strict_sched = ResourceScheduler(
+        strict_cfg,
+        ram_provider=lambda: _snap(19.5, percent=81.9),
+        rss_provider=lambda _pid: None,
+        mono_clock_fn=lambda: mono[0],
+        sleep_fn=fake_sleep,
+    )
+    assert strict_sched.compute_worker_cap(0.5, cpu_phys=8) == 0
+    with pytest.raises(ResourceSchedulerTimeoutError):
+        strict_sched.acquire_compute_slot("track_a", est_ram_gb=0.5, timeout_s=0.05)
+
+
+def test_rss_adjusted_reservation_prevents_double_counting_and_overshoot(tmp_path: Path):
+    sched_dir = tmp_path / "scheduler"
+    used_gb = [16.5]
+    rss_by_pid = {os.getpid(): 0.5}
+    mono = [0.0]
+
+    def fake_sleep(dt: float) -> None:
+        mono[0] += dt
+
+    cfg = SchedulerConfig(
+        scheduler_dir=sched_dir,
+        poll_interval_s=0.02,
+        heartbeat_interval_s=0.0,
+        enforce_env=False,
+        enforce_torch=False,
+    )
+    sched = ResourceScheduler(
+        cfg,
+        ram_provider=lambda: _snap(used_gb[0]),
+        rss_provider=lambda pid: rss_by_pid.get(pid),
+        mono_clock_fn=lambda: mono[0],
+        sleep_fn=fake_sleep,
+    )
+
+    with sched.acquire_compute_slot("track_a", est_ram_gb=2.0, timeout_s=0.1):
+        # Unmaterialized = 2.0 => effective_used = 18.5. Second 3.0 GB slot would hit 21.5 >= 21.42 -> blocked.
+        with pytest.raises(ResourceSchedulerTimeoutError):
+            sched.acquire_compute_slot("track_b", est_ram_gb=3.0, timeout_s=0.05)
+
+        # Now Slot 1 materializes all 2.0 GB into RSS and system used rises to 18.0.
+        # Unmaterialized drops to 0.0 -> effective_used stays 18.0 (NOT 20.0!).
+        rss_by_pid[os.getpid()] = 2.5
+        used_gb[0] = 18.0
+        status = sched.get_status()
+        assert status["reserved_unmaterialized_gb"] == pytest.approx(0.0)
+        assert status["effective_used_gb"] == pytest.approx(18.0)
+
+        with sched.acquire_compute_slot("track_b", est_ram_gb=0.5, timeout_s=0.1) as second:
+            assert second.throttled_mode is False
+
+
+def test_track_a_preempts_track_b_on_contention(tmp_path: Path):
+    sched_dir = tmp_path / "scheduler"
+    cfg = SchedulerConfig(
+        scheduler_dir=sched_dir,
+        poll_interval_s=0.01,
+        heartbeat_interval_s=0.0,
+        enforce_env=False,
+        enforce_torch=False,
+    )
+    # Host RAM in soft-target zone (20.0 GB) so only 1 slot can run at a time.
+    sched = ResourceScheduler(
+        cfg,
+        ram_provider=lambda: _snap(20.0, percent=84.0),
+        rss_provider=lambda _pid: None,
+    )
+
+    order: list[str] = []
+    order_lock = threading.Lock()
+    release_holder = threading.Event()
+    b_acquired = threading.Event()
+
+    def _run_track(track_name: str, hold_for_event: threading.Event | None = None) -> None:
+        with sched.acquire_compute_slot(track_name, est_ram_gb=0.5, timeout_s=5.0):
+            with order_lock:
+                order.append(track_name)
+            if hold_for_event is not None:
+                hold_for_event.wait(timeout=5.0)
+
+    # Holder takes the single slot first.
+    holder = sched.acquire_compute_slot("track_b", est_ram_gb=0.5, timeout_s=1.0)
+    try:
+        # Enqueue Track B BEFORE Track A while holder is active.
+        t_b = threading.Thread(target=_run_track, args=("track_b", b_acquired))
+        t_b.start()
+        deadline = time.monotonic() + 2.0
+        while len(sched.get_status()["wait_queue"]) < 1 and time.monotonic() < deadline:
+            time.sleep(0.005)
+        assert len(sched.get_status()["wait_queue"]) == 1
+
+        t_a = threading.Thread(target=_run_track, args=("track_a", None))
+        t_a.start()
+        deadline = time.monotonic() + 2.0
+        while len(sched.get_status()["wait_queue"]) < 2 and time.monotonic() < deadline:
+            time.sleep(0.005)
+        assert len(sched.get_status()["wait_queue"]) == 2
+        # Track A must be at index 0 of wait_queue ahead of Track B.
+        assert sched.get_status()["wait_queue"][0]["track"] == "track_a"
+    finally:
+        holder.release()
+
+    release_holder.set()
+    b_acquired.set()
+    t_a.join(timeout=5.0)
+    t_b.join(timeout=5.0)
+    assert order == ["track_a", "track_b"]
+
+
+def test_compute_worker_cap_scales_with_ram(tmp_path: Path):
+    snap = [_snap(10.0, percent=42.0)]
+    cfg = SchedulerConfig(
+        scheduler_dir=tmp_path / "scheduler",
+        max_workers_cap=14,
+        enforce_env=False,
+        enforce_torch=False,
+    )
+    sched = ResourceScheduler(cfg, ram_provider=lambda: snap[0], rss_provider=lambda _pid: None)
+
+    # 9.0 GB soft headroom / 2.0 GB per worker = 4 workers (< cpu_phys=14)
+    assert sched.compute_worker_cap(2.0, cpu_phys=14) == 4
+    # 11.0 GB soft headroom / 0.5 GB per worker = 22 -> capped to cpu_phys=14
+    snap[0] = _snap(8.0, percent=33.6)
+    assert sched.compute_worker_cap(0.5, cpu_phys=14) == 14
+    # Requested max respected
+    assert sched.compute_worker_cap(0.5, cpu_phys=14, requested_max=3) == 3
+    # Soft-target zone [19.0, 21.42) -> 1 worker
+    snap[0] = _snap(20.0, percent=84.0)
+    assert sched.compute_worker_cap(0.5, cpu_phys=14) == 1
+    # Over ceiling -> 0 workers
+    snap[0] = _snap(21.5, percent=90.3)
+    assert sched.compute_worker_cap(0.5, cpu_phys=14) == 0
+
+
+def test_worker_initializer_and_torch_single_thread(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setenv("ACOUSTIC_CACHE_DIR", str(tmp_path))
+    for var in SINGLE_THREAD_ENV_VARS:
+        monkeypatch.setenv(var, "8")
+    configure_e_drive_env(cache_root=tmp_path, pip_cache_dir=tmp_path / "pip", force=True, create_dirs=True)
+    for var in SINGLE_THREAD_ENV_VARS:
+        assert os.environ[var] == "1"
+
+    applied = enforce_torch_single_thread()
+    if applied:
+        import torch
+
+        assert torch.get_num_threads() == 1
+
+    # worker_initializer must succeed cleanly
+    monkeypatch.setenv("OMP_NUM_THREADS", "4")
+    worker_initializer()
+    assert os.environ["OMP_NUM_THREADS"] == "1"
+
+
+def test_utils_no_hardcoded_windows_paths():
+    utils_files = list((REPO_ROOT / "src" / "utils").glob("*.py"))
+    assert utils_files, "Expected files under src/utils/"
+    forbidden = ["C:\\Users\\", "C:/Users/", "E:\\"]
+    for fp in utils_files:
+        text = fp.read_text(encoding="utf-8")
+        for pat in forbidden:
+            assert pat not in text, f"Forbidden hardcoded path '{pat}' found in {fp}"
+
+
+def test_multiprocess_mutual_exclusion_and_abrupt_kill_recovery(tmp_path: Path):
+    sched_dir = tmp_path / "mp_scheduler"
+    log_file = tmp_path / "events.log"
+
+    child_script = f"""
+import sys, time
+from pathlib import Path
+sys.path.insert(0, {str(REPO_ROOT)!r})
+from src.utils.resource_scheduler import ResourceScheduler, SchedulerConfig
+
+tag = sys.argv[1]
+hold_s = float(sys.argv[2])
+cfg = SchedulerConfig(
+    scheduler_dir=Path({str(sched_dir)!r}),
+    target_used_gb=0.0,
+    hard_ceiling_gb=100.0,
+    max_ram_percent=99.9,
+    poll_interval_s=0.02,
+    heartbeat_interval_s=0.0,
+    allow_serial_above_target=True,
+    enforce_env=False,
+    enforce_torch=False,
+)
+sched = ResourceScheduler(cfg)
+with sched.acquire_compute_slot("track_a", est_ram_gb=0.1, label=tag, timeout_s=15.0):
+    with open({str(log_file)!r}, "a", encoding="utf-8") as fh:
+        fh.write(f"ENTER {{tag}}\\n")
+    time.sleep(hold_s)
+    with open({str(log_file)!r}, "a", encoding="utf-8") as fh:
+        fh.write(f"EXIT {{tag}}\\n")
+"""
+
+    p1 = subprocess.Popen([sys.executable, "-c", child_script, "p1", "0.25"], cwd=str(REPO_ROOT))
+    p2 = subprocess.Popen([sys.executable, "-c", child_script, "p2", "0.25"], cwd=str(REPO_ROOT))
+    rc1 = p1.wait(timeout=20)
+    rc2 = p2.wait(timeout=20)
+    assert rc1 == 0
+    assert rc2 == 0
+
+    lines = [ln.strip() for ln in log_file.read_text(encoding="utf-8").splitlines() if ln.strip()]
+    assert len(lines) == 4
+    # Strict mutual exclusion: whichever entered first must exit before the second enters.
+    assert lines[0].startswith("ENTER ")
+    assert lines[1].startswith("EXIT ")
+    assert lines[0].split()[1] == lines[1].split()[1]
+    assert lines[2].startswith("ENTER ")
+    assert lines[3].startswith("EXIT ")
+    assert lines[2].split()[1] == lines[3].split()[1]
+
+    # Abrupt termination test: kill child while holding slot, verify parent reaps and acquires.
+    victim = subprocess.Popen([sys.executable, "-c", child_script, "victim", "30.0"], cwd=str(REPO_ROOT))
+    deadline = time.monotonic() + 10.0
+    parent_cfg = SchedulerConfig(
+        scheduler_dir=sched_dir,
+        target_used_gb=0.0,
+        hard_ceiling_gb=100.0,
+        max_ram_percent=99.9,
+        poll_interval_s=0.02,
+        heartbeat_interval_s=0.0,
+        allow_serial_above_target=True,
+        enforce_env=False,
+        enforce_torch=False,
+    )
+    parent_sched = ResourceScheduler(parent_cfg)
+    victim_slot_pid = None
+    while time.monotonic() < deadline:
+        st = parent_sched.get_status()
+        matches = [s for s in st["active_slots"] if s.get("label") == "victim"]
+        if matches:
+            victim_slot_pid = int(matches[0]["pid"])
+            break
+        time.sleep(0.02)
+    else:
+        victim.kill()
+        pytest.fail("Victim child process never acquired slot")
+
+    # On Windows venvs, Scripts/python.exe is a launcher parent; kill the actual worker PID.
+    psutil.Process(victim_slot_pid).kill()
+    victim.wait(timeout=10)
+
+    with parent_sched.acquire_compute_slot("track_a", est_ram_gb=0.1, timeout_s=5.0) as recovered:
+        assert recovered.pid == os.getpid()
