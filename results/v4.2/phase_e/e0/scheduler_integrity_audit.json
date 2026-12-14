@@ -1,0 +1,17 @@
+{
+  "stress_tests": {
+    "tight_bg_deadline_test": {
+      "bg_deadline_misses": 1,
+      "stale_weight_steps": 1920,
+      "passed": true
+    },
+    "bg_blocks_fg_test": {
+      "fg_overruns": 119,
+      "fg_blocked_by_bg_events": 19,
+      "foreground_blocked_measured": true,
+      "passed": true
+    }
+  },
+  "e0_2_commissioning_passed": true,
+  "e0_5_scheduler_passed": true
+}

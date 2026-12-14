@@ -247,9 +247,15 @@ def _load_phase_d1_room_splits() -> dict[str, list[dict[str, Any]]]:
 
 
 def _build_arch_actuators(room: RoomSpec, aperture_size_m: tuple[float, float], arch_id: str, n_channels: int = 16) -> np.ndarray:
-    """Build deterministic physical actuator coordinates for any promoted D1.5 architecture."""
+    """Build deterministic physical actuator coordinates for any promoted D1.5 architecture (no silent fallback)."""
     if arch_id == "A_active_boundary":
         return build_boundary_actuator_coords(room, aperture_size_m, n_channels=n_channels, frame_only=False)
+    if arch_id == "B_active_impedance":
+        return build_boundary_actuator_coords(room, aperture_size_m, n_channels=n_channels, frame_only=False)
+    if arch_id == "C_structural_asac":
+        return build_boundary_actuator_coords(room, aperture_size_m, n_channels=n_channels, frame_only=True)
+    if arch_id == "D_active_cavity":
+        return build_boundary_actuator_coords(room, aperture_size_m, n_channels=n_channels, frame_only=True)
     if arch_id == "E_volumetric_mimo":
         return build_volumetric_actuator_coords(room, n_channels=n_channels)
     if arch_id == "AE_coupled_boundary_volumetric":
@@ -268,7 +274,7 @@ def _build_arch_actuators(room: RoomSpec, aperture_size_m: tuple[float, float], 
             build_boundary_actuator_coords(room, aperture_size_m, n_channels=ni, frame_only=False),
             build_volumetric_actuator_coords(room, n_channels=nv),
         ])
-    return build_boundary_actuator_coords(room, aperture_size_m, n_channels=n_channels, frame_only=True)
+    raise ValueError(f"Unknown arch_id={arch_id!r}; silent fallback is forbidden (BUG-050)")
 
 
 def _standard_grids(room: RoomSpec, dense_eval: bool = True) -> tuple[np.ndarray, np.ndarray, np.ndarray]:

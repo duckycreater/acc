@@ -686,6 +686,7 @@ def run_matched_causal_ladder_d1(
     reg_rel_causal: float = 1e-3,
     smooth_rel_causal: float = 1e-4,
     objective_mode: str = "balanced_multiband",
+    enforce_a2_monotonicity: bool = False,
 ) -> dict[str, Any]:
     """
     Execute the complete D1.2 matched feasibility ladder on ONE common padded linear plant:
@@ -733,7 +734,7 @@ def run_matched_causal_ladder_d1(
     fit_b0 = fit_causal_field_fir_d1(
         scene["x_ref"][:, :N_tr], scene["d_ctrl"][:, :N_tr], scene["g_ctrl_rir"],
         fs_hz=fs_hz, L_w=fir_len_taps, reg_rel=reg_rel_causal, smooth_rel=smooth_rel_causal,
-        objective_mode=objective_mode, solver_method="precond_cg", tol=1e-6, max_iter=250,
+        objective_mode=objective_mode, solver_method="precond_cg", tol=1e-6, max_iter=1000,
     )
     u_b0 = linear_mimo_apply(scene["x_ref"], fit_b0["W_fir"])
     res_b0 = _eval_u_on_common_linear_plant(u_b0, scene, speaker, apply_si_projector=False)
@@ -759,7 +760,7 @@ def run_matched_causal_ladder_d1(
     fit_nc_lag = fit_causal_field_fir_d1(
         x_shift_tr, scene["d_ctrl"][:, :N_tr], scene["g_ctrl_rir"],
         fs_hz=fs_hz, L_w=fir_len_taps + shift, reg_rel=reg_rel_causal, smooth_rel=smooth_rel_causal,
-        objective_mode=objective_mode, solver_method="precond_cg", tol=1e-6, max_iter=250,
+        objective_mode=objective_mode, solver_method="precond_cg", tol=1e-6, max_iter=1000,
     )
     x_shift_full = np.zeros_like(scene["x_ref"])
     x_shift_full[:, :-shift] = scene["x_ref"][:, shift:]
@@ -803,6 +804,11 @@ def run_matched_causal_ladder_d1(
             monotonicity_violations.append(f"{b_name}: B0({d_b0}) > A0_in_sample({d_a0})")
         if d_b1 > d_a1u + tol_db:
             monotonicity_violations.append(f"{b_name}: B1({d_b1}) > A1_upper({d_a1u})")
+        if enforce_a2_monotonicity:
+            if d_b0 > d_ncl + tol_db:
+                monotonicity_violations.append(f"{b_name}: B0({d_b0}) > A2_noncausal_fir({d_ncl})")
+            if d_b0 > d_a2o + tol_db:
+                monotonicity_violations.append(f"{b_name}: B0({d_b0}) > A2_model_oracle({d_a2o})")
 
         eta_b1_a1 = compute_unclipped_eta(d_b1, d_a1l)
         per_band_summary[b_name] = {
@@ -841,10 +847,13 @@ def run_matched_causal_ladder_d1(
             for k, v in tiers.items()
         },
         "b0_solver_info": fit_b0["solver_info"],
+        "b0_solver_converged": bool(fit_b0["solver_info"]["converged_le_1e5"]),
+        "a2_ncl_solver_converged": bool(fit_nc_lag["solver_info"]["converged_le_1e5"]),
         "a1_convex_dual_iters": a1_info["dual_iters"],
         "b1_prefix_invariant_exact": bool(prefix_diff <= 1e-12),
         "b1_prefix_max_diff": prefix_diff,
         "ladder_monotonicity_valid": bool(len(monotonicity_violations) == 0),
+        "ladder_monotonicity_status": "PASS" if len(monotonicity_violations) == 0 else "FAIL",
         "monotonicity_violations": monotonicity_violations,
         "W_fir_b0": fit_b0["W_fir"],
     }

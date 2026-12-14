@@ -17,6 +17,7 @@ import scipy.signal as signal
 from src.evaluation.contract_d1 import linear_mimo_apply
 from src.optimization.field_solver_d1 import (
     ExactFilteredXOperator,
+    SolverConvergenceError,
     build_offline_band_filters,
     evaluate_fir_on_eval_window,
     fit_causal_field_fir_d1,
@@ -142,3 +143,35 @@ def test_d11_balanced_objective_fixes_bug041_bass_suppression_with_zero_inferenc
     x_mut[:, cut:] = x_mut[:, cut:] * -4.0 + 3.0
     u_b = linear_mimo_apply(x_mut, fit_bal["W_fir"])
     assert float(np.max(np.abs(u_a[:, :cut] - u_b[:, :cut]))) <= 1e-14
+
+
+def test_d11_bug051_objective_j_decreases_ref_check_and_unconverged_raises():
+    import pytest
+
+    x_ref, d_ctrl, g_rir = _make_small_mimo_fixture(seed=404)
+    res = fit_causal_field_fir_d1(
+        x_ref, d_ctrl, g_rir, fs_hz=4000, L_w=12,
+        reg_rel=1e-3, smooth_rel=1e-4,
+        objective_mode="balanced_multiband", solver_method="precond_cg",
+        tol=1e-7, max_iter=500, burn=40,
+        enforce_convergence=True, verify_reference="auto",
+    )
+    info = res["solver_info"]
+    assert info["converged_le_1e5"] is True
+    assert info["convergence_status"] == "CONVERGED"
+    assert info["objective_j_final"] <= info["objective_j_init"]
+    assert info["objective_decreased"] is True
+    assert info["reference_check"] is not None
+    assert info["reference_check"]["passed"] is True
+    # Confirm q_comb shortcut is gone: per-band training attenuations reported for all 4 bands
+    assert set(res["train_band_atten_db"].keys()) == {"30-80", "80-250", "250-500", "500-1000"}
+
+    # Forced non-convergence must raise SolverConvergenceError when enforce_convergence=True
+    with pytest.raises(SolverConvergenceError):
+        fit_causal_field_fir_d1(
+            x_ref, d_ctrl, g_rir, fs_hz=4000, L_w=12,
+            reg_rel=1e-5, smooth_rel=0.0,
+            objective_mode="balanced_multiband", solver_method="precond_cg",
+            tol=1e-9, max_iter=1, burn=40,
+            enforce_convergence=True,
+        )

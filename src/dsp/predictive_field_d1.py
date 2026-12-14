@@ -529,7 +529,7 @@ def benchmark_all_5_predictive_families(
             pred_r2 = 0.0
             inf_us_per_sample = 0.0
             c_stats = {"n_params": 0, "flops_per_sample": 0, "ram_kb": 0.0}
-            pref_chk = {"max_prefix_abs_diff": 0.0, "prefix_invariant": True}
+            pref_chk = {"max_prefix_abs_diff": None, "prefix_invariant": "NOT_TESTED"}
             gate_mean = None
         else:
             pred_obj.fit(x_tr)
@@ -564,8 +564,21 @@ def benchmark_all_5_predictive_families(
         fit_res = fit_causal_field_fir_d1(
             x_aug_full[:, :n_train], d_ctrl_tr, g_ctrl_rir,
             fs_hz=fs_hz, L_w=fir_len_taps, reg_rel=1e-3, smooth_rel=1e-4,
-            objective_mode="balanced_multiband", solver_method="precond_cg", tol=1e-6, max_iter=200,
+            objective_mode="balanced_multiband", solver_method="precond_cg", tol=1e-6, max_iter=1000,
         )
+        if pred_obj is None:
+            # Compute genuine causal prefix invariance check on P0's fitted W_fir (BUG-052 fix)
+            from src.evaluation.contract_d1 import linear_mimo_apply as _lin_mimo
+
+            n_sub_p0 = min(512, N_tot)
+            cut_p0 = min(256, N_tot // 4)
+            x_p0_a = x_ref_full[:, :n_sub_p0]
+            x_p0_b = x_p0_a.copy()
+            x_p0_b[:, cut_p0:] = x_p0_b[:, cut_p0:] * -4.2 + 1.75
+            u_p0_a = _lin_mimo(x_p0_a, fit_res["W_fir"])
+            u_p0_b = _lin_mimo(x_p0_b, fit_res["W_fir"])
+            diff_p0 = float(np.max(np.abs(u_p0_a[:, :cut_p0] - u_p0_b[:, :cut_p0])))
+            pref_chk = {"max_prefix_abs_diff": diff_p0, "prefix_invariant": bool(diff_p0 <= prefix_tol)}
         ev = evaluate_fir_on_eval_window(
             fit_res["W_fir"], x_aug_full, d_eval_full, g_eval_rir,
             n_train=n_train, fs_hz=fs_hz, eval_coords=eval_coords, room_dims=room_dims,

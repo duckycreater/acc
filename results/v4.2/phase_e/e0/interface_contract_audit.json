@@ -1,0 +1,43 @@
+{
+  "cross_verifications": [
+    {
+      "room_id": "R03",
+      "fem_flux_reduction_db": 4.6808,
+      "fd_flux_reduction_db": 4.5828,
+      "flux_reduction_diff_db": 0.098,
+      "t_if_mean_diff_db": 0.18,
+      "fem_passivity_verified": true,
+      "fd_passivity_verified": true,
+      "fem_reciprocity_rel_err": 9.694207768551393e-16,
+      "fd_reciprocity_rel_err": 2.9302835678731404e-15,
+      "sensitivity_vs_base_rel_diff": 0.443818,
+      "sensitivity_vs_2x_beta_rel_diff": 0.265812,
+      "passed": true
+    },
+    {
+      "room_id": "R07",
+      "fem_flux_reduction_db": 4.2809,
+      "fd_flux_reduction_db": 4.089,
+      "flux_reduction_diff_db": 0.1919,
+      "t_if_mean_diff_db": 0.0992,
+      "fem_passivity_verified": true,
+      "fd_passivity_verified": true,
+      "fem_reciprocity_rel_err": 1.993300389433991e-15,
+      "fd_reciprocity_rel_err": 2.1950702193413484e-15,
+      "sensitivity_vs_base_rel_diff": 0.394283,
+      "sensitivity_vs_2x_beta_rel_diff": 0.268616,
+      "passed": true
+    }
+  ],
+  "coupled_bundle_interface_audit": {
+    "backend_name": "skfem_2d_fem",
+    "n_dofs": 2430,
+    "flux_reduction_db": 4.8654,
+    "passivity_verified": true,
+    "max_T_if_magnitude": 1.0
+  },
+  "pre_arrival_samples_checked": 1,
+  "pre_arrival_energy_ratio": 6.126543544041714e-08,
+  "rir_causality_passed": true,
+  "passed": true
+}

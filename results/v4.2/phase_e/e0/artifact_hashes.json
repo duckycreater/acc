@@ -1,0 +1,12 @@
+{
+  "files_sha256": {
+    "arch_plant_audit.json": "f29c4578bc1c4670e2477e3edc9c9b2a98cf015af9cb12ca4863ba1ea83a4748",
+    "commissioning_scheduler_smoke.csv": "ac25b58eff9d9220daf978c51a2172a5d1096766c357a389664e0e4c3ca5c781",
+    "e0_integrity_verdict.json": "d01ccd2c2e701c776cd8f963ba0169520bd866c28cd723a180f750cebe39b895",
+    "interface_contract_audit.json": "4914b632da3e96643a6660e062efec8af4aa4ffb0b6c85919d75800611ae99df",
+    "scheduler_integrity_audit.json": "fcfb3d6290a313ab272e129e4e35e682b132695ecf1538e0f361d50b08a2e651",
+    "solver_and_ladder_audit.json": "e27a6b941bfca4de98911a37e76946793f6a2a2bb413c5ce51a990c881b730d8",
+    "split_access_audit.json": "08665123338a691731886dc3ea2c0219de4eead7ee5bc1c756fecbd4b2dcb416",
+    "split_and_freeze_audit.json": "622702e7d53e967869e72737cea2cc75e7ec5aabeff66e3a17ccadeacc56468a"
+  }
+}

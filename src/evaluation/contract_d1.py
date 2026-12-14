@@ -99,6 +99,7 @@ class PlantPrivateStateD1:
     p_elec_w: np.ndarray          # (B, N) [W] instantaneous v*i
     eval_start_sample: int
     eval_end_sample: int
+    d_eval_orig_A: np.ndarray | None = None
 
 
 class EvaluatorD1:

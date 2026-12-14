@@ -34,6 +34,17 @@ def resolve_repo_path(rel_path: str | Path) -> Path:
 def load_yaml_config(rel_path: str | Path) -> dict[str, Any]:
     """Load and parse a YAML configuration file relative to REPO_ROOT."""
     full_path = resolve_repo_path(rel_path)
+    if "phase_d1_splits.yaml" in full_path.as_posix().lower():
+        from src.evaluation.split_audit import (
+            get_active_split_guard,
+            is_authorized_splits_read_active,
+        )
+
+        guard = get_active_split_guard()
+        if guard is not None and not is_authorized_splits_read_active():
+            guard._record_violation(
+                f"Direct load_yaml_config('{rel_path}') blocked; use SplitAccessGuard.load_authorized_splits()"
+            )
     if not full_path.exists():
         raise FileNotFoundError(f"Configuration file not found: {full_path}")
     with full_path.open("r", encoding="utf-8") as fh:
@@ -103,11 +114,18 @@ def collect_run_manifest(
         ds_hashes[rel] = file_sha256(p) if p.exists() else "MISSING"
 
     status_porcelain = _run_git(["status", "--porcelain"]) or ""
+    cc_porcelain = _run_git(["status", "--porcelain", "--", "src", "configs", "tests", "data"]) or ""
+    git_tree_sha = {
+        sub: (_run_git(["rev-parse", f"HEAD:{sub}"]) or "unknown")
+        for sub in ("src", "configs", "tests", "data")
+    }
     return {
         "timestamp_utc": datetime.now(timezone.utc).isoformat(),
         "git_sha": _run_git(["rev-parse", "HEAD"]) or "unknown",
         "git_branch": _run_git(["rev-parse", "--abbrev-ref", "HEAD"]) or "unknown",
         "git_dirty": bool(status_porcelain.strip()),
+        "code_and_config_dirty": bool(cc_porcelain.strip()),
+        "git_tree_sha": git_tree_sha,
         "random_seed": int(seed),
         "python_version": sys.version.split()[0],
         "platform": platform.platform(),

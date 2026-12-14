@@ -1,0 +1,141 @@
+{
+  "room_id": "R01",
+  "families": {
+    "A_active_boundary": {
+      "variant": "aperture_screen_nd91",
+      "n_channels": 16,
+      "frame_only_aperture": false,
+      "drivers": [
+        "dayton_nd91_4"
+      ],
+      "headroom_scales": [
+        1.0
+      ],
+      "v_lim_min_v": 9.4275,
+      "v_lim_max_v": 15.5,
+      "c_mut_blocks": 0,
+      "passive_off_vs_orig_a_db": 0.0,
+      "passive_off_vs_orig_a_250_1000_db": 0.0,
+      "si_feasibility_status": "SPECIFIED_WITH_THERMAL_TRANSIENT_NOT_VERIFIED"
+    },
+    "B_active_impedance": {
+      "variant": "impedance_cells_nd65_740rayl",
+      "n_channels": 16,
+      "frame_only_aperture": false,
+      "drivers": [
+        "dayton_nd65_4"
+      ],
+      "headroom_scales": [
+        0.85
+      ],
+      "v_lim_min_v": 7.3411,
+      "v_lim_max_v": 9.35,
+      "c_mut_blocks": 1,
+      "passive_off_vs_orig_a_db": -0.00248,
+      "passive_off_vs_orig_a_250_1000_db": -0.5846,
+      "si_feasibility_status": "SPECIFIED_WITH_THERMAL_TRANSIENT_NOT_VERIFIED"
+    },
+    "C_structural_asac": {
+      "variant": "structural_asac_structural_exciter_daex32ep_4_xmax_1.0mm",
+      "n_channels": 16,
+      "frame_only_aperture": true,
+      "drivers": [
+        "Dayton Audio DAEX32EP-4 Thruster 32mm"
+      ],
+      "headroom_scales": [
+        1.0
+      ],
+      "v_lim_min_v": 9.5048,
+      "v_lim_max_v": 16.0,
+      "c_mut_blocks": 0,
+      "passive_off_vs_orig_a_db": -0.3,
+      "passive_off_vs_orig_a_250_1000_db": -0.3,
+      "si_feasibility_status": "NOT_VERIFIED_XMAX_MISSING_IN_DATASHEET"
+    },
+    "D_active_cavity": {
+      "variant": "double_leaf_cavity_120mm_nd91",
+      "n_channels": 16,
+      "frame_only_aperture": true,
+      "drivers": [
+        "dayton_nd91_4"
+      ],
+      "headroom_scales": [
+        1.0
+      ],
+      "v_lim_min_v": 9.4275,
+      "v_lim_max_v": 15.5,
+      "c_mut_blocks": 0,
+      "passive_off_vs_orig_a_db": 0.21345,
+      "passive_off_vs_orig_a_250_1000_db": -2.9058,
+      "si_feasibility_status": "SPECIFIED_WITH_THERMAL_TRANSIENT_NOT_VERIFIED"
+    },
+    "E_volumetric_mimo": {
+      "variant": "volumetric_mimo_16ch_nd91",
+      "n_channels": 16,
+      "frame_only_aperture": false,
+      "drivers": [
+        "dayton_nd91_4"
+      ],
+      "headroom_scales": [
+        1.0
+      ],
+      "v_lim_min_v": 9.4275,
+      "v_lim_max_v": 15.5,
+      "c_mut_blocks": 0,
+      "passive_off_vs_orig_a_db": 0.0,
+      "passive_off_vs_orig_a_250_1000_db": 0.0,
+      "si_feasibility_status": "SPECIFIED_WITH_THERMAL_TRANSIENT_NOT_VERIFIED"
+    },
+    "F_coupled_cavity_impedance_screen": {
+      "variant": "coupled_cavity_6_imp_6_vol_4",
+      "n_channels": 16,
+      "frame_only_aperture": false,
+      "drivers": [
+        "dayton_nd65_4",
+        "dayton_nd91_4"
+      ],
+      "headroom_scales": [
+        0.85,
+        1.0
+      ],
+      "v_lim_min_v": 7.3411,
+      "v_lim_max_v": 15.5,
+      "c_mut_blocks": 1,
+      "passive_off_vs_orig_a_db": 0.21122,
+      "passive_off_vs_orig_a_250_1000_db": -3.5402,
+      "si_feasibility_status": "SPECIFIED_WITH_THERMAL_TRANSIENT_NOT_VERIFIED"
+    },
+    "AE_coupled_boundary_volumetric": {
+      "variant": "coupled_aperture_8_volumetric_8",
+      "n_channels": 16,
+      "frame_only_aperture": false,
+      "drivers": [
+        "dayton_nd91_4"
+      ],
+      "headroom_scales": [
+        1.0
+      ],
+      "v_lim_min_v": 9.4275,
+      "v_lim_max_v": 15.5,
+      "c_mut_blocks": 0,
+      "passive_off_vs_orig_a_db": 0.0,
+      "passive_off_vs_orig_a_250_1000_db": 0.0,
+      "si_feasibility_status": "SPECIFIED_WITH_THERMAL_TRANSIENT_NOT_VERIFIED"
+    }
+  },
+  "b_active_impedance_verified": true,
+  "f_heterogeneous_twins_verified": true,
+  "c_xmax_not_verified_tagged": true,
+  "d1_build_arch_actuators_b_explicit": true,
+  "unknown_arch_rejection": {
+    "UNKNOWN_ARCH": {
+      "bundle_raises": true,
+      "d1_helper_raises": true
+    },
+    "G_hierarchical_local_global": {
+      "bundle_raises": true,
+      "d1_helper_raises": true
+    }
+  },
+  "passed": true
+}

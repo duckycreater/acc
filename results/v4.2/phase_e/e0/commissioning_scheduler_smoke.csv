@@ -1,0 +1,7 @@
+room_id,arch_id,calibration_mode,n_cal_points,probe_v_rms_min,probe_v_rms_max,rmt_heldout_nmse_30_1000_db,roving_spe_modal_db,no_truth_leak,controller_solvers_converged,bg_jobs_launched,bg_commits,bg_rmt_steps,bg_deadline_misses,fg_overruns,within_si_bounds,illegal_truth_accesses,u_peak_v,x_peak_mm,broadband_active_db,broadband_passive_db
+R01,A_active_boundary,commissioned_e0_M3_multisine_bayesian_rir,24,1.5,1.5,-18.404,-15.313,True,True,66,33,66,33,1424,True,0,0.1478,0.0744,-4.177,0.0
+R01,B_active_impedance,commissioned_e0_M3_multisine_bayesian_rir,24,1.5,1.5,-18.165,-16.098,True,True,73,49,73,24,1161,True,0,0.3185,0.1221,-6.411,0.05
+R01,F_coupled_cavity_impedance_screen,commissioned_e0_M3_multisine_bayesian_rir,24,1.5,1.5,-20.794,-14.923,True,True,85,73,85,12,740,True,0,0.2747,0.1272,-2.557,0.186
+R07,A_active_boundary,commissioned_e0_M3_multisine_bayesian_rir,24,1.5,1.5,-12.089,-15.855,True,True,85,74,85,11,774,True,0,0.2264,0.1108,-5.653,0.0
+R07,B_active_impedance,commissioned_e0_M3_multisine_bayesian_rir,24,1.5,1.5,-14.428,-17.144,True,True,78,59,78,19,810,True,0,0.7973,0.3074,-8.789,0.055
+R07,F_coupled_cavity_impedance_screen,commissioned_e0_M3_multisine_bayesian_rir,24,1.5,1.5,-14.975,-16.184,True,True,78,57,78,21,1038,True,0,0.2679,0.105,-3.588,0.236

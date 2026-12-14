@@ -1,0 +1,104 @@
+{
+  "overall": "E0_INTEGRITY_GATE_PASS",
+  "mandatory_summary": {
+    "total": 7,
+    "pass": 7,
+    "fail": 0,
+    "not_tested": 0,
+    "not_verified": 0,
+    "invalid": 0
+  },
+  "advisory_summary": {
+    "total": 0,
+    "pass": 0,
+    "fail": 0,
+    "not_tested": 0,
+    "not_verified": 0,
+    "invalid": 0
+  },
+  "gates": [
+    {
+      "gate_id": "E0_1_ARCH_PLANTS_NO_FALLBACK",
+      "description": "BUG-049/050: Architecture-specific physical plants/twins & zero ND91-4 fallback",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "arch_plant_audit.json",
+      "notes": ""
+    },
+    {
+      "gate_id": "E0_2_MEASUREMENT_COMMISSIONING",
+      "description": "BUG-053: 30-1000 Hz SPE+RMT commissioning with zero truth RIR scaling/d_ctrl leak",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "commissioning_scheduler_smoke.csv",
+      "notes": ""
+    },
+    {
+      "gate_id": "E0_3_SOLVER_CONVERGENCE_LE_1E5",
+      "description": "BUG-051: Exact Filtered-X normal residual <= 1e-5, J(W) check, reference check & enforcement",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "solver_and_ladder_audit.json",
+      "notes": ""
+    },
+    {
+      "gate_id": "E0_4_NOT_TESTED_AND_B0_LE_A2_LADDER",
+      "description": "BUG-052: NOT_TESTED tri-state semantics & B0 <= A2 ladder checks enforced honestly",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "solver_and_ladder_audit.json",
+      "notes": ""
+    },
+    {
+      "gate_id": "E0_5_ADAPTIVE_SCHEDULER_INTEGRATED",
+      "description": "BUG-054: Preemptive heapq scheduler + RMT BG updates + contention + per-channel SI",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "scheduler_integrity_audit.json",
+      "notes": ""
+    },
+    {
+      "gate_id": "E0_6_INTERFACE_CONTRACT_VALIDATED",
+      "description": "BUG-055: FEM/FD interface contract cross-verified (<=0.5 dB, passive, reciprocal, causal)",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "interface_contract_audit.json",
+      "notes": ""
+    },
+    {
+      "gate_id": "E0_7_SPLIT_ISOLATION_AND_HASHES",
+      "description": "BUG-056: Programmatic SplitAccessGuard, historical hashes & full SHA-256 manifest",
+      "mandatory": true,
+      "status": "PASS",
+      "measured_value": "PASS",
+      "threshold": "PASS",
+      "evidence_ref": "split_and_freeze_audit.json",
+      "notes": ""
+    }
+  ],
+  "timestamp_utc": "2026-12-14T15:24:12.197180+00:00",
+  "mode": "e0_full",
+  "performance_verdict": "NOT_ISSUED_E0_INTEGRITY_ONLY",
+  "pro3_benchmark_status": "PRO3_ACTIVE_ONLY_BENCHMARK = NOT VERIFIED",
+  "baseline_ladder_monotonicity_status": "FAIL",
+  "e_drive_env_verified": true,
+  "compute_slot_summary": {
+    "slot_id": "track_b-35948-218b6b1b",
+    "track": "track_b",
+    "recommended_workers": 1,
+    "throttled_mode": false
+  },
+  "runtime_s": 2395.45
+}

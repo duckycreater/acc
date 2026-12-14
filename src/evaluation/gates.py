@@ -16,7 +16,7 @@ import math
 from dataclasses import asdict, dataclass
 from typing import Any, Literal
 
-GateStatus = Literal["PASS", "FAIL", "NOT VERIFIED", "INVALID"]
+GateStatus = Literal["PASS", "FAIL", "NOT_TESTED", "NOT VERIFIED", "INVALID"]
 
 
 @dataclass
@@ -168,16 +168,60 @@ def evaluate_boolean_gate(
     )
 
 
+def evaluate_tri_state_gate(
+    gate_id: str,
+    description: str,
+    status_or_bool: bool | str | None,
+    evidence_ref: str,
+    mandatory: bool = True,
+    notes: str = "",
+) -> GateResult:
+    """
+    Evaluate a tri/multi-state verification gate (BUG-052 fix):
+      - True / "PASS" -> "PASS"
+      - False / "FAIL" -> "FAIL"
+      - None / "NOT_TESTED" -> "NOT_TESTED"
+      - "NOT VERIFIED" -> "NOT VERIFIED"
+      - Anything else -> "INVALID"
+    """
+    if status_or_bool is None or status_or_bool == "NOT_TESTED":
+        status: GateStatus = "NOT_TESTED"
+        val_repr: str | None = "NOT_TESTED"
+    elif status_or_bool == "NOT VERIFIED":
+        status = "NOT VERIFIED"
+        val_repr = "NOT VERIFIED"
+    elif isinstance(status_or_bool, bool):
+        status = "PASS" if status_or_bool else "FAIL"
+        val_repr = status
+    elif status_or_bool in ("PASS", "FAIL", "INVALID"):
+        status = status_or_bool  # type: ignore[assignment]
+        val_repr = str(status_or_bool)
+    else:
+        status = "INVALID"
+        val_repr = str(status_or_bool)
+    return GateResult(
+        gate_id=gate_id,
+        description=description,
+        mandatory=mandatory,
+        status=status,
+        measured_value=val_repr,
+        threshold="PASS",
+        evidence_ref=evidence_ref,
+        notes=notes,
+    )
+
+
 def compute_overall_verdict(
     gates: list[GateResult],
     pass_verdict: str = "GO FOR M3/M4 RESEARCH",
 ) -> dict[str, Any]:
     """
-    Deterministic gate aggregation (Roadmap Section 02):
+    Deterministic gate aggregation (Roadmap Section 02 + BUG-052):
       1. Any mandatory INVALID -> INVALID
       2. Any mandatory FAIL -> NO-GO
-      3. Empty mandatory or any mandatory != PASS -> NOT VERIFIED
-      4. Otherwise -> pass_verdict
+      3. Empty mandatory or any mandatory NOT VERIFIED -> NOT VERIFIED
+      4. Any mandatory NOT_TESTED -> NOT_TESTED
+      5. Otherwise -> pass_verdict
     """
     mandatory = [g for g in gates if g.mandatory]
     advisory = [g for g in gates if not g.mandatory]
@@ -186,7 +230,11 @@ def compute_overall_verdict(
         overall = "INVALID"
     elif any(g.status == "FAIL" for g in mandatory):
         overall = "NO-GO"
-    elif not mandatory or any(g.status != "PASS" for g in mandatory):
+    elif not mandatory or any(g.status == "NOT VERIFIED" for g in mandatory):
+        overall = "NOT VERIFIED"
+    elif any(g.status == "NOT_TESTED" for g in mandatory):
+        overall = "NOT_TESTED"
+    elif any(g.status != "PASS" for g in mandatory):
         overall = "NOT VERIFIED"
     else:
         overall = pass_verdict
@@ -197,6 +245,7 @@ def compute_overall_verdict(
             "total": len(mandatory),
             "pass": sum(1 for g in mandatory if g.status == "PASS"),
             "fail": sum(1 for g in mandatory if g.status == "FAIL"),
+            "not_tested": sum(1 for g in mandatory if g.status == "NOT_TESTED"),
             "not_verified": sum(1 for g in mandatory if g.status == "NOT VERIFIED"),
             "invalid": sum(1 for g in mandatory if g.status == "INVALID"),
         },
@@ -204,6 +253,7 @@ def compute_overall_verdict(
             "total": len(advisory),
             "pass": sum(1 for g in advisory if g.status == "PASS"),
             "fail": sum(1 for g in advisory if g.status == "FAIL"),
+            "not_tested": sum(1 for g in advisory if g.status == "NOT_TESTED"),
             "not_verified": sum(1 for g in advisory if g.status == "NOT VERIFIED"),
             "invalid": sum(1 for g in advisory if g.status == "INVALID"),
         },

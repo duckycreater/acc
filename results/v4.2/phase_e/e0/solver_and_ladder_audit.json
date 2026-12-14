@@ -1,0 +1,116 @@
+{
+  "room_id": "R01",
+  "arch_id": "B_active_impedance",
+  "solver_ref_check_lw16": {
+    "final_normal_rel_residual": 9.539696889066622e-07,
+    "converged_le_1e5": true,
+    "objective_j_init": 0.9999992007911879,
+    "objective_j_final": 0.818226032707712,
+    "objective_decreased": true,
+    "reference_check": {
+      "reference_solver": "exact_lsqr",
+      "objective_j_ref": 0.818226033687766,
+      "rel_j_diff": 1.197779094741622e-09,
+      "rel_w_diff": 0.0004205494136728536,
+      "ref_normal_rel_residual": 5.739939764775554e-06,
+      "passed": true
+    }
+  },
+  "solver_lw64": {
+    "final_normal_rel_residual": 9.998631055933606e-07,
+    "converged_le_1e5": true,
+    "objective_j_init": 0.9999992007911879,
+    "objective_j_final": 0.7504775919432219,
+    "objective_decreased": true,
+    "train_band_atten_db": {
+      "30-80": 1.315,
+      "80-250": 4.892,
+      "250-500": 0.296,
+      "500-1000": 0.088
+    }
+  },
+  "forced_unconverged_raises_error": true,
+  "ladder_b0_converged": true,
+  "ladder_a2_ncl_converged": true,
+  "ladder_b1_prefix_invariant_exact": true,
+  "baseline_ladder_monotonicity_status": "FAIL",
+  "baseline_monotonicity_violations": [
+    "30-80: B0(1.7144) > A2_model_oracle(1.0785)",
+    "80-250: B0(0.9311) > A2_model_oracle(-15.3999)",
+    "250-500: B0(-0.1033) > A2_model_oracle(-20.4344)",
+    "500-1000: B0(-0.1743) > A2_model_oracle(-12.3324)"
+  ],
+  "per_band_ladder": {
+    "30-80": {
+      "A0_in_sample_db": 12.5468,
+      "A0_ctrl_grid_db": -18.5789,
+      "A1_upper_db": 12.5468,
+      "A1_lower_db": 12.5466,
+      "A2_model_oracle_db": 1.0785,
+      "A2_calibrated_db": -21.296,
+      "A2_noncausal_fir_db": 4.721,
+      "B0_causal_unc_db": 1.7144,
+      "B1_causal_si_db": 1.7167,
+      "causality_penalty_db": 3.007,
+      "eta_B1_vs_A1_lower": {
+        "eta_pct": 34.57,
+        "valid_denominator": true,
+        "reason": "ok"
+      }
+    },
+    "80-250": {
+      "A0_in_sample_db": 11.2696,
+      "A0_ctrl_grid_db": -9.5646,
+      "A1_upper_db": 11.2696,
+      "A1_lower_db": 11.2648,
+      "A2_model_oracle_db": -15.3999,
+      "A2_calibrated_db": -49.9029,
+      "A2_noncausal_fir_db": 4.29,
+      "B0_causal_unc_db": 0.9311,
+      "B1_causal_si_db": 0.9198,
+      "causality_penalty_db": 3.359,
+      "eta_B1_vs_A1_lower": {
+        "eta_pct": 20.63,
+        "valid_denominator": true,
+        "reason": "ok"
+      }
+    },
+    "250-500": {
+      "A0_in_sample_db": 2.916,
+      "A0_ctrl_grid_db": -10.21,
+      "A1_upper_db": 2.916,
+      "A1_lower_db": 2.9134,
+      "A2_model_oracle_db": -20.4344,
+      "A2_calibrated_db": -59.9889,
+      "A2_noncausal_fir_db": -0.1477,
+      "B0_causal_unc_db": -0.1033,
+      "B1_causal_si_db": -0.1004,
+      "causality_penalty_db": -0.044,
+      "eta_B1_vs_A1_lower": {
+        "eta_pct": -4.79,
+        "valid_denominator": true,
+        "reason": "ok"
+      }
+    },
+    "500-1000": {
+      "A0_in_sample_db": 1.9617,
+      "A0_ctrl_grid_db": -6.4724,
+      "A1_upper_db": 1.9617,
+      "A1_lower_db": 1.9553,
+      "A2_model_oracle_db": -12.3324,
+      "A2_calibrated_db": -51.7549,
+      "A2_noncausal_fir_db": -0.2042,
+      "B0_causal_unc_db": -0.1743,
+      "B1_causal_si_db": -0.162,
+      "causality_penalty_db": -0.03,
+      "eta_B1_vs_A1_lower": {
+        "eta_pct": -10.48,
+        "valid_denominator": true,
+        "reason": "ok"
+      }
+    }
+  },
+  "not_tested_gate_semantics_ok": true,
+  "e0_3_solver_passed": true,
+  "e0_4_semantics_passed": true
+}

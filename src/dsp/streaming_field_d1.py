@@ -510,7 +510,7 @@ def design_parallel_and_hybrid_controllers(
     fit_full = fit_causal_field_fir_d1(
         x_ref_train, d_ctrl_train, g_ctrl_rir,
         fs_hz=fs_hz, L_w=L_w, reg_rel=1e-3, smooth_rel=1e-4,
-        objective_mode="balanced_multiband", solver_method="precond_cg", tol=1e-6, max_iter=200,
+        objective_mode="balanced_multiband", solver_method="precond_cg", tol=1e-6, max_iter=1000,
     )
     # Parallel multiband: dedicated bass/modal FIR + dedicated mid FIR
     fit_low = fit_causal_field_fir_d1(
@@ -518,7 +518,7 @@ def design_parallel_and_hybrid_controllers(
         fs_hz=fs_hz, L_w=L_w, reg_rel=1.5e-3, smooth_rel=2e-4,
         objective_mode="balanced_multiband",
         band_weights={"30-80": 0.48, "80-250": 0.48, "250-500": 0.02, "500-1000": 0.02},
-        solver_method="precond_cg", tol=1e-6, max_iter=180,
+        solver_method="precond_cg", tol=1e-6, max_iter=1000,
     )
     # Residual target after low-band branch -> fit mid-band branch cleanly without double-canceling bass!
     u_low_tr = linear_mimo_apply(x_ref_train, fit_low["W_fir"])
@@ -528,7 +528,7 @@ def design_parallel_and_hybrid_controllers(
         fs_hz=fs_hz, L_w=L_w, reg_rel=1.5e-3, smooth_rel=1e-4,
         objective_mode="balanced_multiband",
         band_weights={"30-80": 0.02, "80-250": 0.08, "250-500": 0.45, "500-1000": 0.45},
-        solver_method="precond_cg", tol=1e-6, max_iter=180,
+        solver_method="precond_cg", tol=1e-6, max_iter=1000,
     )
 
     # Low-frequency robust IMC feedback branch: predicts residual d_ctrl after FF from 1-sample-delayed d_mon
@@ -542,7 +542,7 @@ def design_parallel_and_hybrid_controllers(
         fs_hz=fs_hz, L_w=L_fb, reg_rel=2e-2, smooth_rel=2e-3,
         objective_mode="balanced_multiband",
         band_weights={"30-80": 0.45, "80-250": 0.50, "250-500": 0.04, "500-1000": 0.01},
-        solver_method="precond_cg", tol=1e-5, max_iter=150,
+        solver_method="precond_cg", tol=1e-6, max_iter=1000,
     )
     # Conservative IMC feedback gain factor (small-gain check in constructor enforces >= 6 dB MIMO GM!)
     W_fb = 0.35 * fit_fb["W_fir"]

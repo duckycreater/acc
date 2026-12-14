@@ -1,0 +1,54 @@
+metadata:
+  schema_version: "4.3.0"
+  phase: "Phase E — Distributed Active Acoustic Interface Research (E0–E7)"
+  revision: "1.0"
+  branch: "research/acoustic-v43-phase-e"
+  frozen_d1_head_sha: "706c5086087ebff8adcef21e642113312b053301"
+  active_definition: "B = ANC OFF; C = ANC ON on identical passive envelope, room, geometry and incident noise. Passive A->B NEVER credited as active ANC."
+  hardware_signoff_policy: "Simulation and software research only; NO PCB or commercial hardware readiness sign-off."
+  pro3_benchmark_status: "PRO3_ACTIVE_ONLY_BENCHMARK = NOT VERIFIED"
+
+e0_integrity_gates:
+  E0_1_arch_specific_plants_and_no_fallback: true
+  E0_2_measurement_commissioning_zero_truth_leak: true
+  E0_3_solver_convergence_le_1e5: true
+  E0_4_not_tested_semantics_and_b0_le_a2_ladder: true
+  E0_5_adaptive_scheduler_integrated: true
+  E0_6_fem_fd_interface_contract_validated: true
+  E0_7_split_isolation_and_freeze_hashes: true
+  solver_max_rel_residual: 1.0e-5
+  solver_max_ref_j_rel_diff: 1.0e-4
+  interface_fem_vs_fd_max_diff_db: 0.5
+  interface_reciprocity_max_rel_err: 1.0e-10
+  ladder_monotonicity_tol_db: 0.35
+
+frequency_bands_hz:
+  exploratory_sub: [20.0, 30.0]
+  low_bass: [30.0, 80.0]
+  modal_primary: [80.0, 250.0]
+  mid_low: [250.0, 500.0]
+  mid: [500.0, 1000.0]
+  exploratory_high: [1000.0, 2000.0]
+
+phase_d_screening_gates:
+  P1_30_80_min_db: 10.0
+  P2_80_250_min_db: 10.0
+  P3_250_500_min_db: 6.0
+  P4_500_1000_min_db: 3.0
+  P5_screening_coverage_min_pct: 80.0
+
+north_star_research_targets:
+  status_label: "NORTH_STAR_TARGET_PRO3_NOT_VERIFIED"
+  active_30_80_db: 30.0
+  active_80_250_db: 30.0
+  active_250_500_db: 25.0
+  active_500_1000_db: 20.0
+  spatial_coverage_pct: 95.0
+  worst_p05_amp_max_db: 1.0
+
+sealed_splits_policy:
+  sealed_reserve_prefixes: ["Y", "YA"]
+  sealed_tags: ["FINAL_TEST", "RESERVE"]
+  final_test_prefixes_blocked_in_dev: ["X", "XA"]
+  require_clean_git_at_freeze: true
+  require_full_sha256_manifest: true

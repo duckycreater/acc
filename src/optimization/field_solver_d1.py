@@ -45,6 +45,10 @@ PRIORITY_OBJECTIVE_BANDS: tuple[tuple[str, float, float], ...] = (
 )
 
 
+class SolverConvergenceError(RuntimeError):
+    """Raised when an exact solver fails convergence, objective decrease, or reference checks."""
+
+
 def _next_pow2(n: int) -> int:
     return 1 << int(np.ceil(np.log2(max(int(n), 2))))
 
@@ -341,9 +345,9 @@ class ExactFilteredXOperator:
         Simultaneously inverts speaker spatial coupling (G^H G), reference mic spatial coupling (S_xx),
         and multi-band spectral weighting (Q_j), collapsing PCG from 250+ iters to ~15-25 iters!
         """
-        # Evaluate full-RIR H_eff and S_xx on resolved grid `nfft_res >= L_g`, then block-average
-        # cleanly onto `nfft_p = 2 * L_w` bins (NEVER truncating g_rir and NEVER chopping irfft!)
-        nfft_p = 2 * self.L_w
+        # Evaluate full-RIR H_eff and S_xx on resolved grid `nfft_p >= max(2*L_w, _next_pow2(L_g))`
+        # so modal notches in g_rir are never smeared by coarse bin averaging (BUG-051 fix).
+        nfft_p = max(2 * self.L_w, _next_pow2(self.L_g))
         F_p = nfft_p // 2 + 1
         ratio_r = max(1, int(np.ceil(max(self.L_g, nfft_p) / float(nfft_p))))
         nfft_res = nfft_p * ratio_r
@@ -425,17 +429,20 @@ class ExactFilteredXOperator:
         Out_f = np.einsum("fbi,fij,frj->fbr", UB, T_inv, UR.conj())
         return sfft.irfft(np.transpose(Out_f, (1, 2, 0)), n=nfft_p, axis=2)[:, :, : self.L_w]
 
-    def materialize_dense_matrix(self) -> tuple[np.ndarray, np.ndarray]:
+    def materialize_dense_matrix(self, max_dense_mb: float = 256.0) -> tuple[np.ndarray, np.ndarray]:
         """
         Build the explicit dense design matrix `A_dense` of shape `(J*M_c*N_eff, B*R*L_w)`
         and target vector `b_dense = -d_weighted.ravel()` for small-fixture QR/SVD certification.
+        Refuses to allocate matrices exceeding `max_dense_mb` (RAM safety guard).
         """
-        if self.n_params > 2048:
+        n_rows = self.J * self.M_c * self.N_eff
+        dense_mb = (float(n_rows) * float(self.n_params) * 8.0) / (1024.0 * 1024.0)
+        if self.n_params > 2048 or dense_mb > float(max_dense_mb):
             raise MemoryError(
-                f"Refusing to materialize dense matrix for n_params={self.n_params} > 2048; "
+                f"Refusing to materialize dense matrix for n_params={self.n_params}, "
+                f"n_rows={n_rows} ({dense_mb:.1f} MB > {max_dense_mb:.1f} MB limit); "
                 "use matrix-free precond_cg or exact_lsqr."
             )
-        n_rows = self.J * self.M_c * self.N_eff
         A_dense = np.zeros((n_rows, self.n_params), dtype=np.float64)
         e_vec = np.zeros(self.n_params, dtype=np.float64)
         for col in range(self.n_params):
@@ -485,13 +492,14 @@ def _solve_precond_cg(
     lam: float,
     mu: float,
     tol: float = 1e-6,
-    max_iter: int = 300,
+    max_iter: int = 1000,
     use_precond: bool = True,
     W_init: np.ndarray | None = None,
 ) -> tuple[np.ndarray, dict[str, Any]]:
     """
     Solve exact normal equations `(A^T A + lam I + mu D^T D) W = -A^T d_w` via
-    Preconditioned Conjugate Gradient to strict relative residual `<= tol`.
+    Preconditioned Conjugate Gradient to strict relative residual `<= tol` with
+    periodic exact residual refresh every 50 iterations (BUG-051 fix).
     """
     t0 = time.perf_counter()
     if use_precond:
@@ -518,7 +526,15 @@ def _solve_precond_cg(
     iters_done = 0
     for it in range(1, max_iter + 1):
         if rel_res <= tol:
-            break
+            r_chk = b_rhs - _normal_matvec(W)
+            exact_rel = float(np.linalg.norm(r_chk)) / b_norm
+            if exact_rel <= tol:
+                break
+            r = r_chk
+            z = op.apply_preconditioner(r) if use_precond else r.copy()
+            p = z.copy()
+            rz_old = float(np.sum(r * z))
+            rel_res = exact_rel
         Ap = _normal_matvec(p)
         pAp = float(np.sum(p * Ap))
         if (not np.isfinite(pAp)) or pAp <= 1e-30:
@@ -529,11 +545,31 @@ def _solve_precond_cg(
         rel_res = float(np.linalg.norm(r)) / b_norm
         iters_done = it
         if rel_res <= tol:
-            break
+            r_chk = b_rhs - _normal_matvec(W)
+            exact_rel = float(np.linalg.norm(r_chk)) / b_norm
+            if exact_rel <= tol:
+                break
+            r = r_chk
+            z = op.apply_preconditioner(r) if use_precond else r.copy()
+            p = z.copy()
+            rz_old = float(np.sum(r * z))
+            rel_res = exact_rel
+            continue
+        if it % 100 == 0:
+            r_chk = b_rhs - _normal_matvec(W)
+            exact_rel = float(np.linalg.norm(r_chk)) / b_norm
+            if abs(exact_rel - rel_res) > 0.25 * max(exact_rel, tol):
+                r = r_chk
+                rel_res = exact_rel
+                z = op.apply_preconditioner(r) if use_precond else r.copy()
+                p = z.copy()
+                rz_old = float(np.sum(r * z))
+                continue
+            r = r_chk
+            rel_res = exact_rel
         z = op.apply_preconditioner(r) if use_precond else r.copy()
         rz_new = float(np.sum(r * z))
         if rz_new <= 0.0 or not np.isfinite(rz_new):
-            # Safe fallback restart to unpreconditioned steepest descent direction if preconditioner loses SPD
             z = r.copy()
             rz_new = float(np.sum(r * r))
             p = z.copy()
@@ -683,18 +719,24 @@ def fit_causal_field_fir_d1(
     q_weights: np.ndarray | None = None,
     solver_method: str = "precond_cg",
     tol: float = 1e-6,
-    max_iter: int = 300,
+    max_iter: int = 1000,
     irls_rounds: int = 3,
     irls_gamma: float = 0.65,
     burn: int | None = None,
+    max_rel_residual: float = 1e-5,
+    enforce_convergence: bool | None = None,
+    verify_reference: str = "none",
 ) -> dict[str, Any]:
     """
     Fit strictly causal MIMO FIR `W` of shape `(B, R, L_w)` on TRAINING data ONLY using
     exact finite-window operators and offline band-normalized objective (ZERO inference delay!).
 
-    Returns dict with `W_fir`, `solver_info`, `train_band_atten_db`, `objective_mode`,
-    `band_weights_final`, `lam_abs`, `mu_abs`.
+    Closes `BUG-051`: removes `q_comb` commuted approximation, computes `objective_j_init`
+    and `objective_j_final`, enforces `final_normal_rel_residual <= max_rel_residual` for
+    exact solvers, and supports independent `dense_qr` / `exact_lsqr` reference cross-checks.
     """
+    enforce_flag = (solver_method != "legacy_toeplitz_cg_55") if enforce_convergence is None else bool(enforce_convergence)
+
     if solver_method == "legacy_toeplitz_cg_55":
         from src.dsp.causal_field_controller import _fit_causal_multichannel_wiener_fir
 
@@ -705,7 +747,6 @@ def fit_causal_field_fir_d1(
             L_w=L_w, reg_rel=reg_rel, fs_hz=float(fs_hz), pre_emphasis_alpha=alpha_use,
         )
         dt_s = time.perf_counter() - t0
-        # Evaluate true exact normal residual under the same objective for apples-to-apples comparison!
         b_names, b_filts, b_w = build_offline_band_filters(
             fs_hz, objective_mode=("legacy_preemph_094" if alpha_use > 0 else "unweighted_alpha_0"),
             pre_emphasis_alpha=alpha_use,
@@ -717,16 +758,29 @@ def fit_causal_field_fir_d1(
         )
         diag_s = op_chk.estimate_diag_scale()
         lam_abs = float(reg_rel) * diag_s
+        j_init, _ = op_chk.objective_and_grad(np.zeros_like(W), lam=lam_abs, mu=0.0)
+        j_final, grad_final = op_chk.objective_and_grad(W, lam=lam_abs, mu=0.0)
         b_rhs = -op_chk.adjoint(op_chk.d_weighted)
-        res_n = b_rhs - (op_chk.adjoint(op_chk.forward(W)) + lam_abs * W)
-        rel_res = float(np.linalg.norm(res_n)) / max(float(np.linalg.norm(b_rhs)), 1e-30)
+        rel_res = float(np.linalg.norm(grad_final)) / max(2.0 * float(np.linalg.norm(b_rhs)), 1e-30)
+        conv_ok = bool(np.isfinite(rel_res) and rel_res <= float(max_rel_residual))
+        obj_dec = bool(np.isfinite(j_final) and j_final <= j_init + 1e-12 * max(abs(j_init), 1.0))
+        if enforce_flag and (not conv_ok or not obj_dec):
+            raise SolverConvergenceError(
+                f"legacy_toeplitz_cg_55 failed convergence: rel_res={rel_res:.3e} > {max_rel_residual:.3e}"
+            )
         return {
             "W_fir": W,
             "solver_info": {
                 "solver": "legacy_toeplitz_cg_55",
                 "iterations": 55,
                 "final_normal_rel_residual": float(rel_res),
-                "converged_le_1e5": bool(rel_res <= 1e-5),
+                "max_rel_residual": float(max_rel_residual),
+                "converged_le_1e5": conv_ok,
+                "convergence_status": "CONVERGED" if conv_ok else "FAILED_UNCONVERGED",
+                "objective_j_init": float(j_init),
+                "objective_j_final": float(j_final),
+                "objective_decreased": obj_dec,
+                "reference_check": None,
                 "solve_time_s": round(dt_s, 4),
             },
             "objective_mode": objective_mode,
@@ -745,59 +799,12 @@ def fit_causal_field_fir_d1(
     )
     normalize = objective_mode in ("balanced_multiband", "minimax_irls", "band_only")
 
-    # Fast exact single-filter spectral collapse for `balanced_multiband` when not doing dense_qr/IRLS:
-    # Because convolution commutes (Q_comb * (g * (W * x)) == g * (W * (Q_comb * x))), synthesizing ONE
-    # exact linear-phase FIR `q_comb` whose |Q_comb(f)|^2 == sum_j (a_j / (E_off_j + eps_j)) |Q_j(f)|^2
-    # and pre-filtering (x_ref, d_ctrl) ONCE offline gives the IDENTICAL balanced multi-band objective
-    # with ZERO Q_j FFT overhead inside CG iterations (~6x speedup) and ZERO inference delay!
-    use_commuted_single_filter = (
-        objective_mode in ("balanced_multiband", "band_only", "legacy_preemph_094")
-        and solver_method in ("precond_cg", "unprecond_cg", "exact_lsqr")
-        and x_ref_train.shape[1] >= 2000
+    # BUG-051 fix: ALWAYS use exact multi-band ExactFilteredXOperator (zero q_comb approximation!).
+    op = ExactFilteredXOperator(
+        x_ref_train, d_ctrl_train, g_ctrl_rir, L_w=L_w,
+        band_names=b_names, band_filters=b_filts, band_weights=b_w,
+        q_weights=q_weights, burn=burn, normalize_bands=normalize,
     )
-    if use_commuted_single_filter:
-        n_q_comb = 129
-        nfft_c = 512
-        nfft_d = int(sfft.next_fast_len(d_ctrl_train.shape[1] + n_q_comb, real=True))
-        burn_c = min(g_ctrl_rir.shape[2] + n_q_comb // 2, d_ctrl_train.shape[1] // 4) if burn is None else int(burn)
-        if len(b_filts) == 1:
-            q_comb = b_filts[0]
-        else:
-            qw = (
-                np.ones(d_ctrl_train.shape[0], dtype=np.float64) / float(d_ctrl_train.shape[0])
-                if q_weights is None
-                else (np.asarray(q_weights, dtype=np.float64) / max(float(np.sum(q_weights)), 1e-30))
-            )
-            Df = sfft.rfft(d_ctrl_train, n=nfft_d, axis=1)
-            E_off = np.zeros(len(b_filts), dtype=np.float64)
-            for j, qj in enumerate(b_filts):
-                Qjf = sfft.rfft(qj, n=nfft_d)
-                dj = sfft.irfft(Df * Qjf[None, :], n=nfft_d, axis=1)[:, burn_c : d_ctrl_train.shape[1]]
-                E_off[j] = float(np.sum(qw[:, None] * (dj ** 2)))
-            e_max = max(float(np.max(E_off)), 1e-24)
-            H2_sum = np.zeros(nfft_c // 2 + 1, dtype=np.float64)
-            for j, qj in enumerate(b_filts):
-                H2_sum += (b_w[j] / (E_off[j] + 1e-8 * e_max + 1e-24)) * (np.abs(sfft.rfft(qj, n=nfft_c)) ** 2)
-            H_mag = np.sqrt(np.maximum(H2_sum, 0.0))
-            h_zp = np.fft.irfft(H_mag, n=nfft_c)
-            half = n_q_comb // 2
-            q_comb = np.concatenate([h_zp[-half:], h_zp[: half + 1]]) * np.hanning(n_q_comb)
-        nfft_x = int(sfft.next_fast_len(x_ref_train.shape[1] + q_comb.size - 1, real=True))
-        Qc_f = sfft.rfft(q_comb, n=nfft_x)
-        x_use_tr = sfft.irfft(sfft.rfft(x_ref_train, n=nfft_x, axis=1) * Qc_f[None, :], n=nfft_x, axis=1)[:, : x_ref_train.shape[1]]
-        d_use_tr = sfft.irfft(sfft.rfft(d_ctrl_train, n=nfft_x, axis=1) * Qc_f[None, :], n=nfft_x, axis=1)[:, : d_ctrl_train.shape[1]]
-        op = ExactFilteredXOperator(
-            x_use_tr, d_use_tr, g_ctrl_rir, L_w=L_w,
-            band_names=[objective_mode], band_filters=[np.array([1.0], dtype=np.float64)],
-            band_weights=np.array([1.0], dtype=np.float64),
-            q_weights=q_weights, burn=burn_c, normalize_bands=False,
-        )
-    else:
-        op = ExactFilteredXOperator(
-            x_ref_train, d_ctrl_train, g_ctrl_rir, L_w=L_w,
-            band_names=b_names, band_filters=b_filts, band_weights=b_w,
-            q_weights=q_weights, burn=burn, normalize_bands=normalize,
-        )
 
     def _run_once(W0: np.ndarray | None = None) -> tuple[np.ndarray, dict[str, Any], float, float]:
         diag_s = op.estimate_diag_scale()
@@ -839,6 +846,61 @@ def fit_causal_field_fir_d1(
             tot_time += float(info["solve_time_s"])
         info["iterations"] = tot_iters
         info["solve_time_s"] = round(tot_time, 4)
+
+    # Compute exact initial and final objective J(W) and normal residual (BUG-051 fix)
+    j_init, _ = op.objective_and_grad(np.zeros((op.B, op.R, op.L_w), dtype=np.float64), lam=lam_abs, mu=mu_abs)
+    j_final, grad_final = op.objective_and_grad(W_sol, lam=lam_abs, mu=mu_abs)
+    b_rhs_norm = max(float(np.linalg.norm(-op.adjoint(op.d_weighted))), 1e-30)
+    exact_rel_res = float(np.linalg.norm(grad_final)) / (2.0 * b_rhs_norm)
+    conv_ok = bool(np.isfinite(exact_rel_res) and exact_rel_res <= float(max_rel_residual))
+    obj_decreased = bool(np.isfinite(j_final) and j_final <= j_init + 1e-12 * max(abs(j_init), 1.0))
+
+    info["final_normal_rel_residual"] = float(exact_rel_res)
+    info["max_rel_residual"] = float(max_rel_residual)
+    info["converged_le_1e5"] = conv_ok
+    info["convergence_status"] = "CONVERGED" if conv_ok else "FAILED_UNCONVERGED"
+    info["objective_j_init"] = float(j_init)
+    info["objective_j_final"] = float(j_final)
+    info["objective_decreased"] = obj_decreased
+
+    ref_check: dict[str, Any] | None = None
+    ref_passed = True
+    if verify_reference != "none":
+        ref_mode = verify_reference
+        if ref_mode == "auto":
+            n_rows_dense = op.J * op.M_c * op.N_eff
+            dense_mb = (float(n_rows_dense) * float(op.n_params) * 8.0) / (1024.0 * 1024.0)
+            ref_mode = "dense_qr" if (op.n_params <= 2048 and dense_mb <= 256.0) else "exact_lsqr"
+        if ref_mode == "dense_qr":
+            W_ref, ref_info = _solve_dense_qr(op, lam=lam_abs, mu=mu_abs)
+        elif ref_mode == "exact_lsqr":
+            W_ref, ref_info = _solve_exact_lsqr(op, lam=lam_abs, mu=mu_abs, tol=min(tol, 1e-7), max_iter=max(max_iter, 1000))
+        else:
+            raise ValueError(f"Unknown verify_reference={verify_reference!r}")
+        j_ref, _ = op.objective_and_grad(W_ref, lam=lam_abs, mu=mu_abs)
+        rel_j_diff = abs(j_final - j_ref) / max(abs(j_ref), 1e-12)
+        rel_w_diff = float(np.linalg.norm(W_sol - W_ref) / max(np.linalg.norm(W_ref), 1e-12))
+        ref_passed = bool(
+            np.isfinite(rel_j_diff)
+            and rel_j_diff <= 1e-4
+            and (rel_w_diff <= 1e-3 or rel_j_diff <= 1e-6)
+        )
+        ref_check = {
+            "reference_solver": ref_mode,
+            "objective_j_ref": float(j_ref),
+            "rel_j_diff": float(rel_j_diff),
+            "rel_w_diff": float(rel_w_diff),
+            "ref_normal_rel_residual": float(ref_info["final_normal_rel_residual"]),
+            "passed": ref_passed,
+        }
+    info["reference_check"] = ref_check
+
+    if enforce_flag and (not conv_ok or not np.isfinite(j_final) or not obj_decreased or not ref_passed):
+        raise SolverConvergenceError(
+            f"Solver `{solver_method}` failed BUG-051 certification: "
+            f"rel_res={exact_rel_res:.3e} (limit={max_rel_residual:.3e}), "
+            f"J_init={j_init:.6g}, J_final={j_final:.6g}, obj_decreased={obj_decreased}, ref_passed={ref_passed}"
+        )
 
     # Report training band attenuations (purely diagnostic on train split)
     y_full = op.forward_y_full(W_sol)
@@ -969,9 +1031,10 @@ def run_d11_solver_sweeps(
             objective_mode=obj_mode,
             single_band_name=single_band,
             solver_method=solver,
-            tol=5e-6,
-            max_iter=150,
+            tol=2e-6,
+            max_iter=(1500 if reg_rel <= 1e-4 else 1000),
             irls_rounds=2,
+            enforce_convergence=(solver != "legacy_toeplitz_cg_55"),
         )
         # Always evaluate on the IDENTICAL disjoint tail window [N_tr_max, N_tot)
         ev = evaluate_fir_on_eval_window(

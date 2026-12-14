@@ -107,9 +107,11 @@ def run_physical_spe_d1(
     duration_s: float = 3.0,
     mic_output_snr_db: float = 18.0,
     band_hz: tuple[float, float] = (80.0, 250.0),
-    probe_v_rms: float = 1.5,
+    probe_v_rms: float | np.ndarray = 1.5,
     rt60_prior_s: float = 0.55,
     seed: int = 2026,
+    f_band_focus: tuple[float, float] = (50.0, 360.0),
+    out_of_band_rel_amp: float = 0.14,
 ) -> dict[str, Any]:
     """
     Strictly realizable physical-SNR SPE operating ONLY on simulated microphone output:
@@ -191,10 +193,14 @@ def run_physical_spe_d1(
         # AND concentrates ~95% of energy inside [50..360 Hz] where modal ANC operates!
         P_per = 1024 if L <= 1024 else (1 << int(np.ceil(np.log2(L))))
         x_per, X_per_f = _generate_schroeder_multisine_period(
-            P_per, fs_hz=fs_hz, f_band_focus=(50.0, 360.0), out_of_band_rel_amp=0.14,
+            P_per, fs_hz=fs_hz, f_band_focus=f_band_focus, out_of_band_rel_amp=out_of_band_rel_amp,
         )
-        x_per = x_per * float(probe_v_rms)
-        X_per_f = X_per_f * float(probe_v_rms)
+        probe_vec = (
+            np.full(B, float(probe_v_rms), dtype=np.float64)
+            if np.ndim(probe_v_rms) == 0
+            else np.asarray(probe_v_rms, dtype=np.float64).reshape(B)
+        )
+        # Keep unit-RMS multisine x_per/X_per_f for deconvolution, scale per-channel excitation!
 
         # Orthogonal Walsh-Hadamard / DFT phase matrix H_orth of size (K_slots, B) with K_slots >= B!
         # Wait: ALL B bars transmit SIMULTANEOUSLY in every slot (giving full B-fold SNR gain vs TDM!!),
@@ -230,7 +236,7 @@ def run_physical_spe_d1(
         u_probe = np.zeros((B, N_tot), dtype=np.float64)
         for s_idx in range(n_slots):
             s0 = s_idx * slot_tot
-            u_probe[:, s0 : s0 + slot_tot] = C_code[s_idx, :, None] * x_slot[None, :]
+            u_probe[:, s0 : s0 + slot_tot] = (C_code[s_idx, :] * probe_vec)[:, None] * x_slot[None, :]
 
         # Synthesize exact physical mic output p_clean = sum_b S_true[:, b] * u_probe[b]
         p_clean = np.zeros((M, N_tot), dtype=np.float64)
@@ -247,8 +253,8 @@ def run_physical_spe_d1(
             s0 = s_idx * slot_tot + L_warm
             Y_slots[s_idx] = np.fft.rfft(p_meas[:, s0 : s0 + P_per], n=P_per, axis=1)
 
-        # Orthogonal decode: Y_bar[m, b, f] = (1 / n_slots) * sum_s C_code[s, b] * Y_slots[s, m, f]
-        Y_bar = np.einsum("sb,smf->mbf", C_code, Y_slots) / float(n_slots)
+        # Orthogonal decode: Y_bar[m, b, f] = (1 / (n_slots * probe_vec[b])) * sum_s C_code[s, b] * Y_slots[s, m, f]
+        Y_bar = np.einsum("sb,smf->mbf", C_code, Y_slots) / (float(n_slots) * probe_vec[None, :, None])
 
         # Frequency-domain Wiener deconvolution with band-appropriate ridge regularization
         X2 = np.abs(X_per_f) ** 2

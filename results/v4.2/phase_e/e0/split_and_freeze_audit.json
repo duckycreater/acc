@@ -1,0 +1,144 @@
+{
+  "env_e_drive_check": {
+    "ok": true,
+    "violations": [],
+    "env": {
+      "TEMP": "E:\\acoustic_cache\\tmp",
+      "TMP": "E:\\acoustic_cache\\tmp",
+      "TMPDIR": "E:\\acoustic_cache\\tmp",
+      "NUMBA_CACHE_DIR": "E:\\acoustic_cache\\numba",
+      "MPLCONFIGDIR": "E:\\acoustic_cache\\mpl",
+      "TORCH_HOME": "E:\\acoustic_cache\\torch",
+      "XDG_CACHE_HOME": "E:\\acoustic_cache",
+      "PIP_CACHE_DIR": "E:\\PythonCache\\pip",
+      "ACOUSTIC_CACHE_DIR": "E:\\acoustic_cache",
+      "ACOUSTIC_SCHEDULER_DIR": "E:\\acoustic_cache\\scheduler",
+      "OMP_NUM_THREADS": "1",
+      "MKL_NUM_THREADS": "1",
+      "OPENBLAS_NUM_THREADS": "1",
+      "NUMEXPR_NUM_THREADS": "1",
+      "PYTHONNOUSERSITE": "1"
+    },
+    "tempdir": "E:\\acoustic_cache\\tmp"
+  },
+  "compute_slot": {
+    "slot_id": "track_b-35948-218b6b1b",
+    "track": "track_b",
+    "recommended_workers": 1,
+    "throttled_mode": false
+  },
+  "frozen_historical_baselines": {
+    "all_frozen_baselines_intact": true,
+    "files": {
+      "phase_d_acceptance_verdict": {
+        "expected": "fc8190e9f8ffc87b4d5b0703bed910b294e8ef8382c309b94ec2e17c30d8818c",
+        "actual": "fc8190e9f8ffc87b4d5b0703bed910b294e8ef8382c309b94ec2e17c30d8818c",
+        "match": true
+      },
+      "phase_d_manifest": {
+        "expected": "02d0f7103dced2575d6a1cb281703717cc150356c882bdff7e8c273150560281",
+        "actual": "02d0f7103dced2575d6a1cb281703717cc150356c882bdff7e8c273150560281",
+        "match": true
+      },
+      "phase_d_report": {
+        "expected": "b144dc5a417cc036702939062072359f77ad05f854566c6f5d436d7f1947ba71",
+        "actual": "b144dc5a417cc036702939062072359f77ad05f854566c6f5d436d7f1947ba71",
+        "match": true
+      },
+      "phase_d_track_a_gate_recheck": {
+        "expected": "4b460620fdec0b76b0fc6e99803c10a6bac4bd70210d6cd612ccefb7924bf57a",
+        "actual": "4b460620fdec0b76b0fc6e99803c10a6bac4bd70210d6cd612ccefb7924bf57a",
+        "match": true
+      },
+      "phase_c2_acceptance_verdict": {
+        "expected": "7f56cf93ee48cb8d44d3769e20285c3a1222145c6f120b466d03b5dcf0e412fb",
+        "actual": "7f56cf93ee48cb8d44d3769e20285c3a1222145c6f120b466d03b5dcf0e412fb",
+        "match": true
+      },
+      "phase_c2_manifest": {
+        "expected": "730a94b8977b8e87714337004a4804709f7a7699b13bf6cca9bf7f4238fa9c5c",
+        "actual": "730a94b8977b8e87714337004a4804709f7a7699b13bf6cca9bf7f4238fa9c5c",
+        "match": true
+      },
+      "phase_c2_report": {
+        "expected": "e4ca1ada78d865be6fbb281047e0754e6bba2e5a5bd8d0fd693d6e4a11d0e82b",
+        "actual": "e4ca1ada78d865be6fbb281047e0754e6bba2e5a5bd8d0fd693d6e4a11d0e82b",
+        "match": true
+      }
+    }
+  },
+  "split_access_audit": {
+    "executed": true,
+    "integrity_mode": "development",
+    "authorized_splits": [],
+    "room_ids_accessed": [
+      "R01",
+      "R03",
+      "R07"
+    ],
+    "yaml_reads": [],
+    "unauthorized_attempts": [],
+    "unauthorized_count": 0,
+    "reserve_ids_untouched": true,
+    "final_ids_untouched_in_dev": true,
+    "disjointness_verified": true,
+    "passed": true
+  },
+  "i3_status": "PASS",
+  "negative_isolation_self_test": {
+    "blocked_ids": {
+      "Y01": true,
+      "YA01": true,
+      "FINAL_TEST": true,
+      "RESERVE": true,
+      "X01": true,
+      "XA01": true
+    },
+    "direct_splits_yaml_blocked": true,
+    "authorized_only_dev_val_returned": true,
+    "disjointness_verified": true,
+    "passed": true
+  },
+  "freeze_manifest": {
+    "timestamp_utc": "2026-12-14T15:24:11.938613+00:00",
+    "git_commit_at_freeze": "bb9821646a09d2a12233a7ec201bfab4f2445134",
+    "git_branch": "research/acoustic-v43-phase-e",
+    "git_dirty_at_freeze": true,
+    "code_and_config_dirty_at_freeze": true,
+    "git_tree_sha": {
+      "src": "d7bf6f1c3dae5774f2f423035369ce34d2f6c8b3",
+      "configs": "5c6ec7cf5e39b2cfeaa1b7fd4d1d56dbfaa0af4f",
+      "tests": "d30c7aeb81b5ccb02611c47b4d2a2ef7f39576c7",
+      "data": "c458c7ee42872a9b7a306c1de290791c6a5e5c67"
+    },
+    "shortlist_path": null,
+    "shortlist_sha256": null,
+    "config_sha256": {
+      "configs/benchmarks/phase_d1_gates.yaml": "e741b7aff55eca57fb7ea364bb0ffde6c002a1b75d0a62afaf4dda45ac96728a",
+      "configs/benchmarks/phase_e_gates.yaml": "7949d8d33a4f6a4e647d0cf3cb55ce65b9d61a9e41130bba756a4132241a6c2e",
+      "configs/rooms/phase_d1_splits.yaml": "22334c22bf4df32ac8452d49ecac2e4e332904ebeae5049a92dcea396e900934",
+      "configs/rooms/benchmark_10_rooms.yaml": "1a0875159cfbffbfef2e3cdf1c82f785211153681f4593f84e14fbd51ca8341f",
+      "configs/physics/phase_d1_architectures.yaml": "0d2c77bf3bdb6f3ee0891b68b0232d3e47946d20d41e2c41429f1e570d679dd2",
+      "configs/physics/transmission_models.yaml": "9492aed9606685cccc0dedd66498f5eac9dade65edcb1c602af6264bbd959a1a",
+      "configs/speakers/drivers.yaml": "5871848a43fe7e5339d82692c3b66395bade35fc7c024668c6651d6878dc4343"
+    },
+    "dataset_sha256": {
+      "data/input/traffic_urban_noise_48k.wav": "c8097b7a6fc496fe60c5769179b2ad7979a6227d9d7800b28ea801c69b91a969",
+      "data/input/construction_site_48k.wav": "3d0a34263837a9484d94b0657fda39b0a8ed5f786bcc511788e27ae83c905ad7",
+      "data/input/nature_rain_stream_48k.wav": "04d4e850e9666c3bb55bb2b37abfb77b4f8cdb819cc471cb27cc133bbea5cfab",
+      "data/input/karaoke_neighbor_48k.wav": "b1daba88305f1da11fd88a80e03688f85180c6d2717d38da06f1d4108261d4d7",
+      "data/input/speech_conversation_48k.wav": "92030cdee2e382afb628b425f249633378d385fb6fe68e54e3d86c8e33b5a282",
+      "data/input/ambient_acoustic_music_48k.wav": "99f9aeed9dbe07ba094e1c12db2680faac1f2ab759e23c3495934d538a3a2b84"
+    },
+    "eval_window": {
+      "mode": "e0_full",
+      "rooms": [
+        "R01",
+        "R03",
+        "R07"
+      ],
+      "integrity_mode": "development"
+    }
+  },
+  "passed": true
+}

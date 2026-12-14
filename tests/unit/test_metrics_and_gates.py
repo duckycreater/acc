@@ -13,6 +13,7 @@ from src.evaluation.gates import (
     evaluate_boolean_gate,
     evaluate_max_threshold_gate,
     evaluate_min_threshold_gate,
+    evaluate_tri_state_gate,
 )
 from src.evaluation.metrics import (
     compute_spatial_metrics_from_complex_field,
@@ -96,3 +97,26 @@ def test_no_hardcoded_windows_paths_in_v41_code():
         text = fp.read_text(encoding="utf-8")
         for pat in forbidden:
             assert pat not in text, f"Forbidden hardcoded path '{pat}' found in {fp}"
+
+
+def test_tri_state_gate_not_tested_semantics():
+    g_pass = evaluate_tri_state_gate("E1", "Pass gate", True, "ref")
+    g_fail = evaluate_tri_state_gate("E2", "Fail gate", False, "ref")
+    g_nt = evaluate_tri_state_gate("E3", "Untested gate", "NOT_TESTED", "ref")
+    g_none = evaluate_tri_state_gate("E4", "None gate", None, "ref")
+    g_nv = evaluate_tri_state_gate("E5", "Not verified", "NOT VERIFIED", "ref")
+    g_bad = evaluate_tri_state_gate("E6", "Bad value", "SOMETHING_WEIRD", "ref")
+
+    assert g_pass.status == "PASS"
+    assert g_fail.status == "FAIL"
+    assert g_nt.status == "NOT_TESTED"
+    assert g_none.status == "NOT_TESTED"
+    assert g_nv.status == "NOT VERIFIED"
+    assert g_bad.status == "INVALID"
+
+    # Mandatory NOT_TESTED can NEVER produce pass_verdict (GO)
+    assert compute_overall_verdict([g_pass, g_nt], pass_verdict="GO")["overall"] == "NOT_TESTED"
+    assert compute_overall_verdict([g_pass, g_none], pass_verdict="GO")["overall"] == "NOT_TESTED"
+    assert compute_overall_verdict([g_pass, g_nv], pass_verdict="GO")["overall"] == "NOT VERIFIED"
+    assert compute_overall_verdict([g_pass, g_nt, g_fail], pass_verdict="GO")["overall"] == "NO-GO"
+    assert compute_overall_verdict([g_pass, g_nt, g_bad], pass_verdict="GO")["overall"] == "INVALID"
