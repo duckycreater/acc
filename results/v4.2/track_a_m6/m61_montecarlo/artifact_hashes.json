@@ -1,0 +1,13 @@
+{
+  "files_sha256": {
+    "failure_ledger_m61.md": "a61434d38dfd60231d33a70219fb006a8491f59575f14fee629ba03f9b608b25",
+    "m61_montecarlo_distributions.png": "97ce839e0ad42fa2dfaad8be87c1e76a0bd3c56a79628151b86a10b8759aa683",
+    "m61_summary.json": "58ddfc6d43d8c6340b1ea19b24775e61a5c5251349374bda83de690758f902bb",
+    "manifest.json": "c6c87f115521104346bb4eeb90b75ce719f1a61e31166a0597245a2be2e65cda",
+    "mc_episode_results.csv": "0af711ba0bf44614dfbb6c6ddd6469a15466f9fc3f552721365521c18661bb62",
+    "mc_multiseed_replicates.csv": "ad775ecc24426d81db7e3ef8522c283cc207e9030631b4c19f9eb1f951c50305",
+    "mc_room_parameters.csv": "db49b2052a993709aeaa83a45dcde9c291adbddb85ae6f867259efb0c247f701",
+    "report_m61.md": "016a98a246a22f9fdb63823a24f93623b6bc37584e847f6c8e54f4fc852827b5",
+    "split_isolation_audit.json": "03f0b35bca7d72454237c98f3fa8140af915d46679d56b4d2c9de7b322f9cbe5"
+  }
+}

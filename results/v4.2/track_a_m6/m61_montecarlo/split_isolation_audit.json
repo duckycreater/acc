@@ -1,0 +1,583 @@
+{
+  "mode": "m6_development",
+  "forbidden_patterns": [
+    "configs/rooms/phase_d1_splits.yaml",
+    "Y01-Y12",
+    "YA01-YA06",
+    "FINAL_TEST",
+    "RESERVE",
+    "X01-X12",
+    "XA01-XA06"
+  ],
+  "n_files_opened_audited": 75,
+  "opened_config_paths": {
+    "configs/speakers/drivers.yaml": "5871848a43fe7e5339d82692c3b66395bade35fc7c024668c6651d6878dc4343"
+  },
+  "loaded_room_ids": [
+    "MC001",
+    "MC002",
+    "MC003",
+    "MC004",
+    "MC005",
+    "MC006",
+    "MC007",
+    "MC008",
+    "MC009",
+    "MC010",
+    "MC011",
+    "MC012",
+    "MC013",
+    "MC014",
+    "MC015",
+    "MC016",
+    "MC017",
+    "MC018",
+    "MC019",
+    "MC020",
+    "MC021",
+    "MC022",
+    "MC023",
+    "MC024",
+    "MC025",
+    "MC026",
+    "MC027",
+    "MC028",
+    "MC029",
+    "MC030",
+    "MC031",
+    "MC032",
+    "MC033",
+    "MC034",
+    "MC035",
+    "MC036",
+    "MC037",
+    "MC038",
+    "MC039",
+    "MC040",
+    "MC041",
+    "MC042",
+    "MC043",
+    "MC044",
+    "MC045",
+    "MC046",
+    "MC047",
+    "MC048",
+    "MC049",
+    "MC050",
+    "MC051",
+    "MC052",
+    "MC053",
+    "MC054",
+    "MC055",
+    "MC056",
+    "MC057",
+    "MC058",
+    "MC059",
+    "MC060",
+    "MC061",
+    "MC062",
+    "MC063",
+    "MC064",
+    "MC065",
+    "MC066",
+    "MC067",
+    "MC068",
+    "MC069",
+    "MC070",
+    "MC071",
+    "MC072",
+    "MC073",
+    "MC074",
+    "MC075",
+    "MC076",
+    "MC077",
+    "MC078",
+    "MC079",
+    "MC080",
+    "MC081",
+    "MC082",
+    "MC083",
+    "MC084",
+    "MC085",
+    "MC086",
+    "MC087",
+    "MC088",
+    "MC089",
+    "MC090",
+    "MC091",
+    "MC092",
+    "MC093",
+    "MC094",
+    "MC095",
+    "MC096",
+    "MC097",
+    "MC098",
+    "MC099",
+    "MC100",
+    "MC101",
+    "MC102",
+    "MC103",
+    "MC104",
+    "MC105",
+    "MC106",
+    "MC107",
+    "MC108"
+  ],
+  "violation_count": 0,
+  "violations": [],
+  "phase_d1_splits_yaml_opened": false,
+  "sealed_ids_touched": [],
+  "guard_verified": true,
+  "access_log_sample": [
+    {
+      "timestamp_utc": "2026-12-14T22:31:23.110718+00:00",
+      "op": "Path.open",
+      "path": "configs/speakers/drivers.yaml",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:31:23.258927+00:00",
+      "op": "Path.read_text",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:32:11.227403+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:32:55.413126+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:33:39.863818+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:34:25.734730+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:35:11.383265+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:35:56.417070+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:36:39.947806+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:37:36.005763+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:38:28.892443+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:39:17.660626+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:40:08.018322+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:41:05.684348+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:42:00.146799+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:42:52.951410+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:43:46.247861+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:44:42.947171+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:45:32.471688+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:46:16.837292+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:47:02.185741+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:47:44.110070+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:48:25.240384+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:49:06.339845+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:49:47.732661+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:50:29.108888+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:51:10.123121+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:51:51.512282+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:52:33.892905+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:53:15.881579+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:53:59.321580+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:54:43.713148+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:55:29.214525+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:56:14.652920+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:57:00.788805+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:57:45.953671+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:58:31.335485+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T22:59:16.507725+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:00:01.946800+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:00:46.858808+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:01:31.715292+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:02:16.882574+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:03:00.029924+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:03:43.938171+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:04:29.550745+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:05:14.034777+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:05:56.527707+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:06:41.886940+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:07:27.580429+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:08:10.534939+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:08:53.850011+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:09:39.827938+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:10:27.356807+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:11:12.370350+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:11:58.409852+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:12:43.163753+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:13:29.260916+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:14:14.877272+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:15:00.271110+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:15:46.320038+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:16:27.487842+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:17:12.349600+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:17:56.868628+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:18:42.397435+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:19:27.420347+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:20:12.419794+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:20:57.929339+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:21:43.650759+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/checkpoint_m61.jsonl",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:21:43.773642+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/mc_room_parameters.csv",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:21:43.778652+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/mc_episode_results.csv",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:21:43.781634+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/mc_multiseed_replicates.csv",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:21:43.784175+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/m61_summary.json",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:21:44.224224+00:00",
+      "op": "builtins.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/m61_montecarlo_distributions.png",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:21:44.282470+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/report_m61.md",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:21:44.283475+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/failure_ledger_m61.md",
+      "allowed": true
+    }
+  ]
+}
