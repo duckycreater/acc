@@ -178,11 +178,12 @@ class DualRateConstrainedBlockRLSC2:
         simulate_bg_deadline_ms: float | None = None,
         jitter_us: float = 25.0,
         seed: int = 20261206,
+        io_delay_samples: int | None = None,
     ):
         self.L_w = int(fir_len_taps)
         self.blk = int(block_size_samples)
         self.bg_chunk = int(self.L_w)
-        self.io_delay = self.blk
+        self.io_delay = self.blk if io_delay_samples is None else int(io_delay_samples)
         self.update_stride = int(max(update_stride_samples, self.L_w))
         self.beta = float(forgetting_beta)
         self.lam_rel = float(reg_lambda_rel)
@@ -222,6 +223,7 @@ class DualRateConstrainedBlockRLSC2:
         self.watchdog = IndependentWatchdogMonitor(
             fs_hz=fs_hz, div_threshold_db=3.0, div_hold_s=0.50,
             cooldown_s=0.75, vmax_v=float(speaker_est.d.Vmax_v),
+            sat_ratio=min(0.96, 0.935 * (float(robust_v_ratio) / 0.95)),
         )
         self.reset()
 
@@ -238,6 +240,9 @@ class DualRateConstrainedBlockRLSC2:
         self._bg_x_raw = np.zeros((self.R, self.bg_chunk), dtype=self.dtype)
         self._bg_p_mon = np.zeros((self.E, self.bg_chunk), dtype=self.dtype)
         self._bg_u_prev = np.zeros((self.B, self.bg_chunk), dtype=self.dtype)
+        self._bg_u_cmd = np.zeros((self.B, self.bg_chunk), dtype=self.dtype)
+        self._prev_u_cmd = np.zeros((self.B, max(self.blk, 1)), dtype=np.float64)
+        self._last_u_cmd = np.zeros((self.B, max(self.blk, 1)), dtype=np.float64)
         self._bg_fill = 0
 
         self._xf_ring = np.zeros((self.M_v, self.C, 2 * self.L_w), dtype=self.dtype)
@@ -294,6 +299,7 @@ class DualRateConstrainedBlockRLSC2:
             timestamp_s=timestamp_s, block_idx=self._block_idx, n_samples=self.bg_chunk,
             d_virt_blk=d_virt_bp, e_virt_blk=e_virt_bp,
             u_blk=np.asarray(self._bg_u_prev, dtype=np.float64), x_ref_blk=x_ref_ctrl,
+            u_cmd_blk=np.asarray(self._bg_u_cmd, dtype=np.float64),
         )
         if self._in_bypass:
             self.W.fill(0.0)
@@ -413,7 +419,7 @@ class DualRateConstrainedBlockRLSC2:
 
         self.bg_update_times_us.append((time.perf_counter() - t_bg) * 1e6)
 
-    def step(self, frame: MeasuredFrame) -> np.ndarray:
+    def _fg_step_core(self, frame: MeasuredFrame) -> np.ndarray:
         t0 = time.perf_counter()
         K = frame.sample_count
         self._block_idx += 1
@@ -433,6 +439,11 @@ class DualRateConstrainedBlockRLSC2:
 
         if self._in_bypass:
             u_cmd = np.zeros((self.B, K), dtype=np.float64)
+            self._prev_u_cmd = self._last_u_cmd
+            self._last_u_cmd = u_cmd
+            u_next = self.actuator_proj.step_zero_bypass(K)
+            self.step_times_us.append((time.perf_counter() - t0) * 1e6)
+            return u_next
         elif K == 1:
             x_rev = x_ext[:, ::-1]
             u_cmd = np.einsum("brk,rk->b", np.asarray(self.W, dtype=np.float64), x_rev)[:, None]
@@ -443,9 +454,29 @@ class DualRateConstrainedBlockRLSC2:
                 start = (self.L_w - 1) - k
                 u_cmd += W_f64[:, :, k] @ x_ext[:, start : start + K]
 
+        self._prev_u_cmd = self._last_u_cmd
+        self._last_u_cmd = u_cmd
+
         # C2.1 State-Space Constrained Actuator Projection (Vmax / Xmax / P_win)
         u_next = self.actuator_proj.project_block(u_cmd)
         self.step_times_us.append((time.perf_counter() - t0) * 1e6)
+        return u_next
+
+    def _after_fg_step(self, u_next: np.ndarray) -> None:
+        """Hook invoked immediately after foreground command computation and before BG staging."""
+        pass
+
+    def fg_step(self, frame: MeasuredFrame) -> np.ndarray:
+        """Foreground ISR step ONLY (for discrete-event `heapq` scheduling)."""
+        u_next = self._fg_step_core(frame)
+        self._after_fg_step(u_next)
+        return u_next
+
+    def step(self, frame: MeasuredFrame) -> np.ndarray:
+        u_next = self._fg_step_core(frame)
+        self._after_fg_step(u_next)
+        K = frame.sample_count
+        u_cmd_prev = self._prev_u_cmd[:, :K] if self._prev_u_cmd.shape[1] >= K else np.zeros((self.B, K), dtype=np.float64)
 
         # Stage into asynchronous 64-sample background chunk buffer
         pos = 0
@@ -455,6 +486,7 @@ class DualRateConstrainedBlockRLSC2:
             self._bg_x_raw[:, self._bg_fill : self._bg_fill + take] = frame.x_ref_meas[:, pos : pos + take].astype(self.dtype)
             self._bg_p_mon[:, self._bg_fill : self._bg_fill + take] = frame.p_mon_meas[:, pos : pos + take].astype(self.dtype)
             self._bg_u_prev[:, self._bg_fill : self._bg_fill + take] = frame.u_applied_prev[:, pos : pos + take].astype(self.dtype)
+            self._bg_u_cmd[:, self._bg_fill : self._bg_fill + take] = u_cmd_prev[:, pos : pos + take].astype(self.dtype)
             self._bg_fill += take
             pos += take
             if self._bg_fill == self.bg_chunk:

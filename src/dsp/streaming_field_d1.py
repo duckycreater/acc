@@ -439,6 +439,8 @@ def run_closed_loop_episode_d1(
     controller: MultibandControllerD1,
     evaluator: EvaluatorD1,
     speaker_true: SpeakerDigitalTwinV2,
+    si_eval_start_sample: int | None = None,
+    si_tolerance: float = 1.025,
 ) -> dict[str, Any]:
     """
     Execute a strictly isolated sample-by-sample closed-loop streaming episode:
@@ -465,13 +467,15 @@ def run_closed_loop_episode_d1(
         fs_hz=float(priv.fs_hz),
         q_weights=evaluator._q_weights,
     )
-    max_v = float(np.max(np.abs(priv.u_applied[:, s0:s1])))
-    max_x_mm = float(np.max(np.abs(priv.x_cone_m[:, s0:s1]))) * 1e3
-    max_p_w = float(np.max(np.mean(np.maximum(priv.p_elec_w[:, s0:s1], 0.0), axis=1)))
+    si0 = s0 if si_eval_start_sample is None else int(max(0, si_eval_start_sample))
+    max_v = float(np.max(np.abs(priv.u_applied[:, si0:s1])))
+    max_x_mm = float(np.max(np.abs(priv.x_cone_m[:, si0:s1]))) * 1e3
+    max_p_w = float(np.max(np.mean(np.maximum(priv.p_elec_w[:, si0:s1], 0.0), axis=1)))
+    tol = float(si_tolerance)
     within_si = bool(
-        max_v <= speaker_true.d.Vmax_v * 1.025
-        and max_x_mm <= speaker_true.d.Xmax_m * 1e3 * 1.025
-        and max_p_w <= speaker_true.d.Pmax_w * 1.025
+        max_v <= speaker_true.d.Vmax_v * tol
+        and max_x_mm <= speaker_true.d.Xmax_m * 1e3 * tol
+        and max_p_w <= speaker_true.d.Pmax_w * tol
     )
     return {
         "mode": controller.mode,

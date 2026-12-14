@@ -379,12 +379,31 @@ class AcousticStreamingPlant:
             sec_virt += signal.oaconvolve(p1m[b][None, :], self._S_virt_room[:, b, :], axes=-1)[:, :n_run]
             sec_eval += signal.oaconvolve(p1m[b][None, :], self._S_eval_room[:, b, :], axes=-1)[:, :n_run]
 
+        u_run = self._u_log[:, :n_run]
+        i_run = self._i_log[:, :n_run]
+        x_run = self._x_log[:, :n_run]
+        c_run = self._clip_log[:, :n_run]
+
+        # Full-episode [0, n_run) strict SI telemetry (zero [0, ev0) startup transient exemption!)
         telemetry = self._actuator.summarize_telemetry(
-            self._u_log[:, :n_run],
-            self._i_log[:, :n_run],
-            self._x_log[:, :n_run],
-            self._clip_log[:, :n_run],
-            eval_start_sample=min(self.eval_start_sample, max(n_run - 1, 0)),
+            u_run, i_run, x_run, c_run, eval_start_sample=0,
+        )
+        ev0 = min(self.eval_start_sample, max(n_run - 1, 0))
+        steady_tel = self._actuator.summarize_telemetry(
+            u_run, i_run, x_run, c_run, eval_start_sample=ev0,
+        )
+        if ev0 > 0:
+            startup_tel = self._actuator.summarize_telemetry(
+                u_run[:, :ev0], i_run[:, :ev0], x_run[:, :ev0], c_run[:, :ev0], eval_start_sample=0,
+            )
+            telemetry["startup_window"] = startup_tel["summary"]
+        else:
+            telemetry["startup_window"] = None
+        telemetry["steady_window"] = steady_tel["summary"]
+        telemetry["summary"]["si_eval_start_sample"] = 0
+        telemetry["summary"]["steady_eval_start_sample"] = ev0
+        telemetry["summary"]["within_si_bounds"] = bool(
+            telemetry["summary"]["within_si_bounds"] and steady_tel["summary"]["within_si_bounds"]
         )
         return PrivatePlantState(
             fs_hz=self.fs_hz,

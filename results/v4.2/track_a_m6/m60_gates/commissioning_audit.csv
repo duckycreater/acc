@@ -1,0 +1,17 @@
+room_id,suite,topology,n_bars,spe_method,n_cal_points,probe_s_per_pt,total_commissioning_time_s,total_commissioning_time_min,wall_monitor_spe_modal_db,sequential_roving_spe_rir_db,sequential_roving_spe_modal_db,sequential_rmt_heldout_nmse_db,sequential_rmt_worst_mic_nmse_db
+R03,dev,boundary_frame_asym,6,M3_multisine_bayesian_rir,24,3.1,197.5,3.29,-26.001,-8.73,-22.536,-23.939,-18.749
+R07,val,boundary_frame_asym,6,M3_multisine_bayesian_rir,24,3.1,197.5,3.29,-25.64,-8.45,-22.499,-16.242,-13.405
+U01,regression_c1,boundary_frame_asym,6,M3_multisine_bayesian_rir,24,3.1,197.5,3.29,-25.896,-8.917,-22.972,-21.594,-17.282
+U02,regression_c1,boundary_frame_asym,6,M3_multisine_bayesian_rir,24,3.1,197.5,3.29,-25.467,-8.457,-22.191,-20.123,-16.038
+U03,regression_c1,boundary_frame_asym,6,M3_multisine_bayesian_rir,24,3.1,197.5,3.29,-25.247,-8.938,-23.027,-17.604,-13.266
+U04,regression_c1,boundary_frame_asym,6,M3_multisine_bayesian_rir,24,3.1,197.5,3.29,-25.045,-8.019,-20.648,-15.347,-11.717
+V01,regression_c2,boundary_frame_asym,6,M3_multisine_bayesian_rir,24,3.1,197.5,3.29,-26.167,-8.738,-22.529,-23.376,-20.26
+V02,regression_c2,boundary_frame_asym,6,M3_multisine_bayesian_rir,24,3.1,197.5,3.29,-25.642,-8.857,-22.604,-20.459,-17.035
+V03,regression_c2,boundary_frame_asym,6,M3_multisine_bayesian_rir,24,3.1,197.5,3.29,-25.474,-8.607,-21.96,-17.595,-14.665
+V04,regression_c2,boundary_frame_asym,6,M3_multisine_bayesian_rir,24,3.1,197.5,3.29,-25.112,-8.1,-21.057,-15.565,-12.77
+W01,regression_d,boundary_frame_asym,6,M3_multisine_bayesian_rir,24,3.1,197.5,3.29,-26.01,-8.806,-22.344,-23.915,-21.124
+W02,regression_d,boundary_frame_asym,6,M3_multisine_bayesian_rir,24,3.1,197.5,3.29,-25.743,-8.692,-22.44,-18.719,-15.812
+W03,regression_d,boundary_frame_asym,6,M3_multisine_bayesian_rir,24,3.1,197.5,3.29,-25.161,-8.534,-22.564,-19.179,-15.658
+W04,regression_d,boundary_frame_asym,6,M3_multisine_bayesian_rir,24,3.1,197.5,3.29,-25.917,-8.739,-22.412,-25.193,-20.16
+W05,regression_d,boundary_frame_asym,6,M3_multisine_bayesian_rir,24,3.1,197.5,3.29,-25.247,-8.255,-22.761,-13.257,-9.368
+W06,regression_d,boundary_frame_asym,6,M3_multisine_bayesian_rir,24,3.1,197.5,3.29,-25.618,-8.344,-22.425,-18.949,-13.309

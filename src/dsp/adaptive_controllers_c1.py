@@ -144,6 +144,7 @@ class IndependentWatchdogMonitor:
         cooldown_s: float = 0.75,
         vmax_v: float = 15.5,
         max_clip_ratio: float = 0.10,
+        sat_ratio: float = 0.96,
     ):
         self.fs_hz = int(fs_hz)
         self.div_thresh_lin = float(10.0 ** (div_threshold_db / 10.0))
@@ -151,6 +152,7 @@ class IndependentWatchdogMonitor:
         self.cooldown_samples = int(round(cooldown_s * fs_hz))
         self.vmax_v = float(vmax_v)
         self.max_clip_ratio = float(max_clip_ratio)
+        self.sat_ratio = float(sat_ratio)
         self.reset()
 
     def reset(self) -> None:
@@ -173,6 +175,7 @@ class IndependentWatchdogMonitor:
         e_virt_blk: np.ndarray,
         u_blk: np.ndarray,
         x_ref_blk: np.ndarray,
+        u_cmd_blk: np.ndarray | None = None,
     ) -> bool:
         """
         Inspect current block and return `True` if controller must stay in safe bypass (`u = 0`).
@@ -184,20 +187,8 @@ class IndependentWatchdogMonitor:
             self._trigger(timestamp_s, block_idx, "nan_or_inf", 99.0)
             return True
 
-        # 2. If currently in bypass cooldown, count down to recovery
-        if self.in_bypass:
-            self._bypass_remaining -= n_samples
-            if self._bypass_remaining <= 0:
-                self.in_bypass = False
-                if self._active_event is not None:
-                    self._active_event["recovery_time_s"] = round(timestamp_s - self._active_event["timestamp_s"], 4)
-                    self._active_event["recovered"] = True
-                    self._active_event = None
-                self._div_accum_samples = 0
-                self._clip_accum_samples = 0
-            return self.in_bypass
-
-        # 3. Reference dropout detection (sustained near-zero ref while monitor has signal)
+        # Update disturbance/residual EMAs continuously (including during cooldown so
+        # post-recovery chunks are never biased by stale pre-trip EMA ratios).
         p_d = float(np.mean(d_virt_blk ** 2))
         p_e = float(np.mean(e_virt_blk ** 2))
         p_x = float(np.mean(x_ref_blk ** 2))
@@ -210,6 +201,22 @@ class IndependentWatchdogMonitor:
             self._ema_prim = (1.0 - alpha) * self._ema_prim + alpha * p_d
             self._ema_res = (1.0 - alpha) * self._ema_res + alpha * p_e
 
+        # 2. If currently in bypass cooldown, count down to recovery
+        if self.in_bypass:
+            self._bypass_remaining -= n_samples
+            if self._bypass_remaining <= 0:
+                self.in_bypass = False
+                if self._active_event is not None:
+                    self._active_event["recovery_time_s"] = round(timestamp_s - self._active_event["timestamp_s"], 4)
+                    self._active_event["recovered"] = True
+                    self._active_event = None
+                self._div_accum_samples = 0
+                self._clip_accum_samples = 0
+                self._ema_prim = max(p_d, 1e-18)
+                self._ema_res = max(p_e, 1e-18)
+            return self.in_bypass
+
+        # 3. Reference dropout detection (sustained near-zero ref while monitor has signal)
         if p_x < 1e-16 and p_d > 1e-10 and self._warmup_samples > int(0.5 * self.fs_hz):
             self._trigger(timestamp_s, block_idx, "reference_dropout", 0.0)
             return True
@@ -226,8 +233,11 @@ class IndependentWatchdogMonitor:
             else:
                 self._div_accum_samples = max(0, self._div_accum_samples - n_samples)
 
-            # 5. Sustained severe actuator clipping guard
-            clip_frac = float(np.mean(np.abs(u_blk) >= 0.96 * self.vmax_v))
+            # 5. Sustained severe actuator clipping guard (checks effective rail & pre-limiter command)
+            sat_mask = np.abs(u_blk) >= (self.sat_ratio * self.vmax_v)
+            if u_cmd_blk is not None:
+                sat_mask = sat_mask | (np.abs(u_cmd_blk) >= (0.96 * self.vmax_v))
+            clip_frac = float(np.mean(sat_mask))
             if clip_frac > self.max_clip_ratio:
                 self._clip_accum_samples += n_samples
                 if self._clip_accum_samples >= self.div_hold_samples:

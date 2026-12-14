@@ -48,15 +48,24 @@ def _numba_excursion_qp_core(
     pmax_w,
     lam_slew,
     pow_alpha,
+    step_offset,
 ):
     """Exact bit-for-bit Numba-JIT closed-form causal short-horizon excursion QP."""
     B, K = v_in.shape
     H_p1 = C_xh.shape[0]
     v_out = np.zeros((B, K), dtype=np.float64)
-    n_proj = 0
+    n_hard_proj = 0
+    n_slew_only = 0
     n_infeas = 0
+    max_abs_x_blk = 0.0
+    p_target = 0.85 * pmax_w
 
     for j in range(K):
+        # Startup cumulative-energy guard: unbiased cumulative mean for n < 1/pow_alpha,
+        # seamlessly transitioning to exponential 0.25s window thereafter.
+        alpha_cum = 1.0 / float(step_offset + j + 1)
+        alpha_eff = alpha_cum if alpha_cum > pow_alpha else pow_alpha
+
         for b in range(B):
             s0 = s_state[b, 0]
             s1 = s_state[b, 1]
@@ -64,14 +73,6 @@ def _numba_excursion_qp_core(
             v_cmd = v_in[b, j]
             v_lo = -v_lim
             v_hi = v_lim
-
-            if p_win[b] > 0.85 * pmax_w:
-                ratio_p = (0.85 * pmax_w) / p_win[b]
-                if ratio_p < 0.1:
-                    ratio_p = 0.1
-                scale_p = np.sqrt(ratio_p)
-                v_lo *= scale_p
-                v_hi *= scale_p
 
             # Compute x_free[h] and intersect bounds across h = 0..H
             for h in range(H_p1):
@@ -90,19 +91,49 @@ def _numba_excursion_qp_core(
                 if hi_h < v_hi:
                     v_hi = hi_h
 
+            # Exact quadratic power-window bounds:
+            # (1 - alpha_eff)*p_win[b] + alpha_eff*(D_i*v^2 + i_free*v) <= 0.85 * pmax_w
+            i_free = C_i[0] * s0 + C_i[1] * s1 + C_i[2] * s2
+            if D_i > 1e-15 and alpha_eff > 0.0:
+                a_q = alpha_eff * D_i
+                b_q = alpha_eff * i_free
+                c_q = (1.0 - alpha_eff) * p_win[b] - p_target
+                disc = b_q * b_q - 4.0 * a_q * c_q
+                if disc >= 0.0:
+                    sq_d = np.sqrt(disc)
+                    vp_lo = (-b_q - sq_d) / (2.0 * a_q)
+                    vp_hi = (-b_q + sq_d) / (2.0 * a_q)
+                    if vp_lo > v_lo:
+                        v_lo = vp_lo
+                    if vp_hi < v_hi:
+                        v_hi = vp_hi
+                else:
+                    # Power window already above target; pick power-minimizing point inside [v_lo, v_hi]
+                    v_min_p = -i_free / (2.0 * D_i)
+                    if v_lo <= v_hi:
+                        if v_min_p < v_lo:
+                            v_hi = v_lo
+                        elif v_min_p > v_hi:
+                            v_lo = v_hi
+                        else:
+                            v_lo = v_min_p
+                            v_hi = v_min_p
+
             if v_lo <= v_hi:
                 v_unc = (v_cmd + lam_slew * v_prev[b]) / (1.0 + lam_slew)
                 if v_unc < v_lo:
                     v_star = v_lo
+                    n_hard_proj += 1
                 elif v_unc > v_hi:
                     v_star = v_hi
+                    n_hard_proj += 1
                 else:
                     v_star = v_unc
-                if abs(v_star - v_cmd) > 1e-5:
-                    n_proj += 1
+                    if abs(v_star - v_cmd) > 1e-5:
+                        n_slew_only += 1
             else:
                 n_infeas += 1
-                n_proj += 1
+                n_hard_proj += 1
                 best_v = 0.0
                 best_pk = 1e30
                 # Test -v_lim, 0, +v_lim, and each zero-crossing -xf_h / g_h
@@ -134,11 +165,11 @@ def _numba_excursion_qp_core(
                         best_v = vc
                 v_star = best_v
 
-            i_est = C_i[0] * s0 + C_i[1] * s1 + C_i[2] * s2 + D_i * v_star
+            i_est = i_free + D_i * v_star
             p_inst = v_star * i_est
             if p_inst < 0.0:
                 p_inst = 0.0
-            p_win[b] = (1.0 - pow_alpha) * p_win[b] + pow_alpha * p_inst
+            p_win[b] = (1.0 - alpha_eff) * p_win[b] + alpha_eff * p_inst
 
             ns0 = A[0, 0] * s0 + A[0, 1] * s1 + A[0, 2] * s2 + B_vec[0] * v_star
             ns1 = A[1, 0] * s0 + A[1, 1] * s1 + A[1, 2] * s2 + B_vec[1] * v_star
@@ -146,10 +177,12 @@ def _numba_excursion_qp_core(
             s_state[b, 0] = ns0
             s_state[b, 1] = ns1
             s_state[b, 2] = ns2
+            if abs(ns1) > max_abs_x_blk:
+                max_abs_x_blk = abs(ns1)
             v_prev[b] = v_star
             v_out[b, j] = v_star
 
-    return v_out, n_proj, n_infeas
+    return v_out, n_hard_proj, n_slew_only, n_infeas, max_abs_x_blk
 
 
 # ---------------------------------------------------------------------------
@@ -305,7 +338,11 @@ class ActuatorConstrainedProjectorC2:
         self._v_prev = np.zeros(self.B, dtype=np.float64)
         self._p_win = np.zeros(self.B, dtype=np.float64)
         self._zi_hp = np.zeros((self.B, self._sos_hp_prot.shape[0], 2), dtype=np.float64)
+        self._n_samples_projected = 0
+        self.last_block_max_abs_x_m = 0.0
         self.n_projected_samples = 0
+        self.n_hard_projected_samples = 0
+        self.n_slew_smoothed_samples = 0
         self.n_infeasible_braking_fallbacks = 0
         self.n_total_bar_samples = 0
 
@@ -317,8 +354,12 @@ class ActuatorConstrainedProjectorC2:
 
         if self.mode == "voltage_only":
             v_out = np.clip(v_in, -self.vmax_v, self.vmax_v)
-            self.n_projected_samples += int(np.sum(np.abs(v_in) > self.vmax_v))
+            n_hard = int(np.sum(np.abs(v_in) > self.vmax_v))
+            self.n_hard_projected_samples += n_hard
+            self.n_projected_samples += n_hard
             self.n_total_bar_samples += int(self.B * K)
+            self._n_samples_projected += int(K)
+            self.last_block_max_abs_x_m = 0.0
             return v_out
 
         if self.mode == "band_gain_scheduling":
@@ -327,12 +368,16 @@ class ActuatorConstrainedProjectorC2:
                 v_hp, self._zi_hp[b] = signal.sosfilt(self._sos_hp_prot, v_in[b], zi=self._zi_hp[b])
                 v_blend = 0.55 * v_in[b] + 0.45 * v_hp
                 v_out[b] = np.clip(v_blend, -self.v_lim, self.v_lim)
-            self.n_projected_samples += int(np.sum(np.abs(v_out - v_in) > 1e-6))
+            n_mod = int(np.sum(np.abs(v_out - v_in) > 1e-6))
+            self.n_hard_projected_samples += n_mod
+            self.n_projected_samples += n_mod
             self.n_total_bar_samples += int(self.B * K)
+            self._n_samples_projected += int(K)
+            self.last_block_max_abs_x_m = 0.0
             return v_out
 
         # Exact State-Space Causal Constrained QP (`state_space_excursion_qp`) via Numba JIT
-        v_out, n_p, n_inf = _numba_excursion_qp_core(
+        v_out, n_hard, n_slew, n_inf, max_abs_x_blk = _numba_excursion_qp_core(
             np.ascontiguousarray(v_in, dtype=np.float64),
             self._s,
             self._v_prev,
@@ -348,18 +393,49 @@ class ActuatorConstrainedProjectorC2:
             self.pmax_w,
             self.lam_slew,
             self.pow_alpha,
+            self._n_samples_projected,
         )
-        self.n_projected_samples += int(n_p)
+        self._n_samples_projected += int(K)
+        self.last_block_max_abs_x_m = float(max_abs_x_blk)
+        self.n_hard_projected_samples += int(n_hard)
+        self.n_slew_smoothed_samples += int(n_slew)
+        self.n_projected_samples += int(n_hard + n_slew)
         self.n_infeasible_braking_fallbacks += int(n_inf)
         self.n_total_bar_samples += int(self.B * K)
         return v_out
 
+    def step_zero_bypass(self, K: int) -> np.ndarray:
+        """
+        Advance internal actuator state observer with exact 0.0 V drive during watchdog
+        safe bypass (`u = 0`), avoiding slew-smoothing residual tails or braking drive.
+        """
+        k_eff = int(max(0, K))
+        if k_eff == 0:
+            return np.zeros((self.B, 0), dtype=np.float64)
+        max_abs_x = 0.0
+        for j in range(k_eff):
+            alpha_cum = 1.0 / float(self._n_samples_projected + j + 1)
+            alpha_eff = alpha_cum if alpha_cum > self.pow_alpha else self.pow_alpha
+            self._p_win *= (1.0 - alpha_eff)
+            self._s = self._s @ self.ss.A.T
+            blk_x = float(np.max(np.abs(self._s[:, 1])))
+            if blk_x > max_abs_x:
+                max_abs_x = blk_x
+        self._v_prev.fill(0.0)
+        self._n_samples_projected += k_eff
+        self.last_block_max_abs_x_m = max_abs_x
+        self.n_total_bar_samples += int(self.B * k_eff)
+        return np.zeros((self.B, k_eff), dtype=np.float64)
+
     def summary(self) -> dict[str, Any]:
+        tot = max(self.n_total_bar_samples, 1)
         return {
             "mode": self.mode,
             "v_lim_v": round(self.v_lim, 3),
             "x_lim_mm": round(self.x_lim * 1000.0, 3),
-            "projected_sample_pct": round(100.0 * self.n_projected_samples / max(self.n_total_bar_samples, 1), 4),
+            "projected_sample_pct": round(100.0 * self.n_projected_samples / tot, 4),
+            "hard_constraint_projected_pct": round(100.0 * self.n_hard_projected_samples / tot, 4),
+            "slew_smoothed_only_pct": round(100.0 * self.n_slew_smoothed_samples / tot, 4),
             "infeasible_braking_fallbacks": int(self.n_infeasible_braking_fallbacks),
             "thermal_transient_status": "NOT VERIFIED",
         }

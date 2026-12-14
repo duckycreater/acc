@@ -1,0 +1,96 @@
+{
+  "scenarios": {
+    "reference_dropout": {
+      "events_detected": 1,
+      "events": [
+        {
+          "timestamp_s": 7.36,
+          "block_idx": 29440,
+          "reason": "reference_dropout",
+          "action": "safe_bypass_zero_output_and_reset_weights",
+          "residual_ratio_db": 0.0,
+          "recovery_time_s": 0.752,
+          "recovered": true
+        }
+      ],
+      "recovered": true,
+      "u_zero_during_bypass": true,
+      "all_outputs_finite": true,
+      "within_full_episode_si_bounds": true
+    },
+    "sustained_divergence": {
+      "events_detected": 3,
+      "events": [
+        {
+          "timestamp_s": 5.52,
+          "block_idx": 22080,
+          "reason": "sustained_divergence",
+          "action": "safe_bypass_zero_output_and_reset_weights",
+          "residual_ratio_db": 9.383,
+          "recovery_time_s": 0.752,
+          "recovered": true
+        },
+        {
+          "timestamp_s": 6.912,
+          "block_idx": 27648,
+          "reason": "sustained_divergence",
+          "action": "safe_bypass_zero_output_and_reset_weights",
+          "residual_ratio_db": 10.122,
+          "recovery_time_s": 0.752,
+          "recovered": true
+        },
+        {
+          "timestamp_s": 8.368,
+          "block_idx": 33472,
+          "reason": "sustained_divergence",
+          "action": "safe_bypass_zero_output_and_reset_weights",
+          "residual_ratio_db": 5.357,
+          "recovery_time_s": 0.752,
+          "recovered": true
+        }
+      ],
+      "recovered": true,
+      "w_zero_during_bypass": true,
+      "u_zero_during_bypass": true,
+      "all_outputs_finite": true,
+      "within_full_episode_si_bounds": true
+    },
+    "sustained_saturation": {
+      "events_detected": 1,
+      "events": [
+        {
+          "timestamp_s": 5.504,
+          "block_idx": 22016,
+          "reason": "sustained_saturation",
+          "action": "safe_bypass_zero_output_and_reset_weights",
+          "residual_ratio_db": -3.197,
+          "recovery_time_s": 0.752,
+          "recovered": true
+        },
+        {
+          "timestamp_s": 7.408,
+          "block_idx": 29632,
+          "reason": "sustained_divergence",
+          "action": "safe_bypass_zero_output_and_reset_weights",
+          "residual_ratio_db": 6.758,
+          "recovery_time_s": 0.752,
+          "recovered": true
+        },
+        {
+          "timestamp_s": 8.816,
+          "block_idx": 35264,
+          "reason": "sustained_divergence",
+          "action": "safe_bypass_zero_output_and_reset_weights",
+          "residual_ratio_db": 19.153,
+          "recovery_time_s": 0.752,
+          "recovered": true
+        }
+      ],
+      "recovered": true,
+      "u_zero_during_bypass": true,
+      "all_outputs_finite": true,
+      "within_full_episode_si_bounds": true
+    }
+  },
+  "all_watchdog_scenarios_pass": true
+}

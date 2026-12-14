@@ -1,0 +1,4 @@
+room_id,scenario,spe_method,cal_points,probe_s_per_pt,commissioning_time_min,wall_monitor_spe_modal_db,sequential_roving_spe_modal_db,sequential_rmt_heldout_nmse_db,global_dl_db,cov3_pct,cov6_pct,worst_p05_amp_db,max_v_peak_v,max_x_peak_mm,max_p_active_w,max_p_window_025s_peak_w,within_si_bounds,si_eval_start_sample
+R03,nominal_24pt_seq,M3_multisine_bayesian_rir,24,3.1,3.29,-26.142,-22.903,-23.783,5.735,94.33,46.0,0.0,6.4341,3.1157,0.2812,1.7992,True,0
+R03,furniture_rt60_drift_stale_cal,M3_multisine_bayesian_rir,24,3.1,3.29,-26.142,-22.903,-23.783,5.535,93.0,41.33,0.0,6.445,3.2676,0.3517,1.4842,True,0
+R03,furniture_rt60_drift_recal_12pt,M3_multisine_bayesian_rir,12,3.1,1.67,-25.86,-22.87,-25.431,4.843,83.67,29.0,0.0,9.5051,4.59,0.3756,3.187,True,0

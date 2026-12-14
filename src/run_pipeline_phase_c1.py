@@ -37,6 +37,7 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 if str(REPO_ROOT) not in sys.path:
     sys.path.insert(0, str(REPO_ROOT))
 
+from src.dsp.actuator_constraints_c2 import stable_seed_sha256
 from src.dsp.actuator_twin_c1 import build_si_actuator_filters
 from src.dsp.adaptive_controllers_c1 import (
     FrozenFIRController,
@@ -538,7 +539,7 @@ def run_phase_c1(quick: bool = False) -> dict[str, Any]:
                 roving_snr_db=float(sens_cfg["roving_cal_mic_snr_db"]),
                 roving_pos_jitter_m=float(sens_cfg["roving_cal_pos_jitter_m"]),
                 band_hz=band_modal,  # type: ignore[arg-type]
-                seed=int(cfg["metadata"]["random_seed"]) + hash(f"{rid}_{tp}_{nb}") % 10000,
+                seed=stable_seed_sha256("c1_cal", cfg["metadata"]["random_seed"], rid, tp, nb),
             )
             if tp == "boundary_array" and nb == 6:
                 sensing_results[rid] = {"split": sp_label, **cal["audit"]}
@@ -617,7 +618,7 @@ def run_phase_c1(quick: bool = False) -> dict[str, Any]:
                     nominal_indoor_spl_db=float(st_cfg["nominal_indoor_spl_db"]),
                     band_hz=band_modal,  # type: ignore[arg-type]
                     soft_knee_ratio=float(act_cfg["soft_limiter_knee_ratio"]),
-                    noise_seed=int(cfg["metadata"]["random_seed"]) + hash(f"{rid}_{tp}_{nb}_{src_name}") % 10000,
+                    noise_seed=stable_seed_sha256("c1_ep", cfg["metadata"]["random_seed"], rid, tp, nb, src_name),
                 )
                 tier_a_ref = plant.compute_tier_a_oracle_reference(sc)
 

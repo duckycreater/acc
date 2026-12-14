@@ -216,12 +216,19 @@ class StreamingActuatorBank:
         n_ev = max(v.shape[1], 1)
 
         per_bar = []
+        win_samples = max(1, int(round(0.25 * self.fs_hz)))
         for b in range(self.B):
             v_pk = float(np.max(np.abs(v[b])))
             v_rms = float(np.sqrt(np.mean(v[b] ** 2)))
             i_pk = float(np.max(np.abs(i[b])))
             i_rms = float(np.sqrt(np.mean(i[b] ** 2)))
-            p_act = float(np.mean(v[b] * i[b]))
+            p_inst = v[b] * i[b]
+            p_act = float(np.mean(p_inst))
+            if p_inst.size >= win_samples:
+                cs = np.concatenate([[0.0], np.cumsum(p_inst, dtype=np.float64)])
+                p_win_pk = float(np.max((cs[win_samples:] - cs[:-win_samples]) / float(win_samples)))
+            else:
+                p_win_pk = p_act
             x_pk_mm = float(np.max(np.abs(x[b])) * 1000.0)
             clip_pct = float(np.mean(cl[b]) * 100.0)
             # Longest consecutive clipping streak
@@ -242,6 +249,7 @@ class StreamingActuatorBank:
                 "i_rms_a": round(i_rms, 4),
                 "i_peak_a": round(i_pk, 4),
                 "p_active_w": round(p_act, 4),
+                "p_window_025s_peak_w": round(p_win_pk, 4),
                 "p_steady_util_pct": round(100.0 * max(p_act, 0.0) / self.pmax_w, 2),
                 "x_peak_mm": round(x_pk_mm, 4),
                 "x_util_pct": round(100.0 * (x_pk_mm * 1e-3) / self.xmax_m, 2),
@@ -252,11 +260,13 @@ class StreamingActuatorBank:
         max_rail = max(r["rail_util_pct"] for r in per_bar)
         max_x = max(r["x_util_pct"] for r in per_bar)
         max_p = max(r["p_active_w"] for r in per_bar)
+        max_p_win = max(r["p_window_025s_peak_w"] for r in per_bar)
         max_clip = max(r["clip_sample_pct"] for r in per_bar)
         within_bounds = (
             max_rail <= 100.0 + 1e-6
             and max_x <= 100.0 + 1e-6
             and max_p <= self.pmax_w + 1e-6
+            and max_p_win <= self.pmax_w + 1e-6
         )
 
         return {
@@ -277,6 +287,7 @@ class StreamingActuatorBank:
                 "max_rail_util_pct": round(max_rail, 2),
                 "max_i_rms_a": round(max(r["i_rms_a"] for r in per_bar), 4),
                 "max_p_active_w": round(max_p, 4),
+                "max_p_window_025s_peak_w": round(max_p_win, 4),
                 "total_p_active_w": round(sum(r["p_active_w"] for r in per_bar), 4),
                 "max_x_peak_mm": round(max(r["x_peak_mm"] for r in per_bar), 4),
                 "max_x_util_pct": round(max_x, 2),

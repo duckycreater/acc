@@ -132,6 +132,8 @@ def run_discrete_event_scheduler_d1(
     fg_budget_us: float | None = None,
     simulate_cpu_load_factor: float = 1.0,
     enable_bg_updates: bool = True,
+    si_eval_start_sample: int | None = None,
+    si_tolerance: float = 1.025,
 ) -> dict[str, Any]:
     """
     Execute a TRUE discrete-event priority-queue simulation of FG ticks and REAL BG DSP jobs:
@@ -272,13 +274,15 @@ def run_discrete_event_scheduler_d1(
     )
     fg_arr = np.asarray(fg_times_us, dtype=np.float64)
     bg_arr = np.asarray(bg_times_ms, dtype=np.float64) if bg_times_ms else np.zeros(1, dtype=np.float64)
-    max_v = float(np.max(np.abs(priv.u_applied[:, s0:s1])))
-    max_x_mm = float(np.max(np.abs(priv.x_cone_m[:, s0:s1]))) * 1e3
-    max_p_w = float(np.max(np.mean(np.maximum(priv.p_elec_w[:, s0:s1], 0.0), axis=1)))
+    si0 = s0 if si_eval_start_sample is None else int(max(0, si_eval_start_sample))
+    tol = float(si_tolerance)
+    max_v = float(np.max(np.abs(priv.u_applied[:, si0:s1])))
+    max_x_mm = float(np.max(np.abs(priv.x_cone_m[:, si0:s1]))) * 1e3
+    max_p_w = float(np.max(np.mean(np.maximum(priv.p_elec_w[:, si0:s1], 0.0), axis=1)))
     within_si = bool(
-        max_v <= speaker_true.d.Vmax_v * 1.025
-        and max_x_mm <= speaker_true.d.Xmax_m * 1e3 * 1.025
-        and max_p_w <= speaker_true.d.Pmax_w * 1.025
+        max_v <= speaker_true.d.Vmax_v * tol
+        and max_x_mm <= speaker_true.d.Xmax_m * 1e3 * tol
+        and max_p_w <= speaker_true.d.Pmax_w * tol
     )
 
     return {

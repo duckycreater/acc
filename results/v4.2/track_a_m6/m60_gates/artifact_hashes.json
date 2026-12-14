@@ -1,0 +1,47 @@
+{
+  "all_frozen_baselines_intact": true,
+  "pinned_c2_and_d": {
+    "phase_d_acceptance_verdict": {
+      "expected": "fc8190e9f8ffc87b4d5b0703bed910b294e8ef8382c309b94ec2e17c30d8818c",
+      "actual": "fc8190e9f8ffc87b4d5b0703bed910b294e8ef8382c309b94ec2e17c30d8818c",
+      "match": true
+    },
+    "phase_d_manifest": {
+      "expected": "02d0f7103dced2575d6a1cb281703717cc150356c882bdff7e8c273150560281",
+      "actual": "02d0f7103dced2575d6a1cb281703717cc150356c882bdff7e8c273150560281",
+      "match": true
+    },
+    "phase_d_report": {
+      "expected": "b144dc5a417cc036702939062072359f77ad05f854566c6f5d436d7f1947ba71",
+      "actual": "b144dc5a417cc036702939062072359f77ad05f854566c6f5d436d7f1947ba71",
+      "match": true
+    },
+    "phase_d_track_a_gate_recheck": {
+      "expected": "4b460620fdec0b76b0fc6e99803c10a6bac4bd70210d6cd612ccefb7924bf57a",
+      "actual": "4b460620fdec0b76b0fc6e99803c10a6bac4bd70210d6cd612ccefb7924bf57a",
+      "match": true
+    },
+    "phase_c2_acceptance_verdict": {
+      "expected": "7f56cf93ee48cb8d44d3769e20285c3a1222145c6f120b466d03b5dcf0e412fb",
+      "actual": "7f56cf93ee48cb8d44d3769e20285c3a1222145c6f120b466d03b5dcf0e412fb",
+      "match": true
+    },
+    "phase_c2_manifest": {
+      "expected": "730a94b8977b8e87714337004a4804709f7a7699b13bf6cca9bf7f4238fa9c5c",
+      "actual": "730a94b8977b8e87714337004a4804709f7a7699b13bf6cca9bf7f4238fa9c5c",
+      "match": true
+    },
+    "phase_c2_report": {
+      "expected": "e4ca1ada78d865be6fbb281047e0754e6bba2e5a5bd8d0fd693d6e4a11d0e82b",
+      "actual": "e4ca1ada78d865be6fbb281047e0754e6bba2e5a5bd8d0fd693d6e4a11d0e82b",
+      "match": true
+    }
+  },
+  "historical_c1_and_d1_sha256": {
+    "phase_c1_acceptance_verdict": "9bc6b978cb47d06541662f0c647ec12f880dcf87e05a1c7365239985e2797226",
+    "phase_d1_acceptance_verdict": "12ed330c79abc45a94e462d9ba1a760d77ad69ee2bda6283c1832e1a592f8cf5",
+    "phase_d1_manifest": "80c8115506f9b393f1fa9c75cae0cfb61d38ee4c1dbc371ba185d0480c318513",
+    "phase_d1_report": "511e4e9a88b63c9fc4a4133fb601e314adf26fef6b618eeb376f0ebd8bc86e2c",
+    "phase_d1_track_a_verdict": "f46c560a0578b61db9b8928c3b675ff80719ffe956e84c31e593e4c5ea73c7cb"
+  }
+}

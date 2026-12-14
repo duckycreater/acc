@@ -1,0 +1,51 @@
+{
+  "cases": {
+    "plus3db_fb_and_0.5s_dropout": {
+      "min_fullband_mimo_gm_db": 12.005,
+      "n_fullband_projections": 0,
+      "watchdog_events": [
+        {
+          "timestamp_s": 7.376,
+          "block_idx": 29504,
+          "reason": "reference_dropout",
+          "action": "safe_bypass_zero_output_and_reset_weights",
+          "residual_ratio_db": 0.0,
+          "recovery_time_s": 0.752,
+          "recovered": true
+        }
+      ],
+      "watchdog_recovered": true,
+      "all_outputs_finite": true,
+      "within_full_episode_si_bounds": true,
+      "max_v_peak_v": 6.4652,
+      "max_x_peak_mm": 3.1504,
+      "max_p_active_w": 0.1869,
+      "max_p_window_025s_peak_w": 1.5769,
+      "global_dl_db": 3.465
+    },
+    "plus6db_fb_hf_add_and_0.5s_dropout": {
+      "min_fullband_mimo_gm_db": 12.82,
+      "n_fullband_projections": 0,
+      "watchdog_events": [
+        {
+          "timestamp_s": 7.424,
+          "block_idx": 29696,
+          "reason": "reference_dropout",
+          "action": "safe_bypass_zero_output_and_reset_weights",
+          "residual_ratio_db": 0.0,
+          "recovery_time_s": 0.752,
+          "recovered": true
+        }
+      ],
+      "watchdog_recovered": true,
+      "all_outputs_finite": true,
+      "within_full_episode_si_bounds": true,
+      "max_v_peak_v": 6.4366,
+      "max_x_peak_mm": 3.1443,
+      "max_p_active_w": 0.2499,
+      "max_p_window_025s_peak_w": 1.5818,
+      "global_dl_db": 3.313
+    }
+  },
+  "all_feedback_stress_pass": true
+}

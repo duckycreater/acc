@@ -1,0 +1,179 @@
+metadata:
+  schema_version: "4.2.2"
+  milestone: "M6.0"
+  track: "Track A — M6 Engineering Validation"
+  branch: "research/acoustic-v42-track-a-m6"
+  baseline_commit: "706c5086087ebff8adcef21e642113312b053301"
+  architecture:
+    topology: "boundary_frame_asym"
+    n_bars: 6
+    driver_id: "dayton_nd91_4"
+    vb_liters: 1.10
+  commissioning:
+    method: "M3_multisine_bayesian_rir"
+    n_cal_points: 24
+    spe_probe_s_per_pt: 3.1
+    move_settle_s_per_pt: 2.5
+    ambient_rmt_s_per_pt: 2.5
+    spe_mic_snr_db: 15.0
+    roving_mic_snr_db: 18.0
+    pos_jitter_m: 0.015
+    orientation_gain_err_db: 0.6
+    clock_offset_samples_max: 0.25
+  frozen_d1_controller:
+    class_name: "DualRateAntiWindupBlockRLSD"
+    fir_len_taps: 64
+    block_size_samples: 1
+    update_stride_samples: 128
+    forgetting_beta: 0.985
+    reg_lambda_rel: 0.0035
+    effort_penalty_rel: 0.001
+    cg_iters: 6
+    cvar_tail_alpha: 0.15
+    cvar_tail_weight: 0.0
+    actuator_mode: "state_space_excursion_qp"
+    robust_x_ratio: 0.90
+    robust_v_ratio: 0.95
+    slew_penalty_lambda: 0.05
+    anti_windup_enabled: true
+    anti_windup_gain: 18.0
+    gamma_max: 0.50
+    delta_mult: 0.25
+    delta_add: 0.005
+    fs_hz: 4000
+    band_hz: [80.0, 250.0]
+    electrical_delay_us: 300.0
+  frozen_baseline_sha256:
+    phase_d_acceptance_verdict: "fc8190e9f8ffc87b4d5b0703bed910b294e8ef8382c309b94ec2e17c30d8818c"
+    phase_d_manifest: "02d0f7103dced2575d6a1cb281703717cc150356c882bdff7e8c273150560281"
+    phase_d_report: "b144dc5a417cc036702939062072359f77ad05f854566c6f5d436d7f1947ba71"
+    phase_d_track_a_gate_recheck: "4b460620fdec0b76b0fc6e99803c10a6bac4bd70210d6cd612ccefb7924bf57a"
+    phase_c2_acceptance_verdict: "7f56cf93ee48cb8d44d3769e20285c3a1222145c6f120b466d03b5dcf0e412fb"
+    phase_c2_manifest: "730a94b8977b8e87714337004a4804709f7a7699b13bf6cca9bf7f4238fa9c5c"
+    phase_c2_report: "e4ca1ada78d865be6fbb281047e0754e6bba2e5a5bd8d0fd693d6e4a11d0e82b"
+
+non_sealed_rooms:
+  dev: ["R01", "R02", "R03", "R04", "R05", "R06"]
+  val: ["R07", "R08", "R09", "R10"]
+  regression_c0: ["T01", "T02", "T03", "T04"]
+  regression_c1: ["U01", "U02", "U03", "U04"]
+  regression_c2: ["V01", "V02", "V03", "V04"]
+  regression_d: ["W01", "W02", "W03", "W04", "W05", "W06"]
+
+sealed_splits_prohibited:
+  forbidden_files:
+    - "configs/rooms/phase_d1_splits.yaml"
+  forbidden_room_prefixes:
+    - "Y01-Y12"
+    - "YA01-YA06"
+    - "X01-X12 (sealed during M6.0-M6.3 development)"
+    - "XA01-XA06 (sealed during M6.0-M6.3 development)"
+    - "FINAL_TEST"
+    - "RESERVE"
+
+noise_classes_all_8:
+  - "traffic"
+  - "karaoke"
+  - "construction"
+  - "rain"
+  - "hvac"
+  - "speech"
+  - "mixture_traffic_speech"
+  - "transient_impact"
+
+episode_windows:
+  fs_hz: 4000
+  duration_s: 14.0
+  acoustic_eval_start_s: 6.0
+  si_eval_start_sample: 0
+  si_tolerance: 1.0
+  power_window_s: 0.25
+
+si_limits:
+  vmax_v: 15.5
+  xmax_mm: 5.10
+  pmax_w: 30.0
+
+mandatory_gates:
+  M60_G0_SPLIT_ISOLATION_AND_HASHES:
+    require_zero_sealed_access: true
+    require_frozen_baselines_intact: true
+    require_e_drive_env: true
+    require_clean_git_for_release: true
+  M60_G1_STREAMING_CAUSALITY_AND_ISOLATION:
+    sample_vs_block_max_diff_v: 1.0e-11
+    prefix_invariance_max_diff_v: 1.0e-12
+    isolation_max_diff_v: 0.0
+  M60_G2_TWO_PROCESS_SHA256_REPLAY:
+    require_sha256_exact_match: true
+  M60_G3_RMT_VIRTUAL_SENSING:
+    max_rmt_heldout_nmse_db: -6.0
+  M60_G4_PHYSICAL_SPE_BOTH_PATHS:
+    max_spe_modal_db: -15.0
+    include_wall_monitor_spe: true
+    include_sequential_roving_spe: true
+  M60_G5_COMMISSIONING_TIME_AND_PROBE:
+    hard_max_min: 5.0
+    target_max_min: 4.0
+    max_probe_s_per_pt: 3.5
+  M60_G6_TRAFFIC_GLOBAL_AND_COVERAGE:
+    min_global_dl_db: 3.0
+    min_cov3_pct: 60.0
+    min_cov6_pct: 20.0
+  M60_G7_RAIN_AND_ALL_8_NOISE_CLASSES:
+    min_rain_mean_dl_db: 3.0
+    require_all_8_classes_finite_gt_zero: true
+  M60_G8_WORST_P05_AMPLIFICATION:
+    max_worst_p05_amp_db: 1.0
+  M60_G9_FULL_EPISODE_SI_ACTUATOR_BOUNDS:
+    si_eval_start_sample: 0
+    si_tolerance: 1.0
+    vmax_v: 15.5
+    xmax_mm: 5.10
+    pmax_w: 30.0
+    power_window_s: 0.25
+    require_u04_4b_qp_closure: true
+  M60_G10_WATCHDOG_DROPOUT_DIVERGENCE_CLIP:
+    require_dropout_recovery: true
+    require_divergence_recovery: true
+    require_saturation_recovery: true
+  M60_G11_FEEDBACK_DRIFT_AND_HF_UNCERTAINTY:
+    min_fullband_mimo_gm_db: 6.0
+    require_plus3db_and_plus6db_hf_finite_si_ok: true
+  M60_G12_CALIBRATION_DRIFT_AR2:
+    max_worst_p05_amp_db: 1.0
+    min_recal_global_dl_db: 3.0
+    require_full_episode_si_ok: true
+  M60_G13_V01_PAIRED_ABLATION_REGRESSION:
+    c2_qp_baseline_max_dl_db: 1.0
+    anti_windup_min_dl_db: 3.0
+    max_worst_p05_amp_db: 1.0
+    require_full_episode_si_ok: true
+  M60_G14_HEAPQ_DEADLINE_MISS_BEHAVIOR:
+    min_bg_deadline_misses_under_stress: 1
+    min_stale_weight_steps_under_stress: 1
+    require_all_outputs_finite: true
+    require_full_episode_si_ok: true
+
+stretch_targets:
+  spe_worst_room_max_db: -20.0
+  commissioning_target_max_min: 4.0
+  traffic_mean_global_dl_min_db: 6.0
+  traffic_cov3_min_pct: 95.0
+  traffic_cov6_min_pct: 50.0
+  rain_per_room_min_db: 3.0
+  worst_p05_amp_max_db: 0.0
+
+not_verified_boundaries:
+  - id: "PRO3_ACTIVE_ONLY_BENCHMARK"
+    status: "NOT VERIFIED"
+    reason: "No verified controlled fixture ON/OFF active-only dataset for AirPods Pro 3 available locally."
+  - id: "REAL_RECORDING_GENERALIZATION"
+    status: "NOT VERIFIED"
+    reason: "Local repository holds 1 base WAV per noise class; stimuli are synthetic_surrogate and procedural signals."
+  - id: "THERMAL_TRANSIENT_MODEL"
+    status: "NOT VERIFIED"
+    reason: "Voice-coil transient thermal Rth/Cth model requires independent bench validation."
+  - id: "HARDWARE_MCU_TIMING"
+    status: "NOT VERIFIED"
+    reason: "Host Python timing, tracemalloc, and psutil RSS only; embedded target MCU/DSP profiling deferred to M6.3."
