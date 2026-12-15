@@ -1,0 +1,10 @@
+{
+  "files_sha256": {
+    "m62_paired_ablation_results.csv": "e041588f1a445ffeeaa0ba75d0ae5644c931edb724562f4f1625b94c5f9883fd",
+    "m62_paired_ablations.png": "4135bd7fa43a5c00f6a1029a93cf7a08a88f6e28aa646eef2909caed081ec6aa",
+    "m62_summary.json": "ecf5c44cf877dfc4904bb7f25a8bddf2944e9a868d3a610ec70e23e3eb466b98",
+    "manifest.json": "8a22b3aaad4a5a21298577387293ef4c293c3560dd455fac9928237fde91f10d",
+    "report_m62.md": "4174a8a602d60aa056cad455b83b4f41241b939471033da0604c5a2a10530d49",
+    "split_isolation_audit.json": "8dc9c4029fc204b4f4fe32a2ac74f9a0764aec64926082f8a84d2eec5fce2ac9"
+  }
+}

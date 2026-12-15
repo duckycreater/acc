@@ -1,0 +1,94 @@
+{
+  "mode": "m6_development",
+  "forbidden_patterns": [
+    "configs/rooms/phase_d1_splits.yaml",
+    "Y01-Y12",
+    "YA01-YA06",
+    "FINAL_TEST",
+    "RESERVE",
+    "X01-X12",
+    "XA01-XA06"
+  ],
+  "n_files_opened_audited": 9,
+  "opened_config_paths": {
+    "configs/rooms/benchmark_10_rooms.yaml": "1a0875159cfbffbfef2e3cdf1c82f785211153681f4593f84e14fbd51ca8341f",
+    "configs/rooms/phase_c1_rooms.yaml": "d477bc1a7c6a3dd51e6138925cdb6b2e0046601d74f1918f7066caad450cce9f",
+    "configs/rooms/phase_c2_rooms.yaml": "7921c38b80a57efcc10501f10c2743e1dab55af14b0d325c024b197f1394b407",
+    "configs/rooms/phase_d_rooms.yaml": "1153168021495071c30081055a68999fd4ffa2ba3860410aba613d58f15bc9be",
+    "configs/speakers/drivers.yaml": "5871848a43fe7e5339d82692c3b66395bade35fc7c024668c6651d6878dc4343"
+  },
+  "loaded_room_ids": [
+    "R03",
+    "R07",
+    "U01",
+    "U02",
+    "U03",
+    "U04",
+    "V01",
+    "V03",
+    "W01",
+    "W05",
+    "W06"
+  ],
+  "violation_count": 0,
+  "violations": [],
+  "phase_d1_splits_yaml_opened": false,
+  "sealed_ids_touched": [],
+  "guard_verified": true,
+  "access_log_sample": [
+    {
+      "timestamp_utc": "2026-12-14T23:58:05.774620+00:00",
+      "op": "Path.open",
+      "path": "configs/rooms/benchmark_10_rooms.yaml",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:58:05.781840+00:00",
+      "op": "Path.open",
+      "path": "configs/rooms/phase_c1_rooms.yaml",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:58:05.786345+00:00",
+      "op": "Path.open",
+      "path": "configs/rooms/phase_c2_rooms.yaml",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:58:05.790347+00:00",
+      "op": "Path.open",
+      "path": "configs/rooms/phase_d_rooms.yaml",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-14T23:58:05.796908+00:00",
+      "op": "Path.open",
+      "path": "configs/speakers/drivers.yaml",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-15T01:04:40.772877+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m62_controllers/m62_paired_ablation_results.csv",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-15T01:04:40.774877+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m62_controllers/m62_summary.json",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-15T01:04:40.978214+00:00",
+      "op": "builtins.open",
+      "path": "results/v4.2/track_a_m6/m62_controllers/m62_paired_ablations.png",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-15T01:04:41.022718+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m62_controllers/report_m62.md",
+      "allowed": true
+    }
+  ]
+}
