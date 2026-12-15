@@ -1,0 +1,58 @@
+{
+  "mode": "m6_development",
+  "forbidden_patterns": [
+    "configs/rooms/phase_d1_splits.yaml",
+    "Y01-Y12",
+    "YA01-YA06",
+    "FINAL_TEST",
+    "RESERVE",
+    "X01-X12",
+    "XA01-XA06"
+  ],
+  "n_files_opened_audited": 6,
+  "opened_config_paths": {},
+  "loaded_room_ids": [],
+  "violation_count": 0,
+  "violations": [],
+  "phase_d1_splits_yaml_opened": false,
+  "sealed_ids_touched": [],
+  "guard_verified": true,
+  "access_log_sample": [
+    {
+      "timestamp_utc": "2026-12-15T01:10:38.008886+00:00",
+      "op": "Path.read_text",
+      "path": "results/v4.2/track_a_m6/m60_gates/gate_verdict.json",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-15T01:10:38.010886+00:00",
+      "op": "Path.read_text",
+      "path": "results/v4.2/track_a_m6/m61_montecarlo/m61_summary.json",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-15T01:10:38.011886+00:00",
+      "op": "Path.read_text",
+      "path": "results/v4.2/track_a_m6/m62_controllers/m62_summary.json",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-15T01:10:38.011886+00:00",
+      "op": "Path.read_text",
+      "path": "results/v4.2/track_a_m6/m63_embedded/m63_summary.json",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-15T01:10:38.013890+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m64_acceptance/m64_acceptance_verdict.json",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-15T01:10:38.014886+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m64_acceptance/report_m6_final.md",
+      "allowed": true
+    }
+  ]
+}

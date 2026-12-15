@@ -1,0 +1,8 @@
+{
+  "files_sha256": {
+    "m64_acceptance_verdict.json": "2b326948a9ccea1d7b632c82718e01af18a28994f5fc8bbecd350cf3ac02a2a7",
+    "manifest.json": "35bd113cef84185d6883ea396662b6b5cf155a138adac9bff547abb9ac4116c3",
+    "report_m6_final.md": "043afe6cb79edbf23b9948a1058f419b5eea1545db41a35bd5d6e1ad73bdf3f1",
+    "split_isolation_audit.json": "08771922ff4ab8b2cb040eb0da66cec62cdaedab9f8362a1fc16f14207ca85dc"
+  }
+}

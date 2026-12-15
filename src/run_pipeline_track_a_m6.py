@@ -756,11 +756,71 @@ def run_m60_pipeline(
 
 def main() -> int:
     parser = argparse.ArgumentParser(description="Track A M6 Engineering Validation Runner")
-    parser.add_argument("--stage", choices=["m60"], default="m60")
+    parser.add_argument("--stage", choices=["m60", "m61", "m62", "m63", "m64"], default="m60")
     parser.add_argument("--smoke", action="store_true", help="Run fast smoke validation across representative non-sealed rooms")
     parser.add_argument("--allow-dirty", action="store_true", help="Allow uncommitted git changes during pre-commit dev runs")
     parser.add_argument("--workers", type=int, default=None, help="Max ProcessPoolExecutor workers (capped by resource_scheduler)")
+    parser.add_argument("--n-rooms", type=int, default=108, help="Number of MC rooms for M6.1 (>= 100 in full mode)")
     args = parser.parse_args()
+
+    if args.stage == "m61":
+        from src.dsp.track_a_m61_montecarlo import run_m61_monte_carlo
+
+        out_dir = REPO_ROOT / "results" / "v4.2" / "track_a_m6" / ("m61_smoke" if args.smoke else "m61_montecarlo")
+        n_rooms = min(8, int(args.n_rooms)) if args.smoke else max(100, int(args.n_rooms))
+        dur_s = 6.0 if args.smoke else 10.0
+        ev_s = 2.5 if args.smoke else 4.5
+        with acquire_compute_slot(
+            track="track_a", est_ram_gb=1.2, priority=1, workers=1, timeout_s=600.0,
+            label=("m61_smoke" if args.smoke else "m61_montecarlo_full"),
+        ):
+            summary = run_m61_monte_carlo(
+                output_dir=out_dir, n_rooms=n_rooms, duration_s=dur_s, eval_start_s=ev_s,
+                smoke_mode=bool(args.smoke),
+            )
+        print(f"[M6.1] Completed {summary['n_rooms']} rooms / {summary['n_episodes_total']} episodes in {summary['wall_time_s']}s")
+        print(f"[M6.1] Artifacts: {out_dir}")
+        return 0
+
+    if args.stage == "m62":
+        from src.dsp.track_a_m62_controllers import run_m62_paired_ablations
+
+        out_dir = REPO_ROOT / "results" / "v4.2" / "track_a_m6" / ("m62_smoke" if args.smoke else "m62_controllers")
+        with acquire_compute_slot(
+            track="track_a", est_ram_gb=1.2, priority=1, workers=1, timeout_s=600.0,
+            label=("m62_smoke" if args.smoke else "m62_controllers_full"),
+        ):
+            summary = run_m62_paired_ablations(
+                output_dir=out_dir, smoke_mode=bool(args.smoke),
+                duration_s=(6.0 if args.smoke else 12.0),
+                eval_start_s=(2.5 if args.smoke else 5.0),
+            )
+        print(f"[M6.2] Selected candidate: {summary['selected_candidate']} in {summary['wall_time_s']}s")
+        print(f"[M6.2] Artifacts: {out_dir}")
+        return 0
+
+    if args.stage == "m63":
+        from src.dsp.track_a_m63_embedded import run_m63_embedded_feasibility
+
+        out_dir = REPO_ROOT / "results" / "v4.2" / "track_a_m6" / ("m63_smoke" if args.smoke else "m63_embedded")
+        with acquire_compute_slot(
+            track="track_a", est_ram_gb=1.0, priority=1, workers=1, timeout_s=600.0,
+            label=("m63_smoke" if args.smoke else "m63_embedded_full"),
+        ):
+            summary = run_m63_embedded_feasibility(output_dir=out_dir, smoke_mode=bool(args.smoke))
+        print(f"[M6.3] Completed embedded profile in {summary['wall_time_s']}s (chipset_locked={summary['chipset_locked']})")
+        print(f"[M6.3] Artifacts: {out_dir}")
+        return 0
+
+    if args.stage == "m64":
+        from src.evaluation.track_a_m64_acceptance import evaluate_m64_acceptance
+
+        track_root = REPO_ROOT / "results" / "v4.2" / "track_a_m6"
+        out_dir = track_root / "m64_acceptance"
+        verdict = evaluate_m64_acceptance(track_a_root=track_root, output_dir=out_dir)
+        print(f"[M6.4] M7 Decision: {verdict['m7_decision']} (Mandatory: {verdict['mandatory_passed']}/{verdict['mandatory_total']}, Stretch: {verdict['stretch_passed']}/{verdict['stretch_total']})")
+        print(f"[M6.4] Artifacts: {out_dir}")
+        return 0
 
     verdict = run_m60_pipeline(
         smoke=bool(args.smoke),
