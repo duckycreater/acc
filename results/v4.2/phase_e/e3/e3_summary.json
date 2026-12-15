@@ -1,0 +1,129 @@
+{
+  "milestone": "E3",
+  "smoke_mode": false,
+  "wall_time_s": 557.51,
+  "all_multiscale_checks_passed": false,
+  "tier1_1d_analytical_and_fd": {
+    "max_energy_conservation_err": 4.440892098500626e-16,
+    "energy_conserved_le_1e12": true,
+    "passive_verified": true,
+    "1d_fd_rel_errors": {
+      "h=0.04m": 0.006473,
+      "h=0.02m": 0.00161,
+      "h=0.01m": 0.000402
+    },
+    "1d_fd_empirical_order": 2.007,
+    "1d_fd_second_order_verified": true
+  },
+  "tier2_3d_modal": {
+    "room_id": "R03",
+    "n_3d_modes_le_350hz": 251,
+    "modal_reciprocity_rel_err": 0.0,
+    "reciprocity_passed": true
+  },
+  "tier34_fem_fd_mesh_convergence": [
+    {
+      "h_target_m": 0.08,
+      "room_id": "R03",
+      "fem_flux_reduction_db": 4.8467,
+      "fd_flux_reduction_db": 5.1629,
+      "flux_reduction_diff_db": 0.3162,
+      "t_if_mean_diff_db": 0.3519,
+      "fem_passivity_verified": true,
+      "fd_passivity_verified": true,
+      "fem_reciprocity_rel_err": 2.819821583262763e-15,
+      "fd_reciprocity_rel_err": 1.1568141388221119e-14,
+      "sensitivity_vs_base_rel_diff": 0.406587,
+      "sensitivity_vs_2x_beta_rel_diff": 0.301377,
+      "passed": true
+    },
+    {
+      "h_target_m": 0.06,
+      "room_id": "R03",
+      "fem_flux_reduction_db": 5.2786,
+      "fd_flux_reduction_db": 5.4731,
+      "flux_reduction_diff_db": 0.1945,
+      "t_if_mean_diff_db": 0.1011,
+      "fem_passivity_verified": true,
+      "fd_passivity_verified": true,
+      "fem_reciprocity_rel_err": 8.21528817091493e-15,
+      "fd_reciprocity_rel_err": 1.7365157707906323e-15,
+      "sensitivity_vs_base_rel_diff": 0.512169,
+      "sensitivity_vs_2x_beta_rel_diff": 0.324241,
+      "passed": true
+    },
+    {
+      "h_target_m": 0.05,
+      "room_id": "R03",
+      "fem_flux_reduction_db": 4.6851,
+      "fd_flux_reduction_db": 4.8131,
+      "flux_reduction_diff_db": 0.128,
+      "t_if_mean_diff_db": 0.2983,
+      "fem_passivity_verified": true,
+      "fd_passivity_verified": true,
+      "fem_reciprocity_rel_err": 6.821585679149383e-15,
+      "fd_reciprocity_rel_err": 8.401513714884536e-15,
+      "sensitivity_vs_base_rel_diff": 0.425733,
+      "sensitivity_vs_2x_beta_rel_diff": 0.288467,
+      "passed": true
+    },
+    {
+      "h_target_m": 0.04,
+      "room_id": "R03",
+      "fem_flux_reduction_db": 4.6808,
+      "fd_flux_reduction_db": 4.5828,
+      "flux_reduction_diff_db": 0.098,
+      "t_if_mean_diff_db": 0.18,
+      "fem_passivity_verified": true,
+      "fd_passivity_verified": true,
+      "fem_reciprocity_rel_err": 9.694207768551393e-16,
+      "fd_reciprocity_rel_err": 2.9302835678731404e-15,
+      "sensitivity_vs_base_rel_diff": 0.443818,
+      "sensitivity_vs_2x_beta_rel_diff": 0.265812,
+      "passed": true
+    }
+  ],
+  "tier56_end_to_end_propagation": [
+    {
+      "arch_id": "B_active_impedance",
+      "fem_n_dofs": 6035,
+      "fem_flux_reduction_db": 5.3078,
+      "passivity_verified": true,
+      "pre_arrival_causality_ratio": 1.960911745502941e-07,
+      "uncoupled_active_80_250_db": 3.927,
+      "fem_coupled_active_80_250_db": -0.002,
+      "interface_propagation_delta_db": -3.929
+    },
+    {
+      "arch_id": "F_coupled_cavity_impedance_screen",
+      "fem_n_dofs": 6035,
+      "fem_flux_reduction_db": 5.3078,
+      "passivity_verified": true,
+      "pre_arrival_causality_ratio": 1.0441895151614367e-06,
+      "uncoupled_active_80_250_db": 3.239,
+      "fem_coupled_active_80_250_db": 1.002,
+      "interface_propagation_delta_db": -2.238
+    },
+    {
+      "arch_id": "G_hierarchical_local_global",
+      "fem_n_dofs": 6035,
+      "fem_flux_reduction_db": 5.3078,
+      "passivity_verified": true,
+      "pre_arrival_causality_ratio": 0.0001715575401464242,
+      "uncoupled_active_80_250_db": 3.975,
+      "fem_coupled_active_80_250_db": 1.288,
+      "interface_propagation_delta_db": -2.688
+    },
+    {
+      "arch_id": "H_hybrid_impedance_interior_trim",
+      "fem_n_dofs": 6035,
+      "fem_flux_reduction_db": 5.3078,
+      "passivity_verified": true,
+      "pre_arrival_causality_ratio": 0.0001715575401464242,
+      "uncoupled_active_80_250_db": 1.068,
+      "fem_coupled_active_80_250_db": -0.55,
+      "interface_propagation_delta_db": -1.619
+    }
+  ],
+  "experimental_validation_note": "Cross-solver numerical agreement (1D/Modal/FD/FEM) is software verification ONLY, NOT experimental hardware validation."
+}

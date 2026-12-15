@@ -1,0 +1,5 @@
+arch_id,fem_n_dofs,fem_flux_reduction_db,passivity_verified,pre_arrival_causality_ratio,uncoupled_active_80_250_db,fem_coupled_active_80_250_db,interface_propagation_delta_db
+B_active_impedance,6035,5.3078,True,1.960911745502941e-07,3.927,-0.002,-3.929
+F_coupled_cavity_impedance_screen,6035,5.3078,True,1.0441895151614367e-06,3.239,1.002,-2.238
+G_hierarchical_local_global,6035,5.3078,True,0.0001715575401464242,3.975,1.288,-2.688
+H_hybrid_impedance_interior_trim,6035,5.3078,True,0.0001715575401464242,1.068,-0.55,-1.619

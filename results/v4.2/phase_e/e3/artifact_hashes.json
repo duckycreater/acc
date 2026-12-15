@@ -1,0 +1,11 @@
+{
+  "files_sha256": {
+    "e3_end_to_end_propagation.csv": "8c493241dcbe989969b56e377241ce403615007acece6e42b35b294be3919eaa",
+    "e3_mesh_convergence.csv": "376c8d94fbbdfc1e29747ca6b95e421cfb6379d7d73f549df1563e73135638e7",
+    "e3_multiphysics_validation.png": "ed9a66c07318b2d42248bc54981e35e36a3c2475b25a1017f0ec45197e7c1493",
+    "e3_summary.json": "408214fcae6056b01edd099c02159045ed98df3e32929ba35c23ff5ec441dea1",
+    "manifest.json": "c8629fdf105e4da227212b8aa97cf1adf20860130347bf9cc48f774b97acf484",
+    "report_e3.md": "61d5e0a19ecf72c0339ec4501b2ea6ffa7b0896b20475579e3ef5dc3cd66e2de",
+    "split_access_audit.json": "5ba2e6a75cbb45347e5ea6e45ae46179db1fde0b9c953ea612bff9c77b67fc16"
+  }
+}

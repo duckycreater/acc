@@ -1,0 +1,5 @@
+h_target_m,room_id,fem_flux_reduction_db,fd_flux_reduction_db,flux_reduction_diff_db,t_if_mean_diff_db,fem_passivity_verified,fd_passivity_verified,fem_reciprocity_rel_err,fd_reciprocity_rel_err,sensitivity_vs_base_rel_diff,sensitivity_vs_2x_beta_rel_diff,passed
+0.08,R03,4.8467,5.1629,0.3162,0.3519,True,True,2.819821583262763e-15,1.1568141388221119e-14,0.406587,0.301377,True
+0.06,R03,5.2786,5.4731,0.1945,0.1011,True,True,8.21528817091493e-15,1.7365157707906323e-15,0.512169,0.324241,True
+0.05,R03,4.6851,4.8131,0.128,0.2983,True,True,6.821585679149383e-15,8.401513714884536e-15,0.425733,0.288467,True
+0.04,R03,4.6808,4.5828,0.098,0.18,True,True,9.694207768551393e-16,2.9302835678731404e-15,0.443818,0.265812,True
