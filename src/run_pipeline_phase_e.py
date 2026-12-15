@@ -813,12 +813,75 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Phase E Research Pipeline Runner")
     parser.add_argument("--e0-smoke", action="store_true", help="Run fast Phase E0 Hard Integrity Gate smoke on DEV/VAL")
     parser.add_argument("--e0", action="store_true", help="Run full Phase E0 Hard Integrity Gate on DEV/VAL")
+    parser.add_argument("--stage", choices=["e1", "e2", "e3", "e4", "e5", "e6", "e7-freeze", "e7-eval"], default=None, help="Run Phase E1-E7 stage")
+    parser.add_argument("--smoke", action="store_true", help="Fast smoke mode for E1-E7")
     parser.add_argument("--output-dir", type=str, default="results/v4.2/phase_e/e0", help="Output directory")
     parser.add_argument("--workers", type=int, default=1, help="Requested worker count (bounded by resource_scheduler)")
     args = parser.parse_args(argv)
 
+    if args.stage is not None:
+        base_pe = REPO_ROOT / "results" / "v4.2" / "phase_e"
+        if args.stage == "e1":
+            from src.optimization.phase_e1_limits import run_e1_limits_and_sweeps
+            out = base_pe / ("e1_smoke" if args.smoke else "e1")
+            with acquire_compute_slot(track="track_b", est_ram_gb=1.2, priority=2, workers=1, timeout_s=600.0, label="phase_e1"):
+                res = run_e1_limits_and_sweeps(out, smoke_mode=bool(args.smoke))
+            print(json.dumps({"milestone": "E1", "wall_time_s": res["wall_time_s"], "theorem_ok": res["exact_noncausal_dominates_causal_on_matched_objective"]}, indent=2))
+            return 0
+        if args.stage == "e2":
+            from src.physics.phase_e2_architectures import run_e2_architecture_study
+            out = base_pe / ("e2_smoke" if args.smoke else "e2")
+            with acquire_compute_slot(track="track_b", est_ram_gb=1.2, priority=2, workers=1, timeout_s=600.0, label="phase_e2"):
+                res = run_e2_architecture_study(out, smoke_mode=bool(args.smoke))
+            print(json.dumps({"milestone": "E2", "wall_time_s": res["wall_time_s"], "n_families": len(res["families_evaluated"])}, indent=2))
+            return 0
+        if args.stage == "e3":
+            from src.physics.phase_e3_multiphysics import run_e3_multiscale_validation
+            out = base_pe / ("e3_smoke" if args.smoke else "e3")
+            with acquire_compute_slot(track="track_b", est_ram_gb=1.2, priority=2, workers=1, timeout_s=600.0, label="phase_e3"):
+                res = run_e3_multiscale_validation(out, smoke_mode=bool(args.smoke))
+            print(json.dumps({"milestone": "E3", "wall_time_s": res["wall_time_s"], "all_passed": res["all_multiscale_checks_passed"]}, indent=2))
+            return 0 if res["all_multiscale_checks_passed"] else 1
+        if args.stage == "e4":
+            from src.optimization.phase_e4_pareto import run_e4_pareto_optimization
+            out = base_pe / ("e4_smoke" if args.smoke else "e4")
+            with acquire_compute_slot(track="track_b", est_ram_gb=1.5, priority=2, workers=1, timeout_s=600.0, label="phase_e4"):
+                res = run_e4_pareto_optimization(out, smoke_mode=bool(args.smoke))
+            print(json.dumps({"milestone": "E4", "wall_time_s": res["wall_time_s"], "n_configs": res["n_configs_total"]}, indent=2))
+            return 0
+        if args.stage == "e5":
+            from src.dsp.phase_e5_distributed_control import run_e5_distributed_control_benchmark
+            out = base_pe / ("e5_smoke" if args.smoke else "e5")
+            with acquire_compute_slot(track="track_b", est_ram_gb=1.2, priority=2, workers=1, timeout_s=600.0, label="phase_e5"):
+                res = run_e5_distributed_control_benchmark(out, smoke_mode=bool(args.smoke))
+            print(json.dumps({"milestone": "E5", "wall_time_s": res["wall_time_s"], "ml_retained": res["ml_retained"]}, indent=2))
+            return 0
+        if args.stage == "e6":
+            from src.optimization.phase_e6_amplification import run_e6_amplification_elimination
+            out = base_pe / ("e6_smoke" if args.smoke else "e6")
+            with acquire_compute_slot(track="track_b", est_ram_gb=1.2, priority=2, workers=1, timeout_s=600.0, label="phase_e6"):
+                res = run_e6_amplification_elimination(out, smoke_mode=bool(args.smoke))
+            print(json.dumps({"milestone": "E6", "wall_time_s": res["wall_time_s"], "max_p05_db": res["e6_full_safe_max_worst_p05_db"], "passed": res["e6_p05_le_1db_gate_passed"]}, indent=2))
+            return 0 if res["e6_p05_le_1db_gate_passed"] else 1
+        if args.stage == "e7-freeze":
+            from src.evaluation.phase_e7_benchmark import create_e7_freeze_manifest
+            out = base_pe / "e7"
+            fm = create_e7_freeze_manifest(REPO_ROOT, out)
+            print(json.dumps({"milestone": "E7_FREEZE", "timestamp_utc": fm.get("timestamp_utc"), "shortlist_sha256": fm.get("shortlist_sha256")}, indent=2))
+            return 0
+        if args.stage == "e7-eval":
+            from src.evaluation.phase_e7_benchmark import run_e7_frozen_benchmark
+            out = base_pe / ("e7_smoke" if args.smoke else "e7")
+            if args.smoke:
+                from src.evaluation.phase_e7_benchmark import create_e7_freeze_manifest
+                create_e7_freeze_manifest(REPO_ROOT, out)
+            with acquire_compute_slot(track="track_b", est_ram_gb=1.5, priority=2, workers=1, timeout_s=600.0, label="phase_e7"):
+                res = run_e7_frozen_benchmark(REPO_ROOT, base_pe, out, smoke_mode=bool(args.smoke))
+            print(json.dumps({"milestone": "E7", "verdict": res["phase_e_verdict"], "best_arch": res["best_architecture"], "runtime_s": res["runtime_s"]}, indent=2))
+            return 0
+
     if not (args.e0_smoke or args.e0):
-        parser.error("Specify --e0-smoke or --e0")
+        parser.error("Specify --e0-smoke, --e0, or --stage")
 
     out_dir = Path(args.output_dir)
     if not out_dir.is_absolute():

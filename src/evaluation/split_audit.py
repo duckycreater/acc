@@ -309,6 +309,42 @@ class SplitAccessGuard:
             "disjointness_verified": self.disjointness_verified,
         }
 
+    def load_post_freeze_e7_y_split(
+        self,
+        freeze_manifest_path: str | Path,
+        splits_rel_path: str | Path = "configs/rooms/phase_d1_splits.yaml",
+    ) -> list[Any]:
+        """
+        Audited single-shot E7 post-freeze unsealing of `Y01-Y12` ONLY (keeping `YA01-YA06` sealed!).
+        Requires `integrity_mode == 'frozen_final'` and an existing freeze manifest on disk.
+        """
+        global _ALLOW_AUTHORIZED_SPLITS_READ
+        if self.integrity_mode != "frozen_final":
+            self._record_violation("Attempted E7 Y01-Y12 unseal outside frozen_final mode")
+        fm_path = Path(freeze_manifest_path)
+        if not fm_path.is_file():
+            self._record_violation(f"Missing freeze manifest for E7 Y01-Y12 unseal: {fm_path}")
+        p = Path(splits_rel_path)
+        full_path = p if p.is_absolute() else (self.repo_root / p)
+        _ALLOW_AUTHORIZED_SPLITS_READ += 1
+        try:
+            with full_path.open("r", encoding="utf-8") as fh:
+                cfg = yaml.safe_load(fh)
+            splits_sha256 = _sha256_file(full_path)
+        finally:
+            _ALLOW_AUTHORIZED_SPLITS_READ -= 1
+        splits = cfg.get("splits", {})
+        y_raw = cfg.get("reserve_unopened_d1_rooms", splits.get("reserve_unopened_d1", []))
+        self.authorized_splits = list(dict.fromkeys([*self.authorized_splits, "e7_post_freeze_y01_y12"]))
+        self.yaml_reads.append({
+            "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+            "path": full_path.relative_to(self.repo_root).as_posix() if full_path.is_relative_to(self.repo_root) else full_path.as_posix(),
+            "sha256": splits_sha256,
+            "integrity_mode": "frozen_final_e7_y_unseal",
+            "freeze_manifest_sha256": _sha256_file(fm_path),
+        })
+        return list(y_raw)
+
     def assert_room_authorized(self, room_id: str) -> None:
         """Log room_id and block any sealed reserve (or final test in development mode)."""
         self.executed = True
