@@ -1,0 +1,32 @@
+{
+  "milestone": "E5",
+  "smoke_mode": false,
+  "wall_time_s": 422.08,
+  "n_controllers": 10,
+  "admm_convergence": {
+    "n_zones": 4,
+    "n_admm_iters": 4,
+    "primal_diff_trace": [
+      1.0,
+      1.04022,
+      0.76196,
+      1.03701
+    ]
+  },
+  "ml_net_incremental_gain_db": -0.329,
+  "ml_retained": false,
+  "best_controller_by_safety_and_gain": {
+    "controller_id": "C10_transmission_first_colocated_iface",
+    "label": "Transmission-First Co-Located Aperture Interface",
+    "extra_latency_ms": 0.0,
+    "active_30_80_db": 2.387,
+    "active_80_250_db": 3.154,
+    "active_250_500_db": 0.269,
+    "active_500_1000_db": -0.064,
+    "broadband_active_LAeq_db": 0.261,
+    "worst_p05_amp_db": 0.209,
+    "cov3_pct": 15.83,
+    "within_si_bounds": true,
+    "notes": "Co-located aperture SPE=-35.4dB, alpha_safe=1.0"
+  }
+}

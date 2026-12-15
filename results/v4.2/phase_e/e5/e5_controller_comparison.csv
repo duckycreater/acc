@@ -1,0 +1,11 @@
+controller_id,label,extra_latency_ms,active_30_80_db,active_80_250_db,active_250_500_db,active_500_1000_db,broadband_active_LAeq_db,worst_p05_amp_db,cov3_pct,within_si_bounds,notes
+C1_local_impedance_pv,Local Aperture p-v Impedance,0.0,0.418,2.56,-0.391,-0.035,0.031,1.092,13.33,True,Local 18 ND65-4 cells only
+C2_centralized_mimo_fir,Centralized Commissioned MIMO FIR,0.0,2.638,2.54,-0.469,-0.041,0.098,1.198,16.25,True,All 24 ch coupled
+C3_decentralized_block_mimo,Decentralized 4-Zone Block MIMO,0.0,0.34,2.407,-0.093,-0.009,0.114,0.205,7.5,True,Zero inter-zone comms
+C4_hierarchical_local_global,Hierarchical Transmission-First + Global Trim,0.0,1.572,1.921,-1.066,-0.282,-0.187,2.024,2.5,True,Local HF + Global LF
+C5_robust_hinf_minimax,Robust H-inf / Minimax-IRLS,0.0,2.304,1.965,-0.368,-0.026,0.069,0.888,7.92,True,Strong HF uncertainty weighting
+C6_constrained_mpc,Excursion-Weighted Constrained MPC,0.25,1.791,1.905,-0.415,-0.03,0.055,1.15,2.08,True,Includes 0.25 ms MPC solve latency
+C7_multirate_hybrid_ff_fb,Multirate Hybrid FF + LF Feedback,0.0,1.62,2.002,-1.069,-0.283,-0.187,2.043,4.17,True,FF + causal LF monitor FB
+C8_admm_consensus_distributed,Distributed ADMM Consensus MIMO,0.25,0.818,-4.79,-0.397,-0.068,-0.527,6.213,0.0,True,"4-zone ADMM, trace=[1.0, 1.04022, 0.76196, 1.03701]"
+C9_ml_residual_probe,Causal Nonlinear ML Residual (+1ms latency),1.0,1.518,-0.638,-1.212,-0.293,-0.516,2.119,0.0,True,Retained ONLY if net gain > C4 after latency
+C10_transmission_first_colocated_iface,Transmission-First Co-Located Aperture Interface,0.0,2.387,3.154,0.269,-0.064,0.261,0.209,15.83,True,"Co-located aperture SPE=-35.4dB, alpha_safe=1.0"

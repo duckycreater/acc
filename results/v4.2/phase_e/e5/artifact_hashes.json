@@ -1,0 +1,10 @@
+{
+  "files_sha256": {
+    "e5_controller_comparison.csv": "bd67e8da22d98fb75fa7132144eb7bc0d78eeeec9e870e0597f4b446b7db0111",
+    "e5_controller_comparison.png": "38bb27750a3201ddcf79f2259221478fbfea38d297ca92d83b48d8f574444099",
+    "e5_summary.json": "5ea97faae7ee02a4715187793df3c2f5c6c33b977669df37c34f9af2cd788586",
+    "manifest.json": "971245df49c292d7dad3065892a7b13e62e2b0de7f2edc62dd71eb9f82953448",
+    "report_e5.md": "63af46929e7075d8524444ba6772325232b73af1d826fd4efb3f31e416379bcc",
+    "split_access_audit.json": "5ba2e6a75cbb45347e5ea6e45ae46179db1fde0b9c953ea612bff9c77b67fc16"
+  }
+}
