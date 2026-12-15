@@ -1,0 +1,73 @@
+{
+  "mode": "m6_development",
+  "forbidden_patterns": [
+    "configs/rooms/phase_d1_splits.yaml",
+    "Y01-Y12",
+    "YA01-YA06",
+    "FINAL_TEST",
+    "RESERVE",
+    "X01-X12",
+    "XA01-XA06"
+  ],
+  "n_files_opened_audited": 8,
+  "opened_config_paths": {
+    "configs/rooms/benchmark_10_rooms.yaml": "1a0875159cfbffbfef2e3cdf1c82f785211153681f4593f84e14fbd51ca8341f",
+    "configs/speakers/drivers.yaml": "5871848a43fe7e5339d82692c3b66395bade35fc7c024668c6651d6878dc4343"
+  },
+  "loaded_room_ids": [],
+  "violation_count": 0,
+  "violations": [],
+  "phase_d1_splits_yaml_opened": false,
+  "sealed_ids_touched": [],
+  "guard_verified": true,
+  "access_log_sample": [
+    {
+      "timestamp_utc": "2026-12-15T01:06:32.774368+00:00",
+      "op": "Path.open",
+      "path": "configs/rooms/benchmark_10_rooms.yaml",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-15T01:06:32.780883+00:00",
+      "op": "Path.open",
+      "path": "configs/speakers/drivers.yaml",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-15T01:10:11.901609+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m63_embedded/m63_precision_profiles.csv",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-15T01:10:11.903115+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m63_embedded/m63_deadline_recovery.csv",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-15T01:10:11.904115+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m63_embedded/m63_mcu_dsp_comparison.csv",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-15T01:10:11.905115+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m63_embedded/m63_summary.json",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-15T01:10:12.074072+00:00",
+      "op": "builtins.open",
+      "path": "results/v4.2/track_a_m6/m63_embedded/m63_embedded_profile.png",
+      "allowed": true
+    },
+    {
+      "timestamp_utc": "2026-12-15T01:10:12.100349+00:00",
+      "op": "Path.open",
+      "path": "results/v4.2/track_a_m6/m63_embedded/report_m63.md",
+      "allowed": true
+    }
+  ]
+}

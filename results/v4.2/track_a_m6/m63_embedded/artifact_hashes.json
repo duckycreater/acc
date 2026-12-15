@@ -1,0 +1,12 @@
+{
+  "files_sha256": {
+    "m63_deadline_recovery.csv": "61d0a8e5e6c31201f31b676b436afd730d117516c126e669570ac3ecd5d9a4a3",
+    "m63_embedded_profile.png": "93bf4dd87b2d73e04201be4bc38fb783798bae1ee34d75525a8bb6015370ba17",
+    "m63_mcu_dsp_comparison.csv": "131b6b8f7fa860da815d8721c247aaac6e9567e9d4454c82fdf2e53870feeade",
+    "m63_precision_profiles.csv": "879e259e8430da4dba91328b201eef78fc34f6644f1abc18b377a11982d1b539",
+    "m63_summary.json": "2999d9dbdc31c3c5b0ab0efb882baa855c6ed852756f31704e7e513142079206",
+    "manifest.json": "3199493e87588ac9766e88b336456ad5617f2fc1df49680058d7267dad2ed26d",
+    "report_m63.md": "f1e1f65e82d435ee35ee0370874025f07ef2f01f7e12a87f9fd34a9792df871b",
+    "split_isolation_audit.json": "7c20a602df93da6d3bc2233b0f63ec8d72afbab0367e5b0f4bfdefca2657606a"
+  }
+}

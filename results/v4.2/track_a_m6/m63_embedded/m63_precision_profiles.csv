@@ -1,0 +1,4 @@
+mode,dtype,compact_ram,global_dl_db,delta_vs_fp64_db,cov3_pct,cov6_pct,worst_p05_amp_db,within_full_episode_si_bounds,host_fg_p50_us,host_fg_p99_us,host_fg_max_us,host_bg_p50_us,host_bg_p99_us,host_bg_max_us,python_persist_kb,python_peak_scratch_kb
+float64_ref,float64,False,5.974,0.0,95.33,53.0,0.0,True,200.7,454.9,1760126.8,8025.7,11133.8,14841.9,5762.47,25683.15
+float32_compact,float32,True,5.977,0.0028,95.33,53.0,0.0,True,196.8,458.2,2513.0,7970.4,11444.4,18490.2,5541.21,17351.02
+fixed_q15_q31_emulated,float32,True,5.966,-0.0085,95.33,53.0,0.0,True,201.0,456.8,3051.3,7942.2,10758.7,13205.3,5543.11,17332.47

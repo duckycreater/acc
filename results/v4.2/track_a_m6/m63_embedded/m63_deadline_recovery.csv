@@ -1,0 +1,4 @@
+scenario,bg_deadline_ms,cpu_load_factor,bg_jobs_launched,bg_commits,bg_deadline_misses,stale_weight_steps,fg_overruns,global_dl_db,worst_p05_amp_db,within_full_episode_si_bounds,all_finite
+nominal_32ms_deadline,32.0,1.0,625,310,0,0,7894,4.721,0.0,True,True
+loaded_8ms_deadline,8.0,1.5,625,0,625,39893,40000,0.0,0.0,True,True
+severe_overload_0p2ms_deadline,0.2,2.5,625,0,625,39863,40000,0.0,0.0,True,True
