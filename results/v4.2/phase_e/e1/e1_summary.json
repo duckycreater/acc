@@ -1,0 +1,128 @@
+{
+  "milestone": "E1",
+  "smoke_mode": false,
+  "wall_time_s": 9458.92,
+  "rooms_evaluated": [
+    "R01",
+    "R03",
+    "R07"
+  ],
+  "architectures_evaluated": [
+    "A_active_boundary",
+    "B_active_impedance",
+    "F_coupled_cavity_impedance_screen"
+  ],
+  "exact_noncausal_dominates_causal_on_matched_objective": true,
+  "negative_causality_resolution": [
+    {
+      "room_id": "R01",
+      "arch_id": "A_active_boundary",
+      "ctrl_train_j_causal": 0.756768,
+      "ctrl_train_j_noncausal": 0.594722,
+      "ctrl_train_theorem_j_nc_le_j_causal": true,
+      "eval_train_j_causal": 0.760359,
+      "eval_train_j_noncausal": 0.598303,
+      "eval_train_theorem_j_nc_le_j_causal": true,
+      "legacy_a2_model_oracle_collapsed": true,
+      "explanation": "Legacy A2_model_oracle inverted ill-conditioned 24-pt ctrl transfer in FFT domain without eval-grid regularization, causing severe extrapolation amplification on 300-pt eval grid. Matched finite-window exact noncausal FIR (L_nc=L_w+lookahead) strictly dominates causal FIR on matched training objective J_nc <= J_causal."
+    },
+    {
+      "room_id": "R01",
+      "arch_id": "B_active_impedance",
+      "ctrl_train_j_causal": 0.795947,
+      "ctrl_train_j_noncausal": 0.709896,
+      "ctrl_train_theorem_j_nc_le_j_causal": true,
+      "eval_train_j_causal": 0.813751,
+      "eval_train_j_noncausal": 0.724373,
+      "eval_train_theorem_j_nc_le_j_causal": true,
+      "legacy_a2_model_oracle_collapsed": true,
+      "explanation": "Legacy A2_model_oracle inverted ill-conditioned 24-pt ctrl transfer in FFT domain without eval-grid regularization, causing severe extrapolation amplification on 300-pt eval grid. Matched finite-window exact noncausal FIR (L_nc=L_w+lookahead) strictly dominates causal FIR on matched training objective J_nc <= J_causal."
+    },
+    {
+      "room_id": "R01",
+      "arch_id": "F_coupled_cavity_impedance_screen",
+      "ctrl_train_j_causal": 0.732513,
+      "ctrl_train_j_noncausal": 0.642056,
+      "ctrl_train_theorem_j_nc_le_j_causal": true,
+      "eval_train_j_causal": 0.745675,
+      "eval_train_j_noncausal": 0.654684,
+      "eval_train_theorem_j_nc_le_j_causal": true,
+      "legacy_a2_model_oracle_collapsed": true,
+      "explanation": "Legacy A2_model_oracle inverted ill-conditioned 24-pt ctrl transfer in FFT domain without eval-grid regularization, causing severe extrapolation amplification on 300-pt eval grid. Matched finite-window exact noncausal FIR (L_nc=L_w+lookahead) strictly dominates causal FIR on matched training objective J_nc <= J_causal."
+    },
+    {
+      "room_id": "R03",
+      "arch_id": "A_active_boundary",
+      "ctrl_train_j_causal": 0.714773,
+      "ctrl_train_j_noncausal": 0.559761,
+      "ctrl_train_theorem_j_nc_le_j_causal": true,
+      "eval_train_j_causal": 0.723642,
+      "eval_train_j_noncausal": 0.565507,
+      "eval_train_theorem_j_nc_le_j_causal": true,
+      "legacy_a2_model_oracle_collapsed": true,
+      "explanation": "Legacy A2_model_oracle inverted ill-conditioned 24-pt ctrl transfer in FFT domain without eval-grid regularization, causing severe extrapolation amplification on 300-pt eval grid. Matched finite-window exact noncausal FIR (L_nc=L_w+lookahead) strictly dominates causal FIR on matched training objective J_nc <= J_causal."
+    },
+    {
+      "room_id": "R03",
+      "arch_id": "B_active_impedance",
+      "ctrl_train_j_causal": 0.769229,
+      "ctrl_train_j_noncausal": 0.637329,
+      "ctrl_train_theorem_j_nc_le_j_causal": true,
+      "eval_train_j_causal": 0.776282,
+      "eval_train_j_noncausal": 0.662188,
+      "eval_train_theorem_j_nc_le_j_causal": true,
+      "legacy_a2_model_oracle_collapsed": true,
+      "explanation": "Legacy A2_model_oracle inverted ill-conditioned 24-pt ctrl transfer in FFT domain without eval-grid regularization, causing severe extrapolation amplification on 300-pt eval grid. Matched finite-window exact noncausal FIR (L_nc=L_w+lookahead) strictly dominates causal FIR on matched training objective J_nc <= J_causal."
+    },
+    {
+      "room_id": "R03",
+      "arch_id": "F_coupled_cavity_impedance_screen",
+      "ctrl_train_j_causal": 0.690365,
+      "ctrl_train_j_noncausal": 0.608519,
+      "ctrl_train_theorem_j_nc_le_j_causal": true,
+      "eval_train_j_causal": 0.703022,
+      "eval_train_j_noncausal": 0.6146,
+      "eval_train_theorem_j_nc_le_j_causal": true,
+      "legacy_a2_model_oracle_collapsed": true,
+      "explanation": "Legacy A2_model_oracle inverted ill-conditioned 24-pt ctrl transfer in FFT domain without eval-grid regularization, causing severe extrapolation amplification on 300-pt eval grid. Matched finite-window exact noncausal FIR (L_nc=L_w+lookahead) strictly dominates causal FIR on matched training objective J_nc <= J_causal."
+    },
+    {
+      "room_id": "R07",
+      "arch_id": "A_active_boundary",
+      "ctrl_train_j_causal": 0.727091,
+      "ctrl_train_j_noncausal": 0.549643,
+      "ctrl_train_theorem_j_nc_le_j_causal": true,
+      "eval_train_j_causal": 0.741753,
+      "eval_train_j_noncausal": 0.566598,
+      "eval_train_theorem_j_nc_le_j_causal": true,
+      "legacy_a2_model_oracle_collapsed": true,
+      "explanation": "Legacy A2_model_oracle inverted ill-conditioned 24-pt ctrl transfer in FFT domain without eval-grid regularization, causing severe extrapolation amplification on 300-pt eval grid. Matched finite-window exact noncausal FIR (L_nc=L_w+lookahead) strictly dominates causal FIR on matched training objective J_nc <= J_causal."
+    },
+    {
+      "room_id": "R07",
+      "arch_id": "B_active_impedance",
+      "ctrl_train_j_causal": 0.777391,
+      "ctrl_train_j_noncausal": 0.664947,
+      "ctrl_train_theorem_j_nc_le_j_causal": true,
+      "eval_train_j_causal": 0.786818,
+      "eval_train_j_noncausal": 0.686152,
+      "eval_train_theorem_j_nc_le_j_causal": true,
+      "legacy_a2_model_oracle_collapsed": true,
+      "explanation": "Legacy A2_model_oracle inverted ill-conditioned 24-pt ctrl transfer in FFT domain without eval-grid regularization, causing severe extrapolation amplification on 300-pt eval grid. Matched finite-window exact noncausal FIR (L_nc=L_w+lookahead) strictly dominates causal FIR on matched training objective J_nc <= J_causal."
+    },
+    {
+      "room_id": "R07",
+      "arch_id": "F_coupled_cavity_impedance_screen",
+      "ctrl_train_j_causal": 0.661854,
+      "ctrl_train_j_noncausal": 0.586113,
+      "ctrl_train_theorem_j_nc_le_j_causal": true,
+      "eval_train_j_causal": 0.691925,
+      "eval_train_j_noncausal": 0.613461,
+      "eval_train_theorem_j_nc_le_j_causal": true,
+      "legacy_a2_model_oracle_collapsed": true,
+      "explanation": "Legacy A2_model_oracle inverted ill-conditioned 24-pt ctrl transfer in FFT domain without eval-grid regularization, causing severe extrapolation amplification on 300-pt eval grid. Matched finite-window exact noncausal FIR (L_nc=L_w+lookahead) strictly dominates causal FIR on matched training objective J_nc <= J_causal."
+    }
+  ],
+  "n_decomposition_rows": 36,
+  "n_sweep_rows": 14
+}

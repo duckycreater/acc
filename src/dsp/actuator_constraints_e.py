@@ -332,6 +332,11 @@ class HeterogeneousActuatorProjectorE:
         self.n_infeasible_braking_fallbacks = 0
         self.n_total_bar_samples = 0
 
+    def project_sequence(self, v_cmd_seq: np.ndarray) -> np.ndarray:
+        """Reset state and causally project a full `(B, N)` command sequence through per-channel SI bounds."""
+        self.reset()
+        return self.project_block(v_cmd_seq)
+
     def project_block(self, v_cmd_blk: np.ndarray) -> np.ndarray:
         v_in = np.where(np.isfinite(v_cmd_blk), v_cmd_blk, 0.0)
         K = v_in.shape[1]
@@ -464,3 +469,16 @@ def check_channel_si_bounds(
         "p_avg_max_w": round(max((c["p_avg_w"] for c in per_channel), default=0.0), 4),
         "per_channel": per_channel,
     }
+
+
+def audit_sequence_si_bounds_e(
+    u_applied: np.ndarray,
+    channel_specs: Sequence[ChannelActuatorSpec],
+    eval_start_sample: int = 0,
+    tol_ratio: float = 1.025,
+) -> dict[str, Any]:
+    """Simulate exact per-channel electrical/mechanical states and audit SI bounds."""
+    _, x_arr, p_arr = simulate_channel_states_e(u_applied, channel_specs)
+    return check_channel_si_bounds(
+        u_applied, x_arr, p_arr, channel_specs, eval_start_sample=eval_start_sample, tol_ratio=tol_ratio,
+    )

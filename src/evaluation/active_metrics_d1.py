@@ -223,3 +223,34 @@ def room_level_bootstrap_ci(
         "ci95_lo": round(float(np.percentile(means, 2.5)), 3),
         "ci95_hi": round(float(np.percentile(means, 97.5)), 3),
     }
+
+
+def eval_active_summary_e(
+    p_off_B: np.ndarray,
+    p_on_C: np.ndarray,
+    eval_coords: np.ndarray,
+    room_dims: tuple[float, float, float],
+    fs_hz: float,
+    q_weights: np.ndarray | None = None,
+    p_orig_A: np.ndarray | None = None,
+) -> dict[str, Any]:
+    """Convenience Phase E wrapper normalizing band + overall spatial keys from `evaluate_multiband_active_metrics`."""
+    raw = evaluate_multiband_active_metrics(
+        p_off_B, p_on_C, eval_coords, room_dims, fs_hz, q_weights=q_weights, p_orig_A=p_orig_A,
+    )
+    p4 = ("30-80", "80-250", "250-500", "500-1000")
+    bands = {}
+    for b, d in raw["bands"].items():
+        bands[b] = {**d, "active_atten_db": d["delta_active_db"]}
+    worst_p05_all = max((bands[b]["worst_p05_amp_db"] for b in p4 if b in bands), default=0.0)
+    cov3_mean = float(np.mean([bands[b]["cov3_pct"] for b in p4 if b in bands]))
+    cov6_mean = float(np.mean([bands[b]["cov6_pct"] for b in p4 if b in bands]))
+    return {
+        "bands": bands,
+        "broadband": raw["broadband"],
+        "spatial_overall": {
+            "worst_p05_amp_db": round(float(worst_p05_all), 4),
+            "coverage_ge_3db_pct": round(cov3_mean, 2),
+            "coverage_ge_6db_pct": round(cov6_mean, 2),
+        },
+    }

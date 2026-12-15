@@ -1,0 +1,11 @@
+{
+  "files_sha256": {
+    "e1_7factor_decomposition.csv": "9f7747ec36940d0ff83887a46105467652349be7e210bcdbf1e5e32951e3b26c",
+    "e1_convergence_sweeps.csv": "c92cdc7dbba79a97485ee556852393b3964d349a7b26b01d96df8ee704874ebb",
+    "e1_limits_and_sweeps.png": "bc7856c6c45b639646f3960913f721ae12236bb71c7ad4f5ead64174cead9a07",
+    "e1_summary.json": "eaa1c32535571af5bf1c51e5e6e3a5714a5d17f6f5ed813600fe7d81b92ea407",
+    "manifest.json": "43e6334d9cc4964c9e31b21b05c452f7815b7ab5df2ebe0a618e166f845974df",
+    "report_e1.md": "8e685a5a427d6b5fddb5e9062efde15f84c64e54e16723cbd019830fa076ea24",
+    "split_access_audit.json": "08665123338a691731886dc3ea2c0219de4eead7ee5bc1c756fecbd4b2dcb416"
+  }
+}
