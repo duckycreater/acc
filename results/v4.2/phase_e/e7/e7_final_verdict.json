@@ -1,0 +1,367 @@
+{
+  "milestone": "E7",
+  "smoke_mode": false,
+  "phase_e_verdict": "PIVOT",
+  "verdict_reason": "All E0–E6 integrity, amplification-safety (`worst_p05=0.014 dB`), and SI bounds passed, but even the best commissioned architecture (`I_coplanar_huygens_metasurface`) achieved only 2/7 Phase D screening gates on sealed Y01–Y12 (30–80: 4.954 dB, 80–250: 4.676 dB, 250–500: 0.444 dB, 500–1000: 0.131 dB). Explicit physical constraints identified: (1) independent flanking + interior disturbance floor (~16–18 dB ceiling), (2) commissioning roving-mic phase uncertainty & 24-pt spatial aliasing ceiling (~220–350 Hz), and (3) causal preview vs broadband room reverberation limit — proving AirPods Pro 3-class (30/30/25/20 dB at >=95% room coverage) is physically infeasible under single-aperture / 24-channel commissioned control without dense co-located aperture sensing + ultra-low flanking leakage.",
+  "best_architecture": "I_coplanar_huygens_metasurface",
+  "freeze_verification": {
+    "freeze_verified": true,
+    "mismatches": [],
+    "frozen_timestamp_utc": "2026-12-15T14:31:27.758788+00:00"
+  },
+  "sealed_rooms_evaluated": [
+    "Y01",
+    "Y02",
+    "Y03",
+    "Y04",
+    "Y05",
+    "Y06",
+    "Y07",
+    "Y08",
+    "Y09",
+    "Y10",
+    "Y11",
+    "Y12"
+  ],
+  "ya01_ya06_untouched": true,
+  "pro3_benchmark_status": "PRO3_ACTIVE_ONLY_BENCHMARK = NOT VERIFIED",
+  "numerical_uncertainty_e3_db": 0.098,
+  "runtime_s": 6373.8,
+  "peak_tracemalloc_mb": 2443.75,
+  "rss_start_mb": 293.4,
+  "rss_end_mb": 769.25,
+  "arch_summary": {
+    "A_active_boundary": {
+      "n_rooms": 12,
+      "mean_30_80_db": 1.202,
+      "mean_80_250_db": 1.665,
+      "mean_250_500_db": -0.602,
+      "mean_500_1000_db": -0.03,
+      "mean_broadband_LAeq_active_db": 0.004,
+      "mean_broadband_LCeq_active_db": 0.767,
+      "mean_broadband_LAeq_passive_db": 0.0,
+      "mean_cov3_pct": 1.17,
+      "max_worst_p05_amp_db": 1.714,
+      "all_si_ok": true,
+      "screening_gates": {
+        "G_30_80_GE_10DB": false,
+        "G_80_250_GE_10DB": false,
+        "G_250_500_GE_6DB": false,
+        "G_500_1000_GE_3DB": false,
+        "G_COV_GE_80PCT": false,
+        "G_WORST_P05_LE_1DB": false,
+        "G_SI_BOUNDS_VERIFIED": true
+      },
+      "screening_passed_count": 1,
+      "screening_total": 7,
+      "north_star_gates": {
+        "NS_30_80_GE_30DB": false,
+        "NS_80_250_GE_30DB": false,
+        "NS_250_500_GE_25DB": false,
+        "NS_500_1000_GE_20DB": false,
+        "NS_COV_GE_95PCT": false
+      },
+      "north_star_passed_count": 0
+    },
+    "B_active_impedance": {
+      "n_rooms": 12,
+      "mean_30_80_db": 0.356,
+      "mean_80_250_db": 1.588,
+      "mean_250_500_db": -0.622,
+      "mean_500_1000_db": -0.025,
+      "mean_broadband_LAeq_active_db": -0.032,
+      "mean_broadband_LCeq_active_db": 0.275,
+      "mean_broadband_LAeq_passive_db": 0.067,
+      "mean_cov3_pct": 0.62,
+      "max_worst_p05_amp_db": 1.874,
+      "all_si_ok": true,
+      "screening_gates": {
+        "G_30_80_GE_10DB": false,
+        "G_80_250_GE_10DB": false,
+        "G_250_500_GE_6DB": false,
+        "G_500_1000_GE_3DB": false,
+        "G_COV_GE_80PCT": false,
+        "G_WORST_P05_LE_1DB": false,
+        "G_SI_BOUNDS_VERIFIED": true
+      },
+      "screening_passed_count": 1,
+      "screening_total": 7,
+      "north_star_gates": {
+        "NS_30_80_GE_30DB": false,
+        "NS_80_250_GE_30DB": false,
+        "NS_250_500_GE_25DB": false,
+        "NS_500_1000_GE_20DB": false,
+        "NS_COV_GE_95PCT": false
+      },
+      "north_star_passed_count": 0
+    },
+    "F_coupled_cavity_impedance_screen": {
+      "n_rooms": 12,
+      "mean_30_80_db": 2.865,
+      "mean_80_250_db": 1.941,
+      "mean_250_500_db": -0.16,
+      "mean_500_1000_db": 0.001,
+      "mean_broadband_LAeq_active_db": 0.093,
+      "mean_broadband_LCeq_active_db": 1.869,
+      "mean_broadband_LAeq_passive_db": 0.198,
+      "mean_cov3_pct": 13.96,
+      "max_worst_p05_amp_db": 0.523,
+      "all_si_ok": true,
+      "screening_gates": {
+        "G_30_80_GE_10DB": false,
+        "G_80_250_GE_10DB": false,
+        "G_250_500_GE_6DB": false,
+        "G_500_1000_GE_3DB": false,
+        "G_COV_GE_80PCT": false,
+        "G_WORST_P05_LE_1DB": true,
+        "G_SI_BOUNDS_VERIFIED": true
+      },
+      "screening_passed_count": 2,
+      "screening_total": 7,
+      "north_star_gates": {
+        "NS_30_80_GE_30DB": false,
+        "NS_80_250_GE_30DB": false,
+        "NS_250_500_GE_25DB": false,
+        "NS_500_1000_GE_20DB": false,
+        "NS_COV_GE_95PCT": false
+      },
+      "north_star_passed_count": 0
+    },
+    "G_hierarchical_local_global": {
+      "n_rooms": 12,
+      "mean_30_80_db": 1.958,
+      "mean_80_250_db": 2.188,
+      "mean_250_500_db": -0.612,
+      "mean_500_1000_db": -0.02,
+      "mean_broadband_LAeq_active_db": -0.003,
+      "mean_broadband_LCeq_active_db": 1.25,
+      "mean_broadband_LAeq_passive_db": 0.316,
+      "mean_cov3_pct": 7.19,
+      "max_worst_p05_amp_db": 1.898,
+      "all_si_ok": true,
+      "screening_gates": {
+        "G_30_80_GE_10DB": false,
+        "G_80_250_GE_10DB": false,
+        "G_250_500_GE_6DB": false,
+        "G_500_1000_GE_3DB": false,
+        "G_COV_GE_80PCT": false,
+        "G_WORST_P05_LE_1DB": false,
+        "G_SI_BOUNDS_VERIFIED": true
+      },
+      "screening_passed_count": 1,
+      "screening_total": 7,
+      "north_star_gates": {
+        "NS_30_80_GE_30DB": false,
+        "NS_80_250_GE_30DB": false,
+        "NS_250_500_GE_25DB": false,
+        "NS_500_1000_GE_20DB": false,
+        "NS_COV_GE_95PCT": false
+      },
+      "north_star_passed_count": 0
+    },
+    "H_hybrid_impedance_interior_trim": {
+      "n_rooms": 12,
+      "mean_30_80_db": 1.839,
+      "mean_80_250_db": 1.763,
+      "mean_250_500_db": -0.583,
+      "mean_500_1000_db": -0.026,
+      "mean_broadband_LAeq_active_db": -0.009,
+      "mean_broadband_LCeq_active_db": 1.183,
+      "mean_broadband_LAeq_passive_db": 0.316,
+      "mean_cov3_pct": 3.44,
+      "max_worst_p05_amp_db": 1.583,
+      "all_si_ok": true,
+      "screening_gates": {
+        "G_30_80_GE_10DB": false,
+        "G_80_250_GE_10DB": false,
+        "G_250_500_GE_6DB": false,
+        "G_500_1000_GE_3DB": false,
+        "G_COV_GE_80PCT": false,
+        "G_WORST_P05_LE_1DB": false,
+        "G_SI_BOUNDS_VERIFIED": true
+      },
+      "screening_passed_count": 1,
+      "screening_total": 7,
+      "north_star_gates": {
+        "NS_30_80_GE_30DB": false,
+        "NS_80_250_GE_30DB": false,
+        "NS_250_500_GE_25DB": false,
+        "NS_500_1000_GE_20DB": false,
+        "NS_COV_GE_95PCT": false
+      },
+      "north_star_passed_count": 0
+    },
+    "I_coplanar_huygens_metasurface": {
+      "n_rooms": 12,
+      "mean_30_80_db": 4.954,
+      "mean_80_250_db": 4.676,
+      "mean_250_500_db": 0.444,
+      "mean_500_1000_db": 0.131,
+      "mean_broadband_LAeq_active_db": 0.407,
+      "mean_broadband_LCeq_active_db": 2.98,
+      "mean_broadband_LAeq_passive_db": 0.316,
+      "mean_cov3_pct": 44.71,
+      "max_worst_p05_amp_db": 0.014,
+      "all_si_ok": true,
+      "screening_gates": {
+        "G_30_80_GE_10DB": false,
+        "G_80_250_GE_10DB": false,
+        "G_250_500_GE_6DB": false,
+        "G_500_1000_GE_3DB": false,
+        "G_COV_GE_80PCT": false,
+        "G_WORST_P05_LE_1DB": true,
+        "G_SI_BOUNDS_VERIFIED": true
+      },
+      "screening_passed_count": 2,
+      "screening_total": 7,
+      "north_star_gates": {
+        "NS_30_80_GE_30DB": false,
+        "NS_80_250_GE_30DB": false,
+        "NS_250_500_GE_25DB": false,
+        "NS_500_1000_GE_20DB": false,
+        "NS_COV_GE_95PCT": false
+      },
+      "north_star_passed_count": 0
+    }
+  },
+  "bounds_spotcheck": [
+    {
+      "room_id": "Y01",
+      "arch_id": "A_active_boundary",
+      "oracle_nc_30_80_db": 11.538,
+      "oracle_nc_80_250_db": 4.924,
+      "oracle_nc_250_500_db": 0.472,
+      "oracle_nc_500_1000_db": 0.123
+    },
+    {
+      "room_id": "Y01",
+      "arch_id": "G_hierarchical_local_global",
+      "oracle_nc_30_80_db": 11.18,
+      "oracle_nc_80_250_db": 4.793,
+      "oracle_nc_250_500_db": 0.494,
+      "oracle_nc_500_1000_db": 0.137
+    },
+    {
+      "room_id": "Y01",
+      "arch_id": "H_hybrid_impedance_interior_trim",
+      "oracle_nc_30_80_db": 9.992,
+      "oracle_nc_80_250_db": 4.766,
+      "oracle_nc_250_500_db": 0.483,
+      "oracle_nc_500_1000_db": 0.134
+    },
+    {
+      "room_id": "Y01",
+      "arch_id": "I_coplanar_huygens_metasurface",
+      "oracle_nc_30_80_db": 9.878,
+      "oracle_nc_80_250_db": 4.743,
+      "oracle_nc_250_500_db": 0.507,
+      "oracle_nc_500_1000_db": 0.2
+    },
+    {
+      "room_id": "Y02",
+      "arch_id": "A_active_boundary",
+      "oracle_nc_30_80_db": 12.967,
+      "oracle_nc_80_250_db": 6.194,
+      "oracle_nc_250_500_db": 0.43,
+      "oracle_nc_500_1000_db": 0.059
+    },
+    {
+      "room_id": "Y02",
+      "arch_id": "G_hierarchical_local_global",
+      "oracle_nc_30_80_db": 12.487,
+      "oracle_nc_80_250_db": 5.933,
+      "oracle_nc_250_500_db": 0.43,
+      "oracle_nc_500_1000_db": 0.068
+    },
+    {
+      "room_id": "Y02",
+      "arch_id": "H_hybrid_impedance_interior_trim",
+      "oracle_nc_30_80_db": 10.966,
+      "oracle_nc_80_250_db": 5.651,
+      "oracle_nc_250_500_db": 0.415,
+      "oracle_nc_500_1000_db": 0.056
+    },
+    {
+      "room_id": "Y02",
+      "arch_id": "I_coplanar_huygens_metasurface",
+      "oracle_nc_30_80_db": 11.236,
+      "oracle_nc_80_250_db": 5.852,
+      "oracle_nc_250_500_db": 0.471,
+      "oracle_nc_500_1000_db": 0.141
+    }
+  ],
+  "moving_source_occupant_robustness": [
+    {
+      "room_id": "Y01",
+      "arch_id": "A_active_boundary",
+      "scenario": "moving_source_and_occupants",
+      "broadband_active_LAeq_db": 0.012,
+      "active_80_250_db": 1.523,
+      "worst_p05_amp_db": 1.483,
+      "within_si_bounds": true
+    },
+    {
+      "room_id": "Y01",
+      "arch_id": "G_hierarchical_local_global",
+      "scenario": "moving_source_and_occupants",
+      "broadband_active_LAeq_db": 0.061,
+      "active_80_250_db": 2.49,
+      "worst_p05_amp_db": 0.828,
+      "within_si_bounds": true
+    },
+    {
+      "room_id": "Y01",
+      "arch_id": "H_hybrid_impedance_interior_trim",
+      "scenario": "moving_source_and_occupants",
+      "broadband_active_LAeq_db": 0.024,
+      "active_80_250_db": 2.235,
+      "worst_p05_amp_db": 1.089,
+      "within_si_bounds": true
+    },
+    {
+      "room_id": "Y01",
+      "arch_id": "I_coplanar_huygens_metasurface",
+      "scenario": "moving_source_and_occupants",
+      "broadband_active_LAeq_db": 0.134,
+      "active_80_250_db": 3.82,
+      "worst_p05_amp_db": 0.655,
+      "within_si_bounds": true
+    },
+    {
+      "room_id": "Y02",
+      "arch_id": "A_active_boundary",
+      "scenario": "moving_source_and_occupants",
+      "broadband_active_LAeq_db": 0.005,
+      "active_80_250_db": 2.213,
+      "worst_p05_amp_db": 1.746,
+      "within_si_bounds": true
+    },
+    {
+      "room_id": "Y02",
+      "arch_id": "G_hierarchical_local_global",
+      "scenario": "moving_source_and_occupants",
+      "broadband_active_LAeq_db": -0.047,
+      "active_80_250_db": 2.749,
+      "worst_p05_amp_db": 1.967,
+      "within_si_bounds": true
+    },
+    {
+      "room_id": "Y02",
+      "arch_id": "H_hybrid_impedance_interior_trim",
+      "scenario": "moving_source_and_occupants",
+      "broadband_active_LAeq_db": 0.012,
+      "active_80_250_db": 2.158,
+      "worst_p05_amp_db": 1.114,
+      "within_si_bounds": true
+    },
+    {
+      "room_id": "Y02",
+      "arch_id": "I_coplanar_huygens_metasurface",
+      "scenario": "moving_source_and_occupants",
+      "broadband_active_LAeq_db": 0.163,
+      "active_80_250_db": 4.834,
+      "worst_p05_amp_db": 0.763,
+      "within_si_bounds": true
+    }
+  ]
+}

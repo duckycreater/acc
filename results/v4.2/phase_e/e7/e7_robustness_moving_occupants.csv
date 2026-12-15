@@ -1,0 +1,9 @@
+room_id,arch_id,scenario,broadband_active_LAeq_db,active_80_250_db,worst_p05_amp_db,within_si_bounds
+Y01,A_active_boundary,moving_source_and_occupants,0.012,1.523,1.483,True
+Y01,G_hierarchical_local_global,moving_source_and_occupants,0.061,2.49,0.828,True
+Y01,H_hybrid_impedance_interior_trim,moving_source_and_occupants,0.024,2.235,1.089,True
+Y01,I_coplanar_huygens_metasurface,moving_source_and_occupants,0.134,3.82,0.655,True
+Y02,A_active_boundary,moving_source_and_occupants,0.005,2.213,1.746,True
+Y02,G_hierarchical_local_global,moving_source_and_occupants,-0.047,2.749,1.967,True
+Y02,H_hybrid_impedance_interior_trim,moving_source_and_occupants,0.012,2.158,1.114,True
+Y02,I_coplanar_huygens_metasurface,moving_source_and_occupants,0.163,4.834,0.763,True

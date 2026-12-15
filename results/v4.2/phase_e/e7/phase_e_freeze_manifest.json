@@ -1,0 +1,39 @@
+{
+  "timestamp_utc": "2026-12-15T14:31:27.758788+00:00",
+  "git_commit_at_freeze": "d566e740e9b7f07b0fd54c449a3179153b3f4a2c",
+  "git_branch": "research/acoustic-v43-phase-e",
+  "git_dirty_at_freeze": true,
+  "code_and_config_dirty_at_freeze": false,
+  "git_tree_sha": {
+    "src": "ad89ed6e35aa5b204aab93ec86a52f737a782cc9",
+    "configs": "8b4b4bda48da589906f04bb31c79919eb6ecac5c",
+    "tests": "945c88c69911ea72d655a6533409866c31a67310",
+    "data": "c458c7ee42872a9b7a306c1de290791c6a5e5c67"
+  },
+  "shortlist_path": "E:\\acoustic_wt_phase_e\\results\\v4.2\\phase_e\\e7\\e7_frozen_shortlist.json",
+  "shortlist_sha256": "e3857c412ea88195e7dc2c9d495812bae49b5917cb303b65360b67426080d076",
+  "config_sha256": {
+    "configs/benchmarks/phase_d1_gates.yaml": "e741b7aff55eca57fb7ea364bb0ffde6c002a1b75d0a62afaf4dda45ac96728a",
+    "configs/benchmarks/phase_e_gates.yaml": "7949d8d33a4f6a4e647d0cf3cb55ce65b9d61a9e41130bba756a4132241a6c2e",
+    "configs/rooms/phase_d1_splits.yaml": "22334c22bf4df32ac8452d49ecac2e4e332904ebeae5049a92dcea396e900934",
+    "configs/rooms/benchmark_10_rooms.yaml": "1a0875159cfbffbfef2e3cdf1c82f785211153681f4593f84e14fbd51ca8341f",
+    "configs/physics/phase_d1_architectures.yaml": "0d2c77bf3bdb6f3ee0891b68b0232d3e47946d20d41e2c41429f1e570d679dd2",
+    "configs/physics/transmission_models.yaml": "9492aed9606685cccc0dedd66498f5eac9dade65edcb1c602af6264bbd959a1a",
+    "configs/speakers/drivers.yaml": "5871848a43fe7e5339d82692c3b66395bade35fc7c024668c6651d6878dc4343"
+  },
+  "dataset_sha256": {
+    "data/input/traffic_urban_noise_48k.wav": "c8097b7a6fc496fe60c5769179b2ad7979a6227d9d7800b28ea801c69b91a969",
+    "data/input/construction_site_48k.wav": "3d0a34263837a9484d94b0657fda39b0a8ed5f786bcc511788e27ae83c905ad7",
+    "data/input/nature_rain_stream_48k.wav": "04d4e850e9666c3bb55bb2b37abfb77b4f8cdb819cc471cb27cc133bbea5cfab",
+    "data/input/karaoke_neighbor_48k.wav": "b1daba88305f1da11fd88a80e03688f85180c6d2717d38da06f1d4108261d4d7",
+    "data/input/speech_conversation_48k.wav": "92030cdee2e382afb628b425f249633378d385fb6fe68e54e3d86c8e33b5a282",
+    "data/input/ambient_acoustic_music_48k.wav": "99f9aeed9dbe07ba094e1c12db2680faac1f2ab759e23c3495934d538a3a2b84"
+  },
+  "eval_window": {
+    "milestone": "E7_FROZEN_FINAL_BENCHMARK",
+    "sealed_split": "Y01-Y12",
+    "duration_s": 6.0,
+    "train_frac": 0.5,
+    "fs_hz": 4000
+  }
+}

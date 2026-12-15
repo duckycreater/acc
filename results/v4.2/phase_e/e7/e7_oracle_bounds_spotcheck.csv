@@ -1,0 +1,9 @@
+room_id,arch_id,oracle_nc_30_80_db,oracle_nc_80_250_db,oracle_nc_250_500_db,oracle_nc_500_1000_db
+Y01,A_active_boundary,11.538,4.924,0.472,0.123
+Y01,G_hierarchical_local_global,11.18,4.793,0.494,0.137
+Y01,H_hybrid_impedance_interior_trim,9.992,4.766,0.483,0.134
+Y01,I_coplanar_huygens_metasurface,9.878,4.743,0.507,0.2
+Y02,A_active_boundary,12.967,6.194,0.43,0.059
+Y02,G_hierarchical_local_global,12.487,5.933,0.43,0.068
+Y02,H_hybrid_impedance_interior_trim,10.966,5.651,0.415,0.056
+Y02,I_coplanar_huygens_metasurface,11.236,5.852,0.471,0.141

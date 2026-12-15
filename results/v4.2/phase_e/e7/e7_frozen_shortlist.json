@@ -1,0 +1,80 @@
+{
+  "shortlist_architectures": [
+    "A_active_boundary",
+    "B_active_impedance",
+    "F_coupled_cavity_impedance_screen",
+    "G_hierarchical_local_global",
+    "H_hybrid_impedance_interior_trim",
+    "I_coplanar_huygens_metasurface"
+  ],
+  "arch_configs": {
+    "A_active_boundary": {
+      "n_channels": 24,
+      "n_refs": 6,
+      "ref_standoff_m": 0.35,
+      "electronics_delay_us": 300.0,
+      "control_mode": "e6_freq_confidence_only",
+      "L_w": 64
+    },
+    "B_active_impedance": {
+      "n_channels": 24,
+      "n_refs": 6,
+      "ref_standoff_m": 0.35,
+      "electronics_delay_us": 300.0,
+      "control_mode": "e6_freq_confidence_only",
+      "L_w": 64
+    },
+    "F_coupled_cavity_impedance_screen": {
+      "n_channels": 24,
+      "n_refs": 6,
+      "ref_standoff_m": 0.35,
+      "electronics_delay_us": 300.0,
+      "control_mode": "e6_freq_confidence_only",
+      "L_w": 64
+    },
+    "G_hierarchical_local_global": {
+      "n_channels": 24,
+      "n_refs": 6,
+      "ref_standoff_m": 0.35,
+      "electronics_delay_us": 300.0,
+      "control_mode": "e6_freq_confidence_only",
+      "L_w": 64
+    },
+    "H_hybrid_impedance_interior_trim": {
+      "n_channels": 24,
+      "n_refs": 6,
+      "ref_standoff_m": 0.35,
+      "electronics_delay_us": 300.0,
+      "control_mode": "e6_freq_confidence_only",
+      "L_w": 64
+    },
+    "I_coplanar_huygens_metasurface": {
+      "n_channels": 24,
+      "n_refs": 6,
+      "ref_standoff_m": 1.5,
+      "electronics_delay_us": 80.0,
+      "control_mode": "transmission_first_colocated",
+      "L_w": 64
+    }
+  },
+  "n_channels_benchmark": 24,
+  "controller_mode": "e6_full_safe_and_tx_first_colocated",
+  "screening_gates_db": {
+    "30-80": 10.0,
+    "80-250": 10.0,
+    "250-500": 6.0,
+    "500-1000": 3.0
+  },
+  "north_star_targets_db": {
+    "30-80": 30.0,
+    "80-250": 30.0,
+    "250-500": 25.0,
+    "500-1000": 20.0
+  },
+  "screening_coverage_min_pct": 80.0,
+  "north_star_coverage_min_pct": 95.0,
+  "worst_p05_amp_max_db": 1.0,
+  "sealed_split_target": "Y01-Y12 (reserve_unopened_d1, opened ONCE post-freeze)",
+  "permanently_untouched_split": "YA01-YA06 (reserve_unopened_track_a)",
+  "pro3_benchmark_status": "PRO3_ACTIVE_ONLY_BENCHMARK = NOT VERIFIED"
+}

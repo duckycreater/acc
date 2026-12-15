@@ -1,0 +1,23 @@
+{
+  "executed": true,
+  "integrity_mode": "frozen_final",
+  "authorized_splits": [
+    "e7_post_freeze_y01_y12"
+  ],
+  "room_ids_accessed": [],
+  "yaml_reads": [
+    {
+      "timestamp_utc": "2026-12-15T14:31:32.124934+00:00",
+      "path": "configs/rooms/phase_d1_splits.yaml",
+      "sha256": "22334c22bf4df32ac8452d49ecac2e4e332904ebeae5049a92dcea396e900934",
+      "integrity_mode": "frozen_final_e7_y_unseal",
+      "freeze_manifest_sha256": "6ef543da28a584b493fbfde93216c0a8f433bb0b9058ed33b003186a66c45f40"
+    }
+  ],
+  "unauthorized_attempts": [],
+  "unauthorized_count": 0,
+  "reserve_ids_untouched": true,
+  "final_ids_untouched_in_dev": true,
+  "disjointness_verified": true,
+  "passed": true
+}

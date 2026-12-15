@@ -1,0 +1,14 @@
+{
+  "files_sha256": {
+    "e7_final_verdict.json": "8199d372c28db06e92a49ef1d24e4252fcf3ebc318a44c0e7f40c7b744d27c19",
+    "e7_frozen_shortlist.json": "e3857c412ea88195e7dc2c9d495812bae49b5917cb303b65360b67426080d076",
+    "e7_oracle_bounds_spotcheck.csv": "104af87a74a3fccbdf0e81b06a82e40af55681e0c0a353fe58ad980de7364069",
+    "e7_robustness_moving_occupants.csv": "6a27ffda200fba61b9e6c8627021334e4c9a5db9b33b5e5e98695b47f11cafe2",
+    "e7_sealed_benchmark.png": "372d4bd717527c664147c956185a6b17a5873ea50e47349af7feeeba1d9a6cfc",
+    "e7_y01_y12_benchmark.csv": "6c886c98a692b36481c2fac01b6c3b1b2a4018d451783e61b63fc3d6f7c66927",
+    "manifest.json": "efab644b11693a4e64953b9542415992193ff873b74727b9eed3540da8c0b362",
+    "phase_e_freeze_manifest.json": "6ef543da28a584b493fbfde93216c0a8f433bb0b9058ed33b003186a66c45f40",
+    "report_phase_e_final.md": "2cf764d4490f11d5cda9b2ab8a94e43d6882bfb07c3ff6c66737bda8733163fa",
+    "split_access_audit.json": "9ed371d9bc2183df355426783816675fc63de88a00aab7782415848f6563ce31"
+  }
+}
