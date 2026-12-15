@@ -1,0 +1,11 @@
+{
+  "files_sha256": {
+    "checkpoint_e4.jsonl": "894675ebe914c45e113e47ae5e0be1364fdbf68af77bad8cb2c0ee76be5490e5",
+    "e4_pareto_candidates.csv": "0999092e33a13b2b9defc17f2f0f21628d9251d5390a906781be4c669040f0ed",
+    "e4_pareto_frontier.png": "9266f4cb70185b73b52ac2e7918ff313321b77a3b659935dfd256d4f1bd19009",
+    "e4_summary.json": "606e58281b08f4162778c4ab17e3e474748b0e0aca40d9ddc6d7aae61de6c94a",
+    "manifest.json": "f8703f939158e2f05998b613d02d6207f3c1700871fe1c648c8e361b03c87a17",
+    "report_e4.md": "77753425a5958c64dcaa3e24fc1154c20107d65ed3b933edc261f7c935ce6105",
+    "split_access_audit.json": "5ba2e6a75cbb45347e5ea6e45ae46179db1fde0b9c953ea612bff9c77b67fc16"
+  }
+}
