@@ -1,0 +1,17 @@
+{
+  "executed": true,
+  "integrity_mode": "development",
+  "authorized_splits": [],
+  "room_ids_accessed": [
+    "R01",
+    "R03",
+    "R07"
+  ],
+  "yaml_reads": [],
+  "unauthorized_attempts": [],
+  "unauthorized_count": 0,
+  "reserve_ids_untouched": true,
+  "final_ids_untouched_in_dev": true,
+  "disjointness_verified": true,
+  "passed": true
+}

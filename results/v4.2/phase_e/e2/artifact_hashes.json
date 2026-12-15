@@ -1,0 +1,11 @@
+{
+  "files_sha256": {
+    "architecture_model_cards.json": "d4baf86a9a10d5bfe575642272763453c1427cb4300ff99b026bdfb629abd447",
+    "e2_8family_comparison.png": "e36028b4b46114113beb295ccffd2087c0bd3c588ca5bd5129e70f2eb2c50795",
+    "e2_8family_matched_comparison.csv": "6db739c227104b34f40276f4adf82464f30d26d177ada265bf468d72fcf5df67",
+    "e2_summary.json": "8750441edbf11a9b012964af2e568a605f02887d4f02dd9affe881a2b546c1d2",
+    "manifest.json": "3582422a91be8b5eaa09394de8902437a735759b7939797988fdec241191e0ef",
+    "report_e2.md": "5130d3d6f0eb509d8f3f9b20accbe791594fb7e5aa22fbf1ab782ec950329b4d",
+    "split_access_audit.json": "08665123338a691731886dc3ea2c0219de4eead7ee5bc1c756fecbd4b2dcb416"
+  }
+}
