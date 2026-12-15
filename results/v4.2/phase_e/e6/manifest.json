@@ -1,0 +1,38 @@
+{
+  "timestamp_utc": "2026-12-15T14:30:28.538422+00:00",
+  "git_sha": "906b3b333a95a8f07b7a1fc1925e4ca0a3fb28c5",
+  "git_branch": "research/acoustic-v43-phase-e",
+  "git_dirty": true,
+  "code_and_config_dirty": true,
+  "git_tree_sha": {
+    "src": "7264bc67e451b1c982fa86ef9d3a177e2a05f42e",
+    "configs": "8b4b4bda48da589906f04bb31c79919eb6ecac5c",
+    "tests": "56276dfad73b7a095ac06dd0c9229d11cbc36520",
+    "data": "c458c7ee42872a9b7a306c1de290791c6a5e5c67"
+  },
+  "random_seed": 6060,
+  "python_version": "3.10.0",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "package_versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.15.3",
+    "matplotlib": "3.10.9",
+    "pyroomacoustics": "0.10.1",
+    "soundfile": "0.14.0",
+    "numba": "0.60.0",
+    "PyYAML": "6.0.4",
+    "pytest": "8.4.2"
+  },
+  "config_sha256": {
+    "configs/benchmarks/phase_e_gates.yaml": "7949d8d33a4f6a4e647d0cf3cb55ce65b9d61a9e41130bba756a4132241a6c2e"
+  },
+  "dataset_sha256": {},
+  "eval_window": {
+    "milestone": "E6",
+    "rooms": [
+      "R01",
+      "R03",
+      "R07"
+    ]
+  }
+}

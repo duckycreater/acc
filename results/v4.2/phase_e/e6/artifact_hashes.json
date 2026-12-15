@@ -1,0 +1,10 @@
+{
+  "files_sha256": {
+    "e6_amplification_elimination.csv": "147b45c492139e62da51363cf412d978ef229d30c89ef563d7c00b2707b2c0f7",
+    "e6_amplification_maps.png": "1b01cf5ba3109b8ef914cc0b1027106adc953b9cd2d20dd55e81053ea747214b",
+    "e6_summary.json": "c3cd7e38a8243efdf77a6c1e34365cc74d68996bf4bd80cbe4a60250ebb56d55",
+    "manifest.json": "9f84cf470e995284ea5f5fc1569101bcd395e09600b2dfd149f56b49a0f93ef8",
+    "report_e6.md": "e10fa12409b71f43fec3ae7967bf26212d29329fe9658e1a2f8d62878fb71853",
+    "split_access_audit.json": "08665123338a691731886dc3ea2c0219de4eead7ee5bc1c756fecbd4b2dcb416"
+  }
+}

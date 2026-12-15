@@ -1,0 +1,50 @@
+{
+  "milestone": "E6",
+  "smoke_mode": false,
+  "wall_time_s": 2380.75,
+  "d1_historical_worst_p05_db": 19.46,
+  "e6_full_safe_max_worst_p05_db": 1.883,
+  "e6_p05_le_1db_gate_passed": false,
+  "mode_summary": {
+    "naive_d1_commissioned": {
+      "n_cases": 12,
+      "max_worst_p05_amp_db": 2.163,
+      "mean_worst_p05_amp_db": 1.24,
+      "p05_le_1db_pass_rate_pct": 50.0,
+      "mean_broadband_active_db": -1.682,
+      "mean_80_250_active_db": 2.554,
+      "max_delta_pa_increase": 0.01906,
+      "all_si_ok": true
+    },
+    "e6_freq_confidence_only": {
+      "n_cases": 12,
+      "max_worst_p05_amp_db": 1.375,
+      "mean_worst_p05_amp_db": 0.851,
+      "p05_le_1db_pass_rate_pct": 66.7,
+      "mean_broadband_active_db": 0.045,
+      "mean_80_250_active_db": 1.729,
+      "max_delta_pa_increase": -0.00042,
+      "all_si_ok": true
+    },
+    "e6_tail_minimax_only": {
+      "n_cases": 12,
+      "max_worst_p05_amp_db": 2.702,
+      "mean_worst_p05_amp_db": 1.639,
+      "p05_le_1db_pass_rate_pct": 25.0,
+      "mean_broadband_active_db": -0.307,
+      "mean_80_250_active_db": 2.747,
+      "max_delta_pa_increase": 0.00413,
+      "all_si_ok": true
+    },
+    "e6_full_safe": {
+      "n_cases": 12,
+      "max_worst_p05_amp_db": 1.883,
+      "mean_worst_p05_amp_db": 1.03,
+      "p05_le_1db_pass_rate_pct": 66.7,
+      "mean_broadband_active_db": 0.04,
+      "mean_80_250_active_db": 1.711,
+      "max_delta_pa_increase": -0.00079,
+      "all_si_ok": true
+    }
+  }
+}
