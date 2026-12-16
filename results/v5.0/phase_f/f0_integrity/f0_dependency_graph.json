@@ -1,0 +1,370 @@
+{
+  "schema_version": "5.0.0",
+  "graph_id": "phase_f_m0_dependency_graph",
+  "allowed_statuses": [
+    "PASS",
+    "FAIL",
+    "NOT_TESTED",
+    "NOT_VERIFIED",
+    "INVALID",
+    "NOT_APPLICABLE"
+  ],
+  "summary_counts": {
+    "PASS": 15,
+    "FAIL": 1,
+    "NOT_TESTED": 8,
+    "NOT_VERIFIED": 3,
+    "INVALID": 0,
+    "NOT_APPLICABLE": 0,
+    "total_nodes": 27
+  },
+  "nodes": [
+    {
+      "node_id": "EXPERIMENTAL_LAB_VALIDATION",
+      "description": "Physical room/aperture acoustic test fixture",
+      "raw_status": "NOT_VERIFIED",
+      "depends_on": [
+        "M2_F4_CAUSAL_SIMULATION"
+      ],
+      "evidence_ref": "",
+      "category": "external_boundary",
+      "notes": "",
+      "effective_status": "NOT_VERIFIED",
+      "blocked_by": [
+        "M2_F4_CAUSAL_SIMULATION:NOT_TESTED"
+      ]
+    },
+    {
+      "node_id": "F0_BUG_057_063_AUDIT",
+      "description": "Forensic reproduction & governance of BUG-057..063 and legacy Phase E defects",
+      "raw_status": "PASS",
+      "depends_on": [],
+      "evidence_ref": "f0_bug_057_063_audit.md",
+      "category": "f0_forensic_audit",
+      "notes": "",
+      "effective_status": "PASS",
+      "blocked_by": []
+    },
+    {
+      "node_id": "F0_HARD_INTEGRITY_GATE",
+      "description": "Mandatory F0 Hard Integrity Gate (blocks M1/F1-F4 on any upstream FAIL/INVALID)",
+      "raw_status": "PASS",
+      "depends_on": [
+        "F0_M01_FFT_PARSEVAL",
+        "F0_M02_LINEAR_VS_CIRCULAR_CONV",
+        "F0_M03_CAUSAL_FRACTIONAL_DELAY",
+        "F0_M04_SI_UNITS_POWER_CHAIN",
+        "F0_M05_PASSIVITY_BOUNDARY",
+        "F0_M06_CAUSAL_IR_CEPSTRUM",
+        "F0_M07_FULL_EPISODE_SI_PROJECTOR",
+        "F0_M08_FEEDBACK_SMALL_GAIN",
+        "F0_M09_EXACT_FX_SOLVER_CONVERGENCE",
+        "F0_M10_SPLIT_ISOLATION_AND_FREEZE",
+        "F0_M11_PATH_PORTABILITY_AND_BASELINE",
+        "F0_M12_ENV_AND_RAM_ENVELOPE",
+        "F0_BUG_057_063_AUDIT",
+        "F0_TF_UNCERTAINTY_AUDIT"
+      ],
+      "evidence_ref": "f0_integrity_verdict.json",
+      "category": "f0_gate",
+      "notes": "",
+      "effective_status": "PASS",
+      "blocked_by": []
+    },
+    {
+      "node_id": "F0_M01_FFT_PARSEVAL",
+      "description": "F0 invariant check F0_M01_FFT_PARSEVAL",
+      "raw_status": "PASS",
+      "depends_on": [],
+      "evidence_ref": "f0_integrity_matrix.json",
+      "category": "f0_mathematical_integrity",
+      "notes": "",
+      "effective_status": "PASS",
+      "blocked_by": []
+    },
+    {
+      "node_id": "F0_M02_LINEAR_VS_CIRCULAR_CONV",
+      "description": "F0 invariant check F0_M02_LINEAR_VS_CIRCULAR_CONV",
+      "raw_status": "PASS",
+      "depends_on": [],
+      "evidence_ref": "f0_integrity_matrix.json",
+      "category": "f0_mathematical_integrity",
+      "notes": "",
+      "effective_status": "PASS",
+      "blocked_by": []
+    },
+    {
+      "node_id": "F0_M03_CAUSAL_FRACTIONAL_DELAY",
+      "description": "F0 invariant check F0_M03_CAUSAL_FRACTIONAL_DELAY",
+      "raw_status": "PASS",
+      "depends_on": [],
+      "evidence_ref": "f0_integrity_matrix.json",
+      "category": "f0_mathematical_integrity",
+      "notes": "",
+      "effective_status": "PASS",
+      "blocked_by": []
+    },
+    {
+      "node_id": "F0_M04_SI_UNITS_POWER_CHAIN",
+      "description": "F0 invariant check F0_M04_SI_UNITS_POWER_CHAIN",
+      "raw_status": "PASS",
+      "depends_on": [],
+      "evidence_ref": "f0_integrity_matrix.json",
+      "category": "f0_mathematical_integrity",
+      "notes": "",
+      "effective_status": "PASS",
+      "blocked_by": []
+    },
+    {
+      "node_id": "F0_M05_PASSIVITY_BOUNDARY",
+      "description": "F0 invariant check F0_M05_PASSIVITY_BOUNDARY",
+      "raw_status": "PASS",
+      "depends_on": [],
+      "evidence_ref": "f0_integrity_matrix.json",
+      "category": "f0_mathematical_integrity",
+      "notes": "",
+      "effective_status": "PASS",
+      "blocked_by": []
+    },
+    {
+      "node_id": "F0_M06_CAUSAL_IR_CEPSTRUM",
+      "description": "F0 invariant check F0_M06_CAUSAL_IR_CEPSTRUM",
+      "raw_status": "PASS",
+      "depends_on": [],
+      "evidence_ref": "f0_integrity_matrix.json",
+      "category": "f0_mathematical_integrity",
+      "notes": "",
+      "effective_status": "PASS",
+      "blocked_by": []
+    },
+    {
+      "node_id": "F0_M07_FULL_EPISODE_SI_PROJECTOR",
+      "description": "F0 invariant check F0_M07_FULL_EPISODE_SI_PROJECTOR",
+      "raw_status": "PASS",
+      "depends_on": [],
+      "evidence_ref": "f0_integrity_matrix.json",
+      "category": "f0_mathematical_integrity",
+      "notes": "",
+      "effective_status": "PASS",
+      "blocked_by": []
+    },
+    {
+      "node_id": "F0_M08_FEEDBACK_SMALL_GAIN",
+      "description": "F0 invariant check F0_M08_FEEDBACK_SMALL_GAIN",
+      "raw_status": "PASS",
+      "depends_on": [],
+      "evidence_ref": "f0_integrity_matrix.json",
+      "category": "f0_mathematical_integrity",
+      "notes": "",
+      "effective_status": "PASS",
+      "blocked_by": []
+    },
+    {
+      "node_id": "F0_M09_EXACT_FX_SOLVER_CONVERGENCE",
+      "description": "F0 invariant check F0_M09_EXACT_FX_SOLVER_CONVERGENCE",
+      "raw_status": "PASS",
+      "depends_on": [],
+      "evidence_ref": "f0_integrity_matrix.json",
+      "category": "f0_mathematical_integrity",
+      "notes": "",
+      "effective_status": "PASS",
+      "blocked_by": []
+    },
+    {
+      "node_id": "F0_M10_SPLIT_ISOLATION_AND_FREEZE",
+      "description": "F0 invariant check F0_M10_SPLIT_ISOLATION_AND_FREEZE",
+      "raw_status": "PASS",
+      "depends_on": [],
+      "evidence_ref": "f0_integrity_matrix.json",
+      "category": "f0_mathematical_integrity",
+      "notes": "",
+      "effective_status": "PASS",
+      "blocked_by": []
+    },
+    {
+      "node_id": "F0_M11_PATH_PORTABILITY_AND_BASELINE",
+      "description": "F0 invariant check F0_M11_PATH_PORTABILITY_AND_BASELINE",
+      "raw_status": "PASS",
+      "depends_on": [],
+      "evidence_ref": "f0_integrity_matrix.json",
+      "category": "f0_mathematical_integrity",
+      "notes": "",
+      "effective_status": "PASS",
+      "blocked_by": []
+    },
+    {
+      "node_id": "F0_M12_ENV_AND_RAM_ENVELOPE",
+      "description": "F0 invariant check F0_M12_ENV_AND_RAM_ENVELOPE",
+      "raw_status": "PASS",
+      "depends_on": [],
+      "evidence_ref": "f0_integrity_matrix.json",
+      "category": "f0_mathematical_integrity",
+      "notes": "",
+      "effective_status": "PASS",
+      "blocked_by": []
+    },
+    {
+      "node_id": "F0_TF_UNCERTAINTY_AUDIT",
+      "description": "1.5 cm / 300-400 Hz free-field vs 3D ISM vs commissioning aliasing uncertainty audit",
+      "raw_status": "PASS",
+      "depends_on": [],
+      "evidence_ref": "f0_tf_uncertainty_summary.json",
+      "category": "f0_forensic_audit",
+      "notes": "",
+      "effective_status": "PASS",
+      "blocked_by": []
+    },
+    {
+      "node_id": "HARDWARE_MCU_TIMING",
+      "description": "Physical embedded MCU/DSP hardware timing",
+      "raw_status": "NOT_VERIFIED",
+      "depends_on": [],
+      "evidence_ref": "",
+      "category": "external_boundary",
+      "notes": "",
+      "effective_status": "NOT_VERIFIED",
+      "blocked_by": []
+    },
+    {
+      "node_id": "M1_EXP01_DECOMPOSITION",
+      "description": "EXP-01 16-factor MC collapse decomposition",
+      "raw_status": "NOT_TESTED",
+      "depends_on": [
+        "F0_HARD_INTEGRITY_GATE"
+      ],
+      "evidence_ref": "",
+      "category": "m1",
+      "notes": "",
+      "effective_status": "NOT_TESTED",
+      "blocked_by": []
+    },
+    {
+      "node_id": "M1_EXP02_HUYGENS_BASIS",
+      "description": "EXP-02 Huygens interface feasibility & basis derivation",
+      "raw_status": "NOT_TESTED",
+      "depends_on": [
+        "F0_HARD_INTEGRITY_GATE"
+      ],
+      "evidence_ref": "",
+      "category": "m1",
+      "notes": "",
+      "effective_status": "NOT_TESTED",
+      "blocked_by": []
+    },
+    {
+      "node_id": "M1_EXP03_ARCHITECTURES",
+      "description": "EXP-03 Matched transmission-first vs room-field-first A-F",
+      "raw_status": "NOT_TESTED",
+      "depends_on": [
+        "F0_HARD_INTEGRITY_GATE",
+        "M1_EXP01_DECOMPOSITION",
+        "M1_EXP02_HUYGENS_BASIS"
+      ],
+      "evidence_ref": "",
+      "category": "m1",
+      "notes": "",
+      "effective_status": "NOT_TESTED",
+      "blocked_by": [
+        "M1_EXP01_DECOMPOSITION:NOT_TESTED",
+        "M1_EXP02_HUYGENS_BASIS:NOT_TESTED"
+      ]
+    },
+    {
+      "node_id": "M2_F1_SINGLE_PATH",
+      "description": "F1 single-path breakthrough",
+      "raw_status": "NOT_TESTED",
+      "depends_on": [
+        "M1_EXP03_ARCHITECTURES"
+      ],
+      "evidence_ref": "",
+      "category": "m2",
+      "notes": "",
+      "effective_status": "NOT_TESTED",
+      "blocked_by": [
+        "M1_EXP03_ARCHITECTURES:NOT_TESTED"
+      ]
+    },
+    {
+      "node_id": "M2_F2_ACTIVE_INTERFACE",
+      "description": "F2 complete active interface & 3-layer cell",
+      "raw_status": "NOT_TESTED",
+      "depends_on": [
+        "M2_F1_SINGLE_PATH"
+      ],
+      "evidence_ref": "",
+      "category": "m2",
+      "notes": "",
+      "effective_status": "NOT_TESTED",
+      "blocked_by": [
+        "M2_F1_SINGLE_PATH:NOT_TESTED"
+      ]
+    },
+    {
+      "node_id": "M2_F3_MULTISURFACE",
+      "description": "F3 multi-surface disturbance control",
+      "raw_status": "NOT_TESTED",
+      "depends_on": [
+        "M2_F2_ACTIVE_INTERFACE"
+      ],
+      "evidence_ref": "",
+      "category": "m2",
+      "notes": "",
+      "effective_status": "NOT_TESTED",
+      "blocked_by": [
+        "M2_F2_ACTIVE_INTERFACE:NOT_TESTED"
+      ]
+    },
+    {
+      "node_id": "M2_F4_CAUSAL_SIMULATION",
+      "description": "F4 occupied-room causal streaming ANC (Tier CL)",
+      "raw_status": "NOT_TESTED",
+      "depends_on": [
+        "M2_F3_MULTISURFACE"
+      ],
+      "evidence_ref": "",
+      "category": "m2",
+      "notes": "",
+      "effective_status": "NOT_TESTED",
+      "blocked_by": [
+        "M2_F3_MULTISURFACE:NOT_TESTED"
+      ]
+    },
+    {
+      "node_id": "M3_PARETO_AND_REPORT",
+      "description": "M3 Pareto frontier & 15-question final report",
+      "raw_status": "NOT_TESTED",
+      "depends_on": [
+        "M2_F4_CAUSAL_SIMULATION"
+      ],
+      "evidence_ref": "",
+      "category": "m3",
+      "notes": "",
+      "effective_status": "NOT_TESTED",
+      "blocked_by": [
+        "M2_F4_CAUSAL_SIMULATION:NOT_TESTED"
+      ]
+    },
+    {
+      "node_id": "PRO3_ACTIVE_ONLY_BENCHMARK",
+      "description": "Independent physical AirPods Pro 3 ON/OFF fixture data",
+      "raw_status": "NOT_VERIFIED",
+      "depends_on": [],
+      "evidence_ref": "",
+      "category": "external_boundary",
+      "notes": "",
+      "effective_status": "NOT_VERIFIED",
+      "blocked_by": []
+    },
+    {
+      "node_id": "TRACK_A_M7_READINESS",
+      "description": "Track A M6.4 M7 gate readiness (NO-GO until M64_M4/M5 resolved)",
+      "raw_status": "FAIL",
+      "depends_on": [],
+      "evidence_ref": "",
+      "category": "external_boundary",
+      "notes": "",
+      "effective_status": "FAIL",
+      "blocked_by": []
+    }
+  ]
+}

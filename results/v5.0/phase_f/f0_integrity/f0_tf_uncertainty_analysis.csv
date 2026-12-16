@@ -1,0 +1,12 @@
+freq_hz,delta_r_m,free_field_pw_phase_deg,ism_3d_phase_median_deg,ism_3d_phase_p95_deg,ism_3d_phase_max_deg,ism_3d_rel_err_median,ism_3d_rel_err_p95,clock_offset_phase_deg,orientation_rel_err,probe_snr_phase_raw_deg,probe_snr_phase_multisine_deg,spatial_nyquist_hz,rmt_empirical_interp_phase_median_deg,rmt_empirical_interp_phase_p95_deg,rmt_empirical_interp_rel_err_p95,rmt_parametric_alias_phase_p95_deg,rmt_aliasing_phase_p95_deg,combined_spe_no_alias_p95_deg,combined_comm_with_empirical_rmt_p95_deg,combined_comm_with_rmt_p95_deg,combined_rel_err_p95,exceeds_45deg_free_field,exceeds_45deg_ism_p95,exceeds_45deg_empirical_comm_p95,exceeds_45deg_full_comm_p95
+50.0,0.015,0.79,0.91,4.89,16.83,0.0276,0.1238,1.12,0.0715,7.18,2.94,245.0,3.23,16.33,0.3716,4.5,4.5,5.82,17.34,7.36,0.1633,False,False,False,False
+100.0,0.015,1.57,1.31,7.79,42.57,0.0423,0.1969,2.25,0.0715,7.18,2.94,245.0,2.86,10.5,0.3237,4.5,4.5,8.63,13.59,9.73,0.2239,False,False,False,False
+150.0,0.015,2.36,1.49,7.39,36.25,0.0453,0.2034,3.38,0.0715,7.18,2.94,245.0,3.33,14.0,0.3984,4.5,4.5,8.64,16.45,9.74,0.2296,False,False,False,False
+200.0,0.015,3.15,1.39,8.02,61.28,0.0449,0.1913,4.5,0.0715,7.18,2.94,245.0,8.17,41.08,0.8256,4.5,4.5,9.65,42.2,10.65,0.219,False,False,False,False
+245.0,0.015,3.86,1.64,9.77,44.35,0.0509,0.2318,5.51,0.0715,7.18,2.94,245.0,24.3,118.79,1.6064,4.5,4.5,11.59,119.35,12.44,0.2551,False,False,True,False
+300.0,0.015,4.72,1.98,8.48,43.41,0.0593,0.2012,6.75,0.0715,7.18,2.94,245.0,85.66,173.6,2.6221,15.63,15.63,11.23,173.96,19.24,0.3184,False,False,True,False
+350.0,0.015,5.51,2.41,13.11,77.98,0.0659,0.2925,7.88,0.0715,7.18,2.94,245.0,137.27,175.22,3.1199,29.47,29.47,15.57,175.91,33.33,0.5182,False,False,True,False
+400.0,0.015,6.3,2.35,10.17,29.38,0.0686,0.2499,9.0,0.0715,7.18,2.94,245.0,142.68,177.46,2.2736,45.12,45.12,13.9,178.01,47.22,0.6753,False,False,True,True
+500.0,0.015,7.87,2.83,11.81,44.68,0.0772,0.2542,11.25,0.0715,7.18,2.94,245.0,121.33,177.14,2.9424,80.19,80.19,16.57,177.91,81.89,1.0885,False,False,True,True
+750.0,0.015,11.81,3.92,20.74,157.13,0.1136,0.4739,16.88,0.0715,7.18,2.94,245.0,48.19,156.67,2.1158,90.0,90.0,26.9,158.96,93.93,1.5755,False,False,True,True
+1000.0,0.015,15.74,5.0,26.3,150.99,0.1489,0.6358,22.5,0.0715,7.18,2.94,245.0,104.54,173.77,3.7359,90.0,90.0,34.74,177.2,96.47,1.6316,False,False,True,True

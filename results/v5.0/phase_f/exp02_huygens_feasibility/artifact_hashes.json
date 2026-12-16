@@ -1,0 +1,11 @@
+{
+  "files_sha256": {
+    "exp02_checkpoints.jsonl": "6d27d973f3dd1115a7f66efe1b426ca3c0f8bb3b175c14ea8cc7875810cd84f2",
+    "exp02_factor_attribution.csv": "0174ca69740469de44aedca4cc3b8d050f8b4488d8ab726cec1f75c68b5c047b",
+    "exp02_feasibility.png": "9ca5f772ce63ff944859798c8ab4d82a6d17b14ea175e1eb2d0b1378a7bd43d0",
+    "exp02_huygens_basis.csv": "36a5d0876fccd51f5aaf049952432036922f90ac0fff5c94beeff690e49fb463",
+    "exp02_summary.json": "9f41ab1fa02a958f1283c8da9b292cd2794db5cf23bd6c2337a9951565c62d9d",
+    "manifest.json": "504071c579fa72dd9aae617675ae91143776664eb8fc99caeadc7a3c108c7303",
+    "report_exp02.md": "0e629886045fc3cd8bc1889742bba728293010be523fe9687c37c8a26708d1ce"
+  }
+}

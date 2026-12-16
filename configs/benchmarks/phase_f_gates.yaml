@@ -1,0 +1,132 @@
+metadata:
+  schema_version: "5.0.0"
+  phase: "AAS-Bar V5.0 — Phase F (F0..F4)"
+  branch: "research/acoustic-v50-phase-f"
+  baseline_phase_e_sha: "c3e5c39fa17af0eeb29bd69894e1a7e3bf885029"
+  baseline_track_a_m6_sha: "1d4dc78f0d2e2db5e17b491226f713f634421830"
+  baseline_phase_d1_sha: "706c5086087ebff8adcef21e642113312b053301"
+  active_only_contract: "B = candidate passive envelope ANC OFF; C = identical candidate ANC ON; A = original unmodified room/facade. Passive A->B NEVER credited as active."
+  hardware_signoff_policy: "Simulation and software research only; NO PCB, chipset lock, or hardware readiness claim; Track A remains NO-GO for M7."
+  pro3_benchmark_status: "PRO3_ACTIVE_ONLY_BENCHMARK = NOT VERIFIED"
+
+f0_integrity_thresholds:
+  parseval_single_tone_max_rel_err: 1.0e-12
+  parseval_broadband_max_rel_err: 1.0e-6
+  linear_conv_max_rel_rms_err: 1.0e-8
+  causal_delay_max_onset_err_samples: 1.0
+  passivity_energy_balance_max_err: 1.0e-12
+  causal_ir_pre_arrival_max_ratio: 1.0e-6
+  feedback_small_gain_min_margin_db: 6.0
+  exact_fx_normal_rel_residual_max: 1.0e-5
+  exact_fx_adjoint_max_rel_err: 1.0e-12
+  cross_solver_fem_fd_max_diff_db: 0.5
+  reciprocity_max_rel_err: 1.0e-10
+  host_ram_soft_target_gb: 19.0
+  host_ram_hard_ceiling_gb: 21.42
+  require_single_thread_blas: true
+  require_zero_hardcoded_windows_paths: true
+
+frequency_bands_hz:
+  exploratory_low: [20.0, 30.0]
+  low_bass: [30.0, 80.0]
+  modal_primary: [80.0, 250.0]
+  mid_low: [250.0, 500.0]
+  mid: [500.0, 1000.0]
+  exploratory_high: [1000.0, 2000.0]
+
+screening_targets:
+  description: "Provisional screening targets (Matched B vs C, band-specific coverage at target)"
+  bands_min_db:
+    "30-80": 10.0
+    "80-250": 10.0
+    "250-500": 6.0
+    "500-1000": 3.0
+  spatial_coverage_min_pct: 80.0
+  worst_p05_amp_max_db: 1.0
+
+north_star_targets:
+  status_label: "NORTH_STAR_TARGET_PRO3_NOT_VERIFIED"
+  description: "Provisional North Star targets (Matched B vs C, band-specific coverage at target)"
+  bands_min_db:
+    "30-80": 30.0
+    "80-250": 30.0
+    "250-500": 25.0
+    "500-1000": 20.0
+  spatial_coverage_min_pct: 95.0
+  worst_p05_amp_max_db: 1.0
+  exploratory_bands: ["20-30", "1000-2000"]
+
+stage_gates:
+  f1_single_path:
+    min_transmission_suppression_db: 30.0
+    ideal_and_causal_reported_separately: true
+    require_net_power_flux_reduction: true
+    max_unstable_modes: 0
+  f2_complete_interface:
+    min_interface_suppression_db: 25.0
+    ideal_and_causal_reported_separately: true
+    max_hotspot_amp_db: 1.0
+    cross_solver_max_diff_db: 0.5
+    reciprocity_max_rel_err: 1.0e-10
+    pre_arrival_causality_max_ratio: 1.0e-6
+  f3_multisurface:
+    min_external_disturbance_atten_db: 20.0
+    require_desired_sound_preservation: true
+    require_path_energy_budget: true
+  f4_occupied_room:
+    min_external_disturbance_atten_db: 20.0
+    require_full_episode_si_bounds_100pct: true
+    worst_p05_amp_max_db: 1.0
+    require_desired_sound_preservation: true
+
+desired_sound_preservation_gates:
+  max_abs_desired_attenuation_db: 1.0
+  max_distortion_nmse_db: -20.0
+  min_speech_band_preservation_pct: 95.0
+  speech_band_hz: [300.0, 3400.0]
+
+benchmark_tiers:
+  - "TIER_O_ORACLE_BOUND"
+  - "TIER_S_OFFLINE_SIM"
+  - "TIER_CL_CLOSED_LOOP"
+  - "TIER_A_ACOUSTIC_FIXTURE"
+
+dependency_status_enum:
+  - "PASS"
+  - "FAIL"
+  - "NOT_TESTED"
+  - "NOT_VERIFIED"
+  - "INVALID"
+  - "NOT_APPLICABLE"
+
+permitted_conclusions_section_15:
+  - "GO"
+  - "HOLD"
+  - "PIVOT_ARCHITECTURE"
+  - "INSUFFICIENT_OBSERVABILITY"
+  - "INSUFFICIENT_CONTROLLABILITY"
+  - "CAUSALITY_LIMITED"
+  - "ACTUATOR_AUTHORITY_LIMITED"
+  - "NUMERICALLY_INVALID"
+  - "PHYSICALLY_UNVERIFIED"
+  - "COMPUTATION_LIMITED"
+  - "CONDITIONAL_FEASIBILITY"
+
+f4_7_dimension_verdict_axes:
+  - "Scientific feasibility"
+  - "Numerical verification"
+  - "Causal simulation"
+  - "Robustness"
+  - "Physical implementation feasibility"
+  - "Experimental validation"
+  - "Product readiness"
+
+sealed_splits_policy:
+  permanently_sealed_historical_ids: ["YA01", "YA02", "YA03", "YA04", "YA05", "YA06"]
+  phase_f_dev_split: "PF_DEV"
+  phase_f_val_split: "PF_VAL"
+  phase_f_final_split: "PF_FINAL"
+  phase_f_reserve_split: "PF_RESERVE"
+  unseal_lock_rel_path: "results/v5.0/phase_f/phase_f_unseal_lock.json"
+  require_clean_git_at_freeze: true
+  require_full_sha256_manifest: true

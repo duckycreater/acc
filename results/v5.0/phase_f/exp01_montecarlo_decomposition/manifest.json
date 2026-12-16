@@ -1,0 +1,47 @@
+{
+  "timestamp_utc": "2026-12-16T09:48:34.894556+00:00",
+  "git_sha": "c3e5c39fa17af0eeb29bd69894e1a7e3bf885029",
+  "git_branch": "research/acoustic-v50-phase-f",
+  "git_dirty": true,
+  "code_and_config_dirty": true,
+  "git_tree_sha": {
+    "src": "ad89ed6e35aa5b204aab93ec86a52f737a782cc9",
+    "configs": "8b4b4bda48da589906f04bb31c79919eb6ecac5c",
+    "tests": "945c88c69911ea72d655a6533409866c31a67310",
+    "data": "c458c7ee42872a9b7a306c1de290791c6a5e5c67"
+  },
+  "random_seed": 20261216,
+  "python_version": "3.10.0",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "package_versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.15.3",
+    "matplotlib": "3.10.9",
+    "pyroomacoustics": "0.10.1",
+    "soundfile": "0.14.0",
+    "numba": "0.60.0",
+    "PyYAML": "6.0.4",
+    "pytest": "8.4.2"
+  },
+  "config_sha256": {
+    "configs/benchmarks/phase_f_gates.yaml": "d28fc495c58c4715a3646df62d3ef9981c668efaa1c6f33b2a10b8df47d92e85",
+    "configs/rooms/benchmark_10_rooms.yaml": "1a0875159cfbffbfef2e3cdf1c82f785211153681f4593f84e14fbd51ca8341f",
+    "configs/speakers/drivers.yaml": "5871848a43fe7e5339d82692c3b66395bade35fc7c024668c6651d6878dc4343"
+  },
+  "dataset_sha256": {
+    "data/input/traffic_urban_noise_48k.wav": "c8097b7a6fc496fe60c5769179b2ad7979a6227d9d7800b28ea801c69b91a969",
+    "data/input/karaoke_neighbor_48k.wav": "b1daba88305f1da11fd88a80e03688f85180c6d2717d38da06f1d4108261d4d7",
+    "data/input/construction_site_48k.wav": "3d0a34263837a9484d94b0657fda39b0a8ed5f786bcc511788e27ae83c905ad7",
+    "data/input/nature_rain_stream_48k.wav": "04d4e850e9666c3bb55bb2b37abfb77b4f8cdb819cc471cb27cc133bbea5cfab",
+    "data/input/speech_conversation_48k.wav": "92030cdee2e382afb628b425f249633378d385fb6fe68e54e3d86c8e33b5a282"
+  },
+  "eval_window": {
+    "milestone": "M1_EXP01",
+    "n_mc_paired": 24,
+    "n_mc_full": 108,
+    "fs_hz": 4000
+  },
+  "peak_rss_gb": 0.4667,
+  "peak_tracemalloc_mb": 5.79,
+  "wall_time_s": 4024.6
+}

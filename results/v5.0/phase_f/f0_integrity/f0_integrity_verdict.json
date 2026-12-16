@@ -1,0 +1,23 @@
+{
+  "schema_version": "5.0.0",
+  "milestone": "M0_F0",
+  "f0_verdict": "F0_INTEGRITY_GATE_PASS",
+  "f0_hard_integrity_gate_status": "PASS",
+  "permitted_conclusion": "GO",
+  "pro3_benchmark_status": "PRO3_ACTIVE_ONLY_BENCHMARK = NOT_VERIFIED",
+  "hardware_readiness_policy": "Simulation and software research only; NO PCB or hardware claim; Track A remains NO-GO for M7.",
+  "ya01_ya06_untouched": true,
+  "pf_final_and_reserve_sealed": true,
+  "peak_rss_gb": 0.3666,
+  "system_ram_used_gb": 16.5398,
+  "wall_time_s": 17.554,
+  "checks_passed": 12,
+  "checks_total": 12,
+  "bug_audits_passed": true,
+  "not_verified_boundaries": [
+    "PRO3_ACTIVE_ONLY_BENCHMARK = NOT_VERIFIED",
+    "HARDWARE_MCU_TIMING = NOT_VERIFIED",
+    "EXPERIMENTAL_LAB_VALIDATION = NOT_VERIFIED",
+    "THERMAL_TRANSIENT_MODEL = NOT_VERIFIED"
+  ]
+}

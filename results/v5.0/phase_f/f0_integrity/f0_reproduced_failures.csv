@@ -1,0 +1,11 @@
+defect_id,category,source_ref,reproduced,metric_name,metric_value,expected_invariant,status
+BUG-057,causality_latency,track_a_m61_montecarlo.py:705 vs track_a_m62_controllers.py:528,True,dl_collapse_k1_to_k16_db,26.394,"Paired K_io={1,2,4,8,16} evaluation separating block_size/io_delay/elec_delay",PASS
+BUG-058,spatial_physics,track_a_m61_montecarlo.py:513-526,True,adjacent_8cm_spatial_corr_iid_vs_3d,0.0195 vs 0.9965,sinc(kr) >= 0.95 spatial coherence at 8 cm / 150 Hz,PASS
+BUG-059,benchmark_matching,m61_summary.json vs m62_summary.json,True,a0_mc108_vs_a6_hist11_traffic_db,1.3803 vs 5.276,Matched MC comparison on identical 108 rooms & perturbations,PASS
+BUG-060,tier_governance,reporting_schema.BenchmarkTier,True,invalid_tier_rejected,True,Strict O / S / CL / A separation; PRO3 = NOT_VERIFIED,PASS
+BUG-061,oracle_scope,phase_e1_limits.py:84 & e7_final_verdict.json,True,finite_vs_expanded_oracle_gap_db,1.577,Mandatory OracleScopeMetadata on all TIER_O_ORACLE_BOUND rows,PASS
+BUG-062,dependency_propagation,gates.py:19 vs dependency_graph.py,True,upstream_fail_propagated,FAIL,6-state enum + deterministic DAG propagation (never default PASS),PASS
+BUG-063,coverage_and_retention,e7_final_verdict.json & reporting_schema.py,True,e7_best_cov3_pct,44.71,Band-specific cov3..cov30 + unclipped eta with valid flag,PASS
+DEF-E7-FREEZE,freeze_integrity,phase_e7_benchmark.py:179,True,phase_f_caught_tampered_config,True,"Verify config_sha256, dataset_sha256, shortlist_sha256, git_tree_sha",PASS
+DEF-E5-IFACE,interface_physics,"phase_e5_transmission_first.py:196,238",True,d_iface_clean_and_enforce_false_detected,True,Include flanking/interior on interface plane & enforce convergence <= 1e-5,PASS
+DEF-E0-RELPATH,split_isolation,split_audit.py:95-105 vs splits_f.py,True,phase_f_blocked_relative_ya01,True,os.path.abspath resolution before segment check in audit hook,PASS

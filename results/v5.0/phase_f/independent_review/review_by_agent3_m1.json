@@ -1,0 +1,154 @@
+{
+  "schema_version": "5.0.0",
+  "milestone": "M1_EXP02",
+  "protocol_version": "v5.0_exp02_rev2",
+  "reviewer_agent": "Agent 3 (Causality & Control)",
+  "reviewed_author_agent": "Agent 2 (Physics, Huygens & Plant Fidelity)",
+  "review_timestamp_utc": "2026-12-16T11:03:32Z",
+  "supersedes_review_timestamp_utc": "2026-12-16T06:49:25Z",
+  "repo_branch": "research/acoustic-v50-phase-f",
+  "base_commit_sha": "c3e5c39fa17af0eeb29bd69894e1a7e3bf885029",
+  "verdict": "APPROVED",
+  "permitted_conclusion": "GO",
+  "summary": "Independent re-review of `src/phase_f/physics/huygens_basis.py` and `results/v5.0/phase_f/exp02_huygens_feasibility/*` (`v5.0_exp02_rev2`) confirms all 7 prior findings (`M1-01..M1-07`) are fully resolved: (1) `M1-01`: 576/576 non-Oracle rows in `exp02_huygens_basis.csv` (`max=9.984e-7 <= 1e-5`, `execution_status=PASS`, `0` invalid) and 54/54 attribution FIR runs (`max=1e-6 <= 1e-5`) pass the convergence gate; (2) `M1-02`: `_run_closed_loop_streaming_sim` / `_numba_closed_loop_stream_core` execute genuine closed-loop `F_ref` feedback with driver-consistent scaling, commissioned `F_hat` mismatch + MIMO small-gain margin, `k_io_cl=2`, online leaky NLMS-FxLMS, and strict `[0, N)` SI auditing on both `TIER_S` and `TIER_CL` (`max |TIER_S - TIER_CL| = 5.4819 dB`, mean `0.6311 dB`); (3) `M1-03`: all 288/288 `TIER_O` rows log `reg_rel=1e-5` and `lookahead_taps=32768`; (4) `M1-04`: `report_exp02.md` §4 accurately matches `exp02_factor_attribution.csv` and `hotspot_audit` (`150/864 > 1.0 dB`, max `12.7055 dB`); (5) `M1-05`: `H5` top-12 Kirchhoff and `H7` top-8 SVD truncations plus `F4`/`F8` summaries verified; (6) `M1-06`: `peak_tracemalloc_mb=3071.37 MB < 4096 MB` and `peak_rss_gb=2.2152 GB <= 21.42 GB`; (7) `M1-07`: per-band airborne attenuation, consistent `w_out` secondary interface operator, 7/7 artifact SHA-256 hashes, 4/4 `config_sha256` entries, 48/48 valid `rev2` checkpoints, 0 YA01-YA06/PF_FINAL/PF_RESERVE reads, 0 bytes diff on frozen Phase E, and 24/24 unit tests passing in `tests/unit/test_phase_f_physics.py` and `tests/unit/test_phase_f_control.py`.",
+  "checklist": {
+    "1_physical_consistency_3d_ism_and_bug058": {
+      "status": "PASS",
+      "bug058_iid_mixing_default_false": true,
+      "ism_crosscheck_vs_pra": {
+        "room_id": "PF_DEV_01",
+        "max_order": 4,
+        "complex_cosine_sim_30_1000hz": 0.99209,
+        "passed": true
+      }
+    },
+    "2_matched_abc_tiers_oracle_scope_and_h8_caveat": {
+      "status": "PASS",
+      "standard_result_rows_total": 864,
+      "schema_validation_errors": 0,
+      "abc_identity_mismatches": 0,
+      "energy_ratio_abc_mismatches": 0,
+      "passive_never_credited_to_active": true,
+      "tier_counts": {
+        "TIER_O_ORACLE_BOUND": 288,
+        "TIER_S_OFFLINE_SIM": 288,
+        "TIER_CL_CLOSED_LOOP": 288
+      },
+      "solver_normal_rel_residual_gt_1e5_count": 0,
+      "solver_normal_rel_residual_stats_non_tier_o": {
+        "min": 6.785135876253948e-07,
+        "max": 9.984194958212153e-07,
+        "gate_limit": 1e-05,
+        "pass_count_non_tier_o": 576,
+        "fail_count_non_tier_o": 0,
+        "attribution_total_runs": 54,
+        "attribution_pass_runs": 54,
+        "attribution_invalid_runs": 0,
+        "attribution_max_normal_rel_residual": 1e-06
+      },
+      "tier_cl_genuine_closed_loop_verified": true,
+      "tier_s_minus_cl_max_abs_db": 5.4819,
+      "tier_s_minus_cl_mean_abs_db": 0.6311,
+      "tier_s_minus_cl_80_250_mean_abs_db": 1.7672,
+      "oracle_scope_metadata_present_count": 288,
+      "oracle_scope_reg_rels": [1e-05],
+      "oracle_scope_lookahead_taps": [32768],
+      "oracle_scope_reg_rel_mismatch_count": 0,
+      "h8_daex32ep4_si_status_verified": "108/108 NOT_VERIFIED_XMAX_MISSING_IN_DATASHEET",
+      "pro3_benchmark_status_verified": "NOT_VERIFIED",
+      "within_full_episode_si_bounds_true_count": 864,
+      "worst_p05_amp_gt_1db_count": 150,
+      "worst_p05_amp_max_db": 12.7055
+    },
+    "3_bases_attribution_hashes_split_audit_and_ram": {
+      "status": "PASS",
+      "bases_evaluated": 8,
+      "h5_active_modal_rank": 12,
+      "h7_active_svd_rank": 8,
+      "rooms_evaluated": [
+        "PF_DEV_01",
+        "PF_DEV_02",
+        "PF_DEV_03",
+        "PF_DEV_04",
+        "PF_VAL_01",
+        "PF_VAL_02"
+      ],
+      "factor_attribution_rows_total": 672,
+      "artifact_hashes_sha256_checked": 7,
+      "artifact_hash_mismatches": [],
+      "manifest_config_sha256_checked": 4,
+      "manifest_config_sha256_mismatches": [],
+      "manifest_dataset_sha256_checked": 1,
+      "manifest_dataset_sha256_mismatches": [],
+      "valid_rev2_checkpoints": 48,
+      "invalidated_prior_checkpoints": 48,
+      "ya01_ya06_pf_final_pf_reserve_reads": 0,
+      "frozen_phase_e_git_diff_bytes": 0,
+      "hardcoded_path_or_legacy_import_violations_in_physics": 0,
+      "unit_tests_physics_and_control": "24 passed in 14.34s",
+      "resource_telemetry": {
+        "peak_rss_gb": 2.2152,
+        "peak_tracemalloc_mb": 3071.37,
+        "wall_time_s": 1018.311,
+        "within_4096_mb_tracemalloc_target": true,
+        "within_21_42_gb_rss_ceiling": true
+      }
+    }
+  },
+  "prior_findings_resolution": [
+    {
+      "finding_id": "M1-01",
+      "prior_severity": "BLOCKING",
+      "status": "RESOLVED",
+      "verification_evidence": "576/576 non-Oracle rows in `exp02_huygens_basis.csv` have `solver_normal_rel_residual <= 1e-5` (min `6.785e-7`, max `9.984e-7`, `execution_status=PASS`, `0` invalid); `exp02_summary.json` `convergence_gate_summary` confirms `54/54` attribution runs `<= 1e-5` (`max=1e-6`)."
+    },
+    {
+      "finding_id": "M1-02",
+      "prior_severity": "BLOCKING",
+      "status": "RESOLVED",
+      "verification_evidence": "Inspected `_numba_closed_loop_stream_core` and `_run_closed_loop_streaming_sim`: genuine `F_true` / `F_hat` feedback with driver-class- and basis-consistent `F_ref`, MIMO Nyquist small-gain scaling (`peak_sv <= 0.50`), `k_io_cl=2` streaming delay, online leaky NLMS-FxLMS (`mu=0.025`, `leak=0.002`), per-sample causal SI QP, and strict `[0, N)` `_audit_si_strict` on both `TIER_S` and `TIER_CL`. `max |TIER_S - TIER_CL| = 5.4819 dB`, mean `0.6311 dB` (`1.7672 dB` in `80-250 Hz`)."
+    },
+    {
+      "finding_id": "M1-03",
+      "prior_severity": "MODERATE_METADATA",
+      "status": "RESOLVED",
+      "verification_evidence": "All 288/288 `TIER_O_ORACLE_BOUND` rows in `exp02_huygens_basis.csv` log `OracleScopeMetadata.reg_rel == 1e-5` and `lookahead_taps == 32768`, matching `_evaluate_tier_o_time_domain`."
+    },
+    {
+      "finding_id": "M1-04",
+      "prior_severity": "MODERATE_SCIENTIFIC",
+      "status": "RESOLVED",
+      "verification_evidence": "`report_exp02.md` §4 accurately reflects `exp02_factor_attribution.csv` (`F3` 500-1000 Hz mean `-0.00 dB`, `d=0.12 m: -0.021` vs `d=0.35 m: -0.004 dB`, rank/authority bottleneck above 250 Hz) and `hotspot_audit` (`150/864 > 1.0 dB`, `max=12.7055 dB`)."
+    },
+    {
+      "finding_id": "M1-05",
+      "prior_severity": "MINOR_ATTRIBUTION",
+      "status": "RESOLVED",
+      "verification_evidence": "`H5` truncates to top-12 Kirchhoff radiation modes and `H7` truncates to top-8 SVD transmission modes; `F4` reports `mean_delta_30_80_db = -0.009` and `mean_delta_80_250_db = 0.0`; `F8` includes `bands_ref_zero_floor_db` (`30-80: 14.365`, `80-250: 7.13`, `250-500: 0.51`, `500-1000: -0.07`)."
+    },
+    {
+      "finding_id": "M1-06",
+      "prior_severity": "RAM_DISCIPLINE",
+      "status": "RESOLVED",
+      "verification_evidence": "Chunked Gram/rhs accumulation (`m_chunk=22`) and `_linear_mimo_apply_chunked` reduced `peak_tracemalloc_mb` from `15345.27 MB` to `3071.37 MB` (`< 4096 MB`), with `peak_rss_gb = 2.2152 GB <= 21.42 GB` and `wall_time_s = 1018.311 s`."
+    },
+    {
+      "finding_id": "M1-07",
+      "prior_severity": "MINOR_PHYSICS_AND_PROVENANCE",
+      "status": "RESOLVED",
+      "verification_evidence": "Per-band `_compute_airborne_ext_atten_by_band` and consistent `w_out` `sec_if` verified; 7/7 `artifact_hashes.json`, 4/4 `manifest.json` `config_sha256`, 1/1 `dataset_sha256`, and 48/48 `rev2` checkpoints verified with 0 mismatches (`git_dirty=true` noted prior to final M1 commit)."
+    }
+  ],
+  "findings": [],
+  "independent_verification_evidence": {
+    "artifact_hashes_sha256_check": "PASS (7/7 files in exp02_huygens_feasibility match artifact_hashes.json; 0 mismatches)",
+    "manifest_config_sha256_check": "PASS (4/4 config_sha256 + 1/1 dataset_sha256 match disk)",
+    "checkpoints_provenance_check": "PASS (48/48 valid rev2 checkpoints + 48 invalidated prior checkpoints in exp02_checkpoints.jsonl)",
+    "standard_result_row_schema_and_abc": "PASS (864/864 rows validate(), 0 ABC mismatches, 0 energy-ratio mismatches)",
+    "solver_residual_gate_audit": "PASS (576/576 non-Oracle rows <= 1e-5, max=9.984e-7, execution_status=PASS; 54/54 attribution runs <= 1e-5, max=1e-6)",
+    "tier_cl_closed_loop_audit": "PASS (genuine F_ref/F_hat feedback, MIMO Nyquist margin, k_io_cl=2, online FxLMS, [0, N) SI bounds on both TIER_S & TIER_CL; max |TIER_S - TIER_CL| = 5.4819 dB)",
+    "split_isolation_and_frozen_phase_e": "PASS (0 YA01-YA06/PF_FINAL/PF_RESERVE reads; 0 bytes git diff across frozen Phase E modules)",
+    "physics_path_and_import_scan": "PASS (0 hardcoded Windows drive/user paths and 0 AST imports of split_guard/track_a_m6_gates in src/phase_f/physics/*.py)",
+    "unit_tests_physics_and_control": "PASS (pytest -q tests/unit/test_phase_f_physics.py tests/unit/test_phase_f_control.py -> 24 passed in 14.34s)"
+  }
+}

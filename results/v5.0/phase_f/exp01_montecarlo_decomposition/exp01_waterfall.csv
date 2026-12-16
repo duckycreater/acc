@@ -1,0 +1,20 @@
+step_id,short_label,stage_type,label,mean_dl_db,delta_step_db,mean_cov6_pct,max_worst_p05_amp_db,si_pass_pct
+S0_ANCHOR_HIST,Hist_21,anchor,"Historical Observed Baseline (21 rooms, A0, K_io=1)",5.1615,0.0,57.65,0.0,100.0
+S0_NOMINAL_R03,D1_Nom,anchor,Paired CRN Nominal D.1 Baseline (R03 unperturbed),5.6151,0.0,70.0,0.0,100.0
+F01_room_geometry,F01,factor_step,"Room Geometry (Lx, Ly, Lz)",4.3086,-1.3065,42.81,2.947,100.0
+F02_rt60_and_nonuniform_abs,F02,factor_step,RT60 & Non-Uniform Absorption,4.3453,0.0367,40.94,1.111,100.0
+F03_aperture_geometry,F03,factor_step,"Aperture Location (y, z)",4.691,0.3457,46.77,0.0,100.0
+F04_source_azimuth_and_motion,F04,factor_step,Exterior Azimuth & Motion,4.7843,0.0933,48.96,0.0,100.0
+F05_spatial_coherence_loss,F05,factor_step,Exterior Spatial Coherence Loss,2.7,-2.0843,6.35,0.289,100.0
+F06_flanking_energy,F06,factor_step,Structure-Borne Flanking (3D ISM),2.1442,-0.5558,1.46,0.45,100.0
+F07_interior_disturbance,F07,factor_step,Interior Disturbance (3D ISM),1.8666,-0.2776,0.52,0.41,100.0
+F08_actuator_and_mic_mounting_jitter,F08,factor_step,Actuator/Mic Mounting Jitter,1.8392,-0.0273,0.52,0.81,100.0
+F09_roving_comm_jitter_and_seed,F09,factor_step,Roving Commissioning Jitter & Seed,1.8488,0.0096,0.52,0.664,100.0
+F10_sec_path_drift,F10,factor_step,Secondary-Path Drift (Phase & Gain),1.6029,-0.246,0.42,5.051,100.0
+F11_clock_sync_and_ppm_drift,F11,factor_step,Clock Sync Offset & PPM Drift,1.3101,-0.2928,0.62,14.186,100.0
+F12_kio_and_electrical_delay,F12,factor_step,K_io=4 Frame Delay & Elec Latency,0.7676,-0.5425,0.0,14.868,100.0
+F13_sensor_dropouts,F13,factor_step,Sensor Dropout Bursts,0.6531,-0.1146,0.0,14.868,100.0
+F14_driver_ts_spread,F14,factor_step,Driver T/S Spread (Re/Bl/Cms/Rms),0.6431,-0.01,0.0,15.084,100.0
+F15_eval_window_and_ism_order,F15,factor_step,Eval Window & ISM Order (3 vs 6),1.251,0.6079,0.0,2.416,100.0
+BUG058_IID_ARTIFACT,BUG058,bug058_artifact,Legacy BUG-058 i.i.d. Mixing vs 3D ISM (M6.1 artifact),1.5886,0.3376,1.67,0.66,100.0
+F16_CONTROLLER_A6,F16_A6,controller_a6,"Controller Upgrade A6_m62_extended_fir_robust (vs A0, 3D ISM)",1.0846,-0.1664,0.0,2.826,100.0

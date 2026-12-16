@@ -1,0 +1,192 @@
+{
+  "schema_version": "5.0.0",
+  "milestone": "M1_EXP01_AND_EXP03",
+  "protocol_versions": {
+    "exp01": "v5.0_exp01_rev2",
+    "exp03": "v5.0_exp03_rev2"
+  },
+  "reviewer_agent": "Agent 1 (Scientific Integrity & Mathematical Bounds)",
+  "reviewed_author_agent": "Agent 4 (Integration & Independent Evaluation)",
+  "review_timestamp_utc": "2026-12-16T11:42:00Z",
+  "repo_branch": "research/acoustic-v50-phase-f",
+  "base_commit_sha": "c3e5c39fa17af0eeb29bd69894e1a7e3bf885029",
+  "verdict": "APPROVED",
+  "permitted_conclusion": "GO",
+  "stage_gate_overall_decision": "GO_TO_M2_F1_F3_WITH_SECTION_15_CONSTRAINTS",
+  "summary": "Milestone M1 deliverables authored by Agent 4 (`EXP-01`: `src/phase_f/eval/exp01_decomposition.py` + `results/v5.0/phase_f/exp01_montecarlo_decomposition/*`, and `EXP-03`: `src/phase_f/eval/exp03_architectures.py` + `results/v5.0/phase_f/exp03_matched_architectures/*` including `exp03_stage_gate.json`) are independently audited and APPROVED to proceed to M2 (`F1-F3`) under Section 15 constraints. All artifact SHA-256 hashes (11/11 in EXP-01, 7/7 listed + artifact_hashes.json = 8/8 files in EXP-03), manifest config/dataset SHA-256s, checkpoint provenance counts (21/24/108 in EXP-01, 36/36 in EXP-03, 0 stale), StandardResultRow schema validations (1296/1296 rows, 0 errors, 0 A/B/C mismatches), solver normal residual gate (1080/1080 non-Oracle rows <= 1e-5, max=9.989e-7), genuine closed-loop TIER_CL execution, full [0, N) SI bounds, split isolation (0 YA01-YA06/PF_FINAL/PF_RESERVE reads), frozen Phase E integrity (0 bytes git diff), path portability, and unit tests (6/6 passing in test_phase_f_eval.py) are verified. Four non-blocking scientific/provenance caveats (M1-A1-01..M1-A1-04) are logged for transparent disclosure in M2/M3.",
+  "checklist": {
+    "1_exp01_montecarlo_decomposition": {
+      "status": "PASS_WITH_CAVEATS",
+      "artifact_hashes_verified": "11/11 (0 mismatches)",
+      "manifest_config_sha256_verified": "3/3 (0 mismatches)",
+      "manifest_dataset_sha256_verified": "5/5 (0 mismatches)",
+      "peak_rss_gb": 0.4667,
+      "peak_tracemalloc_mb": 5.79,
+      "wall_time_s": 4024.6,
+      "checkpoints_verified": {
+        "anchor_21": "21/21 valid, 0 stale",
+        "paired24": "24/24 valid, 0 stale",
+        "mc108": "108/108 valid, 0 stale"
+      },
+      "anchor_21_mean_traffic_dl_db": 5.1615,
+      "anchor_21_ci95_db": [4.9341, 5.4084],
+      "paired24_s0_nominal_db": 5.6151,
+      "paired24_s1_phys3d_db": 1.251,
+      "paired24_bug058_iid_db": 1.5886,
+      "paired24_a6_phys3d_db": 1.0846,
+      "waterfall_sum_delta_db": -4.3642,
+      "bug057_kio_sweep_db": {
+        "1": 1.7355,
+        "2": 1.5764,
+        "4": 1.251,
+        "8": 0.5034,
+        "16": 0.1834
+      },
+      "bug058_iid_vs_3d_ism_delta_n24_db": 0.3376,
+      "bug059_mc108_total_rows": 864,
+      "bug059_mc108_arms": {
+        "A0_K4_phys3d": {
+          "mean_traffic_dl_db": 1.3067,
+          "ci95_db": [1.1181, 1.4747],
+          "cov3_pct": 13.57,
+          "cov6_pct": 0.17,
+          "p05_le_1db_pct": 92.59,
+          "si_pass_pct": 100.0,
+          "m7_gate_pass": false
+        },
+        "A6_K4_phys3d": {
+          "mean_traffic_dl_db": 1.2342,
+          "ci95_db": [1.0145, 1.4374],
+          "cov3_pct": 14.1,
+          "cov6_pct": 0.16,
+          "p05_le_1db_pct": 89.81,
+          "si_pass_pct": 99.54,
+          "m7_gate_pass": false
+        },
+        "A0_K1_phys3d": {
+          "mean_traffic_dl_db": 1.8849,
+          "ci95_db": [1.6906, 2.0766],
+          "cov3_pct": 27.16,
+          "cov6_pct": 0.98,
+          "p05_le_1db_pct": 95.37,
+          "si_pass_pct": 100.0,
+          "m7_gate_pass": false
+        },
+        "A0_K4_bug058_iid": {
+          "mean_traffic_dl_db": 1.4928,
+          "ci95_db": [1.3124, 1.6443],
+          "cov3_pct": 26.14,
+          "cov6_pct": 1.98,
+          "p05_le_1db_pct": 95.83,
+          "si_pass_pct": 99.54,
+          "m7_gate_pass": false
+        }
+      },
+      "track_a_m7_decision": "NO-GO",
+      "pro3_benchmark_status": "NOT_VERIFIED"
+    },
+    "2_exp03_matched_architectures_and_stage_gate": {
+      "status": "PASS",
+      "artifact_hashes_verified": "7/7 listed (8/8 dir files, 0 mismatches)",
+      "manifest_config_sha256_verified": "3/3 (0 mismatches)",
+      "manifest_dataset_sha256_verified": "1/1 (0 mismatches)",
+      "peak_rss_gb": 1.795,
+      "peak_tracemalloc_mb": 5.19,
+      "wall_time_s": 1926.661,
+      "checkpoints_verified": "36/36 valid, 0 stale (PF_DEV_01..04, PF_VAL_01..02 x Arch_A..F)",
+      "matched_results_rows_total": 1296,
+      "standard_result_row_validation_errors": 0,
+      "abc_identity_mismatches_gt_1e3": 0,
+      "non_tier_o_rows": 1080,
+      "non_tier_o_solver_residual_le_1e5_pass": 1080,
+      "non_tier_o_max_normal_rel_residual": 9.989408896089776e-07,
+      "tier_o_oracle_scope_verified": {
+        "rows": 216,
+        "reg_rel": 1e-05,
+        "lookahead_taps": 32768,
+        "mismatches": 0
+      },
+      "tier_cl_vs_r4_tier_s_abs_diff_db": {
+        "pairs": 216,
+        "zero_diff_count": 0,
+        "min": 0.0001,
+        "max": 2.0454,
+        "mean": 0.2635
+      },
+      "within_full_episode_si_bounds_pass_count": 1296,
+      "within_full_episode_si_bounds_pass_pct": 100.0,
+      "hotspot_rows_gt_1db": 209,
+      "hotspot_max_worst_p05_amp_db": 9.707,
+      "stage_gate_cross_reference_verified": {
+        "exp01_track_a_m7_decision": "NO-GO",
+        "exp02_mean_delta_max_floor_db": 21.98,
+        "pro3_benchmark_status": "PRO3_ACTIVE_ONLY_BENCHMARK = NOT VERIFIED",
+        "authorized_for_f1_f2": [
+          "Arch_C_single_plane_tx_first",
+          "Arch_D_dual_plane_huygens_tx_first"
+        ],
+        "authorized_for_f3_f4": [
+          "Arch_E_hybrid_tx_plus_lf_trim",
+          "Arch_F_multisurface_volumetric_hybrid"
+        ],
+        "pruned_architectures": [
+          "Arch_A_boundary_field_first",
+          "Arch_B_impedance_field_first"
+        ],
+        "exact_match_with_summary_and_csv": true
+      }
+    },
+    "3_split_isolation_frozen_phase_e_portability_and_tests": {
+      "status": "PASS",
+      "ya01_ya06_reads": 0,
+      "pf_final_and_reserve_reads": 0,
+      "phase_f_unseal_lock_exists": false,
+      "frozen_phase_e_git_diff_bytes": 0,
+      "eval_hardcoded_path_literals": 0,
+      "eval_forbidden_legacy_ast_imports": 0,
+      "pytest_test_phase_f_eval": "6 passed in 4.44s"
+    }
+  },
+  "tracked_findings": [
+    {
+      "finding_id": "M1-A1-01",
+      "severity": "SCIENTIFIC_CAVEAT",
+      "location": "src/phase_f/eval/exp01_decomposition.py:1391-1415",
+      "description": "In `exp01_sensitivity.csv`, `sobol_first_order` (`S_i`) and `sobol_total_order` (`S_Ti`) for `G1..G5` are computed as normalized mean-squared grouped add-one-in and leave-one-out shares (each normalized to sum to 1.0000), rather than true Saltelli variance-ratio Sobol indices (`Var(E[Y|X_i])/Var(Y)`). Consequently, `G2_disturbance_floors` reports `S_Ti=0.3395 < S_i=0.6519`, and `G5_dropouts_ts_window` reports `S_Ti=0.4951` driven by an `MC024` `loo_F15 = +12.1699 dB` outlier.",
+      "recommended_action": "Explicitly label `S_i` / `S_Ti` in M3 appendices/reports as normalized grouped AOI/LOO mean-squared variance-proxy shares rather than Saltelli variance ratios."
+    },
+    {
+      "finding_id": "M1-A1-02",
+      "severity": "METHODOLOGICAL_NOTE",
+      "location": "src/phase_f/eval/exp01_decomposition.py:537-545,841",
+      "description": "EXP-01 paired 24-room sensitivity ablations run with `short_window=True` (`duration_s=4.5/6.0 s`, `ism_order=3/5`), whereas the 21-room historical anchor uses `14.0 s / ism_order=6` and the 108-room MC validation uses `6.5 s / ism_order=3`. All paired comparisons within each suite are strictly CRN-matched.",
+      "recommended_action": "Keep window/order scopes disclosed whenever quoting EXP-01 paired-24 vs 21-room anchor vs 108-room MC means in M3."
+    },
+    {
+      "finding_id": "M1-A1-03",
+      "severity": "SCIENTIFIC_NOTE",
+      "location": "src/phase_f/eval/exp03_architectures.py:1100-1101",
+      "description": "In EXP-03, `R1_full_information__TIER_S_OFFLINE_SIM` and `R4_exterior_interface_interior__TIER_S_OFFLINE_SIM` are identical (`r4_s = r1_s`), and `Arch_A`/`Arch_B` have `R1_S == R2 == R3 == R4` (field-first uses `d_ctrl`). Under realistic `R5` closed-loop calibration, `80-250 Hz` mean attenuation is `1.701-4.733 dB` and `250-1000 Hz` is near `0 dB` with `209/1296` rows > 1.0 dB `worst_p05_amp_db`, confirming why `exp03_stage_gate.json` scopes M2 authorization strictly to pure-aperture `F1-F2` (`Arch_C/D`) and escalates `Arch_E/F` under `INSUFFICIENT_OBSERVABILITY` for `F3` rather than claiming unconstrained room-wide performance.",
+      "recommended_action": "Preserve these exact Section 15 scoping constraints in M2 F1-F4."
+    },
+    {
+      "finding_id": "M1-A1-04",
+      "severity": "PROVENANCE_NOTE",
+      "location": "results/v5.0/phase_f/{exp01_montecarlo_decomposition,exp03_matched_architectures}/manifest.json",
+      "description": "`git_dirty` and `code_and_config_dirty` are `true` at `c3e5c39fa17af0eeb29bd69894e1a7e3bf885029` because M0/M1 deliverables are not yet committed on `research/acoustic-v50-phase-f`.",
+      "recommended_action": "Commit and push completed M0/M1 deliverables on `research/acoustic-v50-phase-f` before proceeding to any post-freeze protocol lock."
+    }
+  ],
+  "independent_verification_evidence": {
+    "exp01_hashes_and_manifest": "PASS (11/11 artifact_hashes.json, 3/3 config_sha256, 5/5 dataset_sha256; peak_rss_gb=0.4667 <= 21.42)",
+    "exp01_checkpoints_and_math": "PASS (21/24/108 valid checkpoints, 0 stale; waterfall sum -4.3642 dB exact; BUG-057/058/059 verified)",
+    "exp03_hashes_and_manifest": "PASS (7/7 listed hashes + artifact_hashes.json = 8/8 files, 3/3 config_sha256, 1/1 dataset_sha256; peak_rss_gb=1.795 <= 21.42)",
+    "exp03_checkpoints": "PASS (36/36 valid checkpoints, 0 stale across PF_DEV_01..04 and PF_VAL_01..02)",
+    "exp03_csv_schema_and_residuals": "PASS (1296/1296 StandardResultRow.validate() errors=0; 0 A/B/C mismatches; 1080/1080 non-Oracle <= 1e-5, max=9.989e-7)",
+    "exp03_tier_cl_and_oracle_scope": "PASS (216/216 |TIER_CL - R4_TIER_S| > 0; 1296/1296 [0, N) SI=100%; 216/216 TIER_O reg_rel=1e-5, lookahead_taps=32768)",
+    "exp03_stage_gate_consistency": "PASS (exact match across exp01_summary.json, exp02_summary.json, exp03_summary.json, exp03_matched_results.csv)",
+    "split_isolation_and_frozen_phase_e": "PASS (0 YA01-YA06/PF_FINAL/PF_RESERVE reads; 0 bytes git diff across frozen Phase E modules)",
+    "eval_portability_and_imports": "PASS (0 hardcoded Windows drive/user paths; 0 AST imports of split_guard/split_audit/track_a_m6_gates in src/phase_f/eval/*.py)",
+    "pytest_test_phase_f_eval": "PASS (pytest -q tests/unit/test_phase_f_eval.py -> 6 passed in 4.44s)"
+  }
+}

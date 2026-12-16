@@ -1,0 +1,673 @@
+room_id,dataset_split,factor_id,factor_name,level_label,band_hz,delta_active_db,delta_vs_ref_db,cov_target_pct,worst_p05_amp_db,oracle_retention_eta_pct,note
+PF_DEV_01,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H1_single_plane_monopole,30-80,1.5814,0.0,0.0,0.0,37.42,Relative to H1_single_plane_monopole
+PF_DEV_01,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H1_single_plane_monopole,80-250,2.1618,0.0,0.0,0.0,76.04,Relative to H1_single_plane_monopole
+PF_DEV_01,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H1_single_plane_monopole,250-500,0.2439,0.0,0.0,0.2586,27.2,Relative to H1_single_plane_monopole
+PF_DEV_01,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H1_single_plane_monopole,500-1000,0.1209,0.0,0.0,0.3724,15.37,Relative to H1_single_plane_monopole
+PF_DEV_01,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H2_dual_plane_huygens,30-80,0.5785,-1.0029,0.0,0.0,15.29,Relative to H1_single_plane_monopole
+PF_DEV_01,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H2_dual_plane_huygens,80-250,1.0701,-1.0917,0.0,0.0,42.43,Relative to H1_single_plane_monopole
+PF_DEV_01,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H2_dual_plane_huygens,250-500,0.1018,-0.1421,0.0,0.0934,11.76,Relative to H1_single_plane_monopole
+PF_DEV_01,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H2_dual_plane_huygens,500-1000,0.0454,-0.0755,0.0,0.1326,5.95,Relative to H1_single_plane_monopole
+PF_DEV_01,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H3_monopole_dipole_basis,30-80,0.228,-1.3534,0.0,0.0,6.27,Relative to H1_single_plane_monopole
+PF_DEV_01,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H3_monopole_dipole_basis,80-250,0.7257,-1.4361,0.0,0.0,29.91,Relative to H1_single_plane_monopole
+PF_DEV_01,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H3_monopole_dipole_basis,250-500,0.0786,-0.1653,0.0,0.0454,9.08,Relative to H1_single_plane_monopole
+PF_DEV_01,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H3_monopole_dipole_basis,500-1000,0.0268,-0.0941,0.0,0.0764,3.51,Relative to H1_single_plane_monopole
+PF_DEV_01,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H4_pressure_velocity_pv,30-80,0.2256,-1.3558,0.0,0.0,7.3,Relative to H1_single_plane_monopole
+PF_DEV_01,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H4_pressure_velocity_pv,80-250,1.5753,-0.5865,0.0,0.0,76.9,Relative to H1_single_plane_monopole
+PF_DEV_01,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H4_pressure_velocity_pv,250-500,0.1468,-0.0971,0.0,0.0967,,Relative to H1_single_plane_monopole
+PF_DEV_01,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H4_pressure_velocity_pv,500-1000,0.0442,-0.0767,0.0,0.1353,,Relative to H1_single_plane_monopole
+PF_DEV_01,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H5_modal_radiation_basis,30-80,2.2964,0.715,0.0,0.0,50.38,Relative to H1_single_plane_monopole
+PF_DEV_01,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H5_modal_radiation_basis,80-250,2.2266,0.0648,0.0,0.0,77.84,Relative to H1_single_plane_monopole
+PF_DEV_01,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H5_modal_radiation_basis,250-500,0.288,0.0441,0.0,0.3454,31.89,Relative to H1_single_plane_monopole
+PF_DEV_01,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H5_modal_radiation_basis,500-1000,0.1644,0.0435,0.0,0.4546,20.75,Relative to H1_single_plane_monopole
+PF_DEV_01,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H6_multilayer_impedance_cavity,30-80,3.2335,1.6521,0.0,0.0,61.95,Relative to H1_single_plane_monopole
+PF_DEV_01,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H6_multilayer_impedance_cavity,80-250,1.5843,-0.5775,0.0,0.0754,69.24,Relative to H1_single_plane_monopole
+PF_DEV_01,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H6_multilayer_impedance_cavity,250-500,0.1871,-0.0568,0.0,0.6836,23.36,Relative to H1_single_plane_monopole
+PF_DEV_01,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H6_multilayer_impedance_cavity,500-1000,0.2079,0.087,0.0,0.67,26.02,Relative to H1_single_plane_monopole
+PF_DEV_01,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H7_transmission_mode_svd,30-80,2.4363,0.8549,0.0,0.0,52.69,Relative to H1_single_plane_monopole
+PF_DEV_01,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H7_transmission_mode_svd,80-250,2.2298,0.068,0.0,0.0,77.9,Relative to H1_single_plane_monopole
+PF_DEV_01,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H7_transmission_mode_svd,250-500,0.2974,0.0535,0.0,0.3579,32.66,Relative to H1_single_plane_monopole
+PF_DEV_01,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H7_transmission_mode_svd,500-1000,0.1739,0.053,0.0,0.4661,21.73,Relative to H1_single_plane_monopole
+PF_DEV_01,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H8_structural_acoustic_hybrid,30-80,0.1864,-1.395,0.0,0.0,5.98,Relative to H1_single_plane_monopole
+PF_DEV_01,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H8_structural_acoustic_hybrid,80-250,1.5297,-0.6321,0.0,0.0,74.95,Relative to H1_single_plane_monopole
+PF_DEV_01,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H8_structural_acoustic_hybrid,250-500,0.1135,-0.1304,0.0,0.147,,Relative to H1_single_plane_monopole
+PF_DEV_01,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H8_structural_acoustic_hybrid,500-1000,0.0355,-0.0854,0.0,0.1809,,Relative to H1_single_plane_monopole
+PF_DEV_01,PF_DEV,F2_sensor_observability,Sensor Observability,colocated_pv_wout,30-80,0.2256,0.0,0.0,0.0,7.3,
+PF_DEV_01,PF_DEV,F2_sensor_observability,Sensor Observability,colocated_pv_wout,80-250,1.5753,0.0,0.0,0.0,76.9,
+PF_DEV_01,PF_DEV,F2_sensor_observability,Sensor Observability,colocated_pv_wout,250-500,0.1468,0.0,0.0,0.0967,,
+PF_DEV_01,PF_DEV,F2_sensor_observability,Sensor Observability,colocated_pv_wout,500-1000,0.0442,0.0,0.0,0.1353,,
+PF_DEV_01,PF_DEV,F2_sensor_observability,Sensor Observability,colocated_p_only,30-80,0.1706,-0.055,0.0,0.0,,
+PF_DEV_01,PF_DEV,F2_sensor_observability,Sensor Observability,colocated_p_only,80-250,1.4996,-0.0757,0.0,0.0,,
+PF_DEV_01,PF_DEV,F2_sensor_observability,Sensor Observability,colocated_p_only,250-500,0.1437,-0.0031,0.0,0.099,,
+PF_DEV_01,PF_DEV,F2_sensor_observability,Sensor Observability,colocated_p_only,500-1000,0.0388,-0.0054,0.0,0.1438,,
+PF_DEV_01,PF_DEV,F2_sensor_observability,Sensor Observability,distant_ctrl_60pt,30-80,0.287,0.0614,0.0,0.0,,
+PF_DEV_01,PF_DEV,F2_sensor_observability,Sensor Observability,distant_ctrl_60pt,80-250,1.7647,0.1894,0.0,0.0,,
+PF_DEV_01,PF_DEV,F2_sensor_observability,Sensor Observability,distant_ctrl_60pt,250-500,0.1603,0.0135,0.0,0.1196,,
+PF_DEV_01,PF_DEV,F2_sensor_observability,Sensor Observability,distant_ctrl_60pt,500-1000,0.0514,0.0072,0.0,0.1844,,
+PF_DEV_01,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.12m_fnyq_1429hz,30-80,0.1594,0.0,0.0,0.0,,
+PF_DEV_01,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.12m_fnyq_1429hz,80-250,1.4683,0.0,0.0,0.0,,
+PF_DEV_01,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.12m_fnyq_1429hz,250-500,0.144,0.0,0.0,0.0896,,
+PF_DEV_01,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.12m_fnyq_1429hz,500-1000,0.0412,0.0,0.0,0.1405,,
+PF_DEV_01,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.20m_fnyq_858hz,30-80,0.182,0.0226,0.0,0.0,,
+PF_DEV_01,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.20m_fnyq_858hz,80-250,1.5382,0.0699,0.0,0.0,,
+PF_DEV_01,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.20m_fnyq_858hz,250-500,0.1506,0.0066,0.0,0.0977,,
+PF_DEV_01,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.20m_fnyq_858hz,500-1000,0.0433,0.0021,0.0,0.1484,,
+PF_DEV_01,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.35m_fnyq_490hz,30-80,0.1555,-0.0039,0.0,0.0,,
+PF_DEV_01,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.35m_fnyq_490hz,80-250,1.4592,-0.0091,0.0,0.0,,
+PF_DEV_01,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.35m_fnyq_490hz,250-500,0.1453,0.0013,0.0,0.0889,,
+PF_DEV_01,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.35m_fnyq_490hz,500-1000,0.0386,-0.0026,0.0,0.1361,,
+PF_DEV_01,PF_DEV,F4_actuator_si_authority,Actuator SI Authority (H2),unconstrained_tier_o,30-80,7.3413,0.0,0.0,0.0,,
+PF_DEV_01,PF_DEV,F4_actuator_si_authority,Actuator SI Authority (H2),unconstrained_tier_o,80-250,3.1402,0.0,0.0,0.0,,
+PF_DEV_01,PF_DEV,F4_actuator_si_authority,Actuator SI Authority (H2),unconstrained_tier_o,250-500,0.9526,0.0,0.0,0.0,,
+PF_DEV_01,PF_DEV,F4_actuator_si_authority,Actuator SI Authority (H2),unconstrained_tier_o,500-1000,0.834,0.0,0.0,0.0271,,
+PF_DEV_01,PF_DEV,F4_actuator_si_authority,Actuator SI Authority (H2),si_constrained_tier_o,30-80,7.3413,0.0,0.0,0.0,,
+PF_DEV_01,PF_DEV,F4_actuator_si_authority,Actuator SI Authority (H2),si_constrained_tier_o,80-250,3.1402,0.0,0.0,0.0,,
+PF_DEV_01,PF_DEV,F4_actuator_si_authority,Actuator SI Authority (H2),si_constrained_tier_o,250-500,0.9526,0.0,0.0,0.0,,
+PF_DEV_01,PF_DEV,F4_actuator_si_authority,Actuator SI Authority (H2),si_constrained_tier_o,500-1000,0.834,0.0,0.0,0.0271,,
+PF_DEV_01,PF_DEV,F5_calibration_error,Calibration Error (H4),ideal_known_G_iface,30-80,0.2256,0.0,0.0,0.0,7.3,
+PF_DEV_01,PF_DEV,F5_calibration_error,Calibration Error (H4),ideal_known_G_iface,80-250,1.5753,0.0,0.0,0.0,76.9,
+PF_DEV_01,PF_DEV,F5_calibration_error,Calibration Error (H4),ideal_known_G_iface,250-500,0.1468,0.0,0.0,0.0967,,
+PF_DEV_01,PF_DEV,F5_calibration_error,Calibration Error (H4),ideal_known_G_iface,500-1000,0.0442,0.0,0.0,0.1353,,
+PF_DEV_01,PF_DEV,F5_calibration_error,Calibration Error (H4),commissioned_spe_22db_plus_5pct,30-80,0.153,-0.0726,0.0,0.0,,SPE modal misalign=-16.958 dB
+PF_DEV_01,PF_DEV,F5_calibration_error,Calibration Error (H4),commissioned_spe_22db_plus_5pct,80-250,1.3753,-0.2,0.0,0.0,,SPE modal misalign=-16.958 dB
+PF_DEV_01,PF_DEV,F5_calibration_error,Calibration Error (H4),commissioned_spe_22db_plus_5pct,250-500,0.1459,-0.0009,0.0,0.0586,,SPE modal misalign=-16.958 dB
+PF_DEV_01,PF_DEV,F5_calibration_error,Calibration Error (H4),commissioned_spe_22db_plus_5pct,500-1000,0.0393,-0.0049,0.0,0.1105,,SPE modal misalign=-16.958 dB
+PF_DEV_01,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),tier_o_noncausal,30-80,5.1406,0.0,0.0,0.0,,
+PF_DEV_01,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),tier_o_noncausal,80-250,2.1869,0.0,0.0,0.0,,
+PF_DEV_01,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),tier_o_noncausal,250-500,0.0695,0.0,0.0,0.7766,,
+PF_DEV_01,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),tier_o_noncausal,500-1000,-0.0412,0.0,0.0,0.8908,,
+PF_DEV_01,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio1,30-80,0.2256,-4.915,0.0,0.0,7.3,
+PF_DEV_01,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio1,80-250,1.5753,-0.6116,0.0,0.0,76.9,
+PF_DEV_01,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio1,250-500,0.1468,0.0773,0.0,0.0967,,
+PF_DEV_01,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio1,500-1000,0.0442,0.0854,0.0,0.1353,,
+PF_DEV_01,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio4,30-80,0.1574,-4.9832,0.0,0.0,,
+PF_DEV_01,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio4,80-250,1.367,-0.8199,0.0,0.0,,
+PF_DEV_01,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio4,250-500,0.1463,0.0768,0.0,0.0633,,
+PF_DEV_01,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio4,500-1000,0.0389,0.0801,0.0,0.1184,,
+PF_DEV_01,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),standoff_0.35m_kio1,30-80,0.0741,-5.0665,0.0,0.0,,
+PF_DEV_01,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),standoff_0.35m_kio1,80-250,1.1365,-1.0504,0.0,0.0,,
+PF_DEV_01,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),standoff_0.35m_kio1,250-500,0.1329,0.0634,0.0,0.0625,,
+PF_DEV_01,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),standoff_0.35m_kio1,500-1000,0.0326,0.0738,0.0,0.1068,,
+PF_DEV_01,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),zero_preview_colocated_kio1,30-80,-0.1367,-5.2773,0.0,0.2035,,
+PF_DEV_01,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),zero_preview_colocated_kio1,80-250,0.4092,-1.7777,0.0,0.0,,
+PF_DEV_01,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),zero_preview_colocated_kio1,250-500,0.0735,0.004,0.0,0.007,,
+PF_DEV_01,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),zero_preview_colocated_kio1,500-1000,0.0072,0.0484,0.0,0.0317,,
+PF_DEV_01,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_O_ORACLE_BOUND,30-80,5.1406,0.0,0.0,0.0,,
+PF_DEV_01,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_O_ORACLE_BOUND,80-250,2.1869,0.0,0.0,0.0,,
+PF_DEV_01,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_O_ORACLE_BOUND,250-500,0.0695,0.0,0.0,0.7766,,
+PF_DEV_01,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_O_ORACLE_BOUND,500-1000,-0.0412,0.0,0.0,0.8908,,
+PF_DEV_01,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_S_OFFLINE_SIM,30-80,0.2256,-4.915,0.0,0.0,7.3,
+PF_DEV_01,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_S_OFFLINE_SIM,80-250,1.5753,-0.6116,0.0,0.0,76.9,
+PF_DEV_01,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_S_OFFLINE_SIM,250-500,0.1468,0.0773,0.0,0.0967,,
+PF_DEV_01,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_S_OFFLINE_SIM,500-1000,0.0442,0.0854,0.0,0.1353,,
+PF_DEV_01,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_CL_CLOSED_LOOP,30-80,0.2507,-4.8899,0.0,0.0,8.08,
+PF_DEV_01,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_CL_CLOSED_LOOP,80-250,0.4256,-1.7613,0.0,0.1599,23.6,
+PF_DEV_01,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_CL_CLOSED_LOOP,250-500,-0.2038,-0.2733,0.0,0.5552,,
+PF_DEV_01,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_CL_CLOSED_LOOP,500-1000,0.0301,0.0713,0.0,0.1634,,
+PF_DEV_01,PF_DEV,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),r_unobs_0_pure_aperture,30-80,7.053,0.0,0.0,0.0,,Zero flanking/interior floor
+PF_DEV_01,PF_DEV,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),r_unobs_0_pure_aperture,80-250,2.9997,0.0,0.0,0.0,,Zero flanking/interior floor
+PF_DEV_01,PF_DEV,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),r_unobs_0_pure_aperture,250-500,0.9164,0.0,0.0,0.0,,Zero flanking/interior floor
+PF_DEV_01,PF_DEV,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),r_unobs_0_pure_aperture,500-1000,0.8035,0.0,0.0,0.0262,,Zero flanking/interior floor
+PF_DEV_01,PF_DEV,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),room_r_unobs_0.0056,30-80,7.3413,0.2883,0.0,0.0,,Theoretical Delta_max = 22.54 dB
+PF_DEV_01,PF_DEV,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),room_r_unobs_0.0056,80-250,3.1402,0.1405,0.0,0.0,,Theoretical Delta_max = 22.54 dB
+PF_DEV_01,PF_DEV,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),room_r_unobs_0.0056,250-500,0.9526,0.0362,0.0,0.0,,Theoretical Delta_max = 22.54 dB
+PF_DEV_01,PF_DEV,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),room_r_unobs_0.0056,500-1000,0.834,0.0305,0.0,0.0271,,Theoretical Delta_max = 22.54 dB
+PF_DEV_02,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H1_single_plane_monopole,30-80,2.0974,0.0,0.0,0.0,39.32,Relative to H1_single_plane_monopole
+PF_DEV_02,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H1_single_plane_monopole,80-250,6.1347,0.0,0.0,0.0,87.01,Relative to H1_single_plane_monopole
+PF_DEV_02,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H1_single_plane_monopole,250-500,0.5222,0.0,0.0,0.1677,34.88,Relative to H1_single_plane_monopole
+PF_DEV_02,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H1_single_plane_monopole,500-1000,-0.0629,0.0,0.0,0.7384,-6.16,Relative to H1_single_plane_monopole
+PF_DEV_02,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H2_dual_plane_huygens,30-80,0.4998,-1.5976,0.0,0.0,11.14,Relative to H1_single_plane_monopole
+PF_DEV_02,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H2_dual_plane_huygens,80-250,2.2338,-3.9009,0.0,0.0,45.76,Relative to H1_single_plane_monopole
+PF_DEV_02,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H2_dual_plane_huygens,250-500,0.2842,-0.238,0.0,0.0,19.42,Relative to H1_single_plane_monopole
+PF_DEV_02,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H2_dual_plane_huygens,500-1000,-0.0033,0.0596,0.0,0.229,-0.32,Relative to H1_single_plane_monopole
+PF_DEV_02,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H3_monopole_dipole_basis,30-80,0.1904,-1.907,0.0,0.0,4.4,Relative to H1_single_plane_monopole
+PF_DEV_02,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H3_monopole_dipole_basis,80-250,1.3785,-4.7562,0.0,0.0,31.01,Relative to H1_single_plane_monopole
+PF_DEV_02,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H3_monopole_dipole_basis,250-500,0.2249,-0.2973,0.0,0.0,15.38,Relative to H1_single_plane_monopole
+PF_DEV_02,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H3_monopole_dipole_basis,500-1000,-0.0013,0.0616,0.0,0.1355,-0.12,Relative to H1_single_plane_monopole
+PF_DEV_02,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H4_pressure_velocity_pv,30-80,0.2752,-1.8222,0.0,0.0,7.32,Relative to H1_single_plane_monopole
+PF_DEV_02,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H4_pressure_velocity_pv,80-250,3.8901,-2.2446,0.0,0.0,70.27,Relative to H1_single_plane_monopole
+PF_DEV_02,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H4_pressure_velocity_pv,250-500,0.3273,-0.1949,0.0,0.119,55.02,Relative to H1_single_plane_monopole
+PF_DEV_02,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H4_pressure_velocity_pv,500-1000,-0.0426,0.0203,0.0,0.3823,,Relative to H1_single_plane_monopole
+PF_DEV_02,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H5_modal_radiation_basis,30-80,2.7743,0.6769,0.0,0.0,48.58,Relative to H1_single_plane_monopole
+PF_DEV_02,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H5_modal_radiation_basis,80-250,6.2547,0.12,0.0,0.0,88.37,Relative to H1_single_plane_monopole
+PF_DEV_02,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H5_modal_radiation_basis,250-500,0.5473,0.0251,0.0,0.2251,36.26,Relative to H1_single_plane_monopole
+PF_DEV_02,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H5_modal_radiation_basis,500-1000,-0.0747,-0.0118,0.0,0.8433,-7.24,Relative to H1_single_plane_monopole
+PF_DEV_02,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H6_multilayer_impedance_cavity,30-80,2.8797,0.7823,0.0,0.0,49.48,Relative to H1_single_plane_monopole
+PF_DEV_02,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H6_multilayer_impedance_cavity,80-250,5.385,-0.7497,0.0,0.0,82.64,Relative to H1_single_plane_monopole
+PF_DEV_02,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H6_multilayer_impedance_cavity,250-500,-0.1771,-0.6993,0.0,0.8071,-17.21,Relative to H1_single_plane_monopole
+PF_DEV_02,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H6_multilayer_impedance_cavity,500-1000,-0.1034,-0.0405,0.0,0.8395,-9.35,Relative to H1_single_plane_monopole
+PF_DEV_02,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H7_transmission_mode_svd,30-80,2.9625,0.8651,0.0,0.0,50.89,Relative to H1_single_plane_monopole
+PF_DEV_02,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H7_transmission_mode_svd,80-250,6.2563,0.1216,0.0,0.0,88.55,Relative to H1_single_plane_monopole
+PF_DEV_02,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H7_transmission_mode_svd,250-500,0.4793,-0.0429,0.0,0.3217,33.07,Relative to H1_single_plane_monopole
+PF_DEV_02,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H7_transmission_mode_svd,500-1000,-0.076,-0.0131,0.0,0.8774,-7.41,Relative to H1_single_plane_monopole
+PF_DEV_02,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H8_structural_acoustic_hybrid,30-80,0.3318,-1.7656,0.0,0.0,8.16,Relative to H1_single_plane_monopole
+PF_DEV_02,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H8_structural_acoustic_hybrid,80-250,4.1549,-1.9798,0.0,0.0,73.75,Relative to H1_single_plane_monopole
+PF_DEV_02,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H8_structural_acoustic_hybrid,250-500,0.0417,-0.4805,0.0,0.4527,6.68,Relative to H1_single_plane_monopole
+PF_DEV_02,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H8_structural_acoustic_hybrid,500-1000,-0.0032,0.0597,0.0,0.4024,,Relative to H1_single_plane_monopole
+PF_DEV_02,PF_DEV,F2_sensor_observability,Sensor Observability,colocated_pv_wout,30-80,0.2752,0.0,0.0,0.0,7.32,
+PF_DEV_02,PF_DEV,F2_sensor_observability,Sensor Observability,colocated_pv_wout,80-250,3.8901,0.0,0.0,0.0,70.27,
+PF_DEV_02,PF_DEV,F2_sensor_observability,Sensor Observability,colocated_pv_wout,250-500,0.3273,0.0,0.0,0.119,55.02,
+PF_DEV_02,PF_DEV,F2_sensor_observability,Sensor Observability,colocated_pv_wout,500-1000,-0.0426,0.0,0.0,0.3823,,
+PF_DEV_02,PF_DEV,F2_sensor_observability,Sensor Observability,colocated_p_only,30-80,0.2667,-0.0085,0.0,0.0,,
+PF_DEV_02,PF_DEV,F2_sensor_observability,Sensor Observability,colocated_p_only,80-250,4.2504,0.3603,0.0,0.0,,
+PF_DEV_02,PF_DEV,F2_sensor_observability,Sensor Observability,colocated_p_only,250-500,0.4428,0.1155,0.0,0.1043,,
+PF_DEV_02,PF_DEV,F2_sensor_observability,Sensor Observability,colocated_p_only,500-1000,-0.0084,0.0342,0.0,0.3953,,
+PF_DEV_02,PF_DEV,F2_sensor_observability,Sensor Observability,distant_ctrl_60pt,30-80,0.3718,0.0966,0.0,0.0,,
+PF_DEV_02,PF_DEV,F2_sensor_observability,Sensor Observability,distant_ctrl_60pt,80-250,5.2878,1.3977,0.0,0.0,,
+PF_DEV_02,PF_DEV,F2_sensor_observability,Sensor Observability,distant_ctrl_60pt,250-500,0.5521,0.2248,0.0,0.0,,
+PF_DEV_02,PF_DEV,F2_sensor_observability,Sensor Observability,distant_ctrl_60pt,500-1000,0.0026,0.0452,0.0,0.4445,,
+PF_DEV_02,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.12m_fnyq_1429hz,30-80,0.2295,0.0,0.0,0.0,,
+PF_DEV_02,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.12m_fnyq_1429hz,80-250,4.1732,0.0,0.0,0.0,,
+PF_DEV_02,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.12m_fnyq_1429hz,250-500,0.4771,0.0,0.0,0.05,,
+PF_DEV_02,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.12m_fnyq_1429hz,500-1000,0.0163,0.0,0.0,0.3547,,
+PF_DEV_02,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.20m_fnyq_858hz,30-80,0.2468,0.0173,0.0,0.0,,
+PF_DEV_02,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.20m_fnyq_858hz,80-250,4.4869,0.3137,0.0,0.0,,
+PF_DEV_02,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.20m_fnyq_858hz,250-500,0.585,0.1079,0.0,0.0,,
+PF_DEV_02,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.20m_fnyq_858hz,500-1000,0.0268,0.0105,0.0,0.3574,,
+PF_DEV_02,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.35m_fnyq_490hz,30-80,0.2415,0.012,0.0,0.0,,
+PF_DEV_02,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.35m_fnyq_490hz,80-250,4.4376,0.2644,0.0,0.0,,
+PF_DEV_02,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.35m_fnyq_490hz,250-500,0.5815,0.1044,0.0,0.0,,
+PF_DEV_02,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.35m_fnyq_490hz,500-1000,0.0091,-0.0072,0.0,0.3767,,
+PF_DEV_02,PF_DEV,F4_actuator_si_authority,Actuator SI Authority (H2),unconstrained_tier_o,30-80,16.1462,0.0,100.0,0.0,,
+PF_DEV_02,PF_DEV,F4_actuator_si_authority,Actuator SI Authority (H2),unconstrained_tier_o,80-250,9.1724,0.0,27.58,0.0,,
+PF_DEV_02,PF_DEV,F4_actuator_si_authority,Actuator SI Authority (H2),unconstrained_tier_o,250-500,1.7247,0.0,0.0,0.0,,
+PF_DEV_02,PF_DEV,F4_actuator_si_authority,Actuator SI Authority (H2),unconstrained_tier_o,500-1000,1.1955,0.0,26.67,0.3093,,
+PF_DEV_02,PF_DEV,F4_actuator_si_authority,Actuator SI Authority (H2),si_constrained_tier_o,30-80,16.1266,-0.0196,100.0,0.0,,
+PF_DEV_02,PF_DEV,F4_actuator_si_authority,Actuator SI Authority (H2),si_constrained_tier_o,80-250,9.1643,-0.0081,27.88,0.0,,
+PF_DEV_02,PF_DEV,F4_actuator_si_authority,Actuator SI Authority (H2),si_constrained_tier_o,250-500,1.7144,-0.0103,0.0,0.0,,
+PF_DEV_02,PF_DEV,F4_actuator_si_authority,Actuator SI Authority (H2),si_constrained_tier_o,500-1000,1.1838,-0.0117,26.67,0.2998,,
+PF_DEV_02,PF_DEV,F5_calibration_error,Calibration Error (H4),ideal_known_G_iface,30-80,0.2752,0.0,0.0,0.0,7.32,
+PF_DEV_02,PF_DEV,F5_calibration_error,Calibration Error (H4),ideal_known_G_iface,80-250,3.8901,0.0,0.0,0.0,70.27,
+PF_DEV_02,PF_DEV,F5_calibration_error,Calibration Error (H4),ideal_known_G_iface,250-500,0.3273,0.0,0.0,0.119,55.02,
+PF_DEV_02,PF_DEV,F5_calibration_error,Calibration Error (H4),ideal_known_G_iface,500-1000,-0.0426,0.0,0.0,0.3823,,
+PF_DEV_02,PF_DEV,F5_calibration_error,Calibration Error (H4),commissioned_spe_22db_plus_5pct,30-80,0.1911,-0.0841,0.0,0.0,,SPE modal misalign=-16.921 dB
+PF_DEV_02,PF_DEV,F5_calibration_error,Calibration Error (H4),commissioned_spe_22db_plus_5pct,80-250,3.3273,-0.5628,0.0,0.0,,SPE modal misalign=-16.921 dB
+PF_DEV_02,PF_DEV,F5_calibration_error,Calibration Error (H4),commissioned_spe_22db_plus_5pct,250-500,0.5235,0.1962,0.0,0.0,,SPE modal misalign=-16.921 dB
+PF_DEV_02,PF_DEV,F5_calibration_error,Calibration Error (H4),commissioned_spe_22db_plus_5pct,500-1000,0.0,0.0426,0.0,0.2953,,SPE modal misalign=-16.921 dB
+PF_DEV_02,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),tier_o_noncausal,30-80,7.9167,0.0,11.21,0.0,,
+PF_DEV_02,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),tier_o_noncausal,80-250,8.0137,0.0,13.64,0.0,,
+PF_DEV_02,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),tier_o_noncausal,250-500,0.6145,0.0,0.0,0.2604,,
+PF_DEV_02,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),tier_o_noncausal,500-1000,0.0195,0.0,0.0,0.8921,,
+PF_DEV_02,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio1,30-80,0.2752,-7.6415,0.0,0.0,7.32,
+PF_DEV_02,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio1,80-250,3.8901,-4.1236,0.0,0.0,70.27,
+PF_DEV_02,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio1,250-500,0.3273,-0.2872,0.0,0.119,55.02,
+PF_DEV_02,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio1,500-1000,-0.0426,-0.0621,0.0,0.3823,,
+PF_DEV_02,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio4,30-80,0.2084,-7.7083,0.0,0.0,,
+PF_DEV_02,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio4,80-250,3.3447,-4.669,0.0,0.0,,
+PF_DEV_02,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio4,250-500,0.4972,-0.1173,0.0,0.0,,
+PF_DEV_02,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio4,500-1000,-0.0132,-0.0327,0.0,0.2881,,
+PF_DEV_02,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),standoff_0.35m_kio1,30-80,0.1313,-7.7854,0.0,0.0,,
+PF_DEV_02,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),standoff_0.35m_kio1,80-250,3.0375,-4.9762,0.0,0.0,,
+PF_DEV_02,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),standoff_0.35m_kio1,250-500,0.4811,-0.1334,0.0,0.0,,
+PF_DEV_02,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),standoff_0.35m_kio1,500-1000,-0.0104,-0.0299,0.0,0.2195,,
+PF_DEV_02,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),zero_preview_colocated_kio1,30-80,-0.0648,-7.9815,0.0,0.1038,,
+PF_DEV_02,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),zero_preview_colocated_kio1,80-250,1.3315,-6.6822,0.0,0.0,,
+PF_DEV_02,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),zero_preview_colocated_kio1,250-500,0.317,-0.2975,0.0,0.0,,
+PF_DEV_02,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),zero_preview_colocated_kio1,500-1000,-0.0231,-0.0426,0.0,0.1354,,
+PF_DEV_02,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_O_ORACLE_BOUND,30-80,7.9167,0.0,11.21,0.0,,
+PF_DEV_02,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_O_ORACLE_BOUND,80-250,8.0137,0.0,13.64,0.0,,
+PF_DEV_02,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_O_ORACLE_BOUND,250-500,0.6145,0.0,0.0,0.2604,,
+PF_DEV_02,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_O_ORACLE_BOUND,500-1000,0.0195,0.0,0.0,0.8921,,
+PF_DEV_02,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_S_OFFLINE_SIM,30-80,0.2752,-7.6415,0.0,0.0,7.32,
+PF_DEV_02,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_S_OFFLINE_SIM,80-250,3.8901,-4.1236,0.0,0.0,70.27,
+PF_DEV_02,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_S_OFFLINE_SIM,250-500,0.3273,-0.2872,0.0,0.119,55.02,
+PF_DEV_02,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_S_OFFLINE_SIM,500-1000,-0.0426,-0.0621,0.0,0.3823,,
+PF_DEV_02,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_CL_CLOSED_LOOP,30-80,0.3053,-7.6114,0.0,0.0,8.1,
+PF_DEV_02,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_CL_CLOSED_LOOP,80-250,2.2459,-5.7678,0.0,0.0,47.95,
+PF_DEV_02,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_CL_CLOSED_LOOP,250-500,-0.6056,-1.2201,0.0,1.4128,-113.41,
+PF_DEV_02,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_CL_CLOSED_LOOP,500-1000,-0.089,-0.1085,0.0,0.4795,,
+PF_DEV_02,PF_DEV,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),r_unobs_0_pure_aperture,30-80,18.0995,0.0,100.0,0.0,,Zero flanking/interior floor
+PF_DEV_02,PF_DEV,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),r_unobs_0_pure_aperture,80-250,10.077,0.0,46.97,0.0,,Zero flanking/interior floor
+PF_DEV_02,PF_DEV,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),r_unobs_0_pure_aperture,250-500,1.8569,0.0,0.0,0.0,,Zero flanking/interior floor
+PF_DEV_02,PF_DEV,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),r_unobs_0_pure_aperture,500-1000,1.2157,0.0,27.27,0.3122,,Zero flanking/interior floor
+PF_DEV_02,PF_DEV,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),room_r_unobs_0.0081,30-80,16.1266,-1.9729,100.0,0.0,,Theoretical Delta_max = 20.9 dB
+PF_DEV_02,PF_DEV,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),room_r_unobs_0.0081,80-250,9.1643,-0.9127,27.88,0.0,,Theoretical Delta_max = 20.9 dB
+PF_DEV_02,PF_DEV,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),room_r_unobs_0.0081,250-500,1.7144,-0.1425,0.0,0.0,,Theoretical Delta_max = 20.9 dB
+PF_DEV_02,PF_DEV,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),room_r_unobs_0.0081,500-1000,1.1838,-0.0319,26.67,0.2998,,Theoretical Delta_max = 20.9 dB
+PF_DEV_03,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H1_single_plane_monopole,30-80,1.7698,0.0,0.0,0.0,34.64,Relative to H1_single_plane_monopole
+PF_DEV_03,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H1_single_plane_monopole,80-250,5.0445,0.0,0.0,0.0,87.04,Relative to H1_single_plane_monopole
+PF_DEV_03,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H1_single_plane_monopole,250-500,0.1777,0.0,0.0,0.689,34.09,Relative to H1_single_plane_monopole
+PF_DEV_03,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H1_single_plane_monopole,500-1000,-0.4329,0.0,0.0,1.5582,,Relative to H1_single_plane_monopole
+PF_DEV_03,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H2_dual_plane_huygens,30-80,0.3719,-1.3979,0.0,0.0,8.48,Relative to H1_single_plane_monopole
+PF_DEV_03,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H2_dual_plane_huygens,80-250,2.399,-2.6455,0.0,0.0,53.02,Relative to H1_single_plane_monopole
+PF_DEV_03,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H2_dual_plane_huygens,250-500,0.1869,0.0092,0.0,0.1641,36.17,Relative to H1_single_plane_monopole
+PF_DEV_03,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H2_dual_plane_huygens,500-1000,-0.1486,0.2843,0.0,0.7424,,Relative to H1_single_plane_monopole
+PF_DEV_03,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H3_monopole_dipole_basis,30-80,0.1383,-1.6315,0.0,0.0,3.24,Relative to H1_single_plane_monopole
+PF_DEV_03,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H3_monopole_dipole_basis,80-250,1.6212,-3.4233,0.0,0.0,39.05,Relative to H1_single_plane_monopole
+PF_DEV_03,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H3_monopole_dipole_basis,250-500,0.1753,-0.0024,0.0,0.0734,33.88,Relative to H1_single_plane_monopole
+PF_DEV_03,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H3_monopole_dipole_basis,500-1000,-0.0921,0.3408,0.0,0.5314,,Relative to H1_single_plane_monopole
+PF_DEV_03,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H4_pressure_velocity_pv,30-80,0.227,-1.5428,0.0,0.0,6.42,Relative to H1_single_plane_monopole
+PF_DEV_03,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H4_pressure_velocity_pv,80-250,3.6791,-1.3654,0.0,0.0,74.24,Relative to H1_single_plane_monopole
+PF_DEV_03,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H4_pressure_velocity_pv,250-500,0.2877,0.11,0.0,0.2325,203.35,Relative to H1_single_plane_monopole
+PF_DEV_03,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H4_pressure_velocity_pv,500-1000,-0.1852,0.2477,0.0,1.1594,,Relative to H1_single_plane_monopole
+PF_DEV_03,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H5_modal_radiation_basis,30-80,2.3942,0.6244,0.0,0.0,43.88,Relative to H1_single_plane_monopole
+PF_DEV_03,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H5_modal_radiation_basis,80-250,5.0576,0.0131,0.0,0.0,87.65,Relative to H1_single_plane_monopole
+PF_DEV_03,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H5_modal_radiation_basis,250-500,0.1168,-0.0609,0.0,0.8799,23.38,Relative to H1_single_plane_monopole
+PF_DEV_03,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H5_modal_radiation_basis,500-1000,-0.491,-0.0581,0.0,1.6431,,Relative to H1_single_plane_monopole
+PF_DEV_03,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H6_multilayer_impedance_cavity,30-80,2.6494,0.8796,0.0,0.0,46.9,Relative to H1_single_plane_monopole
+PF_DEV_03,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H6_multilayer_impedance_cavity,80-250,3.9237,-1.1208,0.0,0.0,80.06,Relative to H1_single_plane_monopole
+PF_DEV_03,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H6_multilayer_impedance_cavity,250-500,-0.6001,-0.7778,0.0,1.9059,,Relative to H1_single_plane_monopole
+PF_DEV_03,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H6_multilayer_impedance_cavity,500-1000,-0.5481,-0.1152,0.0,1.9561,,Relative to H1_single_plane_monopole
+PF_DEV_03,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H7_transmission_mode_svd,30-80,2.5032,0.7334,0.0,0.0,45.45,Relative to H1_single_plane_monopole
+PF_DEV_03,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H7_transmission_mode_svd,80-250,4.9945,-0.05,0.0,0.0,87.88,Relative to H1_single_plane_monopole
+PF_DEV_03,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H7_transmission_mode_svd,250-500,0.0808,-0.0969,0.0,0.9217,16.19,Relative to H1_single_plane_monopole
+PF_DEV_03,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H7_transmission_mode_svd,500-1000,-0.4864,-0.0535,0.0,1.7203,,Relative to H1_single_plane_monopole
+PF_DEV_03,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H8_structural_acoustic_hybrid,30-80,0.2514,-1.5184,0.0,0.0,6.27,Relative to H1_single_plane_monopole
+PF_DEV_03,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H8_structural_acoustic_hybrid,80-250,3.5422,-1.5023,0.0,0.0,72.99,Relative to H1_single_plane_monopole
+PF_DEV_03,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H8_structural_acoustic_hybrid,250-500,-0.1164,-0.2941,0.0,0.9134,-44.6,Relative to H1_single_plane_monopole
+PF_DEV_03,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H8_structural_acoustic_hybrid,500-1000,-0.2004,0.2325,0.0,1.3083,,Relative to H1_single_plane_monopole
+PF_DEV_03,PF_DEV,F2_sensor_observability,Sensor Observability,colocated_pv_wout,30-80,0.227,0.0,0.0,0.0,6.42,
+PF_DEV_03,PF_DEV,F2_sensor_observability,Sensor Observability,colocated_pv_wout,80-250,3.6791,0.0,0.0,0.0,74.24,
+PF_DEV_03,PF_DEV,F2_sensor_observability,Sensor Observability,colocated_pv_wout,250-500,0.2877,0.0,0.0,0.2325,203.35,
+PF_DEV_03,PF_DEV,F2_sensor_observability,Sensor Observability,colocated_pv_wout,500-1000,-0.1852,0.0,0.0,1.1594,,
+PF_DEV_03,PF_DEV,F2_sensor_observability,Sensor Observability,colocated_p_only,30-80,0.2151,-0.0119,0.0,0.0,,
+PF_DEV_03,PF_DEV,F2_sensor_observability,Sensor Observability,colocated_p_only,80-250,3.7757,0.0966,0.0,0.0,,
+PF_DEV_03,PF_DEV,F2_sensor_observability,Sensor Observability,colocated_p_only,250-500,0.3031,0.0154,0.0,0.3231,,
+PF_DEV_03,PF_DEV,F2_sensor_observability,Sensor Observability,colocated_p_only,500-1000,-0.1975,-0.0123,0.0,1.3277,,
+PF_DEV_03,PF_DEV,F2_sensor_observability,Sensor Observability,distant_ctrl_60pt,30-80,0.2793,0.0523,0.0,0.0,,
+PF_DEV_03,PF_DEV,F2_sensor_observability,Sensor Observability,distant_ctrl_60pt,80-250,4.3655,0.6864,0.0,0.0,,
+PF_DEV_03,PF_DEV,F2_sensor_observability,Sensor Observability,distant_ctrl_60pt,250-500,0.3309,0.0432,0.0,0.2501,,
+PF_DEV_03,PF_DEV,F2_sensor_observability,Sensor Observability,distant_ctrl_60pt,500-1000,-0.2067,-0.0215,0.0,1.3324,,
+PF_DEV_03,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.12m_fnyq_1429hz,30-80,0.1857,0.0,0.0,0.0,,
+PF_DEV_03,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.12m_fnyq_1429hz,80-250,3.6301,0.0,0.0,0.0,,
+PF_DEV_03,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.12m_fnyq_1429hz,250-500,0.2332,0.0,0.0,0.3251,,
+PF_DEV_03,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.12m_fnyq_1429hz,500-1000,-0.1997,0.0,0.0,1.3937,,
+PF_DEV_03,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.20m_fnyq_858hz,30-80,0.1989,0.0132,0.0,0.0,,
+PF_DEV_03,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.20m_fnyq_858hz,80-250,3.7841,0.154,0.0,0.0,,
+PF_DEV_03,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.20m_fnyq_858hz,250-500,0.339,0.1058,0.0,0.2157,,
+PF_DEV_03,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.20m_fnyq_858hz,500-1000,-0.174,0.0257,0.0,1.3337,,
+PF_DEV_03,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.35m_fnyq_490hz,30-80,0.2003,0.0146,0.0,0.0,,
+PF_DEV_03,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.35m_fnyq_490hz,80-250,3.7419,0.1118,0.0,0.0,,
+PF_DEV_03,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.35m_fnyq_490hz,250-500,0.3481,0.1149,0.0,0.2322,,
+PF_DEV_03,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.35m_fnyq_490hz,500-1000,-0.1766,0.0231,0.0,1.3367,,
+PF_DEV_03,PF_DEV,F4_actuator_si_authority,Actuator SI Authority (H2),unconstrained_tier_o,30-80,14.9046,0.0,88.48,0.0,,
+PF_DEV_03,PF_DEV,F4_actuator_si_authority,Actuator SI Authority (H2),unconstrained_tier_o,80-250,6.9994,0.0,6.97,0.0,,
+PF_DEV_03,PF_DEV,F4_actuator_si_authority,Actuator SI Authority (H2),unconstrained_tier_o,250-500,0.5377,0.0,0.0,0.7665,,
+PF_DEV_03,PF_DEV,F4_actuator_si_authority,Actuator SI Authority (H2),unconstrained_tier_o,500-1000,-0.0599,0.0,0.0,1.878,,
+PF_DEV_03,PF_DEV,F4_actuator_si_authority,Actuator SI Authority (H2),si_constrained_tier_o,30-80,14.9046,0.0,88.48,0.0,,
+PF_DEV_03,PF_DEV,F4_actuator_si_authority,Actuator SI Authority (H2),si_constrained_tier_o,80-250,6.9994,0.0,6.97,0.0,,
+PF_DEV_03,PF_DEV,F4_actuator_si_authority,Actuator SI Authority (H2),si_constrained_tier_o,250-500,0.5377,0.0,0.0,0.7665,,
+PF_DEV_03,PF_DEV,F4_actuator_si_authority,Actuator SI Authority (H2),si_constrained_tier_o,500-1000,-0.0599,0.0,0.0,1.878,,
+PF_DEV_03,PF_DEV,F5_calibration_error,Calibration Error (H4),ideal_known_G_iface,30-80,0.227,0.0,0.0,0.0,6.42,
+PF_DEV_03,PF_DEV,F5_calibration_error,Calibration Error (H4),ideal_known_G_iface,80-250,3.6791,0.0,0.0,0.0,74.24,
+PF_DEV_03,PF_DEV,F5_calibration_error,Calibration Error (H4),ideal_known_G_iface,250-500,0.2877,0.0,0.0,0.2325,203.35,
+PF_DEV_03,PF_DEV,F5_calibration_error,Calibration Error (H4),ideal_known_G_iface,500-1000,-0.1852,0.0,0.0,1.1594,,
+PF_DEV_03,PF_DEV,F5_calibration_error,Calibration Error (H4),commissioned_spe_22db_plus_5pct,30-80,0.1554,-0.0716,0.0,0.0,,SPE modal misalign=-16.938 dB
+PF_DEV_03,PF_DEV,F5_calibration_error,Calibration Error (H4),commissioned_spe_22db_plus_5pct,80-250,3.0917,-0.5874,0.0,0.0,,SPE modal misalign=-16.938 dB
+PF_DEV_03,PF_DEV,F5_calibration_error,Calibration Error (H4),commissioned_spe_22db_plus_5pct,250-500,0.37,0.0823,0.0,0.0866,,SPE modal misalign=-16.938 dB
+PF_DEV_03,PF_DEV,F5_calibration_error,Calibration Error (H4),commissioned_spe_22db_plus_5pct,500-1000,-0.129,0.0562,0.0,0.9724,,SPE modal misalign=-16.938 dB
+PF_DEV_03,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),tier_o_noncausal,30-80,6.8565,0.0,0.0,0.0,,
+PF_DEV_03,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),tier_o_noncausal,80-250,6.3763,0.0,6.97,0.0,,
+PF_DEV_03,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),tier_o_noncausal,250-500,0.1391,0.0,0.0,1.0007,,
+PF_DEV_03,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),tier_o_noncausal,500-1000,-0.4316,0.0,0.0,1.5399,,
+PF_DEV_03,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio1,30-80,0.227,-6.6295,0.0,0.0,6.42,
+PF_DEV_03,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio1,80-250,3.6791,-2.6972,0.0,0.0,74.24,
+PF_DEV_03,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio1,250-500,0.2877,0.1486,0.0,0.2325,203.35,
+PF_DEV_03,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio1,500-1000,-0.1852,0.2464,0.0,1.1594,,
+PF_DEV_03,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio4,30-80,0.1724,-6.6841,0.0,0.0,,
+PF_DEV_03,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio4,80-250,3.0919,-3.2844,0.0,0.0,,
+PF_DEV_03,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio4,250-500,0.3745,0.2354,0.0,0.0763,,
+PF_DEV_03,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio4,500-1000,-0.1318,0.2998,0.0,0.9388,,
+PF_DEV_03,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),standoff_0.35m_kio1,30-80,0.0967,-6.7598,0.0,0.0,,
+PF_DEV_03,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),standoff_0.35m_kio1,80-250,2.6188,-3.7575,0.0,0.0,,
+PF_DEV_03,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),standoff_0.35m_kio1,250-500,0.3905,0.2514,0.0,0.0061,,
+PF_DEV_03,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),standoff_0.35m_kio1,500-1000,-0.0969,0.3347,0.0,0.7346,,
+PF_DEV_03,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),zero_preview_colocated_kio1,30-80,-0.0886,-6.9451,0.0,0.1367,,
+PF_DEV_03,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),zero_preview_colocated_kio1,80-250,0.8722,-5.5041,0.0,0.0,,
+PF_DEV_03,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),zero_preview_colocated_kio1,250-500,0.312,0.1729,0.0,0.0168,,
+PF_DEV_03,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),zero_preview_colocated_kio1,500-1000,-0.0419,0.3897,0.0,0.4725,,
+PF_DEV_03,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_O_ORACLE_BOUND,30-80,6.8565,0.0,0.0,0.0,,
+PF_DEV_03,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_O_ORACLE_BOUND,80-250,6.3763,0.0,6.97,0.0,,
+PF_DEV_03,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_O_ORACLE_BOUND,250-500,0.1391,0.0,0.0,1.0007,,
+PF_DEV_03,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_O_ORACLE_BOUND,500-1000,-0.4316,0.0,0.0,1.5399,,
+PF_DEV_03,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_S_OFFLINE_SIM,30-80,0.227,-6.6295,0.0,0.0,6.42,
+PF_DEV_03,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_S_OFFLINE_SIM,80-250,3.6791,-2.6972,0.0,0.0,74.24,
+PF_DEV_03,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_S_OFFLINE_SIM,250-500,0.2877,0.1486,0.0,0.2325,203.35,
+PF_DEV_03,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_S_OFFLINE_SIM,500-1000,-0.1852,0.2464,0.0,1.1594,,
+PF_DEV_03,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_CL_CLOSED_LOOP,30-80,0.2514,-6.6051,0.0,0.0,7.09,
+PF_DEV_03,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_CL_CLOSED_LOOP,80-250,1.8927,-4.4836,0.0,0.1082,45.9,
+PF_DEV_03,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_CL_CLOSED_LOOP,250-500,-0.5575,-0.6966,0.0,1.7819,-434.54,
+PF_DEV_03,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_CL_CLOSED_LOOP,500-1000,-0.1923,0.2393,0.0,0.876,,
+PF_DEV_03,PF_DEV,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),r_unobs_0_pure_aperture,30-80,17.7817,0.0,100.0,0.0,,Zero flanking/interior floor
+PF_DEV_03,PF_DEV,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),r_unobs_0_pure_aperture,80-250,8.9037,0.0,23.64,0.0,,Zero flanking/interior floor
+PF_DEV_03,PF_DEV,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),r_unobs_0_pure_aperture,250-500,0.8978,0.0,0.0,0.7123,,Zero flanking/interior floor
+PF_DEV_03,PF_DEV,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),r_unobs_0_pure_aperture,500-1000,-0.0075,0.0,0.0,2.4177,,Zero flanking/interior floor
+PF_DEV_03,PF_DEV,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),room_r_unobs_0.0115,30-80,14.9046,-2.8771,88.48,0.0,,Theoretical Delta_max = 19.4 dB
+PF_DEV_03,PF_DEV,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),room_r_unobs_0.0115,80-250,6.9994,-1.9043,6.97,0.0,,Theoretical Delta_max = 19.4 dB
+PF_DEV_03,PF_DEV,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),room_r_unobs_0.0115,250-500,0.5377,-0.3601,0.0,0.7665,,Theoretical Delta_max = 19.4 dB
+PF_DEV_03,PF_DEV,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),room_r_unobs_0.0115,500-1000,-0.0599,-0.0524,0.0,1.878,,Theoretical Delta_max = 19.4 dB
+PF_DEV_04,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H1_single_plane_monopole,30-80,1.5356,0.0,0.0,0.0,31.84,Relative to H1_single_plane_monopole
+PF_DEV_04,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H1_single_plane_monopole,80-250,5.0436,0.0,0.0,0.0,91.04,Relative to H1_single_plane_monopole
+PF_DEV_04,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H1_single_plane_monopole,250-500,0.5206,0.0,0.0,0.0,76.43,Relative to H1_single_plane_monopole
+PF_DEV_04,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H1_single_plane_monopole,500-1000,0.1646,0.0,0.0,0.0922,50.67,Relative to H1_single_plane_monopole
+PF_DEV_04,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H2_dual_plane_huygens,30-80,0.5835,-0.9521,0.0,0.0,13.4,Relative to H1_single_plane_monopole
+PF_DEV_04,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H2_dual_plane_huygens,80-250,2.2706,-2.773,0.0,0.0,53.42,Relative to H1_single_plane_monopole
+PF_DEV_04,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H2_dual_plane_huygens,250-500,0.2493,-0.2713,0.0,0.0,35.63,Relative to H1_single_plane_monopole
+PF_DEV_04,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H2_dual_plane_huygens,500-1000,0.0583,-0.1063,0.0,0.0701,16.07,Relative to H1_single_plane_monopole
+PF_DEV_04,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H3_monopole_dipole_basis,30-80,0.2018,-1.3338,0.0,0.0,4.84,Relative to H1_single_plane_monopole
+PF_DEV_04,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H3_monopole_dipole_basis,80-250,1.4215,-3.6221,0.0,0.0,36.68,Relative to H1_single_plane_monopole
+PF_DEV_04,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H3_monopole_dipole_basis,250-500,0.2016,-0.319,0.0,0.0,29.02,Relative to H1_single_plane_monopole
+PF_DEV_04,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H3_monopole_dipole_basis,500-1000,0.0243,-0.1403,0.0,0.0661,6.76,Relative to H1_single_plane_monopole
+PF_DEV_04,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H4_pressure_velocity_pv,30-80,0.2756,-1.26,0.0,0.0,7.62,Relative to H1_single_plane_monopole
+PF_DEV_04,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H4_pressure_velocity_pv,80-250,3.1729,-1.8707,0.0,0.0,69.38,Relative to H1_single_plane_monopole
+PF_DEV_04,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H4_pressure_velocity_pv,250-500,0.2992,-0.2214,0.0,0.0571,47.37,Relative to H1_single_plane_monopole
+PF_DEV_04,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H4_pressure_velocity_pv,500-1000,0.0113,-0.1533,0.0,0.1934,3.47,Relative to H1_single_plane_monopole
+PF_DEV_04,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H5_modal_radiation_basis,30-80,2.4571,0.9215,0.0,0.0,46.21,Relative to H1_single_plane_monopole
+PF_DEV_04,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H5_modal_radiation_basis,80-250,5.3207,0.2771,0.0,0.0,93.85,Relative to H1_single_plane_monopole
+PF_DEV_04,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H5_modal_radiation_basis,250-500,0.6004,0.0798,0.0,0.0,87.53,Relative to H1_single_plane_monopole
+PF_DEV_04,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H5_modal_radiation_basis,500-1000,0.2446,0.08,0.0,0.0861,75.2,Relative to H1_single_plane_monopole
+PF_DEV_04,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H6_multilayer_impedance_cavity,30-80,3.9383,2.4027,0.0,0.0,62.83,Relative to H1_single_plane_monopole
+PF_DEV_04,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H6_multilayer_impedance_cavity,80-250,4.5868,-0.4568,0.0,0.0,89.86,Relative to H1_single_plane_monopole
+PF_DEV_04,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H6_multilayer_impedance_cavity,250-500,0.2955,-0.2251,0.0,0.2661,74.92,Relative to H1_single_plane_monopole
+PF_DEV_04,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H6_multilayer_impedance_cavity,500-1000,0.3896,0.225,0.0,0.1934,103.01,Relative to H1_single_plane_monopole
+PF_DEV_04,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H7_transmission_mode_svd,30-80,2.6277,1.0921,0.0,0.0,48.57,Relative to H1_single_plane_monopole
+PF_DEV_04,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H7_transmission_mode_svd,80-250,5.3248,0.2812,0.0,0.0,94.2,Relative to H1_single_plane_monopole
+PF_DEV_04,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H7_transmission_mode_svd,250-500,0.6123,0.0917,0.0,0.0,90.47,Relative to H1_single_plane_monopole
+PF_DEV_04,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H7_transmission_mode_svd,500-1000,0.2608,0.0962,0.0,0.0829,82.15,Relative to H1_single_plane_monopole
+PF_DEV_04,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H8_structural_acoustic_hybrid,30-80,0.2035,-1.3321,0.0,0.0,5.39,Relative to H1_single_plane_monopole
+PF_DEV_04,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H8_structural_acoustic_hybrid,80-250,3.0721,-1.9715,0.0,0.0,68.1,Relative to H1_single_plane_monopole
+PF_DEV_04,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H8_structural_acoustic_hybrid,250-500,0.21,-0.3106,0.0,0.1721,34.38,Relative to H1_single_plane_monopole
+PF_DEV_04,PF_DEV,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H8_structural_acoustic_hybrid,500-1000,-0.0182,-0.1828,0.0,0.2419,-5.95,Relative to H1_single_plane_monopole
+PF_DEV_04,PF_DEV,F2_sensor_observability,Sensor Observability,colocated_pv_wout,30-80,0.2756,0.0,0.0,0.0,7.62,
+PF_DEV_04,PF_DEV,F2_sensor_observability,Sensor Observability,colocated_pv_wout,80-250,3.1729,0.0,0.0,0.0,69.38,
+PF_DEV_04,PF_DEV,F2_sensor_observability,Sensor Observability,colocated_pv_wout,250-500,0.2992,0.0,0.0,0.0571,47.37,
+PF_DEV_04,PF_DEV,F2_sensor_observability,Sensor Observability,colocated_pv_wout,500-1000,0.0113,0.0,0.0,0.1934,3.47,
+PF_DEV_04,PF_DEV,F2_sensor_observability,Sensor Observability,colocated_p_only,30-80,0.1903,-0.0853,0.0,0.0,,
+PF_DEV_04,PF_DEV,F2_sensor_observability,Sensor Observability,colocated_p_only,80-250,2.9141,-0.2588,0.0,0.0,,
+PF_DEV_04,PF_DEV,F2_sensor_observability,Sensor Observability,colocated_p_only,250-500,0.3164,0.0172,0.0,0.0613,,
+PF_DEV_04,PF_DEV,F2_sensor_observability,Sensor Observability,colocated_p_only,500-1000,0.0118,0.0005,0.0,0.1916,,
+PF_DEV_04,PF_DEV,F2_sensor_observability,Sensor Observability,distant_ctrl_60pt,30-80,0.3018,0.0262,0.0,0.0,,
+PF_DEV_04,PF_DEV,F2_sensor_observability,Sensor Observability,distant_ctrl_60pt,80-250,3.5806,0.4077,0.0,0.0,,
+PF_DEV_04,PF_DEV,F2_sensor_observability,Sensor Observability,distant_ctrl_60pt,250-500,0.3481,0.0489,0.0,0.0527,,
+PF_DEV_04,PF_DEV,F2_sensor_observability,Sensor Observability,distant_ctrl_60pt,500-1000,0.0363,0.025,0.0,0.1994,,
+PF_DEV_04,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.12m_fnyq_1429hz,30-80,0.1599,0.0,0.0,0.0,,
+PF_DEV_04,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.12m_fnyq_1429hz,80-250,2.6496,0.0,0.0,0.0,,
+PF_DEV_04,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.12m_fnyq_1429hz,250-500,0.309,0.0,0.0,0.0593,,
+PF_DEV_04,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.12m_fnyq_1429hz,500-1000,0.0188,0.0,0.0,0.1717,,
+PF_DEV_04,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.20m_fnyq_858hz,30-80,0.1953,0.0354,0.0,0.0,,
+PF_DEV_04,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.20m_fnyq_858hz,80-250,2.9467,0.2971,0.0,0.0,,
+PF_DEV_04,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.20m_fnyq_858hz,250-500,0.3322,0.0232,0.0,0.0497,,
+PF_DEV_04,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.20m_fnyq_858hz,500-1000,0.0233,0.0045,0.0,0.1837,,
+PF_DEV_04,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.35m_fnyq_490hz,30-80,0.1838,0.0239,0.0,0.0,,
+PF_DEV_04,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.35m_fnyq_490hz,80-250,2.8696,0.22,0.0,0.0,,
+PF_DEV_04,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.35m_fnyq_490hz,250-500,0.3243,0.0153,0.0,0.0498,,
+PF_DEV_04,PF_DEV,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.35m_fnyq_490hz,500-1000,0.0148,-0.004,0.0,0.1874,,
+PF_DEV_04,PF_DEV,F4_actuator_si_authority,Actuator SI Authority (H2),unconstrained_tier_o,30-80,12.0693,0.0,71.82,0.0,,
+PF_DEV_04,PF_DEV,F4_actuator_si_authority,Actuator SI Authority (H2),unconstrained_tier_o,80-250,6.2372,0.0,0.0,0.0,,
+PF_DEV_04,PF_DEV,F4_actuator_si_authority,Actuator SI Authority (H2),unconstrained_tier_o,250-500,0.7395,0.0,0.0,1.1151,,
+PF_DEV_04,PF_DEV,F4_actuator_si_authority,Actuator SI Authority (H2),unconstrained_tier_o,500-1000,0.3763,0.0,0.0,1.361,,
+PF_DEV_04,PF_DEV,F4_actuator_si_authority,Actuator SI Authority (H2),si_constrained_tier_o,30-80,12.0693,0.0,71.82,0.0,,
+PF_DEV_04,PF_DEV,F4_actuator_si_authority,Actuator SI Authority (H2),si_constrained_tier_o,80-250,6.2372,0.0,0.0,0.0,,
+PF_DEV_04,PF_DEV,F4_actuator_si_authority,Actuator SI Authority (H2),si_constrained_tier_o,250-500,0.7395,0.0,0.0,1.1151,,
+PF_DEV_04,PF_DEV,F4_actuator_si_authority,Actuator SI Authority (H2),si_constrained_tier_o,500-1000,0.3763,0.0,0.0,1.361,,
+PF_DEV_04,PF_DEV,F5_calibration_error,Calibration Error (H4),ideal_known_G_iface,30-80,0.2756,0.0,0.0,0.0,7.62,
+PF_DEV_04,PF_DEV,F5_calibration_error,Calibration Error (H4),ideal_known_G_iface,80-250,3.1729,0.0,0.0,0.0,69.38,
+PF_DEV_04,PF_DEV,F5_calibration_error,Calibration Error (H4),ideal_known_G_iface,250-500,0.2992,0.0,0.0,0.0571,47.37,
+PF_DEV_04,PF_DEV,F5_calibration_error,Calibration Error (H4),ideal_known_G_iface,500-1000,0.0113,0.0,0.0,0.1934,3.47,
+PF_DEV_04,PF_DEV,F5_calibration_error,Calibration Error (H4),commissioned_spe_22db_plus_5pct,30-80,0.1733,-0.1023,0.0,0.0,,SPE modal misalign=-17.069 dB
+PF_DEV_04,PF_DEV,F5_calibration_error,Calibration Error (H4),commissioned_spe_22db_plus_5pct,80-250,2.6104,-0.5625,0.0,0.0,,SPE modal misalign=-17.069 dB
+PF_DEV_04,PF_DEV,F5_calibration_error,Calibration Error (H4),commissioned_spe_22db_plus_5pct,250-500,0.3231,0.0239,0.0,0.0247,,SPE modal misalign=-17.069 dB
+PF_DEV_04,PF_DEV,F5_calibration_error,Calibration Error (H4),commissioned_spe_22db_plus_5pct,500-1000,0.0157,0.0044,0.0,0.1551,,SPE modal misalign=-17.069 dB
+PF_DEV_04,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),tier_o_noncausal,30-80,7.1417,0.0,0.0,0.0,,
+PF_DEV_04,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),tier_o_noncausal,80-250,5.9722,0.0,0.0,0.0,,
+PF_DEV_04,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),tier_o_noncausal,250-500,0.6577,0.0,0.0,0.4815,,
+PF_DEV_04,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),tier_o_noncausal,500-1000,0.3376,0.0,0.0,0.7311,,
+PF_DEV_04,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio1,30-80,0.2756,-6.8661,0.0,0.0,7.62,
+PF_DEV_04,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio1,80-250,3.1729,-2.7993,0.0,0.0,69.38,
+PF_DEV_04,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio1,250-500,0.2992,-0.3585,0.0,0.0571,47.37,
+PF_DEV_04,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio1,500-1000,0.0113,-0.3263,0.0,0.1934,3.47,
+PF_DEV_04,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio4,30-80,0.1769,-6.9648,0.0,0.0,,
+PF_DEV_04,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio4,80-250,2.5645,-3.4077,0.0,0.0,,
+PF_DEV_04,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio4,250-500,0.325,-0.3327,0.0,0.0085,,
+PF_DEV_04,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio4,500-1000,0.0163,-0.3213,0.0,0.1398,,
+PF_DEV_04,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),standoff_0.35m_kio1,30-80,0.0674,-7.0743,0.0,0.0,,
+PF_DEV_04,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),standoff_0.35m_kio1,80-250,2.0372,-3.935,0.0,0.0,,
+PF_DEV_04,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),standoff_0.35m_kio1,250-500,0.2981,-0.3596,0.0,0.0162,,
+PF_DEV_04,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),standoff_0.35m_kio1,500-1000,0.0048,-0.3328,0.0,0.1483,,
+PF_DEV_04,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),zero_preview_colocated_kio1,30-80,-0.1693,-7.311,0.0,0.258,,
+PF_DEV_04,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),zero_preview_colocated_kio1,80-250,0.7682,-5.204,0.0,0.0,,
+PF_DEV_04,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),zero_preview_colocated_kio1,250-500,0.2318,-0.4259,0.0,0.024,,
+PF_DEV_04,PF_DEV,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),zero_preview_colocated_kio1,500-1000,-0.0167,-0.3543,0.0,0.1519,,
+PF_DEV_04,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_O_ORACLE_BOUND,30-80,7.1417,0.0,0.0,0.0,,
+PF_DEV_04,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_O_ORACLE_BOUND,80-250,5.9722,0.0,0.0,0.0,,
+PF_DEV_04,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_O_ORACLE_BOUND,250-500,0.6577,0.0,0.0,0.4815,,
+PF_DEV_04,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_O_ORACLE_BOUND,500-1000,0.3376,0.0,0.0,0.7311,,
+PF_DEV_04,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_S_OFFLINE_SIM,30-80,0.2756,-6.8661,0.0,0.0,7.62,
+PF_DEV_04,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_S_OFFLINE_SIM,80-250,3.1729,-2.7993,0.0,0.0,69.38,
+PF_DEV_04,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_S_OFFLINE_SIM,250-500,0.2992,-0.3585,0.0,0.0571,47.37,
+PF_DEV_04,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_S_OFFLINE_SIM,500-1000,0.0113,-0.3263,0.0,0.1934,3.47,
+PF_DEV_04,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_CL_CLOSED_LOOP,30-80,0.3129,-6.8288,0.0,0.0,8.62,
+PF_DEV_04,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_CL_CLOSED_LOOP,80-250,1.3654,-4.6068,0.0,0.1767,36.1,
+PF_DEV_04,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_CL_CLOSED_LOOP,250-500,-0.7763,-1.434,0.0,1.5557,-139.27,
+PF_DEV_04,PF_DEV,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_CL_CLOSED_LOOP,500-1000,-0.0722,-0.4098,0.0,0.3572,-22.41,
+PF_DEV_04,PF_DEV,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),r_unobs_0_pure_aperture,30-80,11.7363,0.0,64.55,0.0,,Zero flanking/interior floor
+PF_DEV_04,PF_DEV,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),r_unobs_0_pure_aperture,80-250,5.9318,0.0,0.0,0.0,,Zero flanking/interior floor
+PF_DEV_04,PF_DEV,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),r_unobs_0_pure_aperture,250-500,0.6819,0.0,0.0,1.0709,,Zero flanking/interior floor
+PF_DEV_04,PF_DEV,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),r_unobs_0_pure_aperture,500-1000,0.3485,0.0,0.0,1.2767,,Zero flanking/interior floor
+PF_DEV_04,PF_DEV,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),room_r_unobs_0.0022,30-80,12.0693,0.333,71.82,0.0,,Theoretical Delta_max = 26.56 dB
+PF_DEV_04,PF_DEV,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),room_r_unobs_0.0022,80-250,6.2372,0.3054,0.0,0.0,,Theoretical Delta_max = 26.56 dB
+PF_DEV_04,PF_DEV,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),room_r_unobs_0.0022,250-500,0.7395,0.0576,0.0,1.1151,,Theoretical Delta_max = 26.56 dB
+PF_DEV_04,PF_DEV,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),room_r_unobs_0.0022,500-1000,0.3763,0.0278,0.0,1.361,,Theoretical Delta_max = 26.56 dB
+PF_VAL_01,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H1_single_plane_monopole,30-80,1.4935,0.0,0.0,0.0,30.88,Relative to H1_single_plane_monopole
+PF_VAL_01,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H1_single_plane_monopole,80-250,6.0421,0.0,0.0,0.0,106.42,Relative to H1_single_plane_monopole
+PF_VAL_01,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H1_single_plane_monopole,250-500,0.6242,0.0,0.0,0.1971,,Relative to H1_single_plane_monopole
+PF_VAL_01,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H1_single_plane_monopole,500-1000,0.0673,0.0,0.0,0.6783,,Relative to H1_single_plane_monopole
+PF_VAL_01,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H2_dual_plane_huygens,30-80,0.4743,-1.0192,0.0,0.0,10.96,Relative to H1_single_plane_monopole
+PF_VAL_01,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H2_dual_plane_huygens,80-250,2.5384,-3.5037,0.0,0.0,62.12,Relative to H1_single_plane_monopole
+PF_VAL_01,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H2_dual_plane_huygens,250-500,0.2374,-0.3868,0.0,0.152,,Relative to H1_single_plane_monopole
+PF_VAL_01,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H2_dual_plane_huygens,500-1000,0.0013,-0.066,0.0,0.3165,,Relative to H1_single_plane_monopole
+PF_VAL_01,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H3_monopole_dipole_basis,30-80,0.1732,-1.3203,0.0,0.0,4.14,Relative to H1_single_plane_monopole
+PF_VAL_01,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H3_monopole_dipole_basis,80-250,1.7035,-4.3386,0.0,0.0,45.62,Relative to H1_single_plane_monopole
+PF_VAL_01,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H3_monopole_dipole_basis,250-500,0.1648,-0.4594,0.0,0.1196,,Relative to H1_single_plane_monopole
+PF_VAL_01,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H3_monopole_dipole_basis,500-1000,-0.0146,-0.0819,0.0,0.2518,,Relative to H1_single_plane_monopole
+PF_VAL_01,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H4_pressure_velocity_pv,30-80,0.1973,-1.2962,0.0,0.0,5.0,Relative to H1_single_plane_monopole
+PF_VAL_01,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H4_pressure_velocity_pv,80-250,3.4439,-2.5982,0.0,0.0,68.99,Relative to H1_single_plane_monopole
+PF_VAL_01,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H4_pressure_velocity_pv,250-500,0.3896,-0.2346,0.0,0.2181,,Relative to H1_single_plane_monopole
+PF_VAL_01,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H4_pressure_velocity_pv,500-1000,-0.0496,-0.1169,0.0,0.5914,,Relative to H1_single_plane_monopole
+PF_VAL_01,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H5_modal_radiation_basis,30-80,2.3543,0.8608,0.0,0.0,44.44,Relative to H1_single_plane_monopole
+PF_VAL_01,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H5_modal_radiation_basis,80-250,6.3474,0.3053,0.0,0.0,109.42,Relative to H1_single_plane_monopole
+PF_VAL_01,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H5_modal_radiation_basis,250-500,0.6849,0.0607,0.0,0.2231,,Relative to H1_single_plane_monopole
+PF_VAL_01,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H5_modal_radiation_basis,500-1000,0.1244,0.0571,0.0,0.7048,,Relative to H1_single_plane_monopole
+PF_VAL_01,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H6_multilayer_impedance_cavity,30-80,3.028,1.5345,0.0,0.0,52.61,Relative to H1_single_plane_monopole
+PF_VAL_01,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H6_multilayer_impedance_cavity,80-250,5.4205,-0.6216,0.0,0.0,110.65,Relative to H1_single_plane_monopole
+PF_VAL_01,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H6_multilayer_impedance_cavity,250-500,0.1122,-0.512,0.0,0.4454,,Relative to H1_single_plane_monopole
+PF_VAL_01,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H6_multilayer_impedance_cavity,500-1000,0.1533,0.086,0.0,0.3563,,Relative to H1_single_plane_monopole
+PF_VAL_01,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H7_transmission_mode_svd,30-80,2.5584,1.0649,0.0,0.0,47.31,Relative to H1_single_plane_monopole
+PF_VAL_01,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H7_transmission_mode_svd,80-250,6.3242,0.2821,0.0,0.0,109.75,Relative to H1_single_plane_monopole
+PF_VAL_01,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H7_transmission_mode_svd,250-500,0.6699,0.0457,0.0,0.257,,Relative to H1_single_plane_monopole
+PF_VAL_01,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H7_transmission_mode_svd,500-1000,0.1507,0.0834,0.0,0.6916,,Relative to H1_single_plane_monopole
+PF_VAL_01,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H8_structural_acoustic_hybrid,30-80,0.1609,-1.3326,0.0,0.0,4.03,Relative to H1_single_plane_monopole
+PF_VAL_01,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H8_structural_acoustic_hybrid,80-250,3.3777,-2.6644,0.0,0.0,68.92,Relative to H1_single_plane_monopole
+PF_VAL_01,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H8_structural_acoustic_hybrid,250-500,0.1425,-0.4817,0.0,0.5212,,Relative to H1_single_plane_monopole
+PF_VAL_01,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H8_structural_acoustic_hybrid,500-1000,-0.0604,-0.1277,0.0,0.6308,,Relative to H1_single_plane_monopole
+PF_VAL_01,PF_VAL,F2_sensor_observability,Sensor Observability,colocated_pv_wout,30-80,0.1973,0.0,0.0,0.0,5.0,
+PF_VAL_01,PF_VAL,F2_sensor_observability,Sensor Observability,colocated_pv_wout,80-250,3.4439,0.0,0.0,0.0,68.99,
+PF_VAL_01,PF_VAL,F2_sensor_observability,Sensor Observability,colocated_pv_wout,250-500,0.3896,0.0,0.0,0.2181,,
+PF_VAL_01,PF_VAL,F2_sensor_observability,Sensor Observability,colocated_pv_wout,500-1000,-0.0496,0.0,0.0,0.5914,,
+PF_VAL_01,PF_VAL,F2_sensor_observability,Sensor Observability,colocated_p_only,30-80,0.1759,-0.0214,0.0,0.0,,
+PF_VAL_01,PF_VAL,F2_sensor_observability,Sensor Observability,colocated_p_only,80-250,3.3891,-0.0548,0.0,0.0,,
+PF_VAL_01,PF_VAL,F2_sensor_observability,Sensor Observability,colocated_p_only,250-500,0.4437,0.0541,0.0,0.227,,
+PF_VAL_01,PF_VAL,F2_sensor_observability,Sensor Observability,colocated_p_only,500-1000,-0.0349,0.0147,0.0,0.6523,,
+PF_VAL_01,PF_VAL,F2_sensor_observability,Sensor Observability,distant_ctrl_60pt,30-80,0.2678,0.0705,0.0,0.0,,
+PF_VAL_01,PF_VAL,F2_sensor_observability,Sensor Observability,distant_ctrl_60pt,80-250,4.1841,0.7402,0.0,0.0,,
+PF_VAL_01,PF_VAL,F2_sensor_observability,Sensor Observability,distant_ctrl_60pt,250-500,0.4684,0.0788,0.0,0.2812,,
+PF_VAL_01,PF_VAL,F2_sensor_observability,Sensor Observability,distant_ctrl_60pt,500-1000,-0.0257,0.0239,0.0,0.7037,,
+PF_VAL_01,PF_VAL,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.12m_fnyq_1429hz,30-80,0.1688,0.0,0.0,0.0,,
+PF_VAL_01,PF_VAL,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.12m_fnyq_1429hz,80-250,3.2026,0.0,0.0,0.0,,
+PF_VAL_01,PF_VAL,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.12m_fnyq_1429hz,250-500,0.3974,0.0,0.0,0.2326,,
+PF_VAL_01,PF_VAL,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.12m_fnyq_1429hz,500-1000,-0.0678,0.0,0.0,0.619,,
+PF_VAL_01,PF_VAL,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.20m_fnyq_858hz,30-80,0.1874,0.0186,0.0,0.0,,
+PF_VAL_01,PF_VAL,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.20m_fnyq_858hz,80-250,3.4625,0.2599,0.0,0.0,,
+PF_VAL_01,PF_VAL,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.20m_fnyq_858hz,250-500,0.4588,0.0614,0.0,0.231,,
+PF_VAL_01,PF_VAL,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.20m_fnyq_858hz,500-1000,-0.0296,0.0382,0.0,0.6453,,
+PF_VAL_01,PF_VAL,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.35m_fnyq_490hz,30-80,0.168,-0.0008,0.0,0.0,,
+PF_VAL_01,PF_VAL,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.35m_fnyq_490hz,80-250,3.32,0.1174,0.0,0.0,,
+PF_VAL_01,PF_VAL,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.35m_fnyq_490hz,250-500,0.4605,0.0631,0.0,0.1879,,
+PF_VAL_01,PF_VAL,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.35m_fnyq_490hz,500-1000,-0.028,0.0398,0.0,0.6355,,
+PF_VAL_01,PF_VAL,F4_actuator_si_authority,Actuator SI Authority (H2),unconstrained_tier_o,30-80,12.5282,0.0,73.94,0.0,,
+PF_VAL_01,PF_VAL,F4_actuator_si_authority,Actuator SI Authority (H2),unconstrained_tier_o,80-250,5.4131,0.0,0.0,0.0,,
+PF_VAL_01,PF_VAL,F4_actuator_si_authority,Actuator SI Authority (H2),unconstrained_tier_o,250-500,-1.7404,0.0,0.0,3.1194,,
+PF_VAL_01,PF_VAL,F4_actuator_si_authority,Actuator SI Authority (H2),unconstrained_tier_o,500-1000,-2.347,0.0,0.0,3.6464,,
+PF_VAL_01,PF_VAL,F4_actuator_si_authority,Actuator SI Authority (H2),si_constrained_tier_o,30-80,12.5282,0.0,73.94,0.0,,
+PF_VAL_01,PF_VAL,F4_actuator_si_authority,Actuator SI Authority (H2),si_constrained_tier_o,80-250,5.4131,0.0,0.0,0.0,,
+PF_VAL_01,PF_VAL,F4_actuator_si_authority,Actuator SI Authority (H2),si_constrained_tier_o,250-500,-1.7404,0.0,0.0,3.1194,,
+PF_VAL_01,PF_VAL,F4_actuator_si_authority,Actuator SI Authority (H2),si_constrained_tier_o,500-1000,-2.347,0.0,0.0,3.6464,,
+PF_VAL_01,PF_VAL,F5_calibration_error,Calibration Error (H4),ideal_known_G_iface,30-80,0.1973,0.0,0.0,0.0,5.0,
+PF_VAL_01,PF_VAL,F5_calibration_error,Calibration Error (H4),ideal_known_G_iface,80-250,3.4439,0.0,0.0,0.0,68.99,
+PF_VAL_01,PF_VAL,F5_calibration_error,Calibration Error (H4),ideal_known_G_iface,250-500,0.3896,0.0,0.0,0.2181,,
+PF_VAL_01,PF_VAL,F5_calibration_error,Calibration Error (H4),ideal_known_G_iface,500-1000,-0.0496,0.0,0.0,0.5914,,
+PF_VAL_01,PF_VAL,F5_calibration_error,Calibration Error (H4),commissioned_spe_22db_plus_5pct,30-80,0.1499,-0.0474,0.0,0.0,,SPE modal misalign=-16.987 dB
+PF_VAL_01,PF_VAL,F5_calibration_error,Calibration Error (H4),commissioned_spe_22db_plus_5pct,80-250,2.9734,-0.4705,0.0,0.0,,SPE modal misalign=-16.987 dB
+PF_VAL_01,PF_VAL,F5_calibration_error,Calibration Error (H4),commissioned_spe_22db_plus_5pct,250-500,0.4523,0.0627,0.0,0.149,,SPE modal misalign=-16.987 dB
+PF_VAL_01,PF_VAL,F5_calibration_error,Calibration Error (H4),commissioned_spe_22db_plus_5pct,500-1000,-0.0211,0.0285,0.0,0.5514,,SPE modal misalign=-16.987 dB
+PF_VAL_01,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),tier_o_noncausal,30-80,9.5251,0.0,40.61,0.0,,
+PF_VAL_01,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),tier_o_noncausal,80-250,6.8519,0.0,0.0,0.0,,
+PF_VAL_01,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),tier_o_noncausal,250-500,-0.0933,0.0,0.0,1.0152,,
+PF_VAL_01,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),tier_o_noncausal,500-1000,-0.6093,0.0,0.0,1.4911,,
+PF_VAL_01,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio1,30-80,0.1973,-9.3278,0.0,0.0,5.0,
+PF_VAL_01,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio1,80-250,3.4439,-3.408,0.0,0.0,68.99,
+PF_VAL_01,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio1,250-500,0.3896,0.4829,0.0,0.2181,,
+PF_VAL_01,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio1,500-1000,-0.0496,0.5597,0.0,0.5914,,
+PF_VAL_01,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio4,30-80,0.1505,-9.3746,0.0,0.0,,
+PF_VAL_01,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio4,80-250,2.9536,-3.8983,0.0,0.0,,
+PF_VAL_01,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio4,250-500,0.4439,0.5372,0.0,0.1309,,
+PF_VAL_01,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio4,500-1000,-0.0304,0.5789,0.0,0.5237,,
+PF_VAL_01,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),standoff_0.35m_kio1,30-80,0.0402,-9.4849,0.0,0.0,,
+PF_VAL_01,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),standoff_0.35m_kio1,80-250,2.3191,-4.5328,0.0,0.0,,
+PF_VAL_01,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),standoff_0.35m_kio1,250-500,0.3884,0.4817,0.0,0.1801,,
+PF_VAL_01,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),standoff_0.35m_kio1,500-1000,-0.0523,0.557,0.0,0.4711,,
+PF_VAL_01,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),zero_preview_colocated_kio1,30-80,-0.1844,-9.7095,0.0,0.2984,,
+PF_VAL_01,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),zero_preview_colocated_kio1,80-250,0.7392,-6.1127,0.0,0.0,,
+PF_VAL_01,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),zero_preview_colocated_kio1,250-500,0.2428,0.3361,0.0,0.1461,,
+PF_VAL_01,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),zero_preview_colocated_kio1,500-1000,-0.0801,0.5292,0.0,0.3508,,
+PF_VAL_01,PF_VAL,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_O_ORACLE_BOUND,30-80,9.5251,0.0,40.61,0.0,,
+PF_VAL_01,PF_VAL,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_O_ORACLE_BOUND,80-250,6.8519,0.0,0.0,0.0,,
+PF_VAL_01,PF_VAL,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_O_ORACLE_BOUND,250-500,-0.0933,0.0,0.0,1.0152,,
+PF_VAL_01,PF_VAL,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_O_ORACLE_BOUND,500-1000,-0.6093,0.0,0.0,1.4911,,
+PF_VAL_01,PF_VAL,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_S_OFFLINE_SIM,30-80,0.1973,-9.3278,0.0,0.0,5.0,
+PF_VAL_01,PF_VAL,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_S_OFFLINE_SIM,80-250,3.4439,-3.408,0.0,0.0,68.99,
+PF_VAL_01,PF_VAL,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_S_OFFLINE_SIM,250-500,0.3896,0.4829,0.0,0.2181,,
+PF_VAL_01,PF_VAL,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_S_OFFLINE_SIM,500-1000,-0.0496,0.5597,0.0,0.5914,,
+PF_VAL_01,PF_VAL,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_CL_CLOSED_LOOP,30-80,0.228,-9.2971,0.0,0.0,5.76,
+PF_VAL_01,PF_VAL,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_CL_CLOSED_LOOP,80-250,1.3444,-5.5075,0.0,0.3631,33.55,
+PF_VAL_01,PF_VAL,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_CL_CLOSED_LOOP,250-500,-0.3715,-0.2782,0.0,1.0173,,
+PF_VAL_01,PF_VAL,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_CL_CLOSED_LOOP,500-1000,-0.0943,0.515,0.0,0.6427,,
+PF_VAL_01,PF_VAL,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),r_unobs_0_pure_aperture,30-80,13.3333,0.0,81.82,0.0,,Zero flanking/interior floor
+PF_VAL_01,PF_VAL,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),r_unobs_0_pure_aperture,80-250,5.8773,0.0,0.0,0.0,,Zero flanking/interior floor
+PF_VAL_01,PF_VAL,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),r_unobs_0_pure_aperture,250-500,-1.825,0.0,0.0,3.2618,,Zero flanking/interior floor
+PF_VAL_01,PF_VAL,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),r_unobs_0_pure_aperture,500-1000,-2.5157,0.0,0.0,3.8499,,Zero flanking/interior floor
+PF_VAL_01,PF_VAL,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),room_r_unobs_0.0060,30-80,12.5282,-0.8051,73.94,0.0,,Theoretical Delta_max = 22.24 dB
+PF_VAL_01,PF_VAL,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),room_r_unobs_0.0060,80-250,5.4131,-0.4642,0.0,0.0,,Theoretical Delta_max = 22.24 dB
+PF_VAL_01,PF_VAL,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),room_r_unobs_0.0060,250-500,-1.7404,0.0846,0.0,3.1194,,Theoretical Delta_max = 22.24 dB
+PF_VAL_01,PF_VAL,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),room_r_unobs_0.0060,500-1000,-2.347,0.1687,0.0,3.6464,,Theoretical Delta_max = 22.24 dB
+PF_VAL_02,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H1_single_plane_monopole,30-80,1.65,0.0,0.0,0.0,32.45,Relative to H1_single_plane_monopole
+PF_VAL_02,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H1_single_plane_monopole,80-250,6.6998,0.0,1.82,0.0,93.71,Relative to H1_single_plane_monopole
+PF_VAL_02,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H1_single_plane_monopole,250-500,1.0182,0.0,0.0,0.5557,189.01,Relative to H1_single_plane_monopole
+PF_VAL_02,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H1_single_plane_monopole,500-1000,0.5098,0.0,0.0,2.8197,,Relative to H1_single_plane_monopole
+PF_VAL_02,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H2_dual_plane_huygens,30-80,0.3721,-1.2779,0.0,0.0,8.41,Relative to H1_single_plane_monopole
+PF_VAL_02,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H2_dual_plane_huygens,80-250,1.9721,-4.7277,0.0,0.0,43.06,Relative to H1_single_plane_monopole
+PF_VAL_02,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H2_dual_plane_huygens,250-500,0.4549,-0.5633,0.0,0.0,100.17,Relative to H1_single_plane_monopole
+PF_VAL_02,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H2_dual_plane_huygens,500-1000,0.1244,-0.3854,0.0,0.8423,,Relative to H1_single_plane_monopole
+PF_VAL_02,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H3_monopole_dipole_basis,30-80,0.1346,-1.5154,0.0,0.0,3.13,Relative to H1_single_plane_monopole
+PF_VAL_02,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H3_monopole_dipole_basis,80-250,1.1293,-5.5705,0.0,0.0,27.12,Relative to H1_single_plane_monopole
+PF_VAL_02,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H3_monopole_dipole_basis,250-500,0.3528,-0.6654,0.0,0.0,79.22,Relative to H1_single_plane_monopole
+PF_VAL_02,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H3_monopole_dipole_basis,500-1000,0.0636,-0.4462,0.0,0.502,,Relative to H1_single_plane_monopole
+PF_VAL_02,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H4_pressure_velocity_pv,30-80,0.2286,-1.4214,0.0,0.0,5.62,Relative to H1_single_plane_monopole
+PF_VAL_02,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H4_pressure_velocity_pv,80-250,3.9156,-2.7842,0.0,0.0,69.47,Relative to H1_single_plane_monopole
+PF_VAL_02,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H4_pressure_velocity_pv,250-500,0.5371,-0.4811,0.0,0.0,43.97,Relative to H1_single_plane_monopole
+PF_VAL_02,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H4_pressure_velocity_pv,500-1000,0.065,-0.4448,0.0,1.1662,8.78,Relative to H1_single_plane_monopole
+PF_VAL_02,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H5_modal_radiation_basis,30-80,2.2238,0.5738,0.0,0.0,41.24,Relative to H1_single_plane_monopole
+PF_VAL_02,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H5_modal_radiation_basis,80-250,6.788,0.0882,1.82,0.0,95.28,Relative to H1_single_plane_monopole
+PF_VAL_02,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H5_modal_radiation_basis,250-500,1.1562,0.138,0.0,0.5033,227.78,Relative to H1_single_plane_monopole
+PF_VAL_02,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H5_modal_radiation_basis,500-1000,0.6073,0.0975,0.0,3.0519,,Relative to H1_single_plane_monopole
+PF_VAL_02,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H6_multilayer_impedance_cavity,30-80,2.4973,0.8473,0.0,0.0,44.61,Relative to H1_single_plane_monopole
+PF_VAL_02,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H6_multilayer_impedance_cavity,80-250,6.1807,-0.5191,0.0,0.0,90.75,Relative to H1_single_plane_monopole
+PF_VAL_02,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H6_multilayer_impedance_cavity,250-500,0.5208,-0.4974,0.0,2.387,,Relative to H1_single_plane_monopole
+PF_VAL_02,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H6_multilayer_impedance_cavity,500-1000,0.7074,0.1976,0.0,4.5405,,Relative to H1_single_plane_monopole
+PF_VAL_02,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H7_transmission_mode_svd,30-80,2.4408,0.7908,0.0,0.0,44.29,Relative to H1_single_plane_monopole
+PF_VAL_02,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H7_transmission_mode_svd,80-250,6.7789,0.0791,1.82,0.0,95.43,Relative to H1_single_plane_monopole
+PF_VAL_02,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H7_transmission_mode_svd,250-500,1.1342,0.116,0.0,0.5906,231.56,Relative to H1_single_plane_monopole
+PF_VAL_02,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H7_transmission_mode_svd,500-1000,0.6139,0.1041,0.0,3.1875,,Relative to H1_single_plane_monopole
+PF_VAL_02,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H8_structural_acoustic_hybrid,30-80,0.2672,-1.3828,0.0,0.0,6.63,Relative to H1_single_plane_monopole
+PF_VAL_02,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H8_structural_acoustic_hybrid,80-250,4.4241,-2.2757,0.0,0.0,75.51,Relative to H1_single_plane_monopole
+PF_VAL_02,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H8_structural_acoustic_hybrid,250-500,0.2205,-0.7977,0.0,0.6796,18.65,Relative to H1_single_plane_monopole
+PF_VAL_02,PF_VAL,F1_architecture_basis,"Architecture Basis (H1..H8, TIER_S)",H8_structural_acoustic_hybrid,500-1000,0.1475,-0.3623,0.0,1.1864,19.31,Relative to H1_single_plane_monopole
+PF_VAL_02,PF_VAL,F2_sensor_observability,Sensor Observability,colocated_pv_wout,30-80,0.2286,0.0,0.0,0.0,5.62,
+PF_VAL_02,PF_VAL,F2_sensor_observability,Sensor Observability,colocated_pv_wout,80-250,3.9156,0.0,0.0,0.0,69.47,
+PF_VAL_02,PF_VAL,F2_sensor_observability,Sensor Observability,colocated_pv_wout,250-500,0.5371,0.0,0.0,0.0,43.97,
+PF_VAL_02,PF_VAL,F2_sensor_observability,Sensor Observability,colocated_pv_wout,500-1000,0.065,0.0,0.0,1.1662,8.78,
+PF_VAL_02,PF_VAL,F2_sensor_observability,Sensor Observability,colocated_p_only,30-80,0.2085,-0.0201,0.0,0.0,,
+PF_VAL_02,PF_VAL,F2_sensor_observability,Sensor Observability,colocated_p_only,80-250,4.4358,0.5202,0.0,0.0,,
+PF_VAL_02,PF_VAL,F2_sensor_observability,Sensor Observability,colocated_p_only,250-500,0.5583,0.0212,0.0,0.0326,,
+PF_VAL_02,PF_VAL,F2_sensor_observability,Sensor Observability,colocated_p_only,500-1000,0.1047,0.0397,0.0,1.1809,,
+PF_VAL_02,PF_VAL,F2_sensor_observability,Sensor Observability,distant_ctrl_60pt,30-80,0.2683,0.0397,0.0,0.0,,
+PF_VAL_02,PF_VAL,F2_sensor_observability,Sensor Observability,distant_ctrl_60pt,80-250,5.1388,1.2232,0.0,0.0,,
+PF_VAL_02,PF_VAL,F2_sensor_observability,Sensor Observability,distant_ctrl_60pt,250-500,0.7183,0.1812,0.0,0.0,,
+PF_VAL_02,PF_VAL,F2_sensor_observability,Sensor Observability,distant_ctrl_60pt,500-1000,0.1495,0.0845,0.0,1.2239,,
+PF_VAL_02,PF_VAL,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.12m_fnyq_1429hz,30-80,0.1804,0.0,0.0,0.0,,
+PF_VAL_02,PF_VAL,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.12m_fnyq_1429hz,80-250,4.1612,0.0,0.0,0.0,,
+PF_VAL_02,PF_VAL,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.12m_fnyq_1429hz,250-500,0.4331,0.0,0.0,0.2919,,
+PF_VAL_02,PF_VAL,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.12m_fnyq_1429hz,500-1000,0.0648,0.0,0.0,1.184,,
+PF_VAL_02,PF_VAL,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.20m_fnyq_858hz,30-80,0.1916,0.0112,0.0,0.0,,
+PF_VAL_02,PF_VAL,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.20m_fnyq_858hz,80-250,4.3424,0.1812,0.0,0.0,,
+PF_VAL_02,PF_VAL,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.20m_fnyq_858hz,250-500,0.6457,0.2126,0.0,0.0,,
+PF_VAL_02,PF_VAL,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.20m_fnyq_858hz,500-1000,0.1135,0.0487,0.0,1.01,,
+PF_VAL_02,PF_VAL,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.35m_fnyq_490hz,30-80,0.199,0.0186,0.0,0.0,,
+PF_VAL_02,PF_VAL,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.35m_fnyq_490hz,80-250,4.4293,0.2681,0.0,0.0,,
+PF_VAL_02,PF_VAL,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.35m_fnyq_490hz,250-500,0.6865,0.2534,0.0,0.0,,
+PF_VAL_02,PF_VAL,F3_sensor_density_pitch,Sensor Density / Pitch,pitch_0.35m_fnyq_490hz,500-1000,0.118,0.0532,0.0,1.0165,,
+PF_VAL_02,PF_VAL,F4_actuator_si_authority,Actuator SI Authority (H2),unconstrained_tier_o,30-80,16.3591,0.0,100.0,0.0,,
+PF_VAL_02,PF_VAL,F4_actuator_si_authority,Actuator SI Authority (H2),unconstrained_tier_o,80-250,8.1633,0.0,10.91,0.0,,
+PF_VAL_02,PF_VAL,F4_actuator_si_authority,Actuator SI Authority (H2),unconstrained_tier_o,250-500,0.4439,0.0,0.0,3.9651,,
+PF_VAL_02,PF_VAL,F4_actuator_si_authority,Actuator SI Authority (H2),unconstrained_tier_o,500-1000,-0.3082,0.0,0.0,8.1333,,
+PF_VAL_02,PF_VAL,F4_actuator_si_authority,Actuator SI Authority (H2),si_constrained_tier_o,30-80,16.324,-0.0351,100.0,0.0,,
+PF_VAL_02,PF_VAL,F4_actuator_si_authority,Actuator SI Authority (H2),si_constrained_tier_o,80-250,8.1715,0.0082,10.91,0.0,,
+PF_VAL_02,PF_VAL,F4_actuator_si_authority,Actuator SI Authority (H2),si_constrained_tier_o,250-500,0.4541,0.0102,0.0,3.9362,,
+PF_VAL_02,PF_VAL,F4_actuator_si_authority,Actuator SI Authority (H2),si_constrained_tier_o,500-1000,-0.2967,0.0115,0.0,8.1059,,
+PF_VAL_02,PF_VAL,F5_calibration_error,Calibration Error (H4),ideal_known_G_iface,30-80,0.2286,0.0,0.0,0.0,5.62,
+PF_VAL_02,PF_VAL,F5_calibration_error,Calibration Error (H4),ideal_known_G_iface,80-250,3.9156,0.0,0.0,0.0,69.47,
+PF_VAL_02,PF_VAL,F5_calibration_error,Calibration Error (H4),ideal_known_G_iface,250-500,0.5371,0.0,0.0,0.0,43.97,
+PF_VAL_02,PF_VAL,F5_calibration_error,Calibration Error (H4),ideal_known_G_iface,500-1000,0.065,0.0,0.0,1.1662,8.78,
+PF_VAL_02,PF_VAL,F5_calibration_error,Calibration Error (H4),commissioned_spe_22db_plus_5pct,30-80,0.1389,-0.0897,0.0,0.0,,SPE modal misalign=-16.9 dB
+PF_VAL_02,PF_VAL,F5_calibration_error,Calibration Error (H4),commissioned_spe_22db_plus_5pct,80-250,3.1019,-0.8137,0.0,0.0,,SPE modal misalign=-16.9 dB
+PF_VAL_02,PF_VAL,F5_calibration_error,Calibration Error (H4),commissioned_spe_22db_plus_5pct,250-500,0.6288,0.0917,0.0,0.0,,SPE modal misalign=-16.9 dB
+PF_VAL_02,PF_VAL,F5_calibration_error,Calibration Error (H4),commissioned_spe_22db_plus_5pct,500-1000,0.0911,0.0261,0.0,0.7027,,SPE modal misalign=-16.9 dB
+PF_VAL_02,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),tier_o_noncausal,30-80,10.5349,0.0,66.97,0.0,,
+PF_VAL_02,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),tier_o_noncausal,80-250,8.3908,0.0,18.48,0.0,,
+PF_VAL_02,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),tier_o_noncausal,250-500,1.3345,0.0,0.0,1.9168,,
+PF_VAL_02,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),tier_o_noncausal,500-1000,0.8047,0.0,0.0,5.2253,,
+PF_VAL_02,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio1,30-80,0.2286,-10.3063,0.0,0.0,5.62,
+PF_VAL_02,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio1,80-250,3.9156,-4.4752,0.0,0.0,69.47,
+PF_VAL_02,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio1,250-500,0.5371,-0.7974,0.0,0.0,43.97,
+PF_VAL_02,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio1,500-1000,0.065,-0.7397,0.0,1.1662,8.78,
+PF_VAL_02,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio4,30-80,0.1503,-10.3846,0.0,0.0,,
+PF_VAL_02,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio4,80-250,3.0435,-5.3473,0.0,0.0,,
+PF_VAL_02,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio4,250-500,0.6207,-0.7138,0.0,0.0,,
+PF_VAL_02,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),eaves_1.50m_kio4,500-1000,0.0832,-0.7215,0.0,0.8025,,
+PF_VAL_02,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),standoff_0.35m_kio1,30-80,0.1091,-10.4258,0.0,0.0,,
+PF_VAL_02,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),standoff_0.35m_kio1,80-250,2.6209,-5.7699,0.0,0.0,,
+PF_VAL_02,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),standoff_0.35m_kio1,250-500,0.5603,-0.7742,0.0,0.0,,
+PF_VAL_02,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),standoff_0.35m_kio1,500-1000,0.0581,-0.7466,0.0,0.7393,,
+PF_VAL_02,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),zero_preview_colocated_kio1,30-80,-0.0498,-10.5847,0.0,0.1017,,
+PF_VAL_02,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),zero_preview_colocated_kio1,80-250,0.9933,-7.3975,0.0,0.0,,
+PF_VAL_02,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),zero_preview_colocated_kio1,250-500,0.3711,-0.9634,0.0,0.0,,
+PF_VAL_02,PF_VAL,F6_causal_delay_preview,Causal Delay & Eaves Preview (H4),zero_preview_colocated_kio1,500-1000,-0.0194,-0.8241,0.0,0.6993,,
+PF_VAL_02,PF_VAL,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_O_ORACLE_BOUND,30-80,10.5349,0.0,66.97,0.0,,
+PF_VAL_02,PF_VAL,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_O_ORACLE_BOUND,80-250,8.3908,0.0,18.48,0.0,,
+PF_VAL_02,PF_VAL,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_O_ORACLE_BOUND,250-500,1.3345,0.0,0.0,1.9168,,
+PF_VAL_02,PF_VAL,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_O_ORACLE_BOUND,500-1000,0.8047,0.0,0.0,5.2253,,
+PF_VAL_02,PF_VAL,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_S_OFFLINE_SIM,30-80,0.2286,-10.3063,0.0,0.0,5.62,
+PF_VAL_02,PF_VAL,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_S_OFFLINE_SIM,80-250,3.9156,-4.4752,0.0,0.0,69.47,
+PF_VAL_02,PF_VAL,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_S_OFFLINE_SIM,250-500,0.5371,-0.7974,0.0,0.0,43.97,
+PF_VAL_02,PF_VAL,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_S_OFFLINE_SIM,500-1000,0.065,-0.7397,0.0,1.1662,8.78,
+PF_VAL_02,PF_VAL,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_CL_CLOSED_LOOP,30-80,0.2529,-10.282,0.0,0.0,6.21,
+PF_VAL_02,PF_VAL,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_CL_CLOSED_LOOP,80-250,2.6965,-5.6943,0.0,0.0,54.09,
+PF_VAL_02,PF_VAL,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_CL_CLOSED_LOOP,250-500,-0.2284,-1.5629,0.0,2.1229,-20.41,
+PF_VAL_02,PF_VAL,F7_controller_suboptimality,Controller Suboptimality (H4),TIER_CL_CLOSED_LOOP,500-1000,0.0361,-0.7686,0.0,1.2568,4.89,
+PF_VAL_02,PF_VAL,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),r_unobs_0_pure_aperture,30-80,18.1833,0.0,100.0,0.0,,Zero flanking/interior floor
+PF_VAL_02,PF_VAL,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),r_unobs_0_pure_aperture,80-250,8.9902,0.0,23.94,0.0,,Zero flanking/interior floor
+PF_VAL_02,PF_VAL,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),r_unobs_0_pure_aperture,250-500,0.5303,0.0,0.0,4.3471,,Zero flanking/interior floor
+PF_VAL_02,PF_VAL,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),r_unobs_0_pure_aperture,500-1000,-0.2671,0.0,0.0,8.8788,,Zero flanking/interior floor
+PF_VAL_02,PF_VAL,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),room_r_unobs_0.0095,30-80,16.324,-1.8593,100.0,0.0,,Theoretical Delta_max = 20.24 dB
+PF_VAL_02,PF_VAL,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),room_r_unobs_0.0095,80-250,8.1715,-0.8187,10.91,0.0,,Theoretical Delta_max = 20.24 dB
+PF_VAL_02,PF_VAL,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),room_r_unobs_0.0095,250-500,0.4541,-0.0762,0.0,3.9362,,Theoretical Delta_max = 20.24 dB
+PF_VAL_02,PF_VAL,F8_independent_disturbance_floor,Independent Disturbance Floor (H2),room_r_unobs_0.0095,500-1000,-0.2967,-0.0296,0.0,8.1059,,Theoretical Delta_max = 20.24 dB

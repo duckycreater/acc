@@ -1,0 +1,209 @@
+{
+  "schema_version": "5.0.0",
+  "milestone": "M0_F0",
+  "timestamp_utc": "2026-12-16T04:46:32.286175+00:00",
+  "checks": {
+    "F0_M01_FFT_PARSEVAL": {
+      "check_id": "F0_M01_FFT_PARSEVAL",
+      "single_tone_max_rel_err": 1.1186126192696792e-16,
+      "broadband_max_rel_err": 1.691732425560135e-16,
+      "threshold_single_tone": 1e-12,
+      "threshold_broadband": 1e-06,
+      "status": "PASS"
+    },
+    "F0_M02_LINEAR_VS_CIRCULAR_CONV": {
+      "check_id": "F0_M02_LINEAR_VS_CIRCULAR_CONV",
+      "linear_mimo_rel_rms_err": 3.218465508829028e-16,
+      "linear_1d_rel_rms_err": 2.9734749849569925e-16,
+      "circular_wraparound_err": 0.396,
+      "threshold": 1e-08,
+      "status": "PASS"
+    },
+    "F0_M03_CAUSAL_FRACTIONAL_DELAY": {
+      "check_id": "F0_M03_CAUSAL_FRACTIONAL_DELAY",
+      "expected_samples": 10.6,
+      "onset_err_samples": 0.4,
+      "pre_echo_energy": 0.0,
+      "max_mag_err_db": 0.0,
+      "max_phase_err_deg": 0.2075,
+      "status": "PASS"
+    },
+    "F0_M04_SI_UNITS_POWER_CHAIN": {
+      "status": "PASS",
+      "driver_id": "dayton_nd91_4",
+      "vb_liters": 1.1,
+      "units_ledger": {
+        "voltage": "V (peak phasor / RMS waveform)",
+        "impedance": "Ohm (complex Z_e = Re + j*w*Le + Bl^2/Z_m)",
+        "current": "A (I = V / Z_e)",
+        "active_power": "W (P = 0.5 * Re{V * I*} = mean(v(t)*i(t)))",
+        "excursion": "m (X = Bl*I / (j*w*Z_m))",
+        "volume_acceleration": "m^3/s^2 (A = -w^2 * Sd * X)",
+        "acoustic_pressure": "Pa (p = H_room * A)"
+      },
+      "time_vs_freq_checks": {
+        "v_rms_td_v": 2.084466,
+        "v_rms_fd_v": 2.084466,
+        "v_rms_rel_err": 4.260939093833444e-16,
+        "v_rfft_rel_err": 0.0,
+        "power_td_w": 0.358055,
+        "power_fd_w": 0.358055,
+        "power_rel_err": 4.6510595660685515e-16,
+        "power_resp_rel_err": 4.6510595660685515e-16,
+        "excursion_rms_mm_td": 0.641126,
+        "excursion_rms_rel_err": 0.0,
+        "p1m_rms_pa_td": 0.173549,
+        "p1m_spl_db": 78.77,
+        "p1m_rel_err": 1.5992906855916332e-16
+      },
+      "max_relative_error": 4.6510595660685515e-16,
+      "check_id": "F0_M04_SI_UNITS_POWER_CHAIN"
+    },
+    "F0_M05_PASSIVITY_BOUNDARY": {
+      "check_id": "F0_M05_PASSIVITY_BOUNDARY",
+      "lossless_l0_err": 6.661338147750939e-16,
+      "lossy_1d_energy_err": 4.440892098500626e-16,
+      "max_singular_value_off": 0.4370829155933381,
+      "threshold": 1e-12,
+      "status": "PASS"
+    },
+    "F0_M06_CAUSAL_IR_CEPSTRUM": {
+      "check_id": "F0_M06_CAUSAL_IR_CEPSTRUM",
+      "min_phase_pre_arrival_ratio": 5.112128190043249e-16,
+      "zero_phase_pre_arrival_ratio": 0.006357510059732482,
+      "threshold": 1e-06,
+      "status": "PASS"
+    },
+    "F0_M07_FULL_EPISODE_SI_PROJECTOR": {
+      "check_id": "F0_M07_FULL_EPISODE_SI_PROJECTOR",
+      "eval_start_sample": 0,
+      "n_samples_checked": 4000,
+      "max_v_peak_v": 14.88,
+      "vmax_limit_v": 15.5,
+      "max_x_peak_mm": 4.692,
+      "xmax_limit_mm": 5.1,
+      "max_p_active_w": 16.6908,
+      "max_p_window_025s_w": 16.9117,
+      "pmax_limit_w": 30.0,
+      "within_full_episode_si_bounds": true,
+      "status": "PASS"
+    },
+    "F0_M08_FEEDBACK_SMALL_GAIN": {
+      "check_id": "F0_M08_FEEDBACK_SMALL_GAIN",
+      "peak_mimo_singular_value": 0.39173,
+      "mimo_gain_margin_db": 8.14,
+      "min_margin_db": 6.0,
+      "small_gain_stable": true,
+      "status": "PASS"
+    },
+    "F0_M09_EXACT_FX_SOLVER_CONVERGENCE": {
+      "check_id": "F0_M09_EXACT_FX_SOLVER_CONVERGENCE",
+      "adjoint_rel_err": 1.3663903606596165e-15,
+      "final_normal_rel_residual": 8.243006490159447e-06,
+      "converged_le_1e5": true,
+      "objective_decreased": true,
+      "reference_check_passed": true,
+      "iterations": 83,
+      "status": "PASS"
+    },
+    "F0_M10_SPLIT_ISOLATION_AND_FREEZE": {
+      "check_id": "F0_M10_SPLIT_ISOLATION_AND_FREEZE",
+      "ya01_ya06_blocked": true,
+      "pf_final_reserve_blocked_in_dev": true,
+      "relative_path_blocked": true,
+      "direct_yaml_open_blocked": true,
+      "clean_audit_passed": true,
+      "freeze_manifest_verified_clean_hashes": true,
+      "unseal_rejects_dirty_git": true,
+      "abc_linear_energy_identity_err_db": 0.0,
+      "checkpoint_provenance_valid_and_stale_rejected": true,
+      "status": "PASS"
+    },
+    "F0_M11_PATH_PORTABILITY_AND_BASELINE": {
+      "check_id": "F0_M11_PATH_PORTABILITY_AND_BASELINE",
+      "files_scanned": 11,
+      "hardcoded_literal_hits": [],
+      "pre_edit_baseline_pytest_unit": {
+        "passed": 106,
+        "total": 106,
+        "wall_time_s": 562.14,
+        "peak_working_set_mb": 888.08
+      },
+      "status": "PASS"
+    },
+    "F0_M12_ENV_AND_RAM_ENVELOPE": {
+      "check_id": "F0_M12_ENV_AND_RAM_ENVELOPE",
+      "e_drive_env_ok": true,
+      "env_violations": [],
+      "peak_rss_gb": 0.3666,
+      "system_ram_used_gb": 16.5398,
+      "soft_target_gb": 19.0,
+      "hard_ceiling_gb": 21.42,
+      "slot_id": "track_b-3272-da8baaf1",
+      "status": "PASS"
+    }
+  },
+  "bug_audits_summary": {
+    "all_passed": true,
+    "reproduced_count": 10,
+    "continuity": {
+      "phase_d1_bugs_closed": [
+        "BUG-041",
+        "BUG-042",
+        "BUG-043",
+        "BUG-044",
+        "BUG-045",
+        "BUG-046",
+        "BUG-047",
+        "BUG-048"
+      ],
+      "phase_d1_failed_gates": 6,
+      "phase_e_ledger_present": true,
+      "track_a_m60_ledger_present": true,
+      "track_a_m61_ledger_present": true,
+      "historical_bug_coverage": {
+        "BUG-001_to_BUG-040": "Resolved across V4.1 Phases A/B/C/C1/C2 and V4.2 Phase D (preserved in frozen baseline hashes)",
+        "BUG-041_to_BUG-048": "Closed in V4.2 Phase D.1 (ExactFilteredXOperator, linear convolution, SceneContract, unclipped eta)",
+        "BUG-049_to_BUG-056": "Closed in V4.3 Phase E0 (arch plants, convergence<=1e-5, NOT_TESTED tri-state, M3 SPE, heapq, FEM/FD contract, SplitAccessGuard)",
+        "BUG-057_to_BUG-063": "Audited, reproduced, and closed/governed in V5.0 Phase F0"
+      },
+      "reopened_or_carried_defects": [
+        "BUG-057 (K_io latency confounding in Track A M6)",
+        "BUG-058 (PerturbedMonteCarloPlant i.i.d. random spatial mixing)",
+        "BUG-059 (Unmatched A6 vs A0 MC dataset comparison)",
+        "BUG-060 (Tier O/S/CL/A separation enforcement)",
+        "BUG-061 (Finite Oracle scope metadata requirement)",
+        "BUG-062 (6-state enum & machine-readable dependency graph)",
+        "BUG-063 (Band-specific coverage 3..30 dB & unclipped eta)",
+        "DEF-E7-FREEZE (verify_e7_freeze_integrity key mismatch)",
+        "DEF-E5-IFACE (d_iface_clean omits flanking/interior & enforce_convergence=False)",
+        "DEF-E0-RELPATH (legacy SplitAccessGuard relative-path open bypass)"
+      ]
+    }
+  },
+  "tf_uncertainty_key_metrics": {
+    "free_field_300hz_deg": 4.72,
+    "free_field_400hz_deg": 6.3,
+    "free_field_1000hz_deg": 15.74,
+    "spatial_nyquist_hz": 245.0,
+    "clock_offset_400hz_deg": 9.0,
+    "ism_3d_p95_300hz_deg": 8.48,
+    "ism_3d_p95_400hz_deg": 10.17,
+    "full_comm_p95_400hz_deg": 47.22
+  },
+  "dependency_graph_counts": {
+    "PASS": 15,
+    "FAIL": 1,
+    "NOT_TESTED": 8,
+    "NOT_VERIFIED": 3,
+    "INVALID": 0,
+    "NOT_APPLICABLE": 0,
+    "total_nodes": 27
+  },
+  "runtime_metrics": {
+    "wall_time_s": 17.554,
+    "peak_rss_gb": 0.3666,
+    "peak_tracemalloc_mb": 40.68,
+    "system_ram_used_gb": 16.5398
+  }
+}

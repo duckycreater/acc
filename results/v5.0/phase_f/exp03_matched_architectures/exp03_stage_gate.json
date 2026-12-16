@@ -1,0 +1,114 @@
+{
+  "schema_version": "5.0.0",
+  "milestone": "M1_STAGE_GATE",
+  "exp01_present": true,
+  "exp02_present": true,
+  "exp01_track_a_m7_decision": "NO-GO",
+  "exp02_mean_delta_max_floor_db": 21.98,
+  "architecture_decisions": {
+    "Arch_A_boundary_field_first": {
+      "section_15_conclusion": "PIVOT_ARCHITECTURE",
+      "stage_gate_decision": "PRUNE_DOMINATED_BY_TRANSMISSION_FIRST",
+      "tier_o_80_250_db": 5.938,
+      "tier_s_r3_80_250_db": 5.146,
+      "tier_s_r4_80_250_db": 5.146,
+      "tier_cl_r5_bands_db": {
+        "30-80": 4.733,
+        "80-250": 4.17,
+        "250-500": 0.094,
+        "500-1000": 0.136
+      },
+      "tier_cl_r5_max_worst_p05_db": 2.937,
+      "tier_cl_r5_si_pass_pct": 100.0
+    },
+    "Arch_B_impedance_field_first": {
+      "section_15_conclusion": "PIVOT_ARCHITECTURE",
+      "stage_gate_decision": "PRUNE_DOMINATED_BY_TRANSMISSION_FIRST",
+      "tier_o_80_250_db": 6.299,
+      "tier_s_r3_80_250_db": 5.066,
+      "tier_s_r4_80_250_db": 5.066,
+      "tier_cl_r5_bands_db": {
+        "30-80": 0.725,
+        "80-250": 4.733,
+        "250-500": 0.355,
+        "500-1000": -0.003
+      },
+      "tier_cl_r5_max_worst_p05_db": 1.97,
+      "tier_cl_r5_si_pass_pct": 100.0
+    },
+    "Arch_C_single_plane_tx_first": {
+      "section_15_conclusion": "CONDITIONAL_FEASIBILITY",
+      "stage_gate_decision": "CONDITIONAL_F1_F2",
+      "tier_o_80_250_db": 6.299,
+      "tier_s_r3_80_250_db": 3.499,
+      "tier_s_r4_80_250_db": 3.499,
+      "tier_cl_r5_bands_db": {
+        "30-80": 0.299,
+        "80-250": 1.868,
+        "250-500": -0.457,
+        "500-1000": -0.07
+      },
+      "tier_cl_r5_max_worst_p05_db": 2.07,
+      "tier_cl_r5_si_pass_pct": 100.0
+    },
+    "Arch_D_dual_plane_huygens_tx_first": {
+      "section_15_conclusion": "GO",
+      "stage_gate_decision": "AUTHORIZED_FOR_F1_F2_PURE_APERTURE",
+      "tier_o_80_250_db": 6.521,
+      "tier_s_r3_80_250_db": 2.197,
+      "tier_s_r4_80_250_db": 2.197,
+      "tier_cl_r5_bands_db": {
+        "30-80": 0.652,
+        "80-250": 1.701,
+        "250-500": 0.068,
+        "500-1000": 0.002
+      },
+      "tier_cl_r5_max_worst_p05_db": 0.996,
+      "tier_cl_r5_si_pass_pct": 100.0
+    },
+    "Arch_E_hybrid_tx_plus_lf_trim": {
+      "section_15_conclusion": "INSUFFICIENT_OBSERVABILITY",
+      "stage_gate_decision": "ESCALATE_FLANKING_OBSERVABILITY_F3",
+      "tier_o_80_250_db": 6.488,
+      "tier_s_r3_80_250_db": 3.499,
+      "tier_s_r4_80_250_db": 3.916,
+      "tier_cl_r5_bands_db": {
+        "30-80": 1.214,
+        "80-250": 3.149,
+        "250-500": -0.057,
+        "500-1000": -0.141
+      },
+      "tier_cl_r5_max_worst_p05_db": 2.74,
+      "tier_cl_r5_si_pass_pct": 100.0
+    },
+    "Arch_F_multisurface_volumetric_hybrid": {
+      "section_15_conclusion": "INSUFFICIENT_OBSERVABILITY",
+      "stage_gate_decision": "ESCALATE_FLANKING_OBSERVABILITY_F3",
+      "tier_o_80_250_db": 6.581,
+      "tier_s_r3_80_250_db": 3.685,
+      "tier_s_r4_80_250_db": 3.909,
+      "tier_cl_r5_bands_db": {
+        "30-80": 1.437,
+        "80-250": 3.231,
+        "250-500": -0.154,
+        "500-1000": -0.166
+      },
+      "tier_cl_r5_max_worst_p05_db": 2.937,
+      "tier_cl_r5_si_pass_pct": 100.0
+    }
+  },
+  "authorized_for_f1_f2": [
+    "Arch_C_single_plane_tx_first",
+    "Arch_D_dual_plane_huygens_tx_first"
+  ],
+  "authorized_for_f3_f4": [
+    "Arch_E_hybrid_tx_plus_lf_trim",
+    "Arch_F_multisurface_volumetric_hybrid"
+  ],
+  "pruned_architectures": [
+    "Arch_A_boundary_field_first",
+    "Arch_B_impedance_field_first"
+  ],
+  "pro3_benchmark_status": "PRO3_ACTIVE_ONLY_BENCHMARK = NOT VERIFIED",
+  "overall_m1_decision": "GO_TO_M2_F1_F3_WITH_SECTION_15_CONSTRAINTS"
+}

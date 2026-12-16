@@ -1,0 +1,11 @@
+{
+  "files_sha256": {
+    "exp03_checkpoints.jsonl": "c356f4a2e269e35549ebc5d7da767c0ce4a8403b2cb0fc515eb569a4505b7b16",
+    "exp03_comparison.png": "5575f9fbf965da977e03f83ce34bad475abb86afe6a3e1df546bc94437bae583",
+    "exp03_matched_results.csv": "bdad084ce56b1468e8cbac4c87667f8efddcb32c3d4d1ad35f2ddfd536e91cdf",
+    "exp03_stage_gate.json": "595ed03ec25889c808b76613ad31ca8f478e9c80376cac37b34e8306aa61da9f",
+    "exp03_summary.json": "d9a457aa72869c8afd229d3a4043fb8b37afdd9916f7719ef68587c273aa47a9",
+    "manifest.json": "3c9082f09e4b6f13089769a449f48506d6daf15a1f3a9a517f1b9807b1232a6c",
+    "report_exp03.md": "5e9e3cc533c2f7887f135d048ac43d1fd275f08a85cf92e9c1799ca568c6e729"
+  }
+}

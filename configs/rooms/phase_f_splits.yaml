@@ -1,0 +1,481 @@
+schema_version: "5.0.0"
+split_generator_seed_sha256_tag: "AAS_BAR_V50_PHASE_F_SPLITS_REV1"
+description: >
+  Strictly disjoint Phase F room splits (PF_DEV, PF_VAL, PF_FINAL, PF_RESERVE).
+  Completely disjoint from historical R/T/U/V/W/X/XA/Y and permanently sealed YA01-YA06.
+  - PF_DEV (PF_DEV_01..06): Open in development mode for architecture & controller discovery.
+  - PF_VAL (PF_VAL_01..06): Open in development mode for model selection & pre-freeze screening.
+  - PF_FINAL (PF_FINAL_01..12): Blocked in development mode; single-shot post-freeze unseal only.
+  - PF_RESERVE (PF_RESERVE_01..06): Blocked in development mode; single-shot protocol escalation only.
+
+permanently_sealed_historical_ids:
+  - "YA01"
+  - "YA02"
+  - "YA03"
+  - "YA04"
+  - "YA05"
+  - "YA06"
+
+splits:
+  PF_DEV:
+    - "PF_DEV_01"
+    - "PF_DEV_02"
+    - "PF_DEV_03"
+    - "PF_DEV_04"
+    - "PF_DEV_05"
+    - "PF_DEV_06"
+  PF_VAL:
+    - "PF_VAL_01"
+    - "PF_VAL_02"
+    - "PF_VAL_03"
+    - "PF_VAL_04"
+    - "PF_VAL_05"
+    - "PF_VAL_06"
+  PF_FINAL:
+    - "PF_FINAL_01"
+    - "PF_FINAL_02"
+    - "PF_FINAL_03"
+    - "PF_FINAL_04"
+    - "PF_FINAL_05"
+    - "PF_FINAL_06"
+    - "PF_FINAL_07"
+    - "PF_FINAL_08"
+    - "PF_FINAL_09"
+    - "PF_FINAL_10"
+    - "PF_FINAL_11"
+    - "PF_FINAL_12"
+  PF_RESERVE:
+    - "PF_RESERVE_01"
+    - "PF_RESERVE_02"
+    - "PF_RESERVE_03"
+    - "PF_RESERVE_04"
+    - "PF_RESERVE_05"
+    - "PF_RESERVE_06"
+
+PF_DEV:
+  - id: "PF_DEV_01"
+    name: "PF-DEV Compact Urban Bedroom"
+    dimensions_m: [3.85, 3.18, 2.64]
+    rt60_s: 0.42
+    primary_aperture_m: [0.05, 1.59, 1.30]
+    aperture_size_m: [1.14, 1.56]
+    flanking_tl_db: 32.5
+    indep_flanking_ratio_db: -24.0
+    interior_disturb_ratio_db: -28.0
+    gap_area_ratio: 0.0034
+    exterior_source_angles_deg: [-30.0, 8.0, 38.0]
+    flanking_seed: 51001
+    interior_seed: 52001
+    spec_sha256: "d7e960e64061da7db184963c5660807e68cf418e4456a9668b07bcb68dd293dc"
+  - id: "PF_DEV_02"
+    name: "PF-DEV Medium Living Room"
+    dimensions_m: [5.20, 3.96, 2.82]
+    rt60_s: 0.56
+    primary_aperture_m: [0.05, 1.98, 1.36]
+    aperture_size_m: [1.46, 1.88]
+    flanking_tl_db: 31.2
+    indep_flanking_ratio_db: -22.5
+    interior_disturb_ratio_db: -26.0
+    gap_area_ratio: 0.0042
+    exterior_source_angles_deg: [-24.0, 14.0, 44.0]
+    flanking_seed: 51002
+    interior_seed: 52002
+    spec_sha256: "816a9be3b3b40fe3432903b820a9ea31eaf08ec7826d10c1cea5bcb16535815d"
+  - id: "PF_DEV_03"
+    name: "PF-DEV High-Ceiling Studio Loft"
+    dimensions_m: [4.95, 3.84, 3.28]
+    rt60_s: 0.74
+    primary_aperture_m: [0.05, 1.92, 1.54]
+    aperture_size_m: [1.34, 1.92]
+    flanking_tl_db: 30.2
+    indep_flanking_ratio_db: -21.0
+    interior_disturb_ratio_db: -24.5
+    gap_area_ratio: 0.0048
+    exterior_source_angles_deg: [-40.0, -8.0, 30.0]
+    flanking_seed: 51003
+    interior_seed: 52003
+    spec_sha256: "b5eceeb31375dbf41024111f8282b4082ccf4ced4a36b684a2613d9778c72b0d"
+  - id: "PF_DEV_04"
+    name: "PF-DEV Damped Acoustic Office"
+    dimensions_m: [4.18, 3.42, 2.68]
+    rt60_s: 0.35
+    primary_aperture_m: [0.05, 1.56, 1.30]
+    aperture_size_m: [1.10, 1.48]
+    flanking_tl_db: 36.0
+    indep_flanking_ratio_db: -28.5
+    interior_disturb_ratio_db: -31.0
+    gap_area_ratio: 0.0022
+    exterior_source_angles_deg: [-16.0, 12.0, 36.0]
+    flanking_seed: 51004
+    interior_seed: 52004
+    spec_sha256: "7b360b42bf656ccab0821a49e673f1c330a7e938ae2fff20fe6994cf5fd13f76"
+  - id: "PF_DEV_05"
+    name: "PF-DEV Asymmetric Corner Den"
+    dimensions_m: [6.08, 4.46, 2.90]
+    rt60_s: 0.61
+    primary_aperture_m: [0.05, 2.48, 1.38]
+    aperture_size_m: [1.68, 1.98]
+    flanking_tl_db: 31.8
+    indep_flanking_ratio_db: -23.0
+    interior_disturb_ratio_db: -25.5
+    gap_area_ratio: 0.0040
+    exterior_source_angles_deg: [-44.0, 4.0, 39.0]
+    flanking_seed: 51005
+    interior_seed: 52005
+    spec_sha256: "13466fe25fbc08be29e568873ef886f2f20e7a0dff7d4dfac67808dedcbcc6bc"
+  - id: "PF_DEV_06"
+    name: "PF-DEV Deep Narrow Apartment"
+    dimensions_m: [6.25, 3.16, 2.72]
+    rt60_s: 0.52
+    primary_aperture_m: [0.05, 1.58, 1.32]
+    aperture_size_m: [1.20, 1.72]
+    flanking_tl_db: 33.0
+    indep_flanking_ratio_db: -24.5
+    interior_disturb_ratio_db: -27.5
+    gap_area_ratio: 0.0033
+    exterior_source_angles_deg: [-28.0, 18.0, 48.0]
+    flanking_seed: 51006
+    interior_seed: 52006
+    spec_sha256: "3590effbdd71033886282878719369f16ee4adcec7b64b05b42bbdd7ad8193b7"
+
+PF_VAL:
+  - id: "PF_VAL_01"
+    name: "PF-VAL Narrow Glazed Bedroom"
+    dimensions_m: [4.30, 3.24, 2.70]
+    rt60_s: 0.45
+    primary_aperture_m: [0.05, 1.62, 1.32]
+    aperture_size_m: [1.28, 1.72]
+    flanking_tl_db: 32.2
+    indep_flanking_ratio_db: -24.0
+    interior_disturb_ratio_db: -27.0
+    gap_area_ratio: 0.0038
+    exterior_source_angles_deg: [-32.0, 6.0, 38.0]
+    flanking_seed: 53001
+    interior_seed: 54001
+    spec_sha256: "704ce6628dee0a48e2ee9048dc3891f4f44531e51d269c486606179ed45971a1"
+  - id: "PF_VAL_02"
+    name: "PF-VAL Reverberant Dining Suite"
+    dimensions_m: [5.58, 4.22, 3.08]
+    rt60_s: 0.67
+    primary_aperture_m: [0.05, 2.04, 1.42]
+    aperture_size_m: [1.54, 1.94]
+    flanking_tl_db: 30.8
+    indep_flanking_ratio_db: -22.0
+    interior_disturb_ratio_db: -25.0
+    gap_area_ratio: 0.0046
+    exterior_source_angles_deg: [-26.0, 16.0, 45.0]
+    flanking_seed: 53002
+    interior_seed: 54002
+    spec_sha256: "11ed7d850f5cc36f2fa2a4b58f914da24fcc2e20d32d148cbf61f31b73af39b7"
+  - id: "PF_VAL_03"
+    name: "PF-VAL Quiet Study Room"
+    dimensions_m: [3.98, 3.08, 2.62]
+    rt60_s: 0.37
+    primary_aperture_m: [0.05, 1.50, 1.28]
+    aperture_size_m: [1.06, 1.42]
+    flanking_tl_db: 35.2
+    indep_flanking_ratio_db: -27.5
+    interior_disturb_ratio_db: -30.0
+    gap_area_ratio: 0.0026
+    exterior_source_angles_deg: [-40.0, -4.0, 30.0]
+    flanking_seed: 53003
+    interior_seed: 54003
+    spec_sha256: "7362b29e7411ff82ffd8dba8570a12f41ad782b270f51e105019f2a41363b449"
+  - id: "PF_VAL_04"
+    name: "PF-VAL Offset Window Studio"
+    dimensions_m: [5.12, 3.68, 2.80]
+    rt60_s: 0.53
+    primary_aperture_m: [0.05, 2.22, 1.30]
+    aperture_size_m: [1.24, 1.82]
+    flanking_tl_db: 31.6
+    indep_flanking_ratio_db: -23.5
+    interior_disturb_ratio_db: -26.5
+    gap_area_ratio: 0.0036
+    exterior_source_angles_deg: [-18.0, 20.0, 49.0]
+    flanking_seed: 53004
+    interior_seed: 54004
+    spec_sha256: "268fe2d97d2f0d5f162501017230bab4c38c665412f862fafb4c3558beeb07dc"
+  - id: "PF_VAL_05"
+    name: "PF-VAL Wide Family Lounge"
+    dimensions_m: [6.42, 4.68, 2.94]
+    rt60_s: 0.64
+    primary_aperture_m: [0.05, 2.34, 1.38]
+    aperture_size_m: [1.76, 2.02]
+    flanking_tl_db: 31.0
+    indep_flanking_ratio_db: -22.5
+    interior_disturb_ratio_db: -25.5
+    gap_area_ratio: 0.0043
+    exterior_source_angles_deg: [-42.0, 5.0, 37.0]
+    flanking_seed: 53005
+    interior_seed: 54005
+    spec_sha256: "aeb63c0b3907bdf279c4196bfd1f77e8e4b66f1506ddbd4c94fea853001617dd"
+  - id: "PF_VAL_06"
+    name: "PF-VAL Low-Ceiling Suite"
+    dimensions_m: [4.42, 3.60, 2.50]
+    rt60_s: 0.48
+    primary_aperture_m: [0.05, 1.80, 1.22]
+    aperture_size_m: [1.22, 1.52]
+    flanking_tl_db: 33.8
+    indep_flanking_ratio_db: -25.5
+    interior_disturb_ratio_db: -28.5
+    gap_area_ratio: 0.0030
+    exterior_source_angles_deg: [-25.0, 14.0, 41.0]
+    flanking_seed: 53006
+    interior_seed: 54006
+    spec_sha256: "68da17c127b1111a18bab2a5fba4bbb6f6bc0d38afd6447572f9ca9a272e9d01"
+
+PF_FINAL:
+  - id: "PF_FINAL_01"
+    name: "PF-FINAL Compact Street Micro-Room"
+    dimensions_m: [3.72, 3.06, 2.58]
+    rt60_s: 0.39
+    primary_aperture_m: [0.05, 1.53, 1.26]
+    aperture_size_m: [1.08, 1.48]
+    flanking_tl_db: 33.6
+    indep_flanking_ratio_db: -25.0
+    interior_disturb_ratio_db: -28.0
+    gap_area_ratio: 0.0031
+    exterior_source_angles_deg: [-34.0, 6.0, 40.0]
+    flanking_seed: 55001
+    interior_seed: 56001
+    spec_sha256: "e531ebf01e9aae822980c8ee5d9ec7e5c66f0512d5f79fb5361aaf15ac484ad3"
+  - id: "PF_FINAL_02"
+    name: "PF-FINAL Centered Living Room"
+    dimensions_m: [5.08, 3.90, 2.78]
+    rt60_s: 0.51
+    primary_aperture_m: [0.05, 1.95, 1.32]
+    aperture_size_m: [1.48, 1.96]
+    flanking_tl_db: 31.6
+    indep_flanking_ratio_db: -23.0
+    interior_disturb_ratio_db: -26.0
+    gap_area_ratio: 0.0041
+    exterior_source_angles_deg: [-22.0, 15.0, 44.0]
+    flanking_seed: 55002
+    interior_seed: 56002
+    spec_sha256: "7681fd88ceadfb5cf56bef02bbf5b87a88bc10ab4c20b68787819787464dbd8b"
+  - id: "PF_FINAL_03"
+    name: "PF-FINAL Heritage High-Ceiling"
+    dimensions_m: [4.88, 3.76, 3.36]
+    rt60_s: 0.75
+    primary_aperture_m: [0.05, 1.88, 1.56]
+    aperture_size_m: [1.26, 1.94]
+    flanking_tl_db: 30.1
+    indep_flanking_ratio_db: -21.5
+    interior_disturb_ratio_db: -24.5
+    gap_area_ratio: 0.0050
+    exterior_source_angles_deg: [-39.0, -9.0, 29.0]
+    flanking_seed: 55003
+    interior_seed: 56003
+    spec_sha256: "51d139a5f35bc50967bce53a865fd9994c2fafbadbd95326c78e6f7b25dd5aac"
+  - id: "PF_FINAL_04"
+    name: "PF-FINAL Treated Acoustic Studio"
+    dimensions_m: [4.24, 3.46, 2.66]
+    rt60_s: 0.34
+    primary_aperture_m: [0.05, 1.40, 1.30]
+    aperture_size_m: [1.12, 1.48]
+    flanking_tl_db: 35.6
+    indep_flanking_ratio_db: -28.0
+    interior_disturb_ratio_db: -31.0
+    gap_area_ratio: 0.0022
+    exterior_source_angles_deg: [-15.0, 11.0, 35.0]
+    flanking_seed: 55004
+    interior_seed: 56004
+    spec_sha256: "97c4660b74564a61ecd18e37c57d88019f7eb2072b72278088e5e22bbfa567a4"
+  - id: "PF_FINAL_05"
+    name: "PF-FINAL Wide Corner Lounge"
+    dimensions_m: [6.22, 4.52, 2.92]
+    rt60_s: 0.62
+    primary_aperture_m: [0.05, 2.26, 1.38]
+    aperture_size_m: [1.72, 2.02]
+    flanking_tl_db: 31.1
+    indep_flanking_ratio_db: -22.5
+    interior_disturb_ratio_db: -25.5
+    gap_area_ratio: 0.0044
+    exterior_source_angles_deg: [-45.0, 4.0, 39.0]
+    flanking_seed: 55005
+    interior_seed: 56005
+    spec_sha256: "863506d41894a814907ccb05726452294f360a2b10e96ff8239f916a0051514d"
+  - id: "PF_FINAL_06"
+    name: "PF-FINAL Offset Bedroom"
+    dimensions_m: [4.56, 3.34, 2.70]
+    rt60_s: 0.48
+    primary_aperture_m: [0.05, 2.10, 1.28]
+    aperture_size_m: [1.18, 1.62]
+    flanking_tl_db: 32.6
+    indep_flanking_ratio_db: -24.5
+    interior_disturb_ratio_db: -27.5
+    gap_area_ratio: 0.0035
+    exterior_source_angles_deg: [-28.0, 22.0, 50.0]
+    flanking_seed: 55006
+    interior_seed: 56006
+    spec_sha256: "5533584121fb7022f5f8429e84ee8fce23325204cc064b3e0692e9160c5af484"
+  - id: "PF_FINAL_07"
+    name: "PF-FINAL Deep Narrow Suite"
+    dimensions_m: [6.02, 3.24, 2.74]
+    rt60_s: 0.58
+    primary_aperture_m: [0.05, 1.62, 1.30]
+    aperture_size_m: [1.22, 1.76]
+    flanking_tl_db: 32.1
+    indep_flanking_ratio_db: -24.0
+    interior_disturb_ratio_db: -27.0
+    gap_area_ratio: 0.0038
+    exterior_source_angles_deg: [-31.0, -4.0, 33.0]
+    flanking_seed: 55007
+    interior_seed: 56007
+    spec_sha256: "0d166da2ae5277410a73c03ee16f105c6382254c49d1638d7db1c2676ab86daf"
+  - id: "PF_FINAL_08"
+    name: "PF-FINAL Square Modern Den"
+    dimensions_m: [4.46, 4.26, 2.84]
+    rt60_s: 0.53
+    primary_aperture_m: [0.05, 2.13, 1.36]
+    aperture_size_m: [1.38, 1.82]
+    flanking_tl_db: 33.0
+    indep_flanking_ratio_db: -25.0
+    interior_disturb_ratio_db: -28.0
+    gap_area_ratio: 0.0030
+    exterior_source_angles_deg: [-20.0, 14.0, 47.0]
+    flanking_seed: 55008
+    interior_seed: 56008
+    spec_sha256: "feb9877b5ebbdb6b50f40c5f27f7fa6a4ec10e104fe8df96f8f8e9a4bc5e002b"
+  - id: "PF_FINAL_09"
+    name: "PF-FINAL Reverberant Minimalist"
+    dimensions_m: [5.36, 4.04, 3.05]
+    rt60_s: 0.78
+    primary_aperture_m: [0.05, 1.74, 1.44]
+    aperture_size_m: [1.42, 1.90]
+    flanking_tl_db: 30.5
+    indep_flanking_ratio_db: -22.0
+    interior_disturb_ratio_db: -25.0
+    gap_area_ratio: 0.0046
+    exterior_source_angles_deg: [-38.0, 9.0, 35.0]
+    flanking_seed: 55009
+    interior_seed: 56009
+    spec_sha256: "eaa43a107bef856c49e49c09ab6908f603f6a6e5a9c229f7290730516283921c"
+  - id: "PF_FINAL_10"
+    name: "PF-FINAL Low-Ceiling Compact"
+    dimensions_m: [4.10, 3.54, 2.48]
+    rt60_s: 0.43
+    primary_aperture_m: [0.05, 1.77, 1.20]
+    aperture_size_m: [1.26, 1.48]
+    flanking_tl_db: 34.1
+    indep_flanking_ratio_db: -26.0
+    interior_disturb_ratio_db: -29.0
+    gap_area_ratio: 0.0029
+    exterior_source_angles_deg: [-26.0, 18.0, 42.0]
+    flanking_seed: 55010
+    interior_seed: 56010
+    spec_sha256: "0d04071a2b5fd74a9135af16756403bdac06bec025fbbf8a2edebc18c968a96e"
+  - id: "PF_FINAL_11"
+    name: "PF-FINAL Large Living Hall"
+    dimensions_m: [6.52, 4.80, 2.98]
+    rt60_s: 0.65
+    primary_aperture_m: [0.05, 2.62, 1.40]
+    aperture_size_m: [1.82, 2.10]
+    flanking_tl_db: 31.3
+    indep_flanking_ratio_db: -23.0
+    interior_disturb_ratio_db: -26.0
+    gap_area_ratio: 0.0041
+    exterior_source_angles_deg: [-44.0, -7.0, 31.0]
+    flanking_seed: 55011
+    interior_seed: 56011
+    spec_sha256: "25402de1fab9b7a46d943fcc71bf7036e7f7c9ff20dab1d964b73051497b8b9f"
+  - id: "PF_FINAL_12"
+    name: "PF-FINAL Double-Frame Quiet"
+    dimensions_m: [4.74, 3.66, 2.76]
+    rt60_s: 0.45
+    primary_aperture_m: [0.05, 1.83, 1.34]
+    aperture_size_m: [1.16, 1.70]
+    flanking_tl_db: 34.6
+    indep_flanking_ratio_db: -26.5
+    interior_disturb_ratio_db: -29.5
+    gap_area_ratio: 0.0026
+    exterior_source_angles_deg: [-19.0, 11.0, 39.0]
+    flanking_seed: 55012
+    interior_seed: 56012
+    spec_sha256: "3e41f6eca41dc005dd6cefcf06321e80a3bd7336e78fa1de5f20af2a60a5f320"
+
+PF_RESERVE:
+  - id: "PF_RESERVE_01"
+    name: "PF-RESERVE Compact Bedroom"
+    dimensions_m: [3.90, 3.16, 2.62]
+    rt60_s: 0.40
+    primary_aperture_m: [0.05, 1.58, 1.28]
+    aperture_size_m: [1.12, 1.54]
+    flanking_tl_db: 33.0
+    indep_flanking_ratio_db: -24.5
+    interior_disturb_ratio_db: -27.5
+    gap_area_ratio: 0.0033
+    exterior_source_angles_deg: [-30.0, 10.0, 38.0]
+    flanking_seed: 57001
+    interior_seed: 58001
+    spec_sha256: "96078a8f549517471ebe007aa5feeae316d609b170ac6f0339a1216bc66be2aa"
+  - id: "PF_RESERVE_02"
+    name: "PF-RESERVE Medium Living"
+    dimensions_m: [5.24, 3.90, 2.82]
+    rt60_s: 0.54
+    primary_aperture_m: [0.05, 1.95, 1.34]
+    aperture_size_m: [1.46, 1.88]
+    flanking_tl_db: 31.4
+    indep_flanking_ratio_db: -23.0
+    interior_disturb_ratio_db: -26.0
+    gap_area_ratio: 0.0040
+    exterior_source_angles_deg: [-24.0, 14.0, 42.0]
+    flanking_seed: 57002
+    interior_seed: 58002
+    spec_sha256: "bce982119a5200718aee876aebd9b717333704cfee6e3107e2c884898d877add"
+  - id: "PF_RESERVE_03"
+    name: "PF-RESERVE Loft Suite"
+    dimensions_m: [4.94, 3.82, 3.30]
+    rt60_s: 0.73
+    primary_aperture_m: [0.05, 1.91, 1.52]
+    aperture_size_m: [1.32, 1.90]
+    flanking_tl_db: 30.3
+    indep_flanking_ratio_db: -21.5
+    interior_disturb_ratio_db: -24.5
+    gap_area_ratio: 0.0048
+    exterior_source_angles_deg: [-38.0, -6.0, 30.0]
+    flanking_seed: 57003
+    interior_seed: 58003
+    spec_sha256: "dc2f907fc2ac54c200084122de5bfd30b0468310d1fbc5ebb53abb5d93a4fdb0"
+  - id: "PF_RESERVE_04"
+    name: "PF-RESERVE Damped Study"
+    dimensions_m: [4.14, 3.40, 2.64]
+    rt60_s: 0.36
+    primary_aperture_m: [0.05, 1.46, 1.28]
+    aperture_size_m: [1.08, 1.46]
+    flanking_tl_db: 35.4
+    indep_flanking_ratio_db: -28.0
+    interior_disturb_ratio_db: -31.0
+    gap_area_ratio: 0.0024
+    exterior_source_angles_deg: [-16.0, 12.0, 36.0]
+    flanking_seed: 57004
+    interior_seed: 58004
+    spec_sha256: "de7f86f974554499b8f40ed8192ec3f2d7ebda807d081e479a2dcd32f6071fa0"
+  - id: "PF_RESERVE_05"
+    name: "PF-RESERVE Wide Lounge"
+    dimensions_m: [6.30, 4.66, 2.96]
+    rt60_s: 0.63
+    primary_aperture_m: [0.05, 2.33, 1.38]
+    aperture_size_m: [1.74, 2.02]
+    flanking_tl_db: 31.1
+    indep_flanking_ratio_db: -22.5
+    interior_disturb_ratio_db: -25.5
+    gap_area_ratio: 0.0042
+    exterior_source_angles_deg: [-42.0, 4.0, 38.0]
+    flanking_seed: 57005
+    interior_seed: 58005
+    spec_sha256: "d5db417234e5fe538bd108cc9ff968a89e25680efc3d08f8b4ae06fd4ea92baf"
+  - id: "PF_RESERVE_06"
+    name: "PF-RESERVE Offset Suite"
+    dimensions_m: [4.68, 3.42, 2.72]
+    rt60_s: 0.49
+    primary_aperture_m: [0.05, 2.14, 1.28]
+    aperture_size_m: [1.20, 1.66]
+    flanking_tl_db: 32.5
+    indep_flanking_ratio_db: -24.0
+    interior_disturb_ratio_db: -27.0
+    gap_area_ratio: 0.0036
+    exterior_source_angles_deg: [-26.0, 18.0, 46.0]
+    flanking_seed: 57006
+    interior_seed: 58006
+    spec_sha256: "aeea135c42feb3bc1687031815b34f2d385a6ee436dc7c5b37d965d33a81f4e5"

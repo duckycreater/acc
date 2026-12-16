@@ -1,0 +1,15 @@
+{
+  "files_sha256": {
+    "exp01_a6_vs_d1_mc.csv": "69875a055e8b250dd063b3d539d7482edcc4ef2cbd4dc4ecffc7154db790d50f",
+    "exp01_anchor_checkpoints.jsonl": "5185fbbe18b30dce77cdeef34c256626b6a3d62d4c6ba28f5481f552f1cf0a0d",
+    "exp01_mc108_checkpoints.jsonl": "31835ff82532d07cd1c68b3a7ef6d0fecce47bbaf6957be4f1247fcea771b334",
+    "exp01_paired24_checkpoints.jsonl": "d54b86171be4a38142de9152df5bcb5605145fda139878ece2026e099eca9f9c",
+    "exp01_paired_16factor.csv": "6dd9db81eb5e706584550ea18dbecb062bcb506fa59255de48af9651eb0d0dca",
+    "exp01_sensitivity.csv": "394c27b5dafd060906704e17afea130e84e26bc3f077a61ea0a73d3e66e21db2",
+    "exp01_summary.json": "22531da4fc01dc08309b98f808d4b526565c8c37d9b19215f9f3ab3cc46c89ee",
+    "exp01_waterfall.csv": "7c1df45958e6fdd0918c522259b6abe113ea23ae1e4792c9203c51b01a116f39",
+    "exp01_waterfall.png": "6cfe84f81e9aa0e2a283152bf8514f423a3620a40846ee239c361e185f6efb8a",
+    "manifest.json": "39d37c30cd27a19a9ac394dec0949d56007631f500059e18dcdc470646067989",
+    "report_exp01.md": "792a0630e6580f79b7674bc0f6305dff537d5aa5c00186d8fb6bb40d57bbfc98"
+  }
+}

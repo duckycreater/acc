@@ -1,0 +1,22 @@
+factor_id,description,group,add_one_in_delta_db,add_one_in_std_db,leave_one_out_delta_db,leave_one_out_std_db,spearman_rho,sobol_first_order,sobol_total_order
+F01_room_geometry,"Room Geometry (Lx, Ly, Lz)",G1_room_facade,-1.3065,1.6066,-0.1894,0.6493,0.4296,,
+F02_rt60_and_nonuniform_abs,RT60 & Non-Uniform Absorption,G1_room_facade,-0.1283,0.1307,-0.0184,0.193,-0.3226,,
+F03_aperture_geometry,"Aperture Location (y, z)",G1_room_facade,-1.0056,0.5694,0.9478,2.2864,-0.1217,,
+F04_source_azimuth_and_motion,Exterior Azimuth & Motion,G4_drift_kio_latency,-0.2088,0.5981,-0.0043,0.3734,0.4243,,
+F05_spatial_coherence_loss,Exterior Spatial Coherence Loss,G2_disturbance_floors,-2.8717,1.0389,-0.6645,0.7805,0.1417,,
+F06_flanking_energy,Structure-Borne Flanking (3D ISM),G2_disturbance_floors,-1.8693,1.2407,-0.3946,0.4066,-0.2652,,
+F07_interior_disturbance,Interior Disturbance (3D ISM),G2_disturbance_floors,-1.4711,0.9669,-0.1409,0.1854,-0.2243,,
+F08_actuator_and_mic_mounting_jitter,Actuator/Mic Mounting Jitter,G3_jitter_comm,-0.1139,0.2268,0.0404,0.3519,0.2696,,
+F09_roving_comm_jitter_and_seed,Roving Commissioning Jitter & Seed,G3_jitter_comm,-0.0698,0.0823,-0.006,0.1305,-0.1861,,
+F10_sec_path_drift,Secondary-Path Drift (Phase & Gain),G4_drift_kio_latency,-0.2304,0.2039,-0.0857,0.2371,-0.1017,,
+F11_clock_sync_and_ppm_drift,Clock Sync Offset & PPM Drift,G4_drift_kio_latency,0.1532,0.1347,0.0741,0.2048,0.267,,
+F12_kio_and_electrical_delay,K_io=4 Frame Delay & Elec Latency,G4_drift_kio_latency,-1.796,0.2425,-0.5787,0.3613,-0.1583,,
+F13_sensor_dropouts,Sensor Dropout Bursts,G5_dropouts_ts_window,-0.3519,1.1205,-0.1518,0.5136,-0.2877,,
+F14_driver_ts_spread,Driver T/S Spread (Re/Bl/Cms/Rms),G5_dropouts_ts_window,-0.0529,0.103,-0.0106,0.0286,-0.2643,,
+F15_eval_window_and_ism_order,Eval Window & ISM Order (3 vs 6),G5_dropouts_ts_window,0.6192,0.0065,0.6079,2.5093,-0.2974,,
+F16_controller_variant,Controller Variant (A6 vs A0),G6_controller,0.3383,0.064,-0.1664,0.3704,0.1757,,
+G1_room_facade,Grouped Factorial (G1_room_facade),G1_room_facade,-0.9241,0.7927,-0.4993,0.6639,0.4243,0.0614,0.0519
+G2_disturbance_floors,Grouped Factorial (G2_disturbance_floors),G2_disturbance_floors,-3.8546,0.7995,-1.9223,0.8523,-0.06,0.6519,0.3395
+G3_jitter_comm,Grouped Factorial (G3_jitter_comm),G3_jitter_comm,-0.105,0.252,0.1011,0.6934,-0.0078,0.003,0.0364
+G4_drift_kio_latency,Grouped Factorial (G4_drift_kio_latency),G4_drift_kio_latency,-1.9102,1.212,-0.7636,0.6575,0.153,0.2131,0.0771
+G5_dropouts_ts_window,Grouped Factorial (G5_dropouts_ts_window),G5_dropouts_ts_window,0.2851,1.2898,0.4834,2.5373,0.2278,0.0706,0.4951

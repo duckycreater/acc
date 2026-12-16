@@ -1,0 +1,44 @@
+{
+  "executed": true,
+  "integrity_mode": "development",
+  "authorized_splits": [
+    "PF_DEV",
+    "PF_VAL"
+  ],
+  "room_ids_accessed": [
+    "PF_DEV_01",
+    "PF_DEV_02",
+    "PF_DEV_03",
+    "PF_DEV_04",
+    "PF_DEV_05",
+    "PF_DEV_06",
+    "PF_VAL_01",
+    "PF_VAL_02",
+    "PF_VAL_03",
+    "PF_VAL_04",
+    "PF_VAL_05",
+    "PF_VAL_06"
+  ],
+  "yaml_reads": [
+    {
+      "timestamp_utc": "2026-12-16T04:46:21.044560+00:00",
+      "path": "configs/rooms/phase_f_splits.yaml",
+      "sha256": "43c38e1ac283c0a09123717c7deb6fffcd6a66b9f62b2047e281c3c20cdf69c2",
+      "integrity_mode": "development"
+    },
+    {
+      "timestamp_utc": "2026-12-16T04:46:21.048087+00:00",
+      "path": "configs/benchmarks/phase_f_gates.yaml",
+      "sha256": "d28fc495c58c4715a3646df62d3ef9981c668efaa1c6f33b2a10b8df47d92e85",
+      "integrity_mode": "development"
+    }
+  ],
+  "unauthorized_attempts": [],
+  "unauthorized_count": 0,
+  "ya01_ya06_untouched": true,
+  "pf_final_and_reserve_untouched_in_dev": true,
+  "disjointness_verified": true,
+  "unseal_lock_path": "E:\\acoustic_wt_phase_f\\results\\v5.0\\phase_f\\phase_f_unseal_lock.json",
+  "unseal_lock_exists": false,
+  "passed": true
+}

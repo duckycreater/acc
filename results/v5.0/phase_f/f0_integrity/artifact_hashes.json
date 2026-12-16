@@ -1,0 +1,14 @@
+{
+  "files_sha256": {
+    "f0_bug_057_063_audit.md": "56471d6d56ecb777e151383e742e0ab077245a9847ba981de923ceb1a8ff7d4f",
+    "f0_dependency_graph.json": "db0fdcb7696ed92323a706e67fe6e2320c3acab75c61a7cb61519eae2a13a2ab",
+    "f0_integrity_matrix.json": "6d286892fd5bf404a7c215813f22e91fbe6cb47c713342cf0a544d1fbe10ee78",
+    "f0_integrity_verdict.json": "79b1c957b9807cf9fa067a4c04b8e62bb52b59618188e17c2ceb90d9003c6a65",
+    "f0_reproduced_failures.csv": "07eeeb412a8c8179370adc184b5c62687745cb0fed616083fcad9205ffd716f7",
+    "f0_tf_uncertainty_analysis.csv": "16884db5e80ac198f06c476db4a6e5b879d62e7fe492cb5de29780e1740a816c",
+    "f0_tf_uncertainty_summary.json": "bfb447017b839c3c2a19e46fbf38ccee33a2ac5547909514a3ab778faaed1bc0",
+    "f0_unresolved_defects.md": "41546b9a603877d53a95a8665a21b5de08fcdf86a6afeb38987936336a760d4d",
+    "manifest.json": "0971ea1f4dd6eb548af8534143d246a85f93760dd8c6e86c607072f19be007ed",
+    "split_isolation_audit.json": "eb79e40f3eb5ff839b1fbcc87b6fa8315b22a90402167a5c01545563e121518c"
+  }
+}
