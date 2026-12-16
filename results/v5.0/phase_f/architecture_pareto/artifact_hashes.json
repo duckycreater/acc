@@ -1,0 +1,9 @@
+{
+  "files_sha256": {
+    "manifest.json": "adb9917ad21ca98da05fc5d2eed2ddb8d4bf41a4f120e02b33dd8641e46cd6c3",
+    "pareto_frontier.png": "13810e9c9801603ac7d35c15c3c08e73d1237335e6aa5e378df431cce5b6a492",
+    "pareto_frontier_tiers.csv": "6b146ccece5b38980bb32138ebc7103d943c691d2b072d51ef1c55d1ac333ddd",
+    "pareto_summary.json": "a5694a87d397f5961601c1cb5b57ca1b9f90824f8f5a002b33dc941a176c0d6a",
+    "pro3_protocol_audit_summary.json": "de3bc4ff263cf623279bb5eb9b07351daa3f01bd77317d2473fe9b807281910f"
+  }
+}

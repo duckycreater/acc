@@ -43,7 +43,10 @@ from src.phase_f.control.paired_mc_controllers import (
     build_documented_mcu_dsp_comparison,
     compute_exact_dsp_workload_and_memory,
 )
-from src.phase_f.eval.pro3_protocol_audit import PRO3_ACTIVE_ONLY_STATUS
+from src.phase_f.eval.pro3_protocol_audit import (
+    PRO3_ACTIVE_ONLY_STATUS,
+    run_pro3_protocol_audit,
+)
 from src.phase_f.integrity.reporting_schema import BenchmarkTier
 from src.utils.env_setup import configure_e_drive_env, enforce_torch_single_thread
 
@@ -274,7 +277,7 @@ def build_pareto_frontier_entries(results_root: Path | None = None) -> list[dict
         si_status_set = sorted({str(r["si_feasibility_status"]) for r in rows})
         xmax_verified = not any("XMAX_MISSING" in s or "UNCONSTRAINED" in s for s in si_status_set)
 
-        mean_dL_des = float(np.mean([abs(float(r["desired_sound_attenuation_db"])) for r in rows]))
+        max_dL_des = float(np.max(np.abs([float(r["desired_sound_attenuation_db"]) for r in rows])))
         min_speech_pct = float(np.min([float(r["speech_band_preservation_pct"]) for r in rows]))
 
         dsp = _evaluate_embedded_dsp_profile(n_ch, n_refs)
@@ -297,7 +300,7 @@ def build_pareto_frontier_entries(results_root: Path | None = None) -> list[dict
             "convergence_pass_pct": round(conv_pass_pct, 2),
             "xmax_verified": xmax_verified,
             "si_feasibility_status": ";".join(si_status_set),
-            "max_abs_desired_atten_db": round(mean_dL_des, 4),
+            "max_abs_desired_atten_db": round(max_dL_des, 4),
             "min_speech_preservation_pct": round(min_speech_pct, 3),
             "fg_mmacs_per_s": round(dsp["fg_mmacs_per_s"], 3),
             "total_mmacs_per_s": round(dsp["total_mmacs_per_s"], 3),
@@ -460,6 +463,11 @@ def run_pareto_frontier(
     }
     (target_dir / "pareto_summary.json").write_text(
         json.dumps(summary, indent=2, ensure_ascii=False), encoding="utf-8"
+    )
+
+    pro3_audit = run_pro3_protocol_audit()
+    (target_dir / "pro3_protocol_audit_summary.json").write_text(
+        json.dumps(pro3_audit, indent=2, ensure_ascii=False), encoding="utf-8"
     )
 
     manifest = collect_run_manifest(

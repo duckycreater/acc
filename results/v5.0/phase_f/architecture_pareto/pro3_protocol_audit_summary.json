@@ -1,0 +1,148 @@
+{
+  "schema_version": "5.0.0",
+  "timestamp_utc": "2026-12-16T18:38:02.628175+00:00",
+  "protocol_criteria": {
+    "min_diffuse_loudspeakers": 4,
+    "max_chamber_uniformity_db": 1.5,
+    "require_multi_azimuth_plane_wave_check": true,
+    "min_refits": 5,
+    "max_refit_passive_std_50_200hz_db": 2.0,
+    "min_active_only_snr_db": 15.0,
+    "snr_check_band_hz": [
+      30.0,
+      1000.0
+    ],
+    "require_three_state_open_off_on": true,
+    "require_unweighted_linear_energy_bands": true,
+    "require_one_third_octave_spectrum": true,
+    "require_sha256_manifest": true
+  },
+  "protocol_document_audit": {
+    "exists": true,
+    "path": "docs/pro3_active_only_benchmark_protocol.md",
+    "sha256": "4125048a618144f5ff2f33f2c684599020a9b57b3c8847c673b20ea910b8a78d",
+    "missing_clauses": [],
+    "passed": true
+  },
+  "published_claims_audit": {
+    "schema_version": "5.0.0",
+    "benchmark_tier": "TIER_A_ACOUSTIC_FIXTURE",
+    "pro3_benchmark_status": "PRO3_ACTIVE_ONLY_BENCHMARK = NOT VERIFIED",
+    "dependency_status": "NOT_VERIFIED",
+    "n_sources_audited": 3,
+    "n_protocol_compliant_sources": 0,
+    "north_star_target_status_label": "NORTH_STAR_TARGET_PRO3_NOT_VERIFIED",
+    "sources": [
+      {
+        "source_id": "PUB_SOUNDGUYS_BK5128",
+        "publisher": "SoundGuys",
+        "fixture_type": "Bruel & Kjaer Type 5128 HATS (IEC 60318-4/-7 compliant)",
+        "reported_passive_summary": "~0-10 dB (<200 Hz), ~10-20 dB (200-2000 Hz), ~30-40 dB (>2 kHz) with foam-infused silicone tips",
+        "reported_total_anc_summary": "~30-40 dB (<300 Hz), ~35-40 dB (300-2000 Hz), ~40 dB (~90% perceived loudness reduction) combined total",
+        "has_raw_wav_sha256": false,
+        "has_three_state_open_off_on_separation": false,
+        "has_multi_refit_ci": false,
+        "has_snr_floor_mask": false,
+        "has_diffuse_vs_planewave_check": false,
+        "has_unweighted_4band_energy": false,
+        "has_digital_provenance_manifest": false,
+        "notes": "Reports combined ANC ON isolation curves and Acoustic Seal Test fit guidance; lacks raw SHA-256 3-state open/OFF/ON waveforms and linear-energy active-only band separation.",
+        "missing_requirements": [
+          "raw_wav_sha256",
+          "three_state_open_off_on_separation",
+          "multi_refit_ge5_ci_and_seal_log",
+          "active_only_snr_ge15db_floor_mask",
+          "diffuse_vs_planewave_incidence_check",
+          "unweighted_linear_energy_4band_table",
+          "digital_provenance_sha256_manifest"
+        ],
+        "protocol_compliant": false
+      },
+      {
+        "source_id": "PUB_RTINGS_HATS_ANC",
+        "publisher": "RTINGS",
+        "fixture_type": "HATS / IEC 60318-4 ear simulator",
+        "reported_passive_summary": "Passive attenuation concentrated above ~200 Hz (~10-20 dB mid, ~30-40 dB high)",
+        "reported_total_anc_summary": "~30-40 dB low/mid combined attenuation; ~40 dB overall broadband reduction",
+        "has_raw_wav_sha256": false,
+        "has_three_state_open_off_on_separation": false,
+        "has_multi_refit_ci": false,
+        "has_snr_floor_mask": false,
+        "has_diffuse_vs_planewave_check": false,
+        "has_unweighted_4band_energy": false,
+        "has_digital_provenance_manifest": false,
+        "notes": "Publishes summary bass/mid/treble attenuation charts rather than raw SHA-256 3-state time series, multi-refit seal variance, or >=15 dB self-noise SNR floor masks.",
+        "missing_requirements": [
+          "raw_wav_sha256",
+          "three_state_open_off_on_separation",
+          "multi_refit_ge5_ci_and_seal_log",
+          "active_only_snr_ge15db_floor_mask",
+          "diffuse_vs_planewave_incidence_check",
+          "unweighted_linear_energy_4band_table",
+          "digital_provenance_sha256_manifest"
+        ],
+        "protocol_compliant": false
+      },
+      {
+        "source_id": "PUB_IN_EAR_ACTIVE_ONLY_GAP",
+        "publisher": "Phase F Literature & Fixture Audit",
+        "fixture_type": "IEC 60318-4 / B&K 5128 generic published summaries",
+        "reported_passive_summary": "Passive seal dominates >=1 kHz; low-frequency (<200 Hz) passive isolation depends heavily on airtight seal",
+        "reported_total_anc_summary": "Combined total ~30-40 dB cannot be attributed purely to active-only Delta_active without matched State 1 (ANC OFF) baseline",
+        "has_raw_wav_sha256": false,
+        "has_three_state_open_off_on_separation": false,
+        "has_multi_refit_ci": false,
+        "has_snr_floor_mask": false,
+        "has_diffuse_vs_planewave_check": false,
+        "has_unweighted_4band_energy": false,
+        "has_digital_provenance_manifest": false,
+        "notes": "No public dataset provides SHA-256-verified 3-state open/OFF/ON fixture recordings matching Phase F linear-energy bands.",
+        "missing_requirements": [
+          "raw_wav_sha256",
+          "three_state_open_off_on_separation",
+          "multi_refit_ge5_ci_and_seal_log",
+          "active_only_snr_ge15db_floor_mask",
+          "diffuse_vs_planewave_incidence_check",
+          "unweighted_linear_energy_4band_table",
+          "digital_provenance_sha256_manifest"
+        ],
+        "protocol_compliant": false
+      }
+    ],
+    "verdict_rationale": "Published SoundGuys / RTINGS / B&K 5128 evaluations report combined passive+active attenuation (passive ~0-10 dB <200 Hz, ~10-20 dB 200-2000 Hz, ~30-40 dB >2 kHz; total ~30-40 dB <300 Hz, ~35-40 dB 300-2000 Hz, ~40 dB broadband), but omit raw SHA-256-verified 3-state open/OFF/ON waveforms, multi-refit seal-leakage repeatability, >=15 dB SNR floor masking, and unweighted 4-band linear-energy tables. Strictly retain PRO3_ACTIVE_ONLY_BENCHMARK = NOT VERIFIED."
+  },
+  "ear_canal_vs_room_physics": {
+    "ear_canal": {
+      "volume_m3": 1.5e-06,
+      "length_m": 0.022,
+      "quarter_wave_hz": 3897.7,
+      "half_wave_hz": 7795.5,
+      "lumped_0d_valid_below_hz": 3897.7,
+      "spatial_nyquist_hz": 21437.5,
+      "modes_below_1000hz": 0,
+      "sealed_flanking_bypass_db": "Physically sealed by ear-tip (when Acoustic Seal Test passes)"
+    },
+    "occupied_room_reference": {
+      "room_id": "PF_DEV_02",
+      "dimensions_m": [
+        5.2,
+        3.96,
+        2.82
+      ],
+      "volume_m3": 58.07,
+      "rt60_s": 0.56,
+      "schroeder_freq_hz": 196.4,
+      "spatial_nyquist_hz_sparse_070m": 245.0,
+      "weyl_modes_below_250hz": 137.3,
+      "weyl_modes_below_1000hz": 6665.0,
+      "unobservable_flanking_ratio_db": -22.5,
+      "single_aperture_flanking_ceiling_db": 22.5
+    },
+    "scaling_ratios": {
+      "room_to_ear_canal_volume_ratio": 38712960.0,
+      "spatial_nyquist_ratio_ec_over_room": 87.5
+    }
+  },
+  "pro3_benchmark_status": "PRO3_ACTIVE_ONLY_BENCHMARK = NOT VERIFIED",
+  "dependency_status": "NOT_VERIFIED"
+}

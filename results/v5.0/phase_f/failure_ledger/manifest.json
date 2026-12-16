@@ -1,13 +1,13 @@
 {
-  "timestamp_utc": "2026-12-16T04:46:32.836574+00:00",
-  "git_sha": "c3e5c39fa17af0eeb29bd69894e1a7e3bf885029",
+  "timestamp_utc": "2026-12-16T18:17:31.373580+00:00",
+  "git_sha": "d72d8024e86331cdec25a519ff03fba4df8f6fb4",
   "git_branch": "research/acoustic-v50-phase-f",
   "git_dirty": true,
   "code_and_config_dirty": true,
   "git_tree_sha": {
-    "src": "ad89ed6e35aa5b204aab93ec86a52f737a782cc9",
-    "configs": "8b4b4bda48da589906f04bb31c79919eb6ecac5c",
-    "tests": "945c88c69911ea72d655a6533409866c31a67310",
+    "src": "85652b62e8bc3bdc2fb1cef40e42c830da3f0dad",
+    "configs": "a7d674b1b98f46198f0bfea81dd394481490a151",
+    "tests": "cfe45a48793bae632cd005b27e8bb8480658be2b",
     "data": "c458c7ee42872a9b7a306c1de290791c6a5e5c67"
   },
   "random_seed": 20261216,
@@ -29,10 +29,12 @@
   },
   "dataset_sha256": {},
   "eval_window": {
-    "milestone": "M0_F0_FAILURE_LEDGER",
-    "verdict": "F0_INTEGRITY_GATE_PASS"
+    "milestone": "M0_M2_CONSOLIDATED_FAILURE_LEDGER",
+    "f0_verdict": "F0_INTEGRITY_GATE_PASS",
+    "m1_stage_gate": "GO_TO_M2_F1_F3_WITH_SECTION_15_CONSTRAINTS",
+    "f4_verdict": "CAUSALITY_LIMITED"
   },
-  "peak_rss_gb": 0.3666,
-  "peak_tracemalloc_mb": 40.68,
-  "wall_time_s": 17.554
+  "peak_rss_gb": 0.0215,
+  "peak_tracemalloc_mb": 0.0,
+  "wall_time_s": 0.0
 }

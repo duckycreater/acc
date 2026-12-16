@@ -577,7 +577,14 @@ def test_pareto_frontier_strict_3tier_separation_and_dsp_gates(tmp_path: Path) -
     assert summary["chipset_locked"] is False
     assert summary["pro3_benchmark_status"] == PRO3_ACTIVE_ONLY_STATUS
 
-    for fname in ("pareto_frontier_tiers.csv", "pareto_summary.json", "pareto_frontier.png", "manifest.json", "artifact_hashes.json"):
+    for fname in (
+        "pareto_frontier_tiers.csv",
+        "pareto_summary.json",
+        "pareto_frontier.png",
+        "pro3_protocol_audit_summary.json",
+        "manifest.json",
+        "artifact_hashes.json",
+    ):
         assert (out_dir / fname).is_file()
 
     with (out_dir / "pareto_frontier_tiers.csv").open("r", encoding="utf-8") as fh:

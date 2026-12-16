@@ -1,0 +1,38 @@
+{
+  "timestamp_utc": "2026-12-16T18:38:02.849585+00:00",
+  "git_sha": "d72d8024e86331cdec25a519ff03fba4df8f6fb4",
+  "git_branch": "research/acoustic-v50-phase-f",
+  "git_dirty": true,
+  "code_and_config_dirty": true,
+  "git_tree_sha": {
+    "src": "85652b62e8bc3bdc2fb1cef40e42c830da3f0dad",
+    "configs": "a7d674b1b98f46198f0bfea81dd394481490a151",
+    "tests": "cfe45a48793bae632cd005b27e8bb8480658be2b",
+    "data": "c458c7ee42872a9b7a306c1de290791c6a5e5c67"
+  },
+  "random_seed": 20261216,
+  "python_version": "3.10.0",
+  "platform": "Windows-10-10.0.26200-SP0",
+  "package_versions": {
+    "numpy": "1.26.4",
+    "scipy": "1.15.3",
+    "matplotlib": "3.10.9",
+    "pyroomacoustics": "0.10.1",
+    "soundfile": "0.14.0",
+    "numba": "0.60.0",
+    "PyYAML": "6.0.4",
+    "pytest": "8.4.2"
+  },
+  "config_sha256": {
+    "configs/benchmarks/phase_f_gates.yaml": "d28fc495c58c4715a3646df62d3ef9981c668efaa1c6f33b2a10b8df47d92e85",
+    "configs/speakers/drivers.yaml": "5871848a43fe7e5339d82692c3b66395bade35fc7c024668c6651d6878dc4343"
+  },
+  "dataset_sha256": {},
+  "eval_window": {
+    "milestone": "M3_PARETO",
+    "n_rows": 155
+  },
+  "peak_rss_gb": 0.3129,
+  "peak_tracemalloc_mb": 25.37,
+  "wall_time_s": 1.052
+}
