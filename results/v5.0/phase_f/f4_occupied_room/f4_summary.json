@@ -1,0 +1,143 @@
+{
+  "experiment_id": "F4_OCCUPIED_ROOM_CAUSAL_STREAMING",
+  "protocol_version": "v5.0_f4_rev2",
+  "architecture_mode": "F3_archF_multisurface_observed",
+  "rooms_evaluated": [
+    "PF_DEV_01",
+    "PF_DEV_02",
+    "PF_DEV_03",
+    "PF_DEV_04",
+    "PF_DEV_05",
+    "PF_DEV_06",
+    "PF_VAL_01",
+    "PF_VAL_02",
+    "PF_VAL_03",
+    "PF_VAL_04",
+    "PF_VAL_05",
+    "PF_VAL_06"
+  ],
+  "n_rooms": 12,
+  "ya01_ya06_untouched": true,
+  "pf_final_and_reserve_untouched": true,
+  "split_guard_passed": true,
+  "stale_checkpoints_invalidated": 0,
+  "heapq_scheduler_diag": {
+    "scheduler_type": "hierarchical_discrete_event_heapq",
+    "n_samples_run": 2400,
+    "mean_step_compute_us": 129.816,
+    "p99_step_compute_us": 286.623,
+    "fg_overruns": 0,
+    "bg_jobs_launched": 37,
+    "bg_commits": 36,
+    "bg_deadline_misses": 0,
+    "bg_mean_ms": 0.57,
+    "streaming_ram_bytes": 451752
+  },
+  "verdict": {
+    "schema_version": "5.0.0",
+    "milestone": "M2_F4_OCCUPIED_ROOM",
+    "seven_dimensions": {
+      "Scientific feasibility": "FAIL",
+      "Numerical verification": "PASS",
+      "Causal simulation": "PASS",
+      "Robustness": "FAIL",
+      "Physical implementation feasibility": "PASS",
+      "Experimental validation": "NOT_VERIFIED",
+      "Product readiness": "NOT_VERIFIED"
+    },
+    "section_15_conclusion": "CAUSALITY_LIMITED",
+    "pro3_benchmark_status": "NOT_VERIFIED",
+    "hardware_readiness": "NO-GO",
+    "gate_audit": {
+      "solver_rel_residual_max": 3.990452022708384e-06,
+      "solver_gate_passed": true,
+      "si_bounds_100pct": true,
+      "max_worst_p05_amp_db_all": 11.742,
+      "max_worst_p05_amp_db_bounded": 11.742,
+      "desired_sound_gate_all": true,
+      "desired_sound_gate_bounded": true,
+      "screening_passed_bounded": false,
+      "screening_passed_unconstrained": false,
+      "f4_20db_external_atten_bounded": false,
+      "max_ext_airborne_band_db_bounded": 8.36,
+      "screening_stats_bounded": {
+        "30-80": {
+          "mean_dl_db": 2.04,
+          "mean_ext_airborne_db": 2.042,
+          "mean_cov_target_pct": 0.0,
+          "target_db": 10.0,
+          "target_cov_pct": 80.0,
+          "passed": false
+        },
+        "80-250": {
+          "mean_dl_db": 4.493,
+          "mean_ext_airborne_db": 4.526,
+          "mean_cov_target_pct": 1.82,
+          "target_db": 10.0,
+          "target_cov_pct": 80.0,
+          "passed": false
+        },
+        "250-500": {
+          "mean_dl_db": 0.599,
+          "mean_ext_airborne_db": 0.598,
+          "mean_cov_target_pct": 0.02,
+          "target_db": 6.0,
+          "target_cov_pct": 80.0,
+          "passed": false
+        },
+        "500-1000": {
+          "mean_dl_db": 0.187,
+          "mean_ext_airborne_db": 0.168,
+          "mean_cov_target_pct": 1.19,
+          "target_db": 3.0,
+          "target_cov_pct": 80.0,
+          "passed": false
+        }
+      },
+      "screening_stats_unconstrained": {
+        "30-80": {
+          "mean_dl_db": 2.426,
+          "mean_ext_airborne_db": 2.479,
+          "mean_cov_target_pct": 0.0,
+          "target_db": 10.0,
+          "target_cov_pct": 80.0,
+          "passed": false
+        },
+        "80-250": {
+          "mean_dl_db": 3.411,
+          "mean_ext_airborne_db": 3.565,
+          "mean_cov_target_pct": 0.68,
+          "target_db": 10.0,
+          "target_cov_pct": 80.0,
+          "passed": false
+        },
+        "250-500": {
+          "mean_dl_db": -0.593,
+          "mean_ext_airborne_db": -0.651,
+          "mean_cov_target_pct": 0.0,
+          "target_db": 6.0,
+          "target_cov_pct": 80.0,
+          "passed": false
+        },
+        "500-1000": {
+          "mean_dl_db": -0.622,
+          "mean_ext_airborne_db": -0.693,
+          "mean_cov_target_pct": 3.36,
+          "target_db": 3.0,
+          "target_cov_pct": 80.0,
+          "passed": false
+        }
+      },
+      "heapq_scheduler_ok": true,
+      "peak_rss_gb": 0.482
+    }
+  },
+  "resource_telemetry": {
+    "peak_rss_gb": 0.482,
+    "peak_tracemalloc_mb": 1585.98,
+    "wall_time_s": 132.381,
+    "ram_soft_target_gb": 19.0,
+    "ram_hard_ceiling_gb": 21.42,
+    "within_ram_envelope": true
+  }
+}

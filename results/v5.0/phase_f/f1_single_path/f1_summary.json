@@ -1,0 +1,449 @@
+{
+  "stage": "F1_SINGLE_PATH_BREAKTHROUGH",
+  "protocol_version": "v5.0_m2_f1_f3_rev2",
+  "rooms_evaluated": [
+    "PF_DEV_01",
+    "PF_DEV_02",
+    "PF_DEV_03",
+    "PF_DEV_04",
+    "PF_DEV_05",
+    "PF_DEV_06",
+    "PF_VAL_01",
+    "PF_VAL_02",
+    "PF_VAL_03",
+    "PF_VAL_04",
+    "PF_VAL_05",
+    "PF_VAL_06"
+  ],
+  "ya01_ya06_untouched": true,
+  "pf_final_and_reserve_untouched": true,
+  "pro3_benchmark_status": "NOT_VERIFIED",
+  "f1_gate_target_db": 30.0,
+  "ideal_tier_o_max_band_mean_db": 27.192,
+  "causal_tier_s_max_band_mean_db": 8.034,
+  "ideal_gate_30db_met": false,
+  "causal_gate_30db_met": false,
+  "section_15_conclusions": [
+    "INSUFFICIENT_CONTROLLABILITY",
+    "CAUSALITY_LIMITED",
+    "ACTUATOR_AUTHORITY_LIMITED"
+  ],
+  "f1_verdict": "CAUSALITY_AND_AUTHORITY_LIMITED",
+  "net_power_flux_reduction_100pct": false,
+  "max_unstable_modes": 0,
+  "convergence_gate_summary": {
+    "gate_limit": 1e-05,
+    "total_non_tier_o_rows": 576,
+    "pass_rows": 576,
+    "invalid_rows": 0,
+    "max_normal_rel_residual": 9.45e-06
+  },
+  "summary_by_arch_and_tier": {
+    "F1_L1_archC_24ch_si": {
+      "TIER_O_ORACLE_BOUND": {
+        "30-80": {
+          "mean_dl_db": 10.329,
+          "max_dl_db": 12.884,
+          "mean_cov10_pct": 68.11,
+          "max_worst_p05_amp_db": 0.0,
+          "max_hotspot_amp_db": 0.0
+        },
+        "80-250": {
+          "mean_dl_db": 13.839,
+          "max_dl_db": 16.145,
+          "mean_cov10_pct": 81.26,
+          "max_worst_p05_amp_db": 0.0,
+          "max_hotspot_amp_db": 0.0
+        },
+        "250-500": {
+          "mean_dl_db": 3.969,
+          "max_dl_db": 5.828,
+          "mean_cov10_pct": 1.89,
+          "max_worst_p05_amp_db": 0.523,
+          "max_hotspot_amp_db": 1.893
+        },
+        "500-1000": {
+          "mean_dl_db": 1.211,
+          "max_dl_db": 3.715,
+          "mean_cov10_pct": 0.48,
+          "max_worst_p05_amp_db": 12.299,
+          "max_hotspot_amp_db": 14.377
+        }
+      },
+      "TIER_S_OFFLINE_SIM": {
+        "30-80": {
+          "mean_dl_db": 0.243,
+          "max_dl_db": 0.306,
+          "mean_cov10_pct": 0.0,
+          "max_worst_p05_amp_db": 0.0,
+          "max_hotspot_amp_db": 0.0
+        },
+        "80-250": {
+          "mean_dl_db": 4.764,
+          "max_dl_db": 5.619,
+          "mean_cov10_pct": 0.0,
+          "max_worst_p05_amp_db": 0.0,
+          "max_hotspot_amp_db": 0.0
+        },
+        "250-500": {
+          "mean_dl_db": 2.446,
+          "max_dl_db": 4.855,
+          "mean_cov10_pct": 0.0,
+          "max_worst_p05_amp_db": 0.094,
+          "max_hotspot_amp_db": 0.755
+        },
+        "500-1000": {
+          "mean_dl_db": 0.025,
+          "max_dl_db": 0.893,
+          "mean_cov10_pct": 0.0,
+          "max_worst_p05_amp_db": 3.239,
+          "max_hotspot_amp_db": 5.31
+        }
+      },
+      "TIER_CL_CLOSED_LOOP": {
+        "30-80": {
+          "mean_dl_db": 0.281,
+          "max_dl_db": 0.361,
+          "mean_cov10_pct": 0.0,
+          "max_worst_p05_amp_db": 0.0,
+          "max_hotspot_amp_db": 0.0
+        },
+        "80-250": {
+          "mean_dl_db": 4.557,
+          "max_dl_db": 5.147,
+          "mean_cov10_pct": 0.0,
+          "max_worst_p05_amp_db": 0.0,
+          "max_hotspot_amp_db": 0.0
+        },
+        "250-500": {
+          "mean_dl_db": 1.107,
+          "max_dl_db": 2.427,
+          "mean_cov10_pct": 0.0,
+          "max_worst_p05_amp_db": 0.68,
+          "max_hotspot_amp_db": 1.658
+        },
+        "500-1000": {
+          "mean_dl_db": -0.289,
+          "max_dl_db": 0.164,
+          "mean_cov10_pct": 0.0,
+          "max_worst_p05_amp_db": 3.864,
+          "max_hotspot_amp_db": 6.073
+        }
+      }
+    },
+    "F1_L2_archD_32ch_si": {
+      "TIER_O_ORACLE_BOUND": {
+        "30-80": {
+          "mean_dl_db": 25.593,
+          "max_dl_db": 27.408,
+          "mean_cov10_pct": 100.0,
+          "max_worst_p05_amp_db": 0.0,
+          "max_hotspot_amp_db": 0.0
+        },
+        "80-250": {
+          "mean_dl_db": 15.811,
+          "max_dl_db": 19.17,
+          "mean_cov10_pct": 90.88,
+          "max_worst_p05_amp_db": 0.0,
+          "max_hotspot_amp_db": 0.0
+        },
+        "250-500": {
+          "mean_dl_db": 5.649,
+          "max_dl_db": 8.933,
+          "mean_cov10_pct": 4.17,
+          "max_worst_p05_amp_db": 0.607,
+          "max_hotspot_amp_db": 1.703
+        },
+        "500-1000": {
+          "mean_dl_db": 4.09,
+          "max_dl_db": 11.0,
+          "mean_cov10_pct": 11.64,
+          "max_worst_p05_amp_db": 8.792,
+          "max_hotspot_amp_db": 9.329
+        }
+      },
+      "TIER_S_OFFLINE_SIM": {
+        "30-80": {
+          "mean_dl_db": 0.544,
+          "max_dl_db": 0.792,
+          "mean_cov10_pct": 0.0,
+          "max_worst_p05_amp_db": 0.0,
+          "max_hotspot_amp_db": 0.0
+        },
+        "80-250": {
+          "mean_dl_db": 3.161,
+          "max_dl_db": 4.424,
+          "mean_cov10_pct": 0.0,
+          "max_worst_p05_amp_db": 0.0,
+          "max_hotspot_amp_db": 0.0
+        },
+        "250-500": {
+          "mean_dl_db": 1.213,
+          "max_dl_db": 2.107,
+          "mean_cov10_pct": 0.0,
+          "max_worst_p05_amp_db": 0.007,
+          "max_hotspot_amp_db": 0.467
+        },
+        "500-1000": {
+          "mean_dl_db": 0.256,
+          "max_dl_db": 0.881,
+          "mean_cov10_pct": 0.0,
+          "max_worst_p05_amp_db": 1.385,
+          "max_hotspot_amp_db": 2.2
+        }
+      },
+      "TIER_CL_CLOSED_LOOP": {
+        "30-80": {
+          "mean_dl_db": 0.67,
+          "max_dl_db": 0.998,
+          "mean_cov10_pct": 0.0,
+          "max_worst_p05_amp_db": 0.0,
+          "max_hotspot_amp_db": 0.0
+        },
+        "80-250": {
+          "mean_dl_db": 2.951,
+          "max_dl_db": 3.965,
+          "mean_cov10_pct": 0.0,
+          "max_worst_p05_amp_db": 0.0,
+          "max_hotspot_amp_db": 0.0
+        },
+        "250-500": {
+          "mean_dl_db": 0.805,
+          "max_dl_db": 1.442,
+          "mean_cov10_pct": 0.0,
+          "max_worst_p05_amp_db": 0.177,
+          "max_hotspot_amp_db": 0.675
+        },
+        "500-1000": {
+          "mean_dl_db": 0.083,
+          "max_dl_db": 0.472,
+          "mean_cov10_pct": 0.0,
+          "max_worst_p05_amp_db": 1.673,
+          "max_hotspot_amp_db": 2.613
+        }
+      }
+    },
+    "F1_L3_dense_48ch_si": {
+      "TIER_O_ORACLE_BOUND": {
+        "30-80": {
+          "mean_dl_db": 26.439,
+          "max_dl_db": 29.635,
+          "mean_cov10_pct": 100.0,
+          "max_worst_p05_amp_db": 0.0,
+          "max_hotspot_amp_db": 0.0
+        },
+        "80-250": {
+          "mean_dl_db": 16.497,
+          "max_dl_db": 19.855,
+          "mean_cov10_pct": 92.7,
+          "max_worst_p05_amp_db": 0.0,
+          "max_hotspot_amp_db": 0.0
+        },
+        "250-500": {
+          "mean_dl_db": 5.748,
+          "max_dl_db": 9.039,
+          "mean_cov10_pct": 5.53,
+          "max_worst_p05_amp_db": 0.653,
+          "max_hotspot_amp_db": 1.68
+        },
+        "500-1000": {
+          "mean_dl_db": 4.213,
+          "max_dl_db": 11.156,
+          "mean_cov10_pct": 12.3,
+          "max_worst_p05_amp_db": 8.792,
+          "max_hotspot_amp_db": 9.287
+        }
+      },
+      "TIER_S_OFFLINE_SIM": {
+        "30-80": {
+          "mean_dl_db": 1.863,
+          "max_dl_db": 2.565,
+          "mean_cov10_pct": 0.0,
+          "max_worst_p05_amp_db": 0.0,
+          "max_hotspot_amp_db": 0.0
+        },
+        "80-250": {
+          "mean_dl_db": 8.034,
+          "max_dl_db": 10.435,
+          "mean_cov10_pct": 10.66,
+          "max_worst_p05_amp_db": 0.0,
+          "max_hotspot_amp_db": 0.0
+        },
+        "250-500": {
+          "mean_dl_db": 2.559,
+          "max_dl_db": 4.779,
+          "mean_cov10_pct": 0.0,
+          "max_worst_p05_amp_db": 0.218,
+          "max_hotspot_amp_db": 1.587
+        },
+        "500-1000": {
+          "mean_dl_db": 0.388,
+          "max_dl_db": 1.061,
+          "mean_cov10_pct": 0.0,
+          "max_worst_p05_amp_db": 3.328,
+          "max_hotspot_amp_db": 6.748
+        }
+      },
+      "TIER_CL_CLOSED_LOOP": {
+        "30-80": {
+          "mean_dl_db": 2.058,
+          "max_dl_db": 2.866,
+          "mean_cov10_pct": 0.0,
+          "max_worst_p05_amp_db": 0.0,
+          "max_hotspot_amp_db": 0.0
+        },
+        "80-250": {
+          "mean_dl_db": 6.895,
+          "max_dl_db": 8.381,
+          "mean_cov10_pct": 0.71,
+          "max_worst_p05_amp_db": 0.0,
+          "max_hotspot_amp_db": 0.0
+        },
+        "250-500": {
+          "mean_dl_db": 1.87,
+          "max_dl_db": 3.175,
+          "mean_cov10_pct": 0.0,
+          "max_worst_p05_amp_db": 0.478,
+          "max_hotspot_amp_db": 1.484
+        },
+        "500-1000": {
+          "mean_dl_db": 0.12,
+          "max_dl_db": 0.819,
+          "mean_cov10_pct": 0.0,
+          "max_worst_p05_amp_db": 3.765,
+          "max_hotspot_amp_db": 6.992
+        }
+      }
+    },
+    "F1_L4_dense_96ch_si": {
+      "TIER_O_ORACLE_BOUND": {
+        "30-80": {
+          "mean_dl_db": 27.064,
+          "max_dl_db": 30.936,
+          "mean_cov10_pct": 100.0,
+          "max_worst_p05_amp_db": 0.0,
+          "max_hotspot_amp_db": 0.0
+        },
+        "80-250": {
+          "mean_dl_db": 17.165,
+          "max_dl_db": 20.379,
+          "mean_cov10_pct": 95.28,
+          "max_worst_p05_amp_db": 0.0,
+          "max_hotspot_amp_db": 0.0
+        },
+        "250-500": {
+          "mean_dl_db": 6.006,
+          "max_dl_db": 9.412,
+          "mean_cov10_pct": 8.71,
+          "max_worst_p05_amp_db": 0.553,
+          "max_hotspot_amp_db": 1.554
+        },
+        "500-1000": {
+          "mean_dl_db": 4.398,
+          "max_dl_db": 11.414,
+          "mean_cov10_pct": 13.79,
+          "max_worst_p05_amp_db": 8.781,
+          "max_hotspot_amp_db": 9.199
+        }
+      },
+      "TIER_S_OFFLINE_SIM": {
+        "30-80": {
+          "mean_dl_db": 3.268,
+          "max_dl_db": 4.196,
+          "mean_cov10_pct": 0.0,
+          "max_worst_p05_amp_db": 0.0,
+          "max_hotspot_amp_db": 0.0
+        },
+        "80-250": {
+          "mean_dl_db": 7.391,
+          "max_dl_db": 8.909,
+          "mean_cov10_pct": 2.78,
+          "max_worst_p05_amp_db": 0.0,
+          "max_hotspot_amp_db": 0.0
+        },
+        "250-500": {
+          "mean_dl_db": 2.266,
+          "max_dl_db": 4.022,
+          "mean_cov10_pct": 0.0,
+          "max_worst_p05_amp_db": 1.097,
+          "max_hotspot_amp_db": 2.297
+        },
+        "500-1000": {
+          "mean_dl_db": -0.425,
+          "max_dl_db": 0.931,
+          "mean_cov10_pct": 0.0,
+          "max_worst_p05_amp_db": 6.204,
+          "max_hotspot_amp_db": 9.518
+        }
+      },
+      "TIER_CL_CLOSED_LOOP": {
+        "30-80": {
+          "mean_dl_db": 3.582,
+          "max_dl_db": 4.657,
+          "mean_cov10_pct": 0.0,
+          "max_worst_p05_amp_db": 0.0,
+          "max_hotspot_amp_db": 0.0
+        },
+        "80-250": {
+          "mean_dl_db": 6.068,
+          "max_dl_db": 8.235,
+          "mean_cov10_pct": 0.48,
+          "max_worst_p05_amp_db": 0.0,
+          "max_hotspot_amp_db": 0.0
+        },
+        "250-500": {
+          "mean_dl_db": 1.6,
+          "max_dl_db": 2.645,
+          "mean_cov10_pct": 0.0,
+          "max_worst_p05_amp_db": 1.333,
+          "max_hotspot_amp_db": 2.545
+        },
+        "500-1000": {
+          "mean_dl_db": -0.556,
+          "max_dl_db": 0.923,
+          "mean_cov10_pct": 0.0,
+          "max_worst_p05_amp_db": 6.421,
+          "max_hotspot_amp_db": 9.537
+        }
+      }
+    },
+    "F1_L4_dense_96ch_uncon": {
+      "TIER_O_ORACLE_BOUND": {
+        "30-80": {
+          "mean_dl_db": 27.192,
+          "max_dl_db": 30.936,
+          "mean_cov10_pct": 100.0,
+          "max_worst_p05_amp_db": 0.0,
+          "max_hotspot_amp_db": 0.0
+        },
+        "80-250": {
+          "mean_dl_db": 17.164,
+          "max_dl_db": 20.379,
+          "mean_cov10_pct": 95.3,
+          "max_worst_p05_amp_db": 0.0,
+          "max_hotspot_amp_db": 0.0
+        },
+        "250-500": {
+          "mean_dl_db": 6.004,
+          "max_dl_db": 9.412,
+          "mean_cov10_pct": 8.69,
+          "max_worst_p05_amp_db": 0.553,
+          "max_hotspot_amp_db": 1.554
+        },
+        "500-1000": {
+          "mean_dl_db": 4.39,
+          "max_dl_db": 11.414,
+          "mean_cov10_pct": 13.69,
+          "max_worst_p05_amp_db": 8.781,
+          "max_hotspot_amp_db": 9.199
+        }
+      }
+    }
+  },
+  "resource_telemetry": {
+    "peak_rss_gb": 2.4889,
+    "peak_tracemalloc_mb": 2883.85,
+    "wall_time_s": 415.334,
+    "within_ram_envelope": true
+  }
+}

@@ -1,5 +1,28 @@
-"""Phase F (M1/M2) Causality, K_io Latency Control Harness, and Paired MC Controllers."""
+"""Phase F (M1/M2) Causality, K_io Latency Control, Paired MC, Desired-Sound Preservation & F4 Streaming."""
 
+from src.phase_f.control.desired_sound_preservation import (
+    DESIRED_SOUND_CLASSES,
+    DesiredSoundPreserver,
+    compute_desired_sound_preservation_metrics,
+    compute_directional_pv_waves,
+    load_or_synthesize_desired_audio,
+    propagate_desired_sound_fields,
+)
+from src.phase_f.control.f4_streaming_anc import (
+    F4_PROTOCOL_VERSION,
+    F4_ROOMS,
+    F4_SEVEN_DIMENSIONS,
+    build_f4_occupied_room_scene,
+    evaluate_f4_acceptance_verdict,
+    run_f4_occupied_room_study,
+)
+from src.phase_f.control.hierarchical_cell_controller import (
+    HierarchicalCellController,
+    HierarchicalControllerConfig,
+    audit_si_strict_full_episode,
+    run_hierarchical_closed_loop_episode,
+    run_hierarchical_heapq_schedule,
+)
 from src.phase_f.control.kio_latency_controller import (
     ALLOWED_K_IO_SAMPLES,
     ELECTRICAL_DELAY_RANGE_US,
@@ -29,10 +52,17 @@ from src.phase_f.control.paired_mc_controllers import (
 
 __all__ = [
     "ALLOWED_K_IO_SAMPLES",
+    "DESIRED_SOUND_CLASSES",
+    "DesiredSoundPreserver",
     "ELECTRICAL_DELAY_RANGE_US",
     "EmulatedFixedPointController",
+    "F4_PROTOCOL_VERSION",
+    "F4_ROOMS",
+    "F4_SEVEN_DIMENSIONS",
     "FeedbackNeutralizer",
     "HARDWARE_MCU_TIMING",
+    "HierarchicalCellController",
+    "HierarchicalControllerConfig",
     "KioLatencyControllerWrapper",
     "KioLatencySpec",
     "KioStreamingEpisodeHarness",
@@ -42,12 +72,22 @@ __all__ = [
     "PhaseFWatchdogMonitor",
     "RobustMultiMechanismBlockRLSM6",
     "SensorDropoutSpec",
+    "audit_si_strict_full_episode",
     "build_documented_mcu_dsp_comparison",
+    "build_f4_occupied_room_scene",
     "build_frozen_d1_controller",
     "build_m62_controller_variant",
+    "compute_desired_sound_preservation_metrics",
+    "compute_directional_pv_waves",
     "compute_exact_dsp_workload_and_memory",
     "compute_kio_latency_budget",
+    "evaluate_f4_acceptance_verdict",
     "evaluate_full_episode_si_bounds",
+    "load_or_synthesize_desired_audio",
+    "propagate_desired_sound_fields",
+    "run_f4_occupied_room_study",
+    "run_hierarchical_closed_loop_episode",
+    "run_hierarchical_heapq_schedule",
     "run_matched_abc_kio_episode",
     "run_paired_controller_episode",
 ]

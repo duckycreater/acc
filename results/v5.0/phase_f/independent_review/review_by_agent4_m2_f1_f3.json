@@ -1,0 +1,156 @@
+{
+  "schema_version": "5.0.0",
+  "milestone": "M2_F1_F3",
+  "reviewer_agent": "Agent 4 (Integration & Independent Evaluation)",
+  "reviewed_author_agent": "Agent 2 (Acoustic Physics & Interface Architecture)",
+  "review_timestamp_utc": "2026-12-16T18:16:00Z",
+  "repo_branch": "research/acoustic-v50-phase-f",
+  "git_commit_sha": "4b9a8a58d9a34488a8f75a5d1eaa73ba2a682e74",
+  "protocol_version": "v5.0_m2_f1_f3_rev2",
+  "verdict": "APPROVED",
+  "permitted_conclusion": "CONDITIONAL_FEASIBILITY",
+  "summary": "Refreshed Milestone M2 (F1–F3) independent review is APPROVED. Agent 2's remediation (`PF_DEV_05` constrained TIER_O SI excursion fix, clean `h2` branch fix, unified `v5.0_m2_f1_f3_rev2` protocol tag) is verified: 100% of constrained rows across F1, F2, and F3 pass full-episode `[0, N)` SI bounds (`0` constrained failures; only the 12 explicitly unconstrained `F1_L4_dense_96ch_uncon` diagnostic rows exceed SI limits), 1,440/1,440 non-Oracle rows satisfy `solver_normal_rel_residual <= 1e-5` (`0` INVALID), all 2,232 rows pass `StandardResultRow.validate()`, all updated artifact/config/dataset SHA-256 hashes verify with 0 mismatches, `run_independent_verification(require_f4=True, require_pareto=False)` returns `overall_status = PASS`, and `pytest -q tests/unit/test_phase_f_physics.py` passes (`9 passed in 13.85s`).",
+  "checklist": {
+    "1_artifacts_manifests_and_checkpoints": {
+      "status": "PASS",
+      "f1_files_hashed": 7,
+      "f2_files_hashed": 8,
+      "f3_files_hashed": 7,
+      "hash_mismatches": [],
+      "config_sha256_mismatches": [],
+      "dataset_sha256_mismatches": [],
+      "peak_rss_gb": 2.4889,
+      "ram_hard_ceiling_gb": 21.42,
+      "peak_tracemalloc_mb": 2883.85,
+      "tracemalloc_limit_mb": 4096.0,
+      "wall_time_s": 415.334,
+      "refreshed_artifact_hashes_sha256": {
+        "f1_single_path": {
+          "f1_checkpoints.jsonl": "94cec4f0bd7e8f6286c03c23b123e427f8cc79b541ee394362226c7c90b74784",
+          "f1_physics_diagnostics.csv": "43db5798126f6bc969ba5568f970c9d761a62a0a1c158623096c9621e9b5ef41",
+          "f1_results.csv": "270c1c6687f12cd36de66073649ca0ea9f47db4ac7eec6921a2d160ade63a0f4",
+          "f1_single_path.png": "c553296b6c1861f666741a6109383c2a5e88e84139accf86f2440df225b0929b",
+          "f1_summary.json": "612a4edec8300a327154bab00dee87e8345351427c2b75545efa76f196b5ec24",
+          "manifest.json": "f516d219d62e016b2741897b5c80be851aa535902f3356c82980c8150d1d5297",
+          "report_f1.md": "5951d382f5784b7d321c1be3327c614ae9244fffc7d96e0b2f51ed42b176841e"
+        },
+        "f2_active_interface": {
+          "f2_active_interface.png": "ce1a97095222dff3ffe4d1da84cce1f3427a4727aea74ca729f4584e4075461e",
+          "f2_checkpoints.jsonl": "aa9ac285edfeb3e4e6f1e50b7079bfe56669f01b618d937ea19af43baa40f7bd",
+          "f2_multiscale_comparison.csv": "6d6b39a9cd95e6677b393f5add0b7ec2ec65f875ead261fa6aa2da7e96b5d5cd",
+          "f2_multiscale_validation.json": "6bde82b874b463d7f8ab9e1ea68de7cf8a9aae209772a19084bbcb1c89c1356e",
+          "f2_results.csv": "43c9f378e6e1bfc1de8299fd7bfd0db89ce250f1459e687e61ee65246a220f70",
+          "f2_summary.json": "08ce51fc034339574d0fe212f76f03d977a7e6f72d802918b23aa6167cc846f6",
+          "manifest.json": "a866fa404a48e291f0f5a1d8e64a694ae5a8740b853af2d0d98310745d7577ac",
+          "report_f2.md": "09e53097ff8859a3c0e85c92d6af9439c6a7ef4e6569f7e14c27e1f3aa1e916f"
+        },
+        "f3_multisurface": {
+          "f3_checkpoints.jsonl": "ea610728b373090ce9aa86d54797cd53fd4094fdb875f770476520b4ce4ef433",
+          "f3_multisurface.png": "ff18fe3939abfc5e3e1861a9455de493fcfd49a472acddffcb716ae06b46629a",
+          "f3_path_budget.csv": "0968a128ed4734e3c1306c792c1431de9f6c21f1b3cd1d326b1edbe4e44a1b82",
+          "f3_results.csv": "aa6b613d17025cd5f819d7ffb4bd57893dd955065025e50d1e8b185f33b76783",
+          "f3_summary.json": "97261968e5eb672046f5730caea81fccc3a47948f665182cb6b92c49a8146311",
+          "manifest.json": "1736da3b017541e35ab47f2f95fadb7f4bb84ecf3607c67beef24c255f971a3f",
+          "report_f3.md": "97c1be4dd6979d1fde3d8977c20ed5d80a62ff6ea638376dfe3dcf9a9934cc02"
+        }
+      }
+    },
+    "2_csv_schema_abc_convergence_si_and_tiers": {
+      "status": "PASS",
+      "f1_rows": 936,
+      "f2_rows": 648,
+      "f3_rows": 648,
+      "unified_protocol_version": "v5.0_m2_f1_f3_rev2",
+      "standard_result_row_validation_errors": 0,
+      "abc_identity_max_err_db": 0.0001,
+      "convergence_gate_1e_5": {
+        "f1_pass": "576/576 (max=9.45e-6, invalid=0)",
+        "f2_pass": "432/432 (max=1.00e-6, invalid=0)",
+        "f3_pass": "432/432 (max=7.65e-6, invalid=0)"
+      },
+      "full_episode_si_bounds": {
+        "constrained_si_failures_f1": 0,
+        "constrained_si_failures_f2": 0,
+        "constrained_si_failures_f3": 0,
+        "f1_tier_s": "288/288 (100%)",
+        "f1_tier_cl": "288/288 (100%)",
+        "f1_tier_o_constrained": "288/288 (100%)",
+        "f1_tier_o_unconstrained_diag": "60/72 (12 PF_DEV_05/PF_VAL_05 rows intentionally unconstrained)",
+        "f2_all_tiers": "648/648 (100%)",
+        "f3_all_tiers": "648/648 (100%)"
+      },
+      "tier_separation_and_oracle_scope_verified": true,
+      "pro3_benchmark_status": "NOT_VERIFIED"
+    },
+    "3_physical_invariants_and_section_15": {
+      "status": "PASS",
+      "f1": {
+        "controlled_ladder_channels": [24, 32, 48, 96],
+        "ideal_tier_o_max_band_mean_db": 27.192,
+        "causal_tier_s_max_band_mean_db": 8.034,
+        "f1_gate_target_db": 30.0,
+        "causal_tier_s_net_flux_reduced": "48/48 (100%)",
+        "max_unstable_modes": 0,
+        "f1_verdict": "CAUSALITY_AND_AUTHORITY_LIMITED"
+      },
+      "f2": {
+        "three_layer_cell_verified": true,
+        "multiscale_chain_passed": true,
+        "fem_fd_max_diff_db": 0.41044,
+        "1d_passivity_err": 4.440892098500626e-16,
+        "max_reciprocity_rel_err": 1.0210569646706682e-14,
+        "causal_ir_pre_arrival_ratio": 2.539445135682297e-09,
+        "ideal_tier_o_max_band_mean_db": 28.339,
+        "causal_tier_s_max_band_mean_db": 5.405,
+        "f2_gate_target_db": 25.0,
+        "section_15_conclusion": "CAUSALITY_LIMITED"
+      },
+      "f3": {
+        "floor_law_rows": 60,
+        "floor_law_max_residual_db": 0.0,
+        "desired_sound_max_abs_atten_db": 0.0008,
+        "desired_sound_max_nmse_db": -40.4357,
+        "desired_sound_min_speech_preservation_pct": 99.993,
+        "ideal_tier_o_max_band_mean_db": 21.47,
+        "causal_tier_s_max_band_mean_db": 7.207,
+        "f3_gate_target_db": 20.0,
+        "section_15_conclusion": "CONDITIONAL_FEASIBILITY"
+      }
+    },
+    "4_split_isolation_frozen_phase_e_portability_and_tests": {
+      "status": "PASS",
+      "rooms_evaluated_count": 12,
+      "splits_evaluated": ["PF_DEV_01..PF_DEV_06", "PF_VAL_01..PF_VAL_06"],
+      "forbidden_rooms_accessed": [],
+      "ya01_ya06_untouched": true,
+      "pf_final_and_reserve_untouched": true,
+      "frozen_phase_e_git_diff_bytes": 0,
+      "physics_hardcoded_windows_path_hits": [],
+      "pytest_test_phase_f_physics": "9 passed in 13.85s",
+      "independent_verifier_status_require_f4_true": "PASS"
+    }
+  },
+  "resolved_findings": [
+    {
+      "finding_id": "M2-F1F3-01",
+      "status": "RESOLVED",
+      "resolution": "Agent 2 updated `_evaluate_tier_o_with_waveform` SI fallback scaling and `h2` branch cleanup in `f1_f3_discovery.py` (`v5.0_m2_f1_f3_rev2`). All constrained `TIER_O`, `TIER_S`, and `TIER_CL` rows across `F1`, `F2`, and `F3` now achieve 100% full-episode `[0, N)` SI compliance (`0` constrained failures)."
+    }
+  ],
+  "tracked_findings": [
+    {
+      "finding_id": "M2-F1F3-02",
+      "severity": "MINOR_SCIENTIFIC_NOTE",
+      "location": "src/phase_f/physics/f1_f3_discovery.py:1070-1079",
+      "description": "In `F3_archF_multisurface_observed`, total `TIER_S` attenuation improves substantially over `Arch_E` (`30-80 Hz`: `0.59 -> 5.11 dB`, `80-250 Hz`: `3.23 -> 7.21 dB`), whereas isolating `x_fl_only` / `x_in_only` through the jointly fitted `W_fir` reports `mean_atten_flanking_db = -1.806 dB` and `mean_atten_interior_db = -1.594 dB` due to cross-channel MIMO coupling across the 44 actuators.",
+      "recommended_action": "Explain this MIMO cross-channel coupling explicitly in M3 appendices when contrasting broadband/band total attenuation vs isolated reference-slice metrics."
+    },
+    {
+      "finding_id": "M2-F1F3-03",
+      "severity": "MINOR_REPORTING_NOTE",
+      "location": "results/v5.0/phase_f/f2_active_interface/f2_summary.json",
+      "description": "`f2_summary.json` logs `max_hotspot_amp_db = 27.149` (from exploratory `1000-2000 Hz` on `PF_VAL_01` `F2_L1_local_pv_cell` `TIER_O`), while priority bands (`30-1000 Hz`) have max hotspot `14.38 dB` (`TIER_O`) and `<= 6.08 dB` (`TIER_S`/`TIER_CL`).",
+      "recommended_action": "Annotate band attribution (`1000-2000 Hz` exploratory `TIER_O`) when citing `27.149 dB` in M3 summaries."
+    }
+  ]
+}

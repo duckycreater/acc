@@ -21,9 +21,14 @@ from src.dsp.virtual_sensing_spe_m5 import RemoteMicrophoneEstimator
 from src.evaluation.reproducibility import REPO_ROOT
 from src.phase_f.control import (
     ALLOWED_K_IO_SAMPLES,
+    DESIRED_SOUND_CLASSES,
+    DesiredSoundPreserver,
     EmulatedFixedPointController,
+    F4_SEVEN_DIMENSIONS,
     FeedbackNeutralizer,
     HARDWARE_MCU_TIMING,
+    HierarchicalCellController,
+    HierarchicalControllerConfig,
     KioLatencyControllerWrapper,
     KioLatencySpec,
     M62_VARIANTS,
@@ -32,12 +37,23 @@ from src.phase_f.control import (
     PhaseFWatchdogMonitor,
     SensorDropoutSpec,
     build_documented_mcu_dsp_comparison,
+    build_f4_occupied_room_scene,
     build_m62_controller_variant,
+    compute_desired_sound_preservation_metrics,
+    compute_directional_pv_waves,
     compute_exact_dsp_workload_and_memory,
     compute_kio_latency_budget,
+    evaluate_f4_acceptance_verdict,
     evaluate_full_episode_si_bounds,
+    load_or_synthesize_desired_audio,
+    propagate_desired_sound_fields,
+    run_hierarchical_closed_loop_episode,
+    run_hierarchical_heapq_schedule,
     run_paired_controller_episode,
 )
+from src.dsp.actuator_constraints_e import ChannelActuatorSpec, build_channel_state_space
+from src.phase_f.physics.physical_mc_disturbance import ALL_8_NOISE_CLASSES
+from src.physics.modal_solver import AIR_DENSITY_DEFAULT, SPEED_OF_SOUND_DEFAULT
 from src.phase_f.integrity import (
     PF_FINAL,
     PF_RESERVE,
@@ -467,10 +483,335 @@ def test_run_paired_controller_episode_returns_valid_standard_result_rows(
 
 
 def test_zero_hardcoded_windows_paths_in_phase_f_control() -> None:
+    import ast
     ctrl_files = sorted((REPO_ROOT / "src" / "phase_f" / "control").glob("*.py"))
-    assert len(ctrl_files) >= 2
+    assert len(ctrl_files) >= 5
     forbidden = ("E:\\", "E:/", "C:\\Users\\", "C:/Users/")
     for fp in ctrl_files:
         txt = fp.read_text(encoding="utf-8")
         for pat in forbidden:
             assert pat not in txt, f"Hardcoded path literal {pat!r} found in {fp}"
+        tree = ast.parse(txt)
+        for node in ast.walk(tree):
+            if isinstance(node, ast.Import):
+                for a in node.names:
+                    assert "split_guard" not in a.name and "track_a_m6_gates" not in a.name
+            elif isinstance(node, ast.ImportFrom) and node.module:
+                assert "split_guard" not in node.module and "track_a_m6_gates" not in node.module
+
+
+# ---------------------------------------------------------------------------
+# 7. F4 Desired-Sound Preservation, Hierarchical Controller & Verdict Tests
+# ---------------------------------------------------------------------------
+
+
+def test_desired_sound_preservation_synthesis_directional_pv_and_metrics() -> None:
+    fs_hz = 4800
+    N = 2400
+    for d_cls in DESIRED_SOUND_CLASSES:
+        sig = load_or_synthesize_desired_audio(d_cls, fs_hz=fs_hz, n_samples=N, rms_pa=0.06)
+        assert sig.shape == (N,)
+        assert np.all(np.isfinite(sig))
+        assert abs(float(np.sqrt(np.mean(sig ** 2))) - 0.06) < 1e-4
+
+    # Directional p-v_n isolation: +x wave gives |w_out| > |w_in|; -x wave gives |w_out| << |w_in|
+    dx = 0.03
+    dt_samp = (dx / SPEED_OF_SOUND_DEFAULT) * fs_hz
+    t = np.arange(N, dtype=np.float64) / float(fs_hz)
+    s_tone = np.sin(2.0 * np.pi * 220.0 * t)
+    s_del = np.sin(2.0 * np.pi * 220.0 * (t - dt_samp / fs_hz))
+    # +x wave hits ifm before ifp
+    pv_plus = compute_directional_pv_waves(s_tone[None, :], s_del[None, :], dx, fs_hz)
+    # -x wave (interior desired speech) hits ifp before ifm
+    pv_minus = compute_directional_pv_waves(s_del[None, :], s_tone[None, :], dx, fs_hz)
+    rms_out_plus = float(np.sqrt(np.mean(pv_plus["w_out"][0, 400:] ** 2)))
+    rms_in_plus = float(np.sqrt(np.mean(pv_plus["w_in"][0, 400:] ** 2)))
+    rms_out_minus = float(np.sqrt(np.mean(pv_minus["w_out"][0, 400:] ** 2)))
+    rms_in_minus = float(np.sqrt(np.mean(pv_minus["w_in"][0, 400:] ** 2)))
+    assert rms_out_plus > 3.0 * rms_in_plus
+    assert rms_in_minus > 3.0 * rms_out_minus
+
+    # L3 low-pass filter passes 100 Hz modal tone & rejects 600 Hz speech tone
+    pres = DesiredSoundPreserver(fs_hz=fs_hz, l3_cutoff_hz=220.0)
+    tone_100 = np.sin(2.0 * np.pi * 100.0 * t)[None, :]
+    tone_600 = np.sin(2.0 * np.pi * 600.0 * t)[None, :]
+    y_100 = pres.filter_l3_interior_error(tone_100)
+    pres.reset()
+    y_600 = pres.filter_l3_interior_error(tone_600)
+    assert float(np.sqrt(np.mean(y_100[0, 400:] ** 2))) > 0.90 * float(np.sqrt(np.mean(tone_100[0, 400:] ** 2)))
+    assert float(np.sqrt(np.mean(y_600[0, 400:] ** 2))) < 0.05 * float(np.sqrt(np.mean(tone_600[0, 400:] ** 2)))
+
+    # Adaptation gate freezes when w_in >> w_out
+    g_ext = pres.compute_adaptation_gate(np.ones((2, 100)) * 0.5, np.ones((2, 100)) * 0.05)
+    pres.reset()
+    g_int = pres.compute_adaptation_gate(np.ones((2, 100)) * 0.02, np.ones((2, 100)) * 0.5)
+    assert g_ext == 1.0
+    assert g_int < 0.3
+
+    # Moving-occupant RIR cross-fade propagation
+    r0 = np.zeros((2, 32))
+    r0[:, 4] = 1.0
+    r1 = np.zeros((2, 32))
+    r1[:, 8] = 0.8
+    prop = propagate_desired_sound_fields(
+        s_tone,
+        H_des_to_eval_rir=r0,
+        H_des_to_ctrl_rir=r0,
+        H_des_to_ifm_rir=r0,
+        H_des_to_ifp_rir=r0,
+        H_des_to_eval_end_rir=r1,
+    )
+    assert prop["d_des_eval"].shape == (2, N)
+
+    # Preservation metrics exact pass and fail branches
+    p_b = (0.1 * np.sin(2.0 * np.pi * 500.0 * t) + 0.08 * np.sin(2.0 * np.pi * 1100.0 * t))[None, :]
+    m_ok = compute_desired_sound_preservation_metrics(p_b, p_b * 1.01, fs_hz=fs_hz)
+    assert m_ok["gate_passed"] is True
+    assert abs(m_ok["desired_sound_attenuation_db"]) < 0.2
+    assert m_ok["desired_sound_distortion_nmse_db"] < -35.0
+    assert m_ok["speech_band_preservation_pct"] > 99.0
+
+    m_bad = compute_desired_sound_preservation_metrics(p_b, p_b * 0.5, fs_hz=fs_hz)
+    assert m_bad["gate_passed"] is False
+    assert m_bad["desired_sound_attenuation_db"] > 5.0
+
+
+def test_hierarchical_cell_controller_heapq_and_closed_loop_preservation() -> None:
+    fs_hz = 4800
+    N = 1920
+    ev0 = 480
+    R, B, M_if, M_mon, M_e, L_rir, L_w = 2, 4, 2, 2, 4, 48, 32
+    rng = np.random.default_rng(20261216)
+
+    t = np.arange(N, dtype=np.float64) / float(fs_hz)
+    # Exterior disturbance: 120 Hz + 180 Hz
+    s_ext = np.vstack([
+        0.4 * np.sin(2.0 * np.pi * 120.0 * t) + 0.25 * np.sin(2.0 * np.pi * 185.0 * t),
+        0.3 * np.sin(2.0 * np.pi * 140.0 * t + 0.5) + 0.2 * np.sin(2.0 * np.pi * 210.0 * t),
+    ])
+    # Primary path reaches eval/if after delay=8, x_ref at delay=0
+    x_ref_prim = s_ext.copy()
+    d_ifm_nuis = np.zeros((M_if, N))
+    d_ifp_nuis = np.zeros((M_if, N))
+    d_ifm_nuis[:, 8:] = 0.5 * s_ext[:, :-8]
+    d_ifp_nuis[:, 9:] = 0.5 * s_ext[:, :-9]
+    d_mon_nuis = d_ifm_nuis.copy()
+    p_off_B_eval = np.zeros((M_e, N))
+    p_off_B_eval[:2, 8:] = 0.5 * s_ext[:, :-8]
+    p_off_B_eval[2:, 8:] = 0.5 * s_ext[:, :-8]
+
+    # Secondary paths: aperture channels 0,1 radiate to all eval mics; LF trim 2,3 also couple to eval
+    G_ifm = np.zeros((M_if, B, L_rir))
+    G_ifp = np.zeros((M_if, B, L_rir))
+    G_eval = np.zeros((M_e, B, L_rir))
+    F_ref = np.zeros((R, B, 16))
+    for m in range(M_if):
+        G_ifm[m, m, 3] = 0.45
+        G_ifp[m, m, 4] = 0.45
+        F_ref[m, m, 3] = 0.03
+    for m in range(M_e):
+        G_eval[m, m % 2, 3] = 0.45
+        G_eval[m, 2 + (m % 2), 3] = 0.15
+
+    # Desired indoor speech (zero x_ref leakage) radiating in -x (ifp before ifm)
+    s_des = load_or_synthesize_desired_audio("speech", fs_hz=fs_hz, n_samples=N, rms_pa=0.05)
+    d_des_eval = np.vstack([s_des * (0.8 + 0.05 * m) for m in range(M_e)])
+    d_des_ifp = np.vstack([s_des * 0.7 for _ in range(M_if)])
+    d_des_ifm = np.zeros_like(d_des_ifp)
+    d_des_ifm[:, 1:] = d_des_ifp[:, :-1] * 0.98
+    d_des_mon = d_des_ifp.copy()
+
+    spk = SpeakerDigitalTwinV2(load_driver_from_yaml("dayton_nd91_4", vb_liters=1.10))
+    ss = build_channel_state_space(spk, fs_hz=fs_hz, horizon_H=8)
+    lim_f = spk.compute_physical_limits(np.linspace(20.0, 2000.0, 64))["v_lim_peak_v"]
+    specs = tuple(
+        ChannelActuatorSpec(
+            channel_idx=i,
+            driver_id="dayton_nd91_4",
+            device_class="loudspeaker",
+            role_layer="aperture" if i < 2 else "lf_trim",
+            vmax_v=spk.d.Vmax_v,
+            xmax_m=spk.d.Xmax_m,
+            pmax_w=spk.d.Pmax_w,
+            headroom_scale=0.9,
+            si_feasibility_status="SPECIFIED_WITH_THERMAL_TRANSIENT_NOT_VERIFIED",
+            xmax_verified=True,
+            assumed_xmax_mm=None,
+            discrete_ss=ss,
+            v_lim_pk_f=lim_f,
+        )
+        for i in range(B)
+    )
+
+    # Feedforward initial FIR cancelling primary: delay 4 (W) + 1 (k_io=2) + 3 (G_eval) = 8
+    W_l2 = np.zeros((B, R, L_w))
+    for m in range(M_if):
+        W_l2[m, m, 4] = -0.5 / 0.45
+
+    K_l1 = np.zeros((B, M_if))
+    K_l1[0, 0] = 0.02
+    K_l1[1, 1] = 0.02
+    K_l3 = np.zeros((B, M_mon))
+    K_l3[2, 0] = 0.03
+    K_l3[3, 1] = 0.03
+    l3_mask = np.array([0.0, 0.0, 1.0, 1.0])
+
+    # A) Closed-loop hierarchical episode with K_io=2 + simultaneous desired speech
+    ep = run_hierarchical_closed_loop_episode(
+        x_ref_prim=x_ref_prim,
+        d_ifm_nuis=d_ifm_nuis,
+        d_ifp_nuis=d_ifp_nuis,
+        d_mon_nuis=d_mon_nuis,
+        p_orig_A_eval=p_off_B_eval,
+        p_off_B_nuis_eval=p_off_B_eval,
+        G_eval_true=G_eval,
+        G_ifm_true=G_ifm,
+        G_ifp_true=G_ifp,
+        G_wout_true=G_ifp,
+        G_mon_true=G_ifm,
+        F_ref_true=F_ref,
+        W_l2_init=W_l2,
+        channel_specs=specs,
+        eval_coords=np.array([[1.0, 1.0, 1.2], [2.0, 1.0, 1.2], [1.0, 2.0, 1.2], [2.0, 2.0, 1.2]]),
+        room_dims=(4.0, 3.2, 2.7),
+        eval_start_sample=ev0,
+        config=HierarchicalControllerConfig(
+            fs_hz=fs_hz,
+            k_io_samples=2,
+            l2_mu_fxlms=0.004,
+            dx_pv_m=SPEED_OF_SOUND_DEFAULT / float(fs_hz),
+            in_out_gate_ratio=2.5,
+        ),
+        d_des_ifm=d_des_ifm,
+        d_des_ifp=d_des_ifp,
+        d_des_mon=d_des_mon,
+        d_des_eval=d_des_eval,
+        K_l1=K_l1,
+        K_l3_init=K_l3,
+        l3_active_mask=l3_mask,
+    )
+    assert ep["si_bounds"]["within_full_episode_si_bounds"] is True
+    assert ep["nuisance_metrics"]["bands"]["80-250"]["delta_active_global_db"] > 3.0
+    assert ep["desired_sound_metrics"]["gate_passed"] is True
+    assert abs(ep["desired_sound_metrics"]["desired_sound_attenuation_db"]) <= 1.0
+    assert ep["desired_sound_metrics"]["desired_sound_distortion_nmse_db"] <= -20.0
+    assert ep["desired_sound_metrics"]["speech_band_preservation_pct"] >= 95.0
+
+    # B) Discrete-event heapq FG/BG schedule test
+    ctrl = HierarchicalCellController(
+        W_l2_init=W_l2,
+        F_hat=F_ref,
+        G_wout_hat=G_ifp,
+        channel_specs=specs,
+        config=HierarchicalControllerConfig(fs_hz=fs_hz, k_io_samples=1, bg_chunk_samples=64),
+        K_l1=K_l1,
+        K_l3_init=K_l3,
+        l3_active_mask=l3_mask,
+    )
+    hq = run_hierarchical_heapq_schedule(
+        x_ref_prim=x_ref_prim[:, :960],
+        d_mon_prim=d_mon_nuis[:, :960],
+        d_eval_prim=p_off_B_eval[:, :960],
+        F_true=F_ref,
+        G_mon_true=G_ifm,
+        G_eval_true=G_eval,
+        controller=ctrl,
+        bg_deadline_ms=25.0,
+        fg_budget_us=1500.0,
+    )
+    assert hq["si_bounds"]["within_full_episode_si_bounds"] is True
+    assert hq["scheduler_diag"]["bg_jobs_launched"] == 960 // 64
+    assert hq["scheduler_diag"]["bg_commits"] >= 1
+    assert hq["scheduler_diag"]["streaming_ram_bytes"] > 0
+
+
+def test_f4_split_guard_noise_classes_and_seven_dimension_verdict() -> None:
+    from src.phase_f.control.f4_streaming_anc import _load_or_synthesize_noise_class
+    from src.phase_f.integrity.splits_f import SplitIsolationError
+
+    # 8 noise classes synthesis check
+    for cls in ALL_8_NOISE_CLASSES:
+        arr = _load_or_synthesize_noise_class(cls, fs_hz=4800, n_samples=1200, n_channels=2, seed=42)
+        assert arr.shape == (2, 1200)
+        assert np.all(np.isfinite(arr))
+
+    # Split isolation check in build_f4_occupied_room_scene
+    dummy_entry = {
+        "id": "YA01",
+        "name": "Sealed",
+        "dimensions_m": [4.0, 3.2, 2.7],
+        "rt60_s": 0.4,
+        "primary_aperture_m": [0.05, 1.6, 1.3],
+        "aperture_size_m": [1.1, 1.5],
+        "indep_flanking_ratio_db": -24.0,
+        "interior_disturb_ratio_db": -28.0,
+        "gap_area_ratio": 0.003,
+        "exterior_source_angles_deg": [-20.0, 10.0, 35.0],
+        "flanking_seed": 1,
+        "interior_seed": 2,
+    }
+    for bad_id in ("YA01", "YA06", "PF_FINAL_01", "PF_RESERVE_01"):
+        ent = {**dummy_entry, "id": bad_id}
+        with pytest.raises(SplitIsolationError):
+            build_f4_occupied_room_scene(ent, {}, duration_s=0.5)
+
+    # Verdict logic across GO / CONDITIONAL_FEASIBILITY / NUMERICALLY_INVALID / ACTUATOR_AUTHORITY_LIMITED
+    def _mk_rows(dl_map: dict[str, float], cov_val: float, si_ok: bool = True, res: float = 1e-7, des_nmse: float = -30.0) -> list[dict[str, Any]]:
+        out = []
+        for b, dl in dl_map.items():
+            out.append({
+                "band_hz": b,
+                "execution_status": "PASS",
+                "delta_active_global_db": dl,
+                "delta_passive_A_to_B_db": 0.2,
+                "delta_total_A_to_C_db": dl + 0.2,
+                "atten_ext_airborne_db": max(dl, 21.0) if b == "80-250" else dl,
+                "cov_10db_pct": cov_val,
+                "cov_6db_pct": cov_val,
+                "cov_3db_pct": cov_val,
+                "worst_p05_amp_db": 0.4,
+                "within_full_episode_si_bounds": si_ok,
+                "si_feasibility_status": "SPECIFIED_WITH_THERMAL_TRANSIENT_NOT_VERIFIED",
+                "desired_sound_attenuation_db": 0.1,
+                "desired_sound_distortion_nmse_db": des_nmse,
+                "speech_band_preservation_pct": 99.5,
+                "solver_normal_rel_residual": res,
+            })
+        return out
+
+    pass_map = {"30-80": 12.0, "80-250": 14.0, "250-500": 7.5, "500-1000": 4.2}
+    fail_map = {"30-80": 4.0, "80-250": 5.0, "250-500": 2.0, "500-1000": 0.5}
+    r_pass = _mk_rows(pass_map, 88.0)
+    r_fail = _mk_rows(fail_map, 30.0)
+
+    v_go = evaluate_f4_acceptance_verdict(
+        streaming_rows=r_pass, bounded_regime_rows=r_pass, unconstrained_regime_rows=r_pass,
+        max_solver_rel_residual=1e-7, peak_rss_gb=2.0,
+    )
+    assert v_go["section_15_conclusion"] == "GO"
+    assert set(v_go["seven_dimensions"].keys()) == set(F4_SEVEN_DIMENSIONS)
+    assert v_go["seven_dimensions"]["Experimental validation"] == "NOT_VERIFIED"
+    assert v_go["seven_dimensions"]["Product readiness"] == "NOT_VERIFIED"
+    assert v_go["pro3_benchmark_status"] == "NOT_VERIFIED"
+    assert v_go["hardware_readiness"] == "NO-GO"
+
+    v_cond = evaluate_f4_acceptance_verdict(
+        streaming_rows=r_pass + r_fail, bounded_regime_rows=r_pass, unconstrained_regime_rows=r_fail,
+        max_solver_rel_residual=1e-7, peak_rss_gb=2.0,
+    )
+    assert v_cond["section_15_conclusion"] == "CONDITIONAL_FEASIBILITY"
+    assert v_cond["seven_dimensions"]["Scientific feasibility"] == "PASS"
+    assert v_cond["seven_dimensions"]["Robustness"] == "FAIL"
+
+    v_inv = evaluate_f4_acceptance_verdict(
+        streaming_rows=r_pass, bounded_regime_rows=r_pass, unconstrained_regime_rows=r_pass,
+        max_solver_rel_residual=5e-5, peak_rss_gb=2.0,
+    )
+    assert v_inv["section_15_conclusion"] == "NUMERICALLY_INVALID"
+    assert v_inv["seven_dimensions"]["Numerical verification"] == "INVALID"
+
+    v_si = evaluate_f4_acceptance_verdict(
+        streaming_rows=_mk_rows(pass_map, 88.0, si_ok=False),
+        max_solver_rel_residual=1e-7, peak_rss_gb=2.0,
+    )
+    assert v_si["section_15_conclusion"] == "ACTUATOR_AUTHORITY_LIMITED"

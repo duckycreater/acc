@@ -1,0 +1,93 @@
+{
+  "reviewer_agent": "Agent 2 (Acoustic Physics & Interface Architecture)",
+  "milestone": "M2_F4_OCCUPIED_ROOM",
+  "protocol_version": "v5.0_f4_rev2",
+  "verdict": "APPROVED",
+  "target_modules": [
+    "src/phase_f/control/hierarchical_cell_controller.py",
+    "src/phase_f/control/desired_sound_preservation.py",
+    "src/phase_f/control/f4_streaming_anc.py"
+  ],
+  "deliverables_dir": "results/v5.0/phase_f/f4_occupied_room",
+  "checks": {
+    "unit_tests_pytest": {
+      "command": "pytest -q tests/unit/test_phase_f_control.py",
+      "passed": 22,
+      "failed": 0,
+      "skipped": 0,
+      "duration_s": 7.44
+    },
+    "artifact_hashes_sha256_verified": {
+      "verified_count": 9,
+      "total_count": 9,
+      "passed": true
+    },
+    "csv_and_checkpoint_inventory": {
+      "f4_results_rows": 144,
+      "f4_desired_sound_preservation_rows": 30,
+      "f4_regime_matrix_rows": 112,
+      "f4_checkpoints_rows": 12,
+      "manifest_present": true,
+      "acceptance_verdict_present": true
+    },
+    "split_isolation": {
+      "rooms_in_results": [
+        "PF_DEV_01",
+        "PF_DEV_02",
+        "PF_DEV_03",
+        "PF_DEV_04",
+        "PF_DEV_05",
+        "PF_DEV_06",
+        "PF_VAL_01",
+        "PF_VAL_02",
+        "PF_VAL_03",
+        "PF_VAL_04",
+        "PF_VAL_05",
+        "PF_VAL_06"
+      ],
+      "ya01_ya06_untouched": true,
+      "pf_final_and_reserve_untouched": true,
+      "zero_hardcoded_windows_paths_in_control": true
+    },
+    "numerical_and_si_gates": {
+      "solver_normal_rel_residual_max": 3.990452022708384e-06,
+      "solver_gate_limit": 1e-05,
+      "pass_rows": 144,
+      "total_rows": 144,
+      "si_full_episode_0_N_compliant_rows": 144,
+      "abc_linear_energy_max_err_db": 0.0,
+      "peak_rss_gb": 0.482,
+      "peak_tracemalloc_mb": 1585.98,
+      "heapq_scheduler": {
+        "fg_overruns": 0,
+        "bg_deadline_misses": 0,
+        "bg_commits": 36,
+        "mean_step_compute_us": 129.816,
+        "p99_step_compute_us": 286.623
+      }
+    },
+    "physics_and_desired_sound_consistency": {
+      "zero_desired_leakage_into_exterior_xref": true,
+      "directional_pv_wout_win_separation_verified": true,
+      "l3_cutoff_hz": 220.0,
+      "moving_occupant_cos_crossfade_verified": true,
+      "desired_sound_max_abs_atten_db": 0.0053,
+      "desired_sound_max_nmse_db": -32.1759,
+      "desired_sound_min_speech_band_pct": 99.9944,
+      "max_worst_p05_amp_db": 11.742,
+      "max_hotspot_amp_db": 13.8624,
+      "kio_80_250_mean_db": {
+        "1": 1.972,
+        "2": 1.991,
+        "4": 1.628
+      },
+      "section_15_conclusion": "CAUSALITY_LIMITED",
+      "pro3_benchmark_status": "NOT_VERIFIED",
+      "hardware_readiness": "NO-GO"
+    }
+  },
+  "minor_non_blocking_notes": [
+    "F4 uses 44 ND91-4 channels (32 dual-plane aperture + 4 flanking + 8 interior) aligned with F3's 3-surface topology (F3_archF used 52 channels with 12 flanking trim); both are clearly documented in module docstrings and config headers.",
+    "In StandardResultRow export, flank_atten_by_band clamps negative active deltas at 0.0 and atten_interior_noise_db is recorded as 0.0 while full multi-path attenuation and spillover are accurately captured in delta_active_global_db and worst_p05_amp_db."
+  ]
+}

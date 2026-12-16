@@ -1,0 +1,58 @@
+{
+  "passed": true,
+  "1d_passivity_verified": true,
+  "1d_max_energy_balance_err": 4.440892098500626e-16,
+  "3d_modal_reciprocity_rel_err": 0.0,
+  "2d_fd_reciprocity_rel_err": 1.0210569646706682e-14,
+  "2d_fem_reciprocity_rel_err": 7.314182584149346e-15,
+  "max_reciprocity_rel_err": 1.0210569646706682e-14,
+  "fem_fd_max_diff_db": 0.41044,
+  "fem_fd_mean_diff_db": 0.13699,
+  "fem_fd_complex_cosine_sim": 0.999581,
+  "causal_ir_pre_arrival_ratio": 2.539445135682297e-09,
+  "fem_backend": "skfem_12.0.2",
+  "per_freq_comparison": [
+    {
+      "freq_hz": 45.0,
+      "fd_mag_db": 38.6977,
+      "fem_mag_db": 38.6998,
+      "abs_diff_db": 0.00214
+    },
+    {
+      "freq_hz": 75.0,
+      "fd_mag_db": 33.9838,
+      "fem_mag_db": 33.9768,
+      "abs_diff_db": 0.00701
+    },
+    {
+      "freq_hz": 120.0,
+      "fd_mag_db": 38.2112,
+      "fem_mag_db": 38.1837,
+      "abs_diff_db": 0.02744
+    },
+    {
+      "freq_hz": 185.0,
+      "fd_mag_db": 37.0054,
+      "fem_mag_db": 36.8646,
+      "abs_diff_db": 0.14077
+    },
+    {
+      "freq_hz": 260.0,
+      "fd_mag_db": 49.5259,
+      "fem_mag_db": 49.5372,
+      "abs_diff_db": 0.01131
+    },
+    {
+      "freq_hz": 340.0,
+      "fd_mag_db": 43.7418,
+      "fem_mag_db": 43.382,
+      "abs_diff_db": 0.35984
+    },
+    {
+      "freq_hz": 480.0,
+      "fd_mag_db": 51.846,
+      "fem_mag_db": 51.4356,
+      "abs_diff_db": 0.41044
+    }
+  ]
+}

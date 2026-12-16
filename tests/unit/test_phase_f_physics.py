@@ -32,12 +32,27 @@ from src.phase_f.integrity.reporting_schema import (
     OracleScopeMetadata,
     StandardResultRow,
 )
+from src.phase_f.physics.f1_f3_discovery import (
+    F1_F3_PROTOCOL_VERSION,
+    _evaluate_tier_o_with_waveform,
+)
 from src.phase_f.physics.huygens_basis import (
     EXP02_ROOMS,
     HUYGENS_CONFIG_IDS,
     _build_kirchhoff_radiation_modes,
     _compute_pv_operator_matrices,
     verify_ism_crosscheck_vs_pra,
+)
+from src.phase_f.physics.multilayer_cell import compute_interface_svd_dofs
+from src.phase_f.physics.multiscale_chain import (
+    solve_1d_analytical_cell,
+    solve_3d_modal_cavity_room,
+    verify_multiscale_chain_contract,
+)
+from src.phase_f.physics.multisurface_network import (
+    compute_desired_sound_preservation_metrics,
+    synthesize_desired_indoor_speech_audio,
+    verify_unobservable_floor_law,
 )
 from src.phase_f.physics.physical_mc_disturbance import (
     ALL_8_NOISE_CLASSES,
@@ -299,3 +314,149 @@ def test_exp02_deliverables_when_completed() -> None:
     # Verify M1-02 genuine closed-loop TIER_CL differs meaningfully from TIER_S
     max_diff_s_cl = max(abs(tier_s_map[k] - tier_cl_map[k]) for k in tier_s_map)
     assert max_diff_s_cl > 0.05
+
+
+def test_f2_multiscale_chain_and_svd_dofs() -> None:
+    freqs = np.linspace(30.0, 1000.0, 25)
+    c1d = solve_1d_analytical_cell(freqs)
+    assert c1d["passivity_verified"] is True
+    assert c1d["max_energy_balance_err"] <= 1e-12
+
+    m3d = solve_3d_modal_cavity_room(
+        (4.2, 3.4, 2.68),
+        0.45,
+        np.array([0.5, 1.2, 1.1]),
+        np.array([2.8, 2.1, 1.4]),
+        freqs,
+    )
+    assert m3d["reciprocity_passed"] is True
+    assert m3d["reciprocity_rel_err"] <= 1e-10
+
+    contract = verify_multiscale_chain_contract()
+    assert contract["passed"] is True
+    assert contract["fem_fd_max_diff_db"] <= 0.5
+    assert contract["max_reciprocity_rel_err"] <= 1e-10
+    assert contract["1d_max_energy_balance_err"] <= 1e-12
+    assert contract["causal_ir_pre_arrival_ratio"] <= 1e-6
+
+    # SVD DoF counter sanity check
+    G_syn = np.random.default_rng(42).standard_normal((40, 8, freqs.size)) + 0j
+    dofs = compute_interface_svd_dofs(G_syn, freqs)
+    assert dofs["n_channels"] == 8
+    assert "80-250" in dofs["bands"]
+
+
+def test_f3_desired_sound_and_unobservable_floor_law() -> None:
+    fs_hz = 4800
+    s_des = synthesize_desired_indoor_speech_audio(fs_hz, 4800, seed=101)
+    assert s_des.shape == (4800,)
+    p_b = np.stack([s_des, 0.8 * s_des], axis=0)
+    # 0.5% perturbation -> NMSE ~ -46 dB, |dL| << 1 dB, speech preservation > 99%
+    p_c = p_b * 0.995
+    met = compute_desired_sound_preservation_metrics(p_b, p_c, fs_hz)
+    assert met["desired_preservation_passed"] is True
+    assert abs(met["desired_sound_attenuation_db"]) <= 1.0
+    assert met["desired_sound_distortion_nmse_db"] <= -20.0
+    assert met["speech_band_preservation_pct"] >= 95.0
+
+    # Empirical r_unobs floor law on uncorrelated signals
+    rng = np.random.default_rng(99)
+    p_ext_b = rng.standard_normal((16, 4000))
+    p_ext_c = 0.01 * p_ext_b  # 40 dB pure-aperture cancellation
+    p_fl = rng.standard_normal((16, 4000))
+    p_in = rng.standard_normal((16, 4000))
+    law = verify_unobservable_floor_law(p_ext_b, p_ext_c, p_fl, p_in)
+    assert len(law) == 5
+    assert max(r["law_residual_db"] for r in law) <= 0.25
+
+
+def test_f1_f3_deliverables_when_completed() -> None:
+    f1_dir = REPO_ROOT / "results" / "v5.0" / "phase_f" / "f1_single_path"
+    f2_dir = REPO_ROOT / "results" / "v5.0" / "phase_f" / "f2_active_interface"
+    f3_dir = REPO_ROOT / "results" / "v5.0" / "phase_f" / "f3_multisurface"
+    if not (f1_dir / "f1_summary.json").exists() or not (f3_dir / "f3_summary.json").exists():
+        pytest.skip("F1-F3 summaries not yet generated")
+
+    for d, sname, cname in (
+        (f1_dir, "f1_summary.json", "f1_results.csv"),
+        (f2_dir, "f2_summary.json", "f2_results.csv"),
+        (f3_dir, "f3_summary.json", "f3_results.csv"),
+    ):
+        assert (d / "manifest.json").is_file()
+        assert (d / "artifact_hashes.json").is_file()
+        s = json.loads((d / sname).read_text(encoding="utf-8"))
+        assert s["ya01_ya06_untouched"] is True
+        assert s["pf_final_and_reserve_untouched"] is True
+        assert s["pro3_benchmark_status"] == "NOT_VERIFIED"
+        assert s["resource_telemetry"]["peak_rss_gb"] <= 21.42
+        assert s["resource_telemetry"]["peak_tracemalloc_mb"] < 4096.0
+        assert s["convergence_gate_summary"]["invalid_rows"] == 0
+        with (d / cname).open("r", encoding="utf-8") as fh:
+            rows = list(csv.DictReader(fh))
+        assert len(rows) > 0
+        for r in rows:
+            if r["benchmark_tier"] != BenchmarkTier.TIER_O_ORACLE_BOUND.value:
+                assert float(r["solver_normal_rel_residual"]) <= 1e-5
+                assert r["execution_status"] == "PASS"
+
+    s2 = json.loads((f2_dir / "f2_summary.json").read_text(encoding="utf-8"))
+    assert s2["multiscale_chain_passed"] is True
+    assert s2["multiscale_fem_fd_max_diff_db"] <= 0.5
+    s3 = json.loads((f3_dir / "f3_summary.json").read_text(encoding="utf-8"))
+    assert s3["floor_law_max_residual_db"] <= 0.25
+
+    for cname in ("f1_results.csv", "f2_results.csv", "f3_results.csv"):
+        sub_dir = f1_dir if cname.startswith("f1") else (f2_dir if cname.startswith("f2") else f3_dir)
+        with (sub_dir / cname).open("r", encoding="utf-8") as fh:
+            rows = list(csv.DictReader(fh))
+        for r in rows:
+            assert r["evaluation_protocol_version"] == F1_F3_PROTOCOL_VERSION
+            if r["architecture_id"] != "F1_L4_dense_96ch_uncon":
+                assert str(r["within_full_episode_si_bounds"]).lower() == "true", (
+                    f"SI bound violated in {cname}: {r['room_id']} {r['architecture_id']} {r['benchmark_tier']}"
+                )
+
+
+def test_m2_tier_o_si_excursion_fallback_and_h2_branch_clean() -> None:
+    import ast
+
+    src_path = REPO_ROOT / "src" / "phase_f" / "physics" / "f1_f3_discovery.py"
+    src_txt = src_path.read_text(encoding="utf-8")
+    tree = ast.parse(src_txt)
+    # Confirm no `del dense_d` precedes the `else:` dense-plane branch inside run_m2_f1_f3_discovery
+    h2_seg = src_txt.split('elif spec_src == "h2":', 1)[1].split("else:", 1)[0]
+    assert "del dense_d" not in h2_seg, "Stale `del dense_d` found inside spec_src=='h2' branch"
+    assert tree is not None
+
+    # Synthetic excursion-overshoot test for _evaluate_tier_o_with_waveform(constrained=True)
+    from src.phase_f.physics.huygens_basis import _make_channel_spec_nd91
+    from src.physics.interface_models_d1.device_twins_d1 import load_d15_device_twins
+
+    twins = load_d15_device_twins()
+    spk = twins["impedance_cell_nd65_4"].speaker_twin
+    ss = twins["state_space_nd65"] if "state_space_nd65" in twins else None
+    from src.dsp.actuator_constraints_e import build_channel_state_space
+
+    if ss is None:
+        ss = build_channel_state_space(spk, fs_hz=4800, horizon_H=8)
+    fs_hz = 4800
+    f_rir = np.fft.rfftfreq(256, d=1.0 / float(fs_hz))
+    lim = spk.compute_physical_limits(np.where(f_rir > 0.0, f_rir, 1e-3))["v_lim_peak_v"]
+    specs = (_make_channel_spec_nd91(0, "huygens_front", spk, ss, lim),)
+
+    N = 4800
+    t = np.arange(N, dtype=np.float64) / float(fs_hz)
+    # 95 Hz tone at high amplitude (overshoots 2.975 mm excursion before SI fallback even at moderate V)
+    p_b = np.tile((25.0 * np.sin(2.0 * np.pi * 95.0 * t))[None, :], (4, 1))
+    G_f = np.ones((4, 1, f_rir.size), dtype=np.complex128) * 1.2
+    G_f[:, :, 0] = 0.0
+    ctx = {
+        "N": N,
+        "ev0": 600,
+        "fs_hz": fs_hz,
+        "L_rir": 128,
+        "eval_coords": np.array([[1.0, 1.0, 1.2], [1.5, 1.0, 1.2], [1.0, 1.5, 1.2], [1.5, 1.5, 1.2]]),
+        "room": RoomSpec("SYNTH", "synth", (4.0, 3.2, 2.6), 0.4, (0.0, 1.6, 1.3), held_out=False),
+    }
+    res, _ = _evaluate_tier_o_with_waveform(ctx, G_f[:, :1, :], G_f, specs, p_b, p_b, constrained=True, reg_rel=1e-5)
+    assert res["within_si"] is True

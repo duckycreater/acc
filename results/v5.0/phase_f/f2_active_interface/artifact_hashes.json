@@ -1,0 +1,12 @@
+{
+  "files_sha256": {
+    "f2_active_interface.png": "ce1a97095222dff3ffe4d1da84cce1f3427a4727aea74ca729f4584e4075461e",
+    "f2_checkpoints.jsonl": "aa9ac285edfeb3e4e6f1e50b7079bfe56669f01b618d937ea19af43baa40f7bd",
+    "f2_multiscale_comparison.csv": "6d6b39a9cd95e6677b393f5add0b7ec2ec65f875ead261fa6aa2da7e96b5d5cd",
+    "f2_multiscale_validation.json": "6bde82b874b463d7f8ab9e1ea68de7cf8a9aae209772a19084bbcb1c89c1356e",
+    "f2_results.csv": "43c9f378e6e1bfc1de8299fd7bfd0db89ce250f1459e687e61ee65246a220f70",
+    "f2_summary.json": "08ce51fc034339574d0fe212f76f03d977a7e6f72d802918b23aa6167cc846f6",
+    "manifest.json": "a866fa404a48e291f0f5a1d8e64a694ae5a8740b853af2d0d98310745d7577ac",
+    "report_f2.md": "09e53097ff8859a3c0e85c92d6af9439c6a7ef4e6569f7e14c27e1f3aa1e916f"
+  }
+}

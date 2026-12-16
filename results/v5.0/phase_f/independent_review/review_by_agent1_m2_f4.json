@@ -1,0 +1,126 @@
+{
+  "schema_version": "5.0.0",
+  "milestone": "M2_F4_OCCUPIED_ROOM",
+  "protocol_version": "v5.0_f4_rev2",
+  "reviewer_agent": "Agent 1 (Scientific Integrity & Mathematical Bounds)",
+  "reviewed_author_agent": "Agent 3 (Causality & Control)",
+  "review_timestamp_utc": "2026-12-16T17:58:00Z",
+  "repo_branch": "research/acoustic-v50-phase-f",
+  "base_commit_sha": "4b9a8a58d9a34488a8f75a5d1eaa73ba2a682e74",
+  "verdict": "APPROVED",
+  "permitted_conclusion": "CAUSALITY_LIMITED",
+  "summary": "Agent 3's M2 F4 deliverables (`src/phase_f/control/{hierarchical_cell_controller,desired_sound_preservation,f4_streaming_anc}.py`, `tests/unit/test_phase_f_control.py`, and `results/v5.0/phase_f/f4_occupied_room/*`) are independently audited and APPROVED. All 9/9 artifact SHA-256 hashes (10/10 files including artifact_hashes.json), 4/4 manifest config SHA-256s, 1/1 dataset SHA-256, and 12/12 room checkpoints (`PF_DEV_01..06`, `PF_VAL_01..06`, 0 stale) are verified. All 144 rows of `f4_results.csv` pass `StandardResultRow.validate()` (0 errors), matched A/B/C linear-energy identities (0 mismatches), `solver_normal_rel_residual <= 1e-5` (max `3.990e-6`, 144/144 PASS), strict `[0, N)` SI bounds (144/144 = 100%), and `benchmark_tier == TIER_CL_CLOSED_LOOP`. Desired-sound preservation passes across 30/30 rows (`max |dL_des| = 0.0053 dB <= 1.0 dB`, `max NMSE = -32.1759 dB <= -20 dB`, `min speech = 99.9944% >= 95%`) and 112/112 regime-matrix rows (8 noise classes, 3 desired classes, moving occupant, `K_io in {1, 2, 4}`). All 7 acceptance dimensions in `f4_acceptance_verdict.json` are independently rated using the 6-state enum with `section_15_conclusion = CAUSALITY_LIMITED`, `pro3_benchmark_status = NOT_VERIFIED`, `hardware_readiness = NO-GO`, 0 reads of `YA01-YA06`/`PF_FINAL`/`PF_RESERVE`, 0 bytes `git diff` across frozen Phase E modules, 0 hardcoded paths/legacy imports in `src/phase_f/control/*.py`, and `22 passed in 7.61s` in `tests/unit/test_phase_f_control.py`.",
+  "checklist": {
+    "1_hashes_manifest_and_checkpoints": {
+      "status": "PASS",
+      "artifact_hashes_verified": "9/9 (10/10 dir files, 0 mismatches)",
+      "manifest_config_sha256_verified": "4/4 (0 mismatches)",
+      "manifest_dataset_sha256_verified": "1/1 (0 mismatches)",
+      "peak_rss_gb": 0.482,
+      "peak_tracemalloc_mb": 1585.98,
+      "wall_time_s": 132.381,
+      "within_ram_envelope": true,
+      "checkpoints_verified": "12/12 valid (PF_DEV_01..06, PF_VAL_01..06), 0 stale"
+    },
+    "2_f4_results_schema_residuals_and_si": {
+      "status": "PASS",
+      "rows_total": 144,
+      "standard_result_row_validation_errors": 0,
+      "abc_identity_mismatches_gt_1e3": 0,
+      "solver_normal_rel_residual_le_1e5_pass": 144,
+      "solver_normal_rel_residual_max": 3.990452022708384e-06,
+      "execution_status_set": ["PASS"],
+      "within_full_episode_si_bounds_pass": 144,
+      "within_full_episode_si_bounds_pct": 100.0,
+      "benchmark_tier_set": ["TIER_CL_CLOSED_LOOP"],
+      "pro3_benchmark_status": "NOT_VERIFIED"
+    },
+    "3_desired_sound_preservation_regimes_and_heapq": {
+      "status": "PASS",
+      "desired_sound_preservation_rows": 30,
+      "desired_sound_gate_pass_count": 30,
+      "max_abs_desired_attenuation_db": 0.0053,
+      "max_desired_distortion_nmse_db": -32.1759,
+      "min_speech_band_preservation_pct": 99.9944,
+      "regime_matrix_rows": 112,
+      "noise_classes_covered": 8,
+      "desired_classes_covered": ["alarm", "music", "speech"],
+      "k_io_sweep_values": [1, 2, 4],
+      "regime_matrix_si_pass_count": 112,
+      "regime_matrix_desired_gate_pass_count": 112,
+      "heapq_scheduler_diag": {
+        "scheduler_type": "hierarchical_discrete_event_heapq",
+        "n_samples_run": 2400,
+        "mean_step_compute_us": 129.816,
+        "p99_step_compute_us": 286.623,
+        "fg_overruns": 0,
+        "bg_jobs_launched": 37,
+        "bg_commits": 36,
+        "bg_deadline_misses": 0,
+        "bg_mean_ms": 0.57,
+        "streaming_ram_bytes": 451752
+      }
+    },
+    "4_seven_dimension_verdict_and_section_15": {
+      "status": "PASS",
+      "seven_dimensions": {
+        "Scientific feasibility": "FAIL",
+        "Numerical verification": "PASS",
+        "Causal simulation": "PASS",
+        "Robustness": "FAIL",
+        "Physical implementation feasibility": "PASS",
+        "Experimental validation": "NOT_VERIFIED",
+        "Product readiness": "NOT_VERIFIED"
+      },
+      "section_15_conclusion": "CAUSALITY_LIMITED",
+      "hardware_readiness": "NO-GO",
+      "pro3_benchmark_status": "NOT_VERIFIED",
+      "screening_stats_exact_match_csv": true,
+      "no_missing_evidence_defaulted_to_pass": true,
+      "max_worst_p05_amp_db": 11.742
+    },
+    "5_split_isolation_frozen_phase_e_portability_and_tests": {
+      "status": "PASS",
+      "ya01_ya06_reads": 0,
+      "pf_final_and_reserve_reads": 0,
+      "phase_f_unseal_lock_exists": false,
+      "frozen_phase_e_git_diff_bytes": 0,
+      "control_hardcoded_path_literals": 0,
+      "control_forbidden_legacy_ast_imports": 0,
+      "pytest_test_phase_f_control": "22 passed in 7.61s"
+    }
+  },
+  "tracked_findings": [
+    {
+      "finding_id": "M2-F4-A1-01",
+      "severity": "METHODOLOGICAL_NOTE",
+      "location": "src/phase_f/control/desired_sound_preservation.py:361-363",
+      "description": "Because F4 runs at `fs_hz = 4800 Hz` (Nyquist `2400 Hz`), `speech_band_preservation_pct` evaluates over `speech_band_used_hz = [300.0, 2304.0] Hz` (`0.48 * fs_hz`) rather than the full `300-3400 Hz` telephone bandwidth.",
+      "recommended_action": "Disclose the `300-2304 Hz` Nyquist-bounded evaluation sub-band explicitly alongside F4 preservation metrics in M3."
+    },
+    {
+      "finding_id": "M2-F4-A1-02",
+      "severity": "MINOR_TELEMETRY_NOTE",
+      "location": "src/phase_f/control/f4_streaming_anc.py:1388",
+      "description": "In `heapq_scheduler_diag`, `run_hierarchical_heapq_schedule` passes `fg_budget_us = 1000.0` (`fg_overruns = 0`), whereas the native `4800 Hz` sample period is `208.33 us` (`mean_step_compute_us = 129.816 us`, `p99_step_compute_us = 286.623 us` in Python/Numba wrapper). Meanwhile `streaming_ram_bytes = 451752` (~441 KB) and `bg_mean_ms = 0.57 ms <= 16.0 ms`.",
+      "recommended_action": "Note in M3 that `1000 us` FG budget reflects Python/Numba harness timing (`286.6 us` P99 vs `208.3 us` real-time sample period) and does not represent verified bare-metal MCU/DSP cycle timing (`HARDWARE_MCU_TIMING = NOT_VERIFIED`)."
+    },
+    {
+      "finding_id": "M2-F4-A1-03",
+      "severity": "PROVENANCE_NOTE",
+      "location": "results/v5.0/phase_f/f4_occupied_room/manifest.json",
+      "description": "`git_dirty` and `code_and_config_dirty` are `true` at `4b9a8a58d9a34488a8f75a5d1eaa73ba2a682e74` prior to committing M2 F4 deliverables.",
+      "recommended_action": "Commit M2 F4 deliverables on `research/acoustic-v50-phase-f` before proceeding to M3."
+    }
+  ],
+  "independent_verification_evidence": {
+    "artifact_hashes_and_manifest": "PASS (9/9 artifact_hashes.json, 4/4 config_sha256, 1/1 dataset_sha256; peak_rss_gb=0.482 <= 21.42, peak_tracemalloc_mb=1585.98 < 4096)",
+    "checkpoints_provenance": "PASS (12/12 valid rooms PF_DEV_01..06, PF_VAL_01..06; 0 stale)",
+    "f4_results_csv_audit": "PASS (144/144 StandardResultRow.validate() errors=0; 0 ABC mismatches; 144/144 residual <= 1e-5 max=3.990e-6; 144/144 [0, N) SI=100%; tier=TIER_CL_CLOSED_LOOP)",
+    "desired_sound_and_regime_matrix_audit": "PASS (30/30 desired preservation rows pass; 112/112 regime matrix rows cover 8 noise classes, 3 desired classes, K_io={1,2,4}, 100% SI)",
+    "seven_dimension_verdict_audit": "PASS (all 7 dimensions rated with 6-state enum; section_15_conclusion=CAUSALITY_LIMITED; screening stats match CSV; pro3=NOT_VERIFIED; hardware=NO-GO)",
+    "split_isolation_and_frozen_phase_e": "PASS (0 YA01-YA06/PF_FINAL/PF_RESERVE reads; phase_f_unseal_lock.json absent; 0 bytes git diff across frozen Phase E)",
+    "control_portability_and_imports": "PASS (0 hardcoded Windows paths; 0 legacy split_guard/track_a_m6_gates imports in src/phase_f/control/*.py)",
+    "pytest_test_phase_f_control": "PASS (pytest -q tests/unit/test_phase_f_control.py -> 22 passed in 7.61s)"
+  }
+}

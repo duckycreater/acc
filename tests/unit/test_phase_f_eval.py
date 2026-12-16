@@ -32,7 +32,10 @@ from src.phase_f.eval.exp03_architectures import (
     _evaluate_hierarchical_two_stage,
     _fit_causal_fir_converged,
 )
-from src.phase_f.integrity.reporting_schema import OracleScopeMetadata
+from src.phase_f.eval.independent_verifier import run_independent_verification
+from src.phase_f.eval.pareto_frontier import PARETO_TIERS, run_pareto_frontier
+from src.phase_f.eval.runner_phase_f import STAGES
+from src.phase_f.integrity.reporting_schema import BenchmarkTier, OracleScopeMetadata, StandardResultRow
 from src.phase_f.eval.pro3_protocol_audit import (
     PRO3_ACTIVE_ONLY_STATUS,
     PublishedSourceEvidence,
@@ -427,3 +430,188 @@ def test_exp03_m1_01_convergence_gate_and_m1_02_closed_loop_full_episode_si(monk
     assert meta.lookahead_taps == 32768
     assert meta.reg_rel == 1e-5
     assert "NOT universal" in meta.scope_note
+
+
+def _mk_std_row_dict(
+    arch_id: str,
+    ctrl_ver: str,
+    tier: BenchmarkTier,
+    room_id: str = "PF_DEV_01",
+    band_hz: str = "80-250",
+    dl_active: float = 6.0,
+    si_status: str = "SPECIFIED_WITH_THERMAL_TRANSIENT_NOT_VERIFIED",
+    within_si: bool = True,
+    exec_status: str = "PASS",
+    res: float = 1e-6,
+) -> dict[str, Any]:
+    scope = (
+        OracleScopeMetadata(
+            grid_name="val",
+            n_eval_points=330,
+            fir_len_taps=0,
+            lookahead_taps=32768,
+            n_channels=96,
+            n_refs=4,
+            reg_rel=1e-5,
+            sensor_assumptions="oracle",
+            scope_note="test",
+        )
+        if tier == BenchmarkTier.TIER_O_ORACLE_BOUND
+        else None
+    )
+    row = StandardResultRow(
+        architecture_id=arch_id,
+        physical_model_version="v5.0_test",
+        controller_version=ctrl_ver,
+        benchmark_tier=tier.value,
+        dataset_split="PF_DEV",
+        room_id=room_id,
+        disturbance_realization_id=f"{room_id}_s1",
+        disturbance_sha256="a" * 64,
+        solver_config_id="test_cfg",
+        evaluation_protocol_version="v5.0_test",
+        git_commit_sha="deadbeef",
+        execution_status=exec_status,
+        band_hz=band_hz,
+        delta_active_global_db=dl_active,
+        delta_active_median_db=dl_active,
+        delta_active_p05_db=dl_active - 1.0,
+        delta_active_p50_db=dl_active,
+        delta_active_p95_db=dl_active + 1.0,
+        delta_passive_A_to_B_db=0.0,
+        delta_total_A_to_C_db=dl_active,
+        cov_3db_pct=90.0,
+        cov_6db_pct=50.0,
+        cov_10db_pct=10.0,
+        cov_15db_pct=0.0,
+        cov_20db_pct=0.0,
+        cov_25db_pct=0.0,
+        cov_30db_pct=0.0,
+        residual_rms_pa=0.05,
+        baseline_B_rms_pa=0.10,
+        LAeq_B_db=74.0,
+        LAeq_C_db=68.0,
+        delta_LAeq_active_db=dl_active,
+        LCeq_B_db=74.0,
+        LCeq_C_db=68.0,
+        delta_LCeq_active_db=dl_active,
+        band_energy_B_pa2=0.01,
+        band_energy_C_pa2=0.0025,
+        worst_p05_amp_db=0.0,
+        cvar_5pct_db=0.0,
+        hotspot_gt_1db_pct=0.0,
+        max_hotspot_cluster_pct=0.0,
+        max_hotspot_amp_db=0.0,
+        oracle_retention_eta_pct=50.0,
+        eta_denominator_valid=True,
+        atten_ext_airborne_db=dl_active,
+        atten_flanking_db=0.0,
+        atten_interior_noise_db=0.0,
+        desired_sound_attenuation_db=0.0,
+        desired_sound_distortion_nmse_db=-40.0,
+        speech_band_preservation_pct=100.0,
+        max_v_peak_v=5.0,
+        max_x_peak_mm=1.0,
+        max_p_active_w=2.0,
+        max_p_window_025s_w=2.0,
+        within_full_episode_si_bounds=within_si,
+        si_feasibility_status=si_status,
+        numerical_uncertainty_db=0.15,
+        solver_normal_rel_residual=res,
+        oracle_scope=scope,
+    )
+    return row.to_dict()
+
+
+def test_pareto_frontier_strict_3tier_separation_and_dsp_gates(tmp_path: Path) -> None:
+    import csv
+
+    exp02_dir = tmp_path / "exp02_huygens_feasibility"
+    f1_dir = tmp_path / "f1_single_path"
+    f3_dir = tmp_path / "f3_multisurface"
+    for d in (exp02_dir, f1_dir, f3_dir):
+        d.mkdir(parents=True, exist_ok=True)
+
+    def _dump(path: Path, rows: list[dict[str, Any]]) -> None:
+        fields = list(rows[0].keys())
+        with path.open("w", newline="", encoding="utf-8") as fh:
+            w = csv.DictWriter(fh, fieldnames=fields)
+            w.writeheader()
+            for r in rows:
+                w.writerow({k: (json.dumps(v) if isinstance(v, (dict, list)) else v) for k, v in r.items()})
+
+    # H8 (unverified Xmax) must be excluded from POTENTIAL_ENGINEERING_PROTOTYPE
+    _dump(
+        exp02_dir / "exp02_huygens_basis.csv",
+        [
+            _mk_std_row_dict(
+                "H8_structural_acoustic_hybrid",
+                "tier_s",
+                BenchmarkTier.TIER_S_OFFLINE_SIM,
+                dl_active=5.5,
+                si_status="NOT_VERIFIED_XMAX_MISSING_IN_DATASHEET",
+            )
+        ],
+    )
+    # 96 ch Oracle (Tier 1 only) + 96 ch SI causal (Tier 2 only, >48ch)
+    _dump(
+        f1_dir / "f1_results.csv",
+        [
+            _mk_std_row_dict("F1_L4_dense_96ch_uncon", "tier_o", BenchmarkTier.TIER_O_ORACLE_BOUND, dl_active=17.2),
+            _mk_std_row_dict("F1_L4_dense_96ch_si", "tier_s", BenchmarkTier.TIER_S_OFFLINE_SIM, dl_active=7.4),
+        ],
+    )
+    # 32 ch SI causal (eligible for BOTH Tier 2 & Tier 3)
+    _dump(
+        f3_dir / "f3_results.csv",
+        [
+            _mk_std_row_dict("F3_single_aperture_archD", "tier_cl", BenchmarkTier.TIER_CL_CLOSED_LOOP, dl_active=4.2),
+        ],
+    )
+
+    out_dir = tmp_path / "architecture_pareto"
+    summary = run_pareto_frontier(results_root=tmp_path, out_dir=out_dir)
+
+    assert summary["tiers_strictly_separated"] is True
+    assert summary["hardware_mcu_timing"] == "NOT_VERIFIED"
+    assert summary["chipset_locked"] is False
+    assert summary["pro3_benchmark_status"] == PRO3_ACTIVE_ONLY_STATUS
+
+    for fname in ("pareto_frontier_tiers.csv", "pareto_summary.json", "pareto_frontier.png", "manifest.json", "artifact_hashes.json"):
+        assert (out_dir / fname).is_file()
+
+    with (out_dir / "pareto_frontier_tiers.csv").open("r", encoding="utf-8") as fh:
+        prows = list(csv.DictReader(fh))
+
+    tier1 = {r["architecture_id"] for r in prows if r["pareto_tier"] == PARETO_TIERS[0]}
+    tier2 = {r["architecture_id"] for r in prows if r["pareto_tier"] == PARETO_TIERS[1]}
+    tier3 = {r["architecture_id"] for r in prows if r["pareto_tier"] == PARETO_TIERS[2]}
+    assert tier1 == {"F1_L4_dense_96ch_uncon"}
+    assert "F1_L4_dense_96ch_si" in tier2 and "F1_L4_dense_96ch_si" not in tier3
+    assert "H8_structural_acoustic_hybrid" in tier2 and "H8_structural_acoustic_hybrid" not in tier3
+    assert "F3_single_aperture_archD" in tier2 and "F3_single_aperture_archD" in tier3
+
+
+def test_independent_verifier_live_f0_to_f3_and_negative_checks(tmp_path: Path) -> None:
+    assert STAGES == ("f0", "exp01", "exp02", "exp03", "f1_f3", "f4", "m3", "verify", "all")
+
+    # Live read-only verification on completed F0..F3 artifacts in workspace
+    rep = run_independent_verification(repo_root=REPO_ROOT, require_f4=False, require_pareto=False)
+    assert rep["overall_status"] == "PASS"
+    assert rep["split_isolation_verified"] is True
+    assert rep["boundaries_preserved"] is True
+    assert rep["code_integrity"]["path_portability_passed"] is True
+    assert rep["code_integrity"]["frozen_phase_e_intact"] is True
+    assert rep["subdir_audits"]["f0_integrity"]["status"] == "PASS"
+    assert rep["subdir_audits"]["exp01_montecarlo_decomposition"]["status"] == "PASS"
+    assert rep["subdir_audits"]["exp02_huygens_feasibility"]["status"] == "PASS"
+    assert rep["subdir_audits"]["exp03_matched_architectures"]["status"] == "PASS"
+    assert rep["subdir_audits"]["f1_single_path"]["status"] == "PASS"
+    assert rep["subdir_audits"]["f2_active_interface"]["status"] == "PASS"
+    assert rep["subdir_audits"]["f3_multisurface"]["status"] == "PASS"
+
+    # Negative check: unseal lock or missing required F4 must fail verification
+    (tmp_path / "phase_f_unseal_lock.json").write_text("{}", encoding="utf-8")
+    bad_rep = run_independent_verification(results_root=tmp_path, repo_root=REPO_ROOT, require_f4=True, require_pareto=True)
+    assert bad_rep["overall_status"] == "FAIL"
+    assert bad_rep["unseal_lock_exists"] is True

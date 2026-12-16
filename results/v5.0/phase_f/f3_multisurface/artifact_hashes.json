@@ -1,0 +1,11 @@
+{
+  "files_sha256": {
+    "f3_checkpoints.jsonl": "ea610728b373090ce9aa86d54797cd53fd4094fdb875f770476520b4ce4ef433",
+    "f3_multisurface.png": "ff18fe3939abfc5e3e1861a9455de493fcfd49a472acddffcb716ae06b46629a",
+    "f3_path_budget.csv": "0968a128ed4734e3c1306c792c1431de9f6c21f1b3cd1d326b1edbe4e44a1b82",
+    "f3_results.csv": "aa6b613d17025cd5f819d7ffb4bd57893dd955065025e50d1e8b185f33b76783",
+    "f3_summary.json": "97261968e5eb672046f5730caea81fccc3a47948f665182cb6b92c49a8146311",
+    "manifest.json": "1736da3b017541e35ab47f2f95fadb7f4bb84ecf3607c67beef24c255f971a3f",
+    "report_f3.md": "97c1be4dd6979d1fde3d8977c20ed5d80a62ff6ea638376dfe3dcf9a9934cc02"
+  }
+}

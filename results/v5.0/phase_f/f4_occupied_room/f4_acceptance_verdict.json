@@ -1,0 +1,99 @@
+{
+  "schema_version": "5.0.0",
+  "milestone": "M2_F4_OCCUPIED_ROOM",
+  "seven_dimensions": {
+    "Scientific feasibility": "FAIL",
+    "Numerical verification": "PASS",
+    "Causal simulation": "PASS",
+    "Robustness": "FAIL",
+    "Physical implementation feasibility": "PASS",
+    "Experimental validation": "NOT_VERIFIED",
+    "Product readiness": "NOT_VERIFIED"
+  },
+  "section_15_conclusion": "CAUSALITY_LIMITED",
+  "pro3_benchmark_status": "NOT_VERIFIED",
+  "hardware_readiness": "NO-GO",
+  "gate_audit": {
+    "solver_rel_residual_max": 3.990452022708384e-06,
+    "solver_gate_passed": true,
+    "si_bounds_100pct": true,
+    "max_worst_p05_amp_db_all": 11.742,
+    "max_worst_p05_amp_db_bounded": 11.742,
+    "desired_sound_gate_all": true,
+    "desired_sound_gate_bounded": true,
+    "screening_passed_bounded": false,
+    "screening_passed_unconstrained": false,
+    "f4_20db_external_atten_bounded": false,
+    "max_ext_airborne_band_db_bounded": 8.36,
+    "screening_stats_bounded": {
+      "30-80": {
+        "mean_dl_db": 2.04,
+        "mean_ext_airborne_db": 2.042,
+        "mean_cov_target_pct": 0.0,
+        "target_db": 10.0,
+        "target_cov_pct": 80.0,
+        "passed": false
+      },
+      "80-250": {
+        "mean_dl_db": 4.493,
+        "mean_ext_airborne_db": 4.526,
+        "mean_cov_target_pct": 1.82,
+        "target_db": 10.0,
+        "target_cov_pct": 80.0,
+        "passed": false
+      },
+      "250-500": {
+        "mean_dl_db": 0.599,
+        "mean_ext_airborne_db": 0.598,
+        "mean_cov_target_pct": 0.02,
+        "target_db": 6.0,
+        "target_cov_pct": 80.0,
+        "passed": false
+      },
+      "500-1000": {
+        "mean_dl_db": 0.187,
+        "mean_ext_airborne_db": 0.168,
+        "mean_cov_target_pct": 1.19,
+        "target_db": 3.0,
+        "target_cov_pct": 80.0,
+        "passed": false
+      }
+    },
+    "screening_stats_unconstrained": {
+      "30-80": {
+        "mean_dl_db": 2.426,
+        "mean_ext_airborne_db": 2.479,
+        "mean_cov_target_pct": 0.0,
+        "target_db": 10.0,
+        "target_cov_pct": 80.0,
+        "passed": false
+      },
+      "80-250": {
+        "mean_dl_db": 3.411,
+        "mean_ext_airborne_db": 3.565,
+        "mean_cov_target_pct": 0.68,
+        "target_db": 10.0,
+        "target_cov_pct": 80.0,
+        "passed": false
+      },
+      "250-500": {
+        "mean_dl_db": -0.593,
+        "mean_ext_airborne_db": -0.651,
+        "mean_cov_target_pct": 0.0,
+        "target_db": 6.0,
+        "target_cov_pct": 80.0,
+        "passed": false
+      },
+      "500-1000": {
+        "mean_dl_db": -0.622,
+        "mean_ext_airborne_db": -0.693,
+        "mean_cov_target_pct": 3.36,
+        "target_db": 3.0,
+        "target_cov_pct": 80.0,
+        "passed": false
+      }
+    },
+    "heapq_scheduler_ok": true,
+    "peak_rss_gb": 0.482
+  }
+}

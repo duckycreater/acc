@@ -1,0 +1,154 @@
+{
+  "schema_version": "5.0.0",
+  "milestone": "M2_F1_F3",
+  "protocol_version": "v5.0_m2_f1_f3_rev2",
+  "reviewer_agent": "Agent 3 (Causality & Control)",
+  "reviewed_author_agent": "Agent 2 (Physics, Huygens & Plant Fidelity)",
+  "review_timestamp_utc": "2026-12-16T18:14:37Z",
+  "repo_branch": "research/acoustic-v50-phase-f",
+  "base_commit_sha": "4b9a8a58d9a34488a8f75a5d1eaa73ba2a682e74",
+  "verdict": "APPROVED",
+  "permitted_conclusion": "GO",
+  "summary": "Independent re-review of Milestone M2 F1-F3 confirms all prior HOLD findings (`M2-F1F3-01..03`) are cleanly resolved and verified on disk. Full-episode `[0, N)` SI bounds now pass 100% (`864/864` constrained F1 rows, `648/648` F2 rows, `648/648` F3 rows; `PF_DEV_05` ND65-4 `max_x_peak_mm = 2.9687 <= 2.975 mm`), `elif spec_src == 'h2':` no longer has `del dense_d`, `report_f2.md` and `evaluation_protocol_version == 'v5.0_m2_f1_f3_rev2'` are consistent across all CSVs/summaries, `artifact_hashes.json` (`7/7`, `8/8`, `7/7`) and `StandardResultRow.validate()` (`0` errors) pass, convergence `<= 1e-5` passes (`576/576`, `432/432`, `432/432`, `0` invalid), `0` bytes changed on frozen Phase E, and `pytest -q tests/unit/test_phase_f_physics.py` passes (`9 passed in 13.77s`).",
+  "checklist": {
+    "artifact_hashes_verified": {
+      "f1": "7/7 SHA-256 matched",
+      "f2": "8/8 SHA-256 matched",
+      "f3": "7/7 SHA-256 matched",
+      "passed": true
+    },
+    "manifests_and_telemetry": {
+      "config_sha256_files": 4,
+      "dataset_sha256_files": 1,
+      "peak_rss_gb": 2.4889,
+      "peak_rss_limit_gb": 21.42,
+      "peak_tracemalloc_mb": 2883.85,
+      "peak_tracemalloc_limit_mb": 4096.0,
+      "wall_time_s": 415.334,
+      "passed": true
+    },
+    "checkpoints_provenance": {
+      "f1_valid_vs_total": "60/65 (5 stale invalidated)",
+      "f2_valid_vs_total": "36/39 (3 stale invalidated)",
+      "f3_valid_vs_total": "36/39 (3 stale invalidated)",
+      "passed": true
+    },
+    "schema_and_abc_identities": {
+      "f1_rows_validated": "936 (0 validate errors)",
+      "f2_rows_validated": "648 (0 validate errors)",
+      "f3_rows_validated": "648 (0 validate errors)",
+      "evaluation_protocol_version_all_csvs": "v5.0_m2_f1_f3_rev2",
+      "abc_identity_max_err_db": 0.0001,
+      "energy_ratio_identity_max_err_db": 0.00005,
+      "pro3_benchmark_status": "NOT_VERIFIED",
+      "passed": true
+    },
+    "convergence_gate_1e_minus_5": {
+      "f1_non_oracle_pass": "576/576 (max_res=9.455e-06, 0 invalid)",
+      "f2_non_oracle_pass": "432/432 (max_res=9.993e-07, 0 invalid)",
+      "f3_non_oracle_pass": "432/432 (max_res=7.645e-06, 0 invalid)",
+      "passed": true
+    },
+    "full_episode_si_bounds": {
+      "f1_constrained_pass": "864/864 (100%, PF_DEV_05 ND65-4 max_x_peak_mm=2.9687 <= 2.975 mm)",
+      "f2_constrained_pass": "648/648 (100%, PF_DEV_05 ND65-4 max_x_peak_mm=2.9687 <= 2.975 mm)",
+      "f3_all_pass": "648/648 (100%)",
+      "passed": true
+    },
+    "tier_separation_and_oracle_scope": {
+      "oracle_scope_present_on_all_tier_o": true,
+      "oracle_scope_absent_on_non_tier_o": true,
+      "oracle_reg_rel": 1e-05,
+      "oracle_lookahead_taps": 16384,
+      "passed": true
+    },
+    "f1_single_path_checks": {
+      "ladder_24_32_48_96_uncon": true,
+      "max_unstable_modes": 0,
+      "ideal_tier_o_max_band_mean_db": 27.192,
+      "causal_tier_s_max_band_mean_db": 8.034,
+      "verdict": "CAUSALITY_AND_AUTHORITY_LIMITED",
+      "passed": true
+    },
+    "f2_active_interface_checks": {
+      "multiscale_chain_passed": true,
+      "fem_fd_max_diff_db": 0.41044,
+      "passivity_1d_err": 4.440892098500626e-16,
+      "reciprocity_max_rel_err": 1.0210569646706682e-14,
+      "ideal_tier_o_max_band_mean_db": 28.339,
+      "causal_tier_s_max_band_mean_db": 5.405,
+      "report_f2_hotspot_scope_reconciled": true,
+      "section_15_conclusion": "CAUSALITY_LIMITED",
+      "passed": true
+    },
+    "f3_multisurface_checks": {
+      "floor_law_max_residual_db": 0.0,
+      "desired_sound_max_abs_atten_db": 0.0008,
+      "desired_sound_max_nmse_db": -40.4357,
+      "desired_sound_min_speech_pct": 99.993,
+      "section_15_conclusion": "CONDITIONAL_FEASIBILITY",
+      "passed": true
+    },
+    "isolation_code_cleanliness_and_tests": {
+      "rooms_evaluated_strict_pf_dev_val": true,
+      "ya01_ya06_pf_final_reserve_untouched": true,
+      "frozen_phase_e_git_diff_bytes": 0,
+      "ast_forbidden_imports_count": 0,
+      "hardcoded_windows_paths_count": 0,
+      "h2_branch_del_dense_d_removed": true,
+      "pytest_physics_unit_suite": "9 passed in 13.77s",
+      "passed": true
+    }
+  },
+  "findings": [
+    {
+      "id": "M2-F1F3-01",
+      "severity": "HIGH",
+      "status": "CLOSED",
+      "category": "SI_BOUNDS_VIOLATION",
+      "location": "src/phase_f/physics/f1_f3_discovery.py:396-437",
+      "description": "Resolved: `_evaluate_tier_o_with_waveform` now includes a 0.02 HF weight floor in `w_ex`, enforces `Vmax`, `Xmax`, and rolling `0.25s` `Pmax` via `_audit_si_strict` iterative `1.02` backoff (up to 48 steps), and raises `RuntimeError` if SI bounds remain unsatisfied. Verified 864/864 (F1 constrained), 648/648 (F2), and 648/648 (F3) rows pass `within_full_episode_si_bounds == True` (`PF_DEV_05` ND65-4 `max_x_peak_mm = 2.9687 <= 2.975 mm`, `max_v_peak_v = 7.7922 <= 9.35 V`)."
+    },
+    {
+      "id": "M2-F1F3-02",
+      "severity": "HIGH",
+      "status": "CLOSED",
+      "category": "REPRODUCIBILITY_CRASH",
+      "location": "src/phase_f/physics/f1_f3_discovery.py:612-629",
+      "description": "Resolved: Removed `del dense_d` from `elif spec_src == 'h2':` (leaving it only inside `else:` at line 645). Regression test `test_m2_tier_o_si_excursion_fallback_and_h2_branch_clean` passes."
+    },
+    {
+      "id": "M2-F1F3-03",
+      "severity": "LOW",
+      "status": "CLOSED",
+      "category": "REPORT_METADATA_CLARITY",
+      "location": "results/v5.0/phase_f/f2_active_interface/report_f2.md, results/v5.0/phase_f/{f1_single_path,f2_active_interface,f3_multisurface}/*.csv",
+      "description": "Resolved: `report_f2.md` explicitly states Full-Spectrum (`20-2000 Hz`) Max Hotspot Amplification = `27.15 dB` and labels the table column `Max Hotspot Amp (30-1000 Hz, dB)`. All rows in `f1_results.csv`, `f2_results.csv`, and `f3_results.csv` record `evaluation_protocol_version == 'v5.0_m2_f1_f3_rev2'`."
+    }
+  ],
+  "independent_verification_evidence": {
+    "artifact_hashes_sha256_checked": {
+      "f1_single_path": "7/7",
+      "f2_active_interface": "8/8",
+      "f3_multisurface": "7/7"
+    },
+    "frozen_phase_e_git_diff_command": "git diff --stat c3e5c39fa17af0eeb29bd69894e1a7e3bf885029 -- src/evaluation src/physics src/dsp src/optimization configs/rooms/phase_d1_splits.yaml tests/unit/test_metrics_and_gates.py tests/unit/test_phase_e0_integrity.py",
+    "frozen_phase_e_diff_bytes": 0,
+    "pytest_command": "pytest -q tests/unit/test_phase_f_physics.py",
+    "pytest_result": "9 passed in 13.77s",
+    "pf_dev_05_verified_si": {
+      "F1_L1_archC_24ch_si_TIER_O": {
+        "max_x_peak_mm": 2.9687,
+        "effective_xmax_mm": 2.975,
+        "max_v_peak_v": 7.7922,
+        "within_full_episode_si_bounds": true
+      },
+      "F2_L1_local_pv_cell_TIER_O": {
+        "max_x_peak_mm": 2.9687,
+        "effective_xmax_mm": 2.975,
+        "max_v_peak_v": 7.7922,
+        "within_full_episode_si_bounds": true
+      }
+    }
+  }
+}

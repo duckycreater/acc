@@ -1,0 +1,13 @@
+{
+  "files_sha256": {
+    "f4_acceptance_verdict.json": "ca2324d99729684bd747748eefaeb8dccfbc96160e0628a7cd8089ebe9bf460b",
+    "f4_checkpoints.jsonl": "a9f338ae3a5105b81899eb53b26ee3b7869852814f87c4d5e0d823b998a7b112",
+    "f4_desired_sound_preservation.csv": "6dc67cbe32c587ec1c6f3f2282ff6d7925c867a43093782dfdf5d60b8e3b9534",
+    "f4_occupied_room.png": "b9e231c198a2a83953507a46cb5c30736bbf433686d28f71b3c0cc874e19d92e",
+    "f4_regime_matrix.csv": "8453569804cc7a881f9a6b0dba02dc16a6c8cb288ae633e25102a7210f4c55d0",
+    "f4_results.csv": "11bf580ec03feca60dc336194dab3d689e233318317177fdf95babbc5deb0692",
+    "f4_summary.json": "87370954c7bc91039a2d66732fc7b1246859722ca99c9ad8b5aab5cf278986ed",
+    "manifest.json": "f14aeb212ee6a52129acd7ab7036faf01d034e5a772b881b5eafeec10cc801d1",
+    "report_f4.md": "4c624d328bd2fec1470ee8dea85e6c41b4ec4b6aa1145215be599022f2c9f8d4"
+  }
+}
